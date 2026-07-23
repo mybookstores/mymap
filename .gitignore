@@ -7,3 +7,4 @@ public/images/
 .env*
 shots/
 public/vendor/
+tsconfig.tsbuildinfo
