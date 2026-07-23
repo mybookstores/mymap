@@ -10,13 +10,14 @@
  */
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { feature } from 'topojson-client';
 import countriesLib from 'i18n-iso-countries';
 import zhLocale from 'i18n-iso-countries/langs/zh.json' with { type: 'json' };
 
 countriesLib.registerLocale(zhLocale);
 
-const ROOT = new URL('..', import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const read = (p) => fs.readFile(path.join(ROOT, p), 'utf8').then(JSON.parse);
 
 /**
@@ -43,11 +44,42 @@ function unwrapRing(ring) {
 function unwrapGeometry(geom) {
   if (!geom) return;
   if (geom.type === 'Polygon') {
-    geom.coordinates = geom.coordinates.map(unwrapRing);
+    geom.coordinates = geom.coordinates.map((r) => closePolarRing(unwrapRing(r)));
   } else if (geom.type === 'MultiPolygon') {
-    geom.coordinates = geom.coordinates.map((poly) => poly.map(unwrapRing));
+    geom.coordinates = geom.coordinates.map((poly) =>
+      poly.map((r) => closePolarRing(unwrapRing(r))),
+    );
   }
 }
+
+/**
+ * 绕极环（南极洲）经度净累计 ±360°，解卷后首尾点相差 360° 成为未闭合环，
+ * 渲染器隐式闭合会在环的起始纬度拉一条横贯全宽的弦，底部填充破碎。
+ * 补极侧底边后闭合：… → [首经+360, 极限纬] → [首经, 极限纬] → 首点。
+ */
+function closePolarRing(ring) {
+  const first = ring[0];
+  const dLon = ring[ring.length - 1][0] - first[0];
+  if (Math.abs(Math.abs(dLon) - 360) > 1e-9) return ring; // 非绕极环原样返回
+  while (
+    ring.length > 1 &&
+    ring[ring.length - 1][0] === ring[ring.length - 2][0] &&
+    ring[ring.length - 1][1] === ring[ring.length - 2][1]
+  ) {
+    ring.pop(); // 去掉解卷产生的重复尾点
+  }
+  const polarLat = first[1] < 0 ? -LAT_LIMIT : LAT_LIMIT;
+  ring.push([first[0] + dLon, polarLat], [first[0], polarLat], [...first]);
+  return ring;
+}
+
+// world-atlas 中无 ISO 码的争议地区，补中文名用于 tooltip
+const NO_ISO_ZH = {
+  Kosovo: '科索沃',
+  Somaliland: '索马里兰',
+  'N. Cyprus': '北塞浦路斯',
+  'Northern Cyprus': '北塞浦路斯',
+};
 
 async function main() {
   let mapping = { countries: {}, provinces: {} };
@@ -60,12 +92,18 @@ async function main() {
   // ── 世界国家 ──
   const topo = await read('data/geo/countries-110m.json');
   const fc = feature(topo, topo.objects.countries);
-  for (const f of fc.features) {
+  fc.features.forEach((f, i) => {
     unwrapGeometry(f.geometry);
-    const numeric = String(f.id).padStart(3, '0');
-    const iso2 = countriesLib.numericToAlpha2(numeric) || null;
+    // 科索沃/索马里兰/北塞浦路斯在源数据中无 id，会成为 hover 死区；
+    // 补数值 id 仅供 feature-state 使用，不参与 ISO 反查（库对超长数字宽松解析会错配）
+    const hadId = f.id != null;
+    if (!hadId) f.id = 900 + i;
+    const iso2 = hadId
+      ? countriesLib.numericToAlpha2(String(f.id).padStart(3, '0')) || null
+      : null;
     const nameEn = f.properties?.name || '';
-    const nameZh = (iso2 && countriesLib.getName(iso2, 'zh')) || nameEn;
+    const nameZh =
+      (iso2 && countriesLib.getName(iso2, 'zh')) || NO_ISO_ZH[nameEn] || nameEn;
     f.properties = { iso2, nameEn, nameZh };
     if (iso2 === 'TW') {
       f.properties.overrideIso = 'CN'; // 合规：台湾并入中国
@@ -73,7 +111,7 @@ async function main() {
     }
     const effIso = f.properties.overrideIso || iso2;
     f.properties.hasGuide = Boolean(effIso && mapping.countries?.[effIso]);
-  }
+  });
   await fs.mkdir(path.join(ROOT, 'public/geo'), { recursive: true });
   await fs.writeFile(
     path.join(ROOT, 'public/geo/countries.geojson'),
@@ -83,6 +121,16 @@ async function main() {
   console.log(
     `countries.geojson: ${fc.features.length} features (${withIso} 带 iso2), hasGuide=${fc.features.filter((f) => f.properties.hasGuide).length}`,
   );
+  // 有攻略但在当前精度边界中无面要素的国家（多为小岛国）——提醒而非静默丢失
+  const seenIso = new Set(
+    fc.features.map((f) => f.properties.overrideIso || f.properties.iso2).filter(Boolean),
+  );
+  const missing = Object.keys(mapping.countries || {}).filter((iso) => !seenIso.has(iso));
+  if (missing.length) {
+    console.warn(
+      `⚠ ${missing.length} 个有攻略的国家在 110m 边界中无面要素（地图上不可点，待升级 50m）: ${missing.join(', ')}`,
+    );
+  }
 
   // ── 中国省界 ──
   const china = await read('data/geo/china-provinces.json');

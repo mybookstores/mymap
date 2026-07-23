@@ -7,8 +7,10 @@
  */
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const ROOT = new URL('..', import.meta.url).pathname;
+// .pathname 不解码百分号转义，项目路径含空格/中文时会失败，须用 fileURLToPath
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const SRC = path.join(ROOT, 'node_modules/maplibre-gl/dist');
 const DEST = path.join(ROOT, 'public/vendor');
 

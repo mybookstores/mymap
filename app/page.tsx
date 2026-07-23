@@ -27,10 +27,15 @@ export default function Home() {
       .catch((e) => console.error('load guides-index failed', e));
   }, []);
 
-  const guide: RegionGuide | null = selected
-    ? (selected.kind === 'country'
-        ? index?.countries[selected.code]
-        : index?.provinces[selected.code]) ?? null
+  // 关抽屉的 300ms 滑出动画期间继续渲染最后一次的内容，避免闪变成空状态
+  const lastSelRef = useRef<RegionSel | null>(null);
+  if (selected) lastSelRef.current = selected;
+  const shown = selected ?? lastSelRef.current;
+
+  const guide: RegionGuide | null = shown
+    ? (shown.kind === 'country'
+        ? index?.countries[shown.code]
+        : index?.provinces[shown.code]) ?? null
     : null;
 
   const handleSelect = (sel: RegionSel | null) => {
@@ -113,10 +118,10 @@ export default function Home() {
 
       <GuideDrawer
         open={Boolean(selected)}
-        regionName={selected?.name ?? ''}
-        regionCode={selected?.code ?? ''}
+        regionName={shown?.name ?? ''}
+        regionCode={shown?.code ?? ''}
         guide={guide}
-        isChinaWorld={selected?.kind === 'country' && selected.code === 'CN' && mode === 'world'}
+        isChinaWorld={shown?.kind === 'country' && shown.code === 'CN' && mode === 'world'}
         onDrillChina={drillChina}
         onClose={closeDrawer}
       />

@@ -33,7 +33,9 @@ export default async function GuidePage({
   if (!doc) notFound();
 
   const { meta, content } = doc;
-  const headings = extractHeadings(content).filter((h) => h.depth <= 2);
+  const headings = extractHeadings(content).filter(
+    (h) => h.depth <= 2 && h.text.trim() !== '', // 纯图片标题不进目录
+  );
   const date = fmtDate(meta.updatedAt);
 
   return (

@@ -162,10 +162,12 @@ const MapView = forwardRef<MapViewHandle, Props>(function MapView(
         );
         hoverRef.current = null;
       }
-      if (id !== undefined && id !== null) {
+      if (id !== undefined && id !== null && source) {
         map.setFeatureState({ source, id }, { hover: true });
         hoverRef.current = { source, id };
-        setHoverName(name || null);
+      }
+      if (name) {
+        setHoverName(name);
         map.getCanvas().style.cursor = 'pointer';
       } else {
         setHoverName(null);
@@ -181,16 +183,20 @@ const MapView = forwardRef<MapViewHandle, Props>(function MapView(
       const f = feats[0];
       if (!f) return setHover('', undefined);
       if (f.layer.id === 'china-fill') {
-        const name =
-          modeRef.current === 'cn'
-            ? (f.properties.name as string)
-            : '中国';
-        setHover('china', f.id as string, name);
+        if (modeRef.current === 'cn') {
+          setHover('china', f.id as string, f.properties.name as string);
+        } else {
+          // 世界模式下中国按整体交互：不点亮光标下的单省，只给提示与手型
+          setHover('', undefined, '中国');
+        }
       } else {
         const name = (f.properties.nameZh as string) || (f.properties.nameEn as string);
         setHover('countries', f.id as number, name);
       }
     });
+
+    // 指针离开画布（移入覆盖层按钮或窗口外）时清掉悬停高亮与 tooltip
+    map.on('mouseout', () => setHover('', undefined));
 
     const select = (source: string, id: string | number | undefined) => {
       if (selRef.current) {
@@ -231,10 +237,7 @@ const MapView = forwardRef<MapViewHandle, Props>(function MapView(
         return;
       }
       const iso = (f.properties.overrideIso as string) || (f.properties.iso2 as string);
-      if (!iso) {
-        onSelect(null);
-        return;
-      }
+      if (!iso) return; // 无 ISO 码的争议地区（科索沃等）：不响应，也不误关已打开的抽屉
       if (iso === 'CN') {
         select('countries', undefined);
         onSelect({ kind: 'country', code: 'CN', name: '中国' });

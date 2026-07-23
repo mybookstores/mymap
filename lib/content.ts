@@ -45,7 +45,15 @@ export function extractHeadings(markdown: string): Heading[] {
     if (inCode) continue;
     const m = /^(#{1,3})\s+(.+)/.exec(line);
     if (!m) continue;
-    const text = m[2].replace(/<[^>]+>/g, '').replace(/[*`]/g, '').trim();
+    // 与渲染端 ArticleRenderer 的 textOf 结果对齐：
+    // 图片整体删除（<img> 无子文本）、链接保留链接文字，否则两端锚点 id 不一致。
+    // alt/链接文字允许一层嵌套方括号（CommonMark 平衡括号规则）
+    const text = m[2]
+      .replace(/!\[(?:[^[\]]|\[[^\]]*\])*\]\([^)]*\)/g, '')
+      .replace(/\[((?:[^[\]]|\[[^\]]*\])*)\]\([^)]*\)/g, '$1')
+      .replace(/<[^>]+>/g, '')
+      .replace(/[*`]/g, '')
+      .trim();
     const id = slugifyHeading(text, seen);
     out.push({ depth: m[1].length, text, id });
   }

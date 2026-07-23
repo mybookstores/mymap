@@ -8,8 +8,9 @@
  */
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const ROOT = new URL('..', import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const read = (p) => fs.readFile(path.join(ROOT, p), 'utf8');
 const readJson = (p) => read(p).then(JSON.parse);
 
@@ -17,9 +18,22 @@ function parseDoc(md) {
   // frontmatter 之后的正文
   const body = md.replace(/^---\n[\s\S]*?\n---\n/, '');
   const headings = [];
+  let inCode = false;
   for (const line of body.split('\n')) {
+    if (/^```/.test(line)) inCode = !inCode;
+    if (inCode) continue;
     const m = /^(#{1,3})\s+(.+)/.exec(line);
-    if (m) headings.push({ depth: m[1].length, text: m[2].replace(/[*`]/g, '').trim() });
+    if (m) {
+      // 剥离图片/链接/HTML 标签，抽屉预览里不能出现原始 URL 与 <font> 源码；
+      // alt/链接文字允许一层嵌套方括号（CommonMark 平衡括号规则）
+      const text = m[2]
+        .replace(/!\[(?:[^[\]]|\[[^\]]*\])*\]\([^)]*\)/g, '')
+        .replace(/\[((?:[^[\]]|\[[^\]]*\])*)\]\([^)]*\)/g, '$1')
+        .replace(/<[^>]+>/g, '')
+        .replace(/[*`]/g, '')
+        .trim();
+      if (text) headings.push({ depth: m[1].length, text });
+    }
     if (headings.length >= 30) break;
   }
   const img = /!\[[^\]]*\]\((https?:\/\/[^)\s]+)/.exec(body);

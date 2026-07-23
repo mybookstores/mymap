@@ -90,12 +90,23 @@ export default function GuideDrawer({
     if (open) panelRef.current?.scrollTo({ top: 0 });
   }, [open, regionCode]);
 
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open, onClose]);
+
   return (
     <aside
       className={`absolute inset-y-0 right-0 z-30 flex w-full max-w-md transform flex-col border-l border-landline bg-panel backdrop-blur-xl transition-transform duration-300 ease-out ${
         open ? 'translate-x-0' : 'translate-x-full'
       }`}
       aria-hidden={!open}
+      // 关闭态移出视口但仍在 DOM：inert 阻止 Tab 聚焦到不可见元素
+      inert={!open}
     >
       <header className="flex items-start justify-between gap-4 border-b border-landline px-6 py-5">
         <div>

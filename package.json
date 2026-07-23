@@ -4,7 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/build-geo.mjs && node scripts/build-index.mjs",
     "build": "next build",
+    "postbuild": "rm -rf out && mv .next-build out",
     "start": "next start",
     "sync": "node scripts/fetch-docs.mjs && node scripts/build-index.mjs",
     "geo": "node scripts/build-geo.mjs",

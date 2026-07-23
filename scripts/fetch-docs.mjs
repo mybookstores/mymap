@@ -9,10 +9,11 @@
  */
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const BOOK_ID = 35361605;
 const NAMESPACE = 'chaofun/tuxun';
-const ROOT = new URL('..', import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const RAW_DIR = path.join(ROOT, 'content/raw');
 const HEADERS = {
   'User-Agent':
@@ -27,10 +28,17 @@ const jitter = () => 150 + Math.random() * 150;
 async function fetchJson(url, attempt = 1) {
   try {
     const res = await fetch(url, { headers: HEADERS });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    if (!res.ok) {
+      const e = new Error(`HTTP ${res.status}`);
+      e.status = res.status;
+      throw e;
+    }
     return await res.json();
   } catch (err) {
-    if (attempt >= 4) throw err;
+    // 4xx（限流 429 除外）是永久性失败，重试只会白等
+    if (attempt >= 4 || (err.status >= 400 && err.status < 500 && err.status !== 429)) {
+      throw err;
+    }
     const backoff = 1000 * 2 ** attempt;
     console.warn(`  retry ${attempt} after ${backoff}ms: ${url} (${err.message})`);
     await sleep(backoff);
@@ -117,9 +125,15 @@ async function main() {
       await fs.writeFile(file, fm + body);
       manifest[t.slug] = entry;
     } catch (err) {
-      // 个别文档可能被单独设为私密/受限（如 china 篇 403），跳过不中断
+      // 个别文档可能被单独设为私密/受限（如 china 篇 403），跳过不中断；
+      // 上次抓过且本地文件还在时保留旧 manifest 条目，避免瞬时故障把文档挤出索引
+      if (prev[t.slug] && (await fs.stat(file).catch(() => null))) {
+        manifest[t.slug] = prev[t.slug];
+        console.warn(`  kept stale: ${t.slug} (${err.message})`);
+      } else {
+        console.warn(`  skipped: ${t.slug} (${err.message})`);
+      }
       skipped.push({ slug: t.slug, title: t.title, error: err.message });
-      console.warn(`  skipped: ${t.slug} (${err.message})`);
     }
     done++;
     if (done % 20 === 0) console.log(`  ${done}/${targets.length}`);
