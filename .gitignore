@@ -1,0 +1,9 @@
+node_modules/
+.next/
+out/
+public/images/
+.DS_Store
+*.log
+.env*
+shots/
+public/vendor/

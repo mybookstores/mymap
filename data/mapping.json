@@ -1,0 +1,1104 @@
+{
+  "countries": {
+    "BW": {
+      "name": "博茨瓦纳",
+      "primary": "botswana",
+      "extra": []
+    },
+    "EG": {
+      "name": "埃及",
+      "primary": "egypt",
+      "extra": []
+    },
+    "SZ": {
+      "name": "斯威士兰",
+      "primary": "eswatini",
+      "extra": []
+    },
+    "GH": {
+      "name": "加纳",
+      "primary": "ghana",
+      "extra": []
+    },
+    "KE": {
+      "name": "肯尼亚",
+      "primary": "kenya",
+      "extra": []
+    },
+    "LS": {
+      "name": "莱索托",
+      "primary": "lesotho",
+      "extra": []
+    },
+    "MG": {
+      "name": "马达加斯加",
+      "primary": "madagascar",
+      "extra": []
+    },
+    "ML": {
+      "name": "马里",
+      "primary": "mali",
+      "extra": []
+    },
+    "NA": {
+      "name": "纳米比亚",
+      "primary": "namibia",
+      "extra": []
+    },
+    "NG": {
+      "name": "尼日利亚",
+      "primary": "nigeria",
+      "extra": [
+        "nigeria_teutonique"
+      ]
+    },
+    "RE": {
+      "name": "留尼汪",
+      "primary": "reunion",
+      "extra": []
+    },
+    "RW": {
+      "name": "卢旺达",
+      "primary": "rwanda",
+      "extra": []
+    },
+    "SN": {
+      "name": "塞内加尔",
+      "primary": "senegal",
+      "extra": []
+    },
+    "ZA": {
+      "name": "南非",
+      "primary": "south-africa",
+      "extra": [
+        "south_africa_in_depth_landscape_guide",
+        "metas_and_tips_for_south_africa"
+      ]
+    },
+    "ST": {
+      "name": "圣多美和普林西比",
+      "primary": "sao-tome-and-principe",
+      "extra": []
+    },
+    "TZ": {
+      "name": "坦桑尼亚",
+      "primary": "tanzania",
+      "extra": []
+    },
+    "TN": {
+      "name": "突尼斯",
+      "primary": "tunisia",
+      "extra": []
+    },
+    "UG": {
+      "name": "乌干达",
+      "primary": "uganda",
+      "extra": []
+    },
+    "CY": {
+      "name": "塞浦路斯",
+      "primary": "cyprus",
+      "extra": []
+    },
+    "BD": {
+      "name": "孟加拉国",
+      "primary": "bangladesh",
+      "extra": []
+    },
+    "BT": {
+      "name": "不丹",
+      "primary": "bhutan",
+      "extra": []
+    },
+    "IO": {
+      "name": "英属印度洋领地",
+      "primary": "british-indian-ocean-territory",
+      "extra": []
+    },
+    "KH": {
+      "name": "柬埔寨",
+      "primary": "cambodia",
+      "extra": []
+    },
+    "CN": {
+      "name": "中国",
+      "primary": "china_beginners_guide",
+      "extra": [
+        "china",
+        "china_match_beginner",
+        "chinese_area_code",
+        "cn_taxi_all",
+        "cn_taxi_major_city",
+        "iyvd8997a1iu3fau",
+        "chinese_vegetation"
+      ]
+    },
+    "IN": {
+      "name": "印度",
+      "primary": "india",
+      "extra": []
+    },
+    "ID": {
+      "name": "印度尼西亚",
+      "primary": "indonesia",
+      "extra": [
+        "indonesia_mrpotota",
+        "general_introduction_of_indonesia_atlanblade_mrpotota",
+        "sumatra_atlanblade_mrpotota",
+        "java_atlanblade_mrpotota",
+        "nusa_tenggara_atlanblade_mrpotota",
+        "kalimantan_atlanblade_mrpotota",
+        "sulawesi_and_maluku_atlanblade_mrpotota",
+        "roads_of_indonesia_atlanblade_mrpotota",
+        "indonesia_vegetation"
+      ]
+    },
+    "IQ": {
+      "name": "伊拉克",
+      "primary": "iraq",
+      "extra": []
+    },
+    "IL": {
+      "name": "巴以地区",
+      "primary": "israel-west-bank",
+      "extra": []
+    },
+    "JP": {
+      "name": "日本",
+      "primary": "japan",
+      "extra": []
+    },
+    "JO": {
+      "name": "约旦",
+      "primary": "jordan",
+      "extra": []
+    },
+    "KZ": {
+      "name": "哈萨克斯坦",
+      "primary": "kazakhstan",
+      "extra": [
+        "kazakhstan_leclerccc"
+      ]
+    },
+    "KG": {
+      "name": "吉尔吉斯斯坦",
+      "primary": "krygyzstan",
+      "extra": []
+    },
+    "LA": {
+      "name": "老挝",
+      "primary": "laos",
+      "extra": []
+    },
+    "LB": {
+      "name": "黎巴嫩",
+      "primary": "lebanon",
+      "extra": []
+    },
+    "MY": {
+      "name": "马来西亚",
+      "primary": "malaysia",
+      "extra": []
+    },
+    "MN": {
+      "name": "蒙古",
+      "primary": "mongolia",
+      "extra": [
+        "mongolia_new_car_meta"
+      ]
+    },
+    "NP": {
+      "name": "尼泊尔",
+      "primary": "nepal",
+      "extra": []
+    },
+    "OM": {
+      "name": "阿曼",
+      "primary": "oman",
+      "extra": []
+    },
+    "PK": {
+      "name": "巴基斯坦",
+      "primary": "pakistan",
+      "extra": []
+    },
+    "PH": {
+      "name": "菲律宾",
+      "primary": "philippines",
+      "extra": [
+        "guide_to_regionguess_philippines",
+        "the_philippines_guide_2025",
+        "the_philippines_pole_stickers_detailed"
+      ]
+    },
+    "QA": {
+      "name": "卡塔尔",
+      "primary": "qatar",
+      "extra": []
+    },
+    "SG": {
+      "name": "新加坡",
+      "primary": "singapore",
+      "extra": []
+    },
+    "KR": {
+      "name": "韩国",
+      "primary": "south-korea",
+      "extra": []
+    },
+    "LK": {
+      "name": "斯里兰卡",
+      "primary": "sri-lanka",
+      "extra": []
+    },
+    "TH": {
+      "name": "泰国",
+      "primary": "thailand",
+      "extra": []
+    },
+    "TR": {
+      "name": "土耳其",
+      "primary": "turkey",
+      "extra": [
+        "guide_to_regionguess_turkey"
+      ]
+    },
+    "AE": {
+      "name": "阿联酋",
+      "primary": "united-arab-emirates",
+      "extra": []
+    },
+    "VN": {
+      "name": "越南",
+      "primary": "vietnam",
+      "extra": []
+    },
+    "AL": {
+      "name": "阿尔巴尼亚",
+      "primary": "albania",
+      "extra": []
+    },
+    "AD": {
+      "name": "安道尔",
+      "primary": "andorra",
+      "extra": []
+    },
+    "AT": {
+      "name": "奥地利",
+      "primary": "austria",
+      "extra": []
+    },
+    "BY": {
+      "name": "白俄罗斯",
+      "primary": "belarus",
+      "extra": []
+    },
+    "BE": {
+      "name": "比利时",
+      "primary": "belgium",
+      "extra": []
+    },
+    "BG": {
+      "name": "保加利亚",
+      "primary": "bulgaria",
+      "extra": []
+    },
+    "HR": {
+      "name": "克罗地亚",
+      "primary": "croatia",
+      "extra": []
+    },
+    "CZ": {
+      "name": "捷克",
+      "primary": "czechia",
+      "extra": []
+    },
+    "DK": {
+      "name": "丹麦",
+      "primary": "denmark",
+      "extra": []
+    },
+    "EE": {
+      "name": "爱沙尼亚",
+      "primary": "estonia",
+      "extra": []
+    },
+    "FO": {
+      "name": "法罗群岛",
+      "primary": "faroe-islands",
+      "extra": []
+    },
+    "FI": {
+      "name": "芬兰",
+      "primary": "finland",
+      "extra": [
+        "finland_appendix"
+      ]
+    },
+    "FR": {
+      "name": "法国",
+      "primary": "france",
+      "extra": [
+        "france_tips_for_geoguessr"
+      ]
+    },
+    "DE": {
+      "name": "德国",
+      "primary": "germany",
+      "extra": []
+    },
+    "GI": {
+      "name": "直布罗陀",
+      "primary": "gibraltar",
+      "extra": []
+    },
+    "GR": {
+      "name": "希腊",
+      "primary": "greece",
+      "extra": []
+    },
+    "HU": {
+      "name": "匈牙利",
+      "primary": "hungary",
+      "extra": []
+    },
+    "IS": {
+      "name": "冰岛",
+      "primary": "iceland",
+      "extra": []
+    },
+    "IE": {
+      "name": "爱尔兰",
+      "primary": "ireland",
+      "extra": []
+    },
+    "IM": {
+      "name": "马恩岛",
+      "primary": "isle-of-man",
+      "extra": []
+    },
+    "IT": {
+      "name": "意大利",
+      "primary": "italy",
+      "extra": [
+        "guide_to_regionguess_italy"
+      ]
+    },
+    "JE": {
+      "name": "泽西",
+      "primary": "jersey",
+      "extra": []
+    },
+    "LV": {
+      "name": "拉脱维亚",
+      "primary": "latvia",
+      "extra": []
+    },
+    "LI": {
+      "name": "列支敦士登",
+      "primary": "liechtenstein",
+      "extra": []
+    },
+    "LT": {
+      "name": "立陶宛",
+      "primary": "lithuania",
+      "extra": []
+    },
+    "LU": {
+      "name": "卢森堡",
+      "primary": "luxembourg",
+      "extra": []
+    },
+    "MT": {
+      "name": "马耳他",
+      "primary": "malta",
+      "extra": []
+    },
+    "MC": {
+      "name": "摩纳哥",
+      "primary": "monaco",
+      "extra": []
+    },
+    "ME": {
+      "name": "黑山",
+      "primary": "montenegro",
+      "extra": []
+    },
+    "NL": {
+      "name": "荷兰",
+      "primary": "netherlands",
+      "extra": []
+    },
+    "MK": {
+      "name": "北马其顿",
+      "primary": "north-macedonia",
+      "extra": []
+    },
+    "NO": {
+      "name": "挪威",
+      "primary": "norway",
+      "extra": []
+    },
+    "PL": {
+      "name": "波兰",
+      "primary": "poland",
+      "extra": []
+    },
+    "PT": {
+      "name": "葡萄牙",
+      "primary": "portugal",
+      "extra": [
+        "azores",
+        "madeira"
+      ]
+    },
+    "RO": {
+      "name": "罗马尼亚",
+      "primary": "romania",
+      "extra": []
+    },
+    "RU": {
+      "name": "俄罗斯",
+      "primary": "russia",
+      "extra": [
+        "a_learnable_russia_supplementary_guide",
+        "zl50oaeksnyiqg5n",
+        "russia_observer07",
+        "ru_fareast",
+        "sakha"
+      ]
+    },
+    "SM": {
+      "name": "圣马力诺",
+      "primary": "san-marino",
+      "extra": []
+    },
+    "RS": {
+      "name": "塞尔维亚",
+      "primary": "serbia",
+      "extra": []
+    },
+    "SK": {
+      "name": "斯洛伐克",
+      "primary": "slovakia",
+      "extra": []
+    },
+    "SI": {
+      "name": "斯洛文尼亚",
+      "primary": "slovenia",
+      "extra": []
+    },
+    "ES": {
+      "name": "西班牙",
+      "primary": "spain",
+      "extra": [
+        "complementary_guide_of_spain"
+      ]
+    },
+    "SJ": {
+      "name": "斯瓦尔巴",
+      "primary": "svalbard",
+      "extra": []
+    },
+    "SE": {
+      "name": "瑞典",
+      "primary": "sweden",
+      "extra": []
+    },
+    "CH": {
+      "name": "瑞士",
+      "primary": "switzerland",
+      "extra": []
+    },
+    "UA": {
+      "name": "乌克兰",
+      "primary": "ukraine",
+      "extra": []
+    },
+    "GB": {
+      "name": "英国",
+      "primary": "united-kingdom",
+      "extra": []
+    },
+    "BM": {
+      "name": "百慕大",
+      "primary": "bermuda",
+      "extra": []
+    },
+    "CA": {
+      "name": "加拿大",
+      "primary": "canada",
+      "extra": [
+        "canada_nw",
+        "canada_yt",
+        "ca_prairie",
+        "canada_quebec"
+      ]
+    },
+    "CR": {
+      "name": "哥斯达黎加",
+      "primary": "costa_rica",
+      "extra": []
+    },
+    "DO": {
+      "name": "多米尼加",
+      "primary": "dominican",
+      "extra": []
+    },
+    "GL": {
+      "name": "格陵兰",
+      "primary": "greenland",
+      "extra": []
+    },
+    "GT": {
+      "name": "危地马拉",
+      "primary": "guatemala",
+      "extra": []
+    },
+    "MQ": {
+      "name": "马提尼克",
+      "primary": "martinique",
+      "extra": []
+    },
+    "MX": {
+      "name": "墨西哥",
+      "primary": "mexico",
+      "extra": [
+        "mexico_deconstructed"
+      ]
+    },
+    "PA": {
+      "name": "巴拿马",
+      "primary": "panama",
+      "extra": []
+    },
+    "PR": {
+      "name": "波多黎各",
+      "primary": "puerto-rico",
+      "extra": []
+    },
+    "PM": {
+      "name": "圣皮埃尔和密克隆",
+      "primary": "saint-pierre-and-miquelon",
+      "extra": []
+    },
+    "UM": {
+      "name": "美国本土外小岛屿",
+      "primary": "us-minor-outlying-islands",
+      "extra": []
+    },
+    "VI": {
+      "name": "美属维尔京群岛",
+      "primary": "us-virgin-islands",
+      "extra": []
+    },
+    "US": {
+      "name": "美国",
+      "primary": "united-states",
+      "extra": [
+        "alaska",
+        "hawaii",
+        "hawaii_1molsio2",
+        "usa_new_weltch",
+        "usa_mistystar_observer",
+        "us_highways"
+      ]
+    },
+    "AS": {
+      "name": "美属萨摩亚",
+      "primary": "american-samoa",
+      "extra": []
+    },
+    "AU": {
+      "name": "澳大利亚",
+      "primary": "australia",
+      "extra": []
+    },
+    "CX": {
+      "name": "圣诞岛",
+      "primary": "christmas-island",
+      "extra": []
+    },
+    "CC": {
+      "name": "科科斯群岛",
+      "primary": "cocos-islands",
+      "extra": []
+    },
+    "GU": {
+      "name": "关岛",
+      "primary": "guam",
+      "extra": []
+    },
+    "NZ": {
+      "name": "新西兰",
+      "primary": "new-zealand",
+      "extra": [
+        "the_ultimate_guide_to_new_zealand",
+        "new_zealand_vegetation"
+      ]
+    },
+    "MP": {
+      "name": "北马里亚纳群岛",
+      "primary": "northern-mariana-islands",
+      "extra": []
+    },
+    "PN": {
+      "name": "皮特凯恩群岛",
+      "primary": "pitcairn-islands",
+      "extra": []
+    },
+    "VU": {
+      "name": "瓦努阿图",
+      "primary": "vanuatu",
+      "extra": []
+    },
+    "AR": {
+      "name": "阿根廷",
+      "primary": "argentina",
+      "extra": [
+        "a_learnable_argentina"
+      ]
+    },
+    "BO": {
+      "name": "玻利维亚",
+      "primary": "bolivia",
+      "extra": [
+        "ultimative_bolivia_guide",
+        "bolivian_sv_vibe"
+      ]
+    },
+    "BR": {
+      "name": "巴西",
+      "primary": "brazil",
+      "extra": []
+    },
+    "CL": {
+      "name": "智利",
+      "primary": "chile",
+      "extra": [
+        "a_learnable_chile"
+      ]
+    },
+    "CO": {
+      "name": "哥伦比亚",
+      "primary": "colombia",
+      "extra": []
+    },
+    "CW": {
+      "name": "库拉索",
+      "primary": "curacao",
+      "extra": []
+    },
+    "EC": {
+      "name": "厄瓜多尔",
+      "primary": "ecuador",
+      "extra": []
+    },
+    "FK": {
+      "name": "福克兰群岛",
+      "primary": "falkland-islands",
+      "extra": []
+    },
+    "PE": {
+      "name": "秘鲁",
+      "primary": "peru",
+      "extra": [
+        "peru_region_guessing_guide"
+      ]
+    },
+    "GS": {
+      "name": "南乔治亚和南桑威奇群岛",
+      "primary": "south-georgia-sandwich-islands",
+      "extra": []
+    },
+    "UY": {
+      "name": "乌拉圭",
+      "primary": "uruguay",
+      "extra": []
+    },
+    "AQ": {
+      "name": "南极洲",
+      "primary": "antarctica",
+      "extra": []
+    }
+  },
+  "provinces": {
+    "120000": {
+      "name": "天津市",
+      "primary": "tianjin",
+      "extra": []
+    },
+    "130000": {
+      "name": "河北省",
+      "primary": "hebei",
+      "extra": []
+    },
+    "140000": {
+      "name": "山西省",
+      "primary": "shanxi",
+      "extra": []
+    },
+    "150000": {
+      "name": "内蒙古自治区",
+      "primary": "neimenggu",
+      "extra": []
+    },
+    "220000": {
+      "name": "吉林省",
+      "primary": "jilin",
+      "extra": []
+    },
+    "310000": {
+      "name": "上海市",
+      "primary": "shanghai",
+      "extra": [
+        "chongming"
+      ]
+    },
+    "350000": {
+      "name": "福建省",
+      "primary": "fujian",
+      "extra": []
+    },
+    "420000": {
+      "name": "湖北省",
+      "primary": "hubei",
+      "extra": []
+    },
+    "430000": {
+      "name": "湖南省",
+      "primary": null,
+      "extra": [
+        "hunan_sidelines"
+      ]
+    },
+    "450000": {
+      "name": "广西壮族自治区",
+      "primary": "guangxi",
+      "extra": []
+    },
+    "460000": {
+      "name": "海南省",
+      "primary": "hainan_is_in_sv",
+      "extra": []
+    },
+    "500000": {
+      "name": "重庆市",
+      "primary": "chongqing",
+      "extra": [
+        "a_deconstructed_chongqing"
+      ]
+    },
+    "510000": {
+      "name": "四川省",
+      "primary": null,
+      "extra": [
+        "ganzi"
+      ]
+    },
+    "530000": {
+      "name": "云南省",
+      "primary": "yunnan",
+      "extra": []
+    },
+    "540000": {
+      "name": "西藏自治区",
+      "primary": "xizang",
+      "extra": []
+    },
+    "650000": {
+      "name": "新疆维吾尔自治区",
+      "primary": "xinjiang",
+      "extra": []
+    },
+    "810000": {
+      "name": "香港特别行政区",
+      "primary": "hongkong_extension",
+      "extra": []
+    }
+  },
+  "topics": [
+    {
+      "slug": "guide",
+      "title": "⚠新手入门必读",
+      "group": "入门"
+    },
+    {
+      "slug": "plonkit",
+      "title": "系列教程简介",
+      "group": "Plonk It"
+    },
+    {
+      "slug": "spillover-countries",
+      "title": "跨国越境街景",
+      "group": "Plonk It"
+    },
+    {
+      "slug": "middle-earth",
+      "title": "中土世界",
+      "group": "Plonk It"
+    },
+    {
+      "slug": "rmrg",
+      "title": "系列教程简介",
+      "group": "RMRG"
+    },
+    {
+      "slug": "southern_african_languages",
+      "title": "南部非洲语言教程 - AtomoMC",
+      "group": "社区汉化"
+    },
+    {
+      "slug": "zaay532vghs6cu7r",
+      "title": "【永久】图寻精确定位的特征识别方法",
+      "group": "专题"
+    },
+    {
+      "slug": "google_special_car",
+      "title": "【2025】特殊街景车进阶 - Eastrd",
+      "group": "专题"
+    },
+    {
+      "slug": "pvxwbo2qd8otr4ts",
+      "title": "各国电线杆 meta大汇总（欧）",
+      "group": "电线杆Meta"
+    },
+    {
+      "slug": "ngcrbycbg90cdo1s",
+      "title": "各国电线杆meta大汇总（亚，非，大洋）",
+      "group": "电线杆Meta"
+    },
+    {
+      "slug": "lfopldqs78yvhrbc",
+      "title": "各国电线杆meta大汇总（北美，南美）",
+      "group": "电线杆Meta"
+    },
+    {
+      "slug": "confused_1",
+      "title": "易混国家（1）——墨西哥 西班牙 希腊 土耳其",
+      "group": "易混国家"
+    },
+    {
+      "slug": "confused_2",
+      "title": "易混国家（2）——东南亚",
+      "group": "易混国家"
+    },
+    {
+      "slug": "confused_3",
+      "title": "易混国家（3）——塞内加尔 尼日利亚 肯尼亚",
+      "group": "易混国家"
+    },
+    {
+      "slug": "confused_4",
+      "title": "易混国家（4）——哥伦比亚 厄瓜多尔 秘鲁",
+      "group": "易混国家"
+    },
+    {
+      "slug": "coverage_and_generations",
+      "title": "【2025】谷歌街景覆盖与代数",
+      "group": "综合技巧"
+    },
+    {
+      "slug": "phone_codes",
+      "title": "【2025】国家电话区号",
+      "group": "综合技巧"
+    },
+    {
+      "slug": "water_tank",
+      "title": "【2024】水箱教程",
+      "group": "综合技巧"
+    },
+    {
+      "slug": "basic_metacars",
+      "title": "【2024】基础特殊街景车",
+      "group": "综合技巧"
+    },
+    {
+      "slug": "diagram",
+      "title": "【2025】有关图表",
+      "group": "综合技巧"
+    },
+    {
+      "slug": "chaofun_vegetation",
+      "title": "炒饭植物法帖子搬运—周树人",
+      "group": "植被植物"
+    },
+    {
+      "slug": "palm",
+      "title": "全球特殊分布棕榈——周树人",
+      "group": "植被植物"
+    },
+    {
+      "slug": "european_vegetation",
+      "title": "欧洲植被总论 - 周树人",
+      "group": "植被植物"
+    },
+    {
+      "slug": "central_europe_vegetation",
+      "title": "欧洲植被—中欧-周树人",
+      "group": "植被植物"
+    },
+    {
+      "slug": "koppen",
+      "title": "柯本气候分类法",
+      "group": "气候气象"
+    },
+    {
+      "slug": "biome",
+      "title": "生物群系",
+      "group": "生物群系"
+    },
+    {
+      "slug": "language",
+      "title": "语言文字概述",
+      "group": "语言文字"
+    },
+    {
+      "slug": "brahmic",
+      "title": "婆罗米系文字",
+      "group": "语言文字"
+    },
+    {
+      "slug": "latin",
+      "title": "拉丁字母",
+      "group": "语言文字"
+    },
+    {
+      "slug": "rules",
+      "title": "违规封禁规则",
+      "group": "说明"
+    },
+    {
+      "slug": "season",
+      "title": "赛季更替说明",
+      "group": "说明"
+    },
+    {
+      "slug": "volunteer",
+      "title": "图寻志愿者",
+      "group": "说明"
+    },
+    {
+      "slug": "copyright",
+      "title": "版权声明",
+      "group": "说明"
+    },
+    {
+      "slug": "mxplg14udtwp6kyw",
+      "title": "日挑投稿指南（中国）",
+      "group": "服务"
+    },
+    {
+      "slug": "tournament_organization_guide",
+      "title": "自组赛事指南",
+      "group": "服务"
+    },
+    {
+      "slug": "suggested_resources",
+      "title": "相关内容推荐",
+      "group": "服务"
+    },
+    {
+      "slug": "chatting_group",
+      "title": "图寻交流各群",
+      "group": "服务"
+    },
+    {
+      "slug": "added",
+      "title": "街景添加方法",
+      "group": "服务"
+    },
+    {
+      "slug": "mapping",
+      "title": "题库批量制作",
+      "group": "服务"
+    },
+    {
+      "slug": "comp_cn_ent_1",
+      "title": "图寻中国第一届娱乐赛",
+      "group": "比赛"
+    },
+    {
+      "slug": "comp_cn_ent_2",
+      "title": "图寻中国第二届娱乐赛",
+      "group": "比赛"
+    },
+    {
+      "slug": "comp_cn_ent_3",
+      "title": "图寻中国第三届娱乐赛",
+      "group": "比赛"
+    },
+    {
+      "slug": "comp_cn_team_5",
+      "title": "图寻中国第五届组队赛",
+      "group": "比赛"
+    },
+    {
+      "slug": "comp_cn_solo_6",
+      "title": "图寻中国第六届个人赛",
+      "group": "比赛"
+    },
+    {
+      "slug": "comp_cn_team_6",
+      "title": "图寻中国第六届组队赛",
+      "group": "比赛"
+    },
+    {
+      "slug": "comp_world_solo_9",
+      "title": "图寻世界第九届个人赛",
+      "group": "比赛"
+    },
+    {
+      "slug": "comp_uni_4",
+      "title": "图寻第四届高校赛",
+      "group": "比赛"
+    },
+    {
+      "slug": "distribution_ainw",
+      "title": "西湖十景-曲院风荷 An Integrated World 题库配比",
+      "group": "比赛"
+    },
+    {
+      "slug": "changelog",
+      "title": "图寻更新日志",
+      "group": "更新日志"
+    },
+    {
+      "slug": "app_changelog",
+      "title": "图寻 App 更新日志",
+      "group": "更新日志"
+    }
+  ],
+  "unmapped": [
+    {
+      "slug": "gwepd0g3wpqfbd4c",
+      "title": "（施工中）中国台湾",
+      "reason": "未完成（RMRG 施工中：中国台湾，完成后应归入 provinces 710000）"
+    },
+    {
+      "slug": "khr4r2oul2l4cd43",
+      "title": "（施工中）罗马尼亚",
+      "reason": "未完成（RMRG 施工中：罗马尼亚）"
+    },
+    {
+      "slug": "vfl8c0tkzezapemb",
+      "title": "（施工中）孟加拉国",
+      "reason": "未完成（RMRG 施工中：孟加拉国）"
+    },
+    {
+      "slug": "guide_to_regionguess_greece",
+      "title": "（施工中）希腊",
+      "reason": "未完成（RMRG 施工中：希腊）"
+    },
+    {
+      "slug": "nepal_minecarbth_mrpotota",
+      "title": "【2026】尼泊尔 - Minecarbth & MrPotota",
+      "reason": "未完成（位于 ×未完成× 分组：尼泊尔）"
+    },
+    {
+      "slug": "bhutan_talloran",
+      "title": "【2025】不丹 - MrPotota",
+      "reason": "未完成（位于 ×未完成× 分组：不丹）"
+    }
+  ]
+}

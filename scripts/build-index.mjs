@@ -1,0 +1,81 @@
+#!/usr/bin/env node
+/**
+ * 构建攻略索引：把 content/raw/*.md + data/mapping.json + data/manifest.json
+ * 汇总成前端可用的索引 public/data/guides-index.json：
+ *   countries: { JP: {name, primary:{slug,title,updatedAt,wordCount,headings,hero}, extra:[...]}, ... }
+ *   provinces: { "120000": {...}, ... }
+ *   topics:    [{slug,title,group}]
+ */
+import fs from 'node:fs/promises';
+import path from 'node:path';
+
+const ROOT = new URL('..', import.meta.url).pathname;
+const read = (p) => fs.readFile(path.join(ROOT, p), 'utf8');
+const readJson = (p) => read(p).then(JSON.parse);
+
+function parseDoc(md) {
+  // frontmatter 之后的正文
+  const body = md.replace(/^---\n[\s\S]*?\n---\n/, '');
+  const headings = [];
+  for (const line of body.split('\n')) {
+    const m = /^(#{1,3})\s+(.+)/.exec(line);
+    if (m) headings.push({ depth: m[1].length, text: m[2].replace(/[*`]/g, '').trim() });
+    if (headings.length >= 30) break;
+  }
+  const img = /!\[[^\]]*\]\((https?:\/\/[^)\s]+)/.exec(body);
+  return { headings, hero: img ? img[1] : null };
+}
+
+async function docInfo(slug, manifest) {
+  const meta = manifest[slug];
+  if (!meta) return null;
+  try {
+    const md = await read(`content/raw/${slug}.md`);
+    const { headings, hero } = parseDoc(md);
+    return {
+      slug,
+      title: meta.title,
+      updatedAt: meta.updatedAt,
+      wordCount: meta.wordCount,
+      headings: headings.slice(0, 12),
+      hero,
+    };
+  } catch {
+    return null; // 受限未抓到的文档
+  }
+}
+
+async function main() {
+  const mapping = await readJson('data/mapping.json');
+  const manifest = await readJson('data/manifest.json');
+
+  const out = { countries: {}, provinces: {}, topics: mapping.topics || [] };
+
+  for (const [kind, src] of [
+    ['countries', mapping.countries || {}],
+    ['provinces', mapping.provinces || {}],
+  ]) {
+    for (const [key, region] of Object.entries(src)) {
+      const primary = region.primary ? await docInfo(region.primary, manifest) : null;
+      const extra = (
+        await Promise.all((region.extra || []).map((s) => docInfo(s, manifest)))
+      ).filter(Boolean);
+      if (!primary && extra.length === 0) continue;
+      out[kind][key] = { name: region.name, primary, extra };
+    }
+  }
+
+  await fs.mkdir(path.join(ROOT, 'public/data'), { recursive: true });
+  await fs.writeFile(
+    path.join(ROOT, 'public/data/guides-index.json'),
+    JSON.stringify(out),
+  );
+  console.log(
+    `guides-index.json: countries=${Object.keys(out.countries).length}, provinces=${Object.keys(out.provinces).length}, topics=${out.topics.length}`,
+  );
+}
+
+main().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});

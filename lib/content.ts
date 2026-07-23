@@ -1,0 +1,67 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import matter from 'gray-matter';
+
+const ROOT = process.cwd();
+const RAW_DIR = path.join(ROOT, 'content/raw');
+
+export interface DocMeta {
+  title: string;
+  slug: string;
+  path: string[];
+  updatedAt: string | null;
+  wordCount: number;
+  source: string;
+}
+
+export function listDocSlugs(): string[] {
+  if (!fs.existsSync(RAW_DIR)) return [];
+  return fs
+    .readdirSync(RAW_DIR)
+    .filter((f) => f.endsWith('.md'))
+    .map((f) => f.replace(/\.md$/, ''));
+}
+
+export function readDoc(slug: string): { meta: DocMeta; content: string } | null {
+  const file = path.join(RAW_DIR, `${slug}.md`);
+  if (!fs.existsSync(file)) return null;
+  const { data, content } = matter(fs.readFileSync(file, 'utf8'));
+  return { meta: data as DocMeta, content };
+}
+
+export interface Heading {
+  depth: number;
+  text: string;
+  id: string;
+}
+
+/** 提取 h1-h3 标题并生成锚点 id（与渲染端规则一致） */
+export function extractHeadings(markdown: string): Heading[] {
+  const seen = new Map<string, number>();
+  const out: Heading[] = [];
+  let inCode = false;
+  for (const line of markdown.split('\n')) {
+    if (/^```/.test(line)) inCode = !inCode;
+    if (inCode) continue;
+    const m = /^(#{1,3})\s+(.+)/.exec(line);
+    if (!m) continue;
+    const text = m[2].replace(/<[^>]+>/g, '').replace(/[*`]/g, '').trim();
+    const id = slugifyHeading(text, seen);
+    out.push({ depth: m[1].length, text, id });
+  }
+  return out;
+}
+
+export function slugifyHeading(text: string, seen?: Map<string, number>): string {
+  let id = text
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, '-')
+    .replace(/^-+|-+$/g, '');
+  if (!id) id = 'section';
+  if (seen) {
+    const n = seen.get(id) ?? 0;
+    seen.set(id, n + 1);
+    if (n > 0) id = `${id}-${n}`;
+  }
+  return id;
+}

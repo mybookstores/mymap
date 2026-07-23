@@ -1,0 +1,152 @@
+@import 'tailwindcss';
+
+/* ── 设计方向 A「深空测绘台」design tokens ─────────────────── */
+@theme {
+  --color-space: #0b1220; /* 页面/太空背景 */
+  --color-space-deep: #05080f; /* 更深的太空渐变端 */
+  --color-ocean: #0e1a2b; /* 海洋 */
+  --color-land: #1e2d40; /* 陆地（无攻略） */
+  --color-land-lit: #27405c; /* 陆地（有攻略，更亮） */
+  --color-landline: #31445c; /* 国界描边 */
+  --color-accent: #5cc8ff; /* 主高亮 电光青 */
+  --color-mint: #7ee2a8; /* 次高亮 薄荷绿 */
+  --color-amber: #f4b860; /* 警示/难度 */
+  --color-body: #c8d3e0; /* 正文 */
+  --color-bright: #f2f6fa; /* 标题 */
+  --color-panel: #101b2ecc; /* 半透明面板 */
+
+  /* 阅读态（亮色文章页） */
+  --color-paper: #f7f9fc;
+  --color-ink: #1e2430;
+  --color-ink-soft: #4a5568;
+
+  --font-sans: 'Inter', -apple-system, 'PingFang SC', 'HarmonyOS Sans SC',
+    'MiSans', 'Microsoft YaHei', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--color-space);
+  color: var(--color-body);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* MapLibre 控件配色适配深色主题 */
+.maplibregl-ctrl-attrib {
+  background: rgba(11, 18, 32, 0.6) !important;
+  color: #6b7d95 !important;
+  font-size: 10px;
+}
+.maplibregl-ctrl-attrib a {
+  color: #6b7d95 !important;
+}
+.maplibregl-canvas {
+  outline: none;
+}
+
+/* ── 文章阅读态（亮色）────────────────────────────────────── */
+.article-body {
+  color: var(--color-ink);
+  line-height: 1.9;
+  font-size: 16px;
+  overflow-wrap: break-word;
+}
+.article-body h1,
+.article-body h2,
+.article-body h3,
+.article-body h4 {
+  color: var(--color-ink);
+  font-weight: 700;
+  margin: 2em 0 0.8em;
+  line-height: 1.4;
+  scroll-margin-top: 90px;
+}
+.article-body h1 {
+  font-size: 1.7rem;
+  border-bottom: 1px solid #e3e9f2;
+  padding-bottom: 0.4em;
+}
+.article-body h2 {
+  font-size: 1.45rem;
+  border-bottom: 1px solid #e3e9f2;
+  padding-bottom: 0.35em;
+}
+.article-body h3 {
+  font-size: 1.2rem;
+}
+.article-body p {
+  margin: 0.9em 0;
+}
+.article-body img {
+  border-radius: 10px;
+  margin: 0.8em auto;
+  max-width: 100%;
+  height: auto;
+  box-shadow: 0 2px 12px rgba(30, 36, 48, 0.08);
+}
+.article-body a {
+  color: #1a7fd4;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.article-body blockquote {
+  border-left: 3px solid #5cc8ff;
+  background: #eef5fc;
+  padding: 0.6em 1em;
+  margin: 1em 0;
+  border-radius: 0 8px 8px 0;
+  color: var(--color-ink-soft);
+}
+.article-body blockquote p {
+  margin: 0.3em 0;
+}
+.article-body ul,
+.article-body ol {
+  padding-left: 1.6em;
+  margin: 0.9em 0;
+}
+.article-body ul {
+  list-style: disc;
+}
+.article-body ol {
+  list-style: decimal;
+}
+.article-body li {
+  margin: 0.35em 0;
+}
+.article-body table {
+  border-collapse: collapse;
+  margin: 1.2em 0;
+  width: 100%;
+  font-size: 14px;
+  display: block;
+  overflow-x: auto;
+}
+.article-body th,
+.article-body td {
+  border: 1px solid #dde5ef;
+  padding: 8px 12px;
+  text-align: left;
+}
+.article-body th {
+  background: #eef2f8;
+  font-weight: 600;
+}
+.article-body code {
+  background: #eef2f8;
+  border-radius: 4px;
+  padding: 0.15em 0.4em;
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+}
+.article-body hr {
+  border: none;
+  border-top: 1px solid #e3e9f2;
+  margin: 2em 0;
+}

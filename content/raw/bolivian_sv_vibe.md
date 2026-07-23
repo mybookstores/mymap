@@ -1,0 +1,28 @@
+---
+title: "玻利维亚景观概览"
+slug: "bolivian_sv_vibe"
+path: ["世界教程","社区汉化","玻利维亚教程终版 - Jonathan"]
+updatedAt: "2024-01-07T09:04:58.000Z"
+wordCount: 28
+source: "https://www.yuque.com/chaofun/tuxun/bolivian_sv_vibe"
+---
+
+> 编译 | 嘉禾
+>
+> 选译自 [South America – GeoTips](https://geotips.net/south-america/)
+>
+
+![](https://cdn.nlark.com/yuque/0/2023/jpeg/35193536/1688870670412-b1ca8934-c57b-4c42-9784-7e2137491d74.jpeg)
+
+![](https://cdn.nlark.com/yuque/0/2023/jpeg/35193536/1688870670489-bd2bc28f-b268-4f6c-86e1-5a77a80e3b81.jpeg)
+
+![](https://cdn.nlark.com/yuque/0/2023/jpeg/35193536/1688870670520-baffaf08-79d0-4fa4-884d-abd7bbbea21b.jpeg)
+
+![](https://cdn.nlark.com/yuque/0/2023/jpeg/35193536/1688870670515-904430ef-86df-450b-a55c-1f7ced4051f3.jpeg)
+
+![](https://cdn.nlark.com/yuque/0/2023/jpeg/35193536/1688870670551-73abde88-c887-455b-ac1a-51753670efe6.jpeg)
+
+![](https://cdn.nlark.com/yuque/0/2023/jpeg/35193536/1688870670828-8d5325c0-c6ed-42df-8ccf-c4bf4390a835.jpeg)
+
+->//[玻利维亚景观教程终版](https://www.yuque.com/chaofun/tuxun/ultimative_bolivia_guide) 译 | 嘉禾//<-
+
