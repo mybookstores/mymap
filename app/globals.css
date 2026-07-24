@@ -20,9 +20,12 @@
   --color-ink: #1e2430;
   --color-ink-soft: #4a5568;
 
-  --font-sans: 'Inter', -apple-system, 'PingFang SC', 'HarmonyOS Sans SC',
-    'MiSans', 'Microsoft YaHei', sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+  /* 零构建期外部依赖：优先系统字体，未安装 Inter/JetBrains Mono 时优雅回退。
+     中文由 PingFang SC 等系统字体承接；HUD/仪表盘的仪器感用等宽栈。 */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI',
+    'PingFang SC', 'HarmonyOS Sans SC', 'MiSans', 'Microsoft YaHei', sans-serif;
+  --font-mono: ui-monospace, 'JetBrains Mono', 'SF Mono', Menlo, Consolas,
+    monospace;
 }
 
 html,
@@ -35,6 +38,86 @@ body {
   color: var(--color-body);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+}
+
+/* ── 深空氛围层 ─────────────────────────────────────────────── */
+/* 地图画布之下的星野：中心极深、边缘泛起冷蓝/靛紫星云，托出球体的悬浮感 */
+.space-backdrop {
+  background:
+    radial-gradient(
+      ellipse 90% 70% at 50% 12%,
+      rgba(58, 122, 178, 0.16),
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 70% 60% at 82% 88%,
+      rgba(92, 200, 255, 0.1),
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse 60% 55% at 12% 78%,
+      rgba(126, 226, 168, 0.06),
+      transparent 55%
+    ),
+    radial-gradient(circle at 50% 40%, #0a1424 0%, #060a14 55%, #04060d 100%);
+}
+
+/* 面板：磨砂玻璃 + 内高光 + 细描边，避免大面积纯色的“单调” */
+.panel-glass {
+  background: linear-gradient(
+    180deg,
+    rgba(20, 32, 52, 0.82),
+    rgba(12, 20, 35, 0.78)
+  );
+  border: 1px solid rgba(92, 200, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 8px 30px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(12px);
+}
+
+/* HUD 状态栏顶边的一道流光 */
+@keyframes hud-sweep {
+  0% {
+    transform: translateX(-30%);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(130%);
+    opacity: 0;
+  }
+}
+.hud-sweep::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 1px;
+  width: 32%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-accent),
+    transparent
+  );
+  animation: hud-sweep 5.5s ease-in-out infinite;
+}
+
+/* 数值上跳的呼吸微光，给统计仪表盘一点“活着”的感觉 */
+@keyframes stat-glow {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.stat-dot {
+  animation: stat-glow 3.2s ease-in-out infinite;
 }
 
 /* MapLibre 控件配色适配深色主题 */

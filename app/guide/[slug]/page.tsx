@@ -57,29 +57,42 @@ export default async function GuidePage({
             全部攻略
           </Link>
         </div>
+        {/* 一道极细的辉光分隔，衔接暗色导航与亮色正文 */}
+        <div className="h-px bg-gradient-to-r from-accent/70 via-mint/40 to-transparent" />
       </header>
 
       <div className="mx-auto flex max-w-5xl gap-10 px-5 py-10">
         <article className="min-w-0 flex-1">
           <header className="mb-8 border-b border-ink/10 pb-6">
             {meta.path && meta.path.length > 0 && (
-              <p className="mb-2 text-xs text-ink/50">{meta.path.join(' / ')}</p>
+              <p className="mb-3 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-[#1f6bab]">
+                <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#1f6bab]" />
+                {meta.path.join(' · ')}
+              </p>
             )}
-            <h1 className="text-3xl font-bold leading-snug">{meta.title}</h1>
-            <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink/55">
+            <h1 className="text-3xl font-bold leading-tight sm:text-4xl">{meta.title}</h1>
+            <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink/55">
               {meta.wordCount > 0 && (
                 <span className="font-mono">{meta.wordCount.toLocaleString()} 字</span>
               )}
-              {date && <span>更新于 {date}</span>}
+              {date && (
+                <>
+                  <span className="text-ink/25">·</span>
+                  <span>更新于 {date}</span>
+                </>
+              )}
               {meta.source && (
-                <a
-                  href={meta.source}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[#2a7fc4] hover:underline"
-                >
-                  语雀原文 ↗
-                </a>
+                <>
+                  <span className="text-ink/25">·</span>
+                  <a
+                    href={meta.source}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#1f6bab] hover:underline"
+                  >
+                    语雀原文 ↗
+                  </a>
+                </>
               )}
             </p>
             <p className="mt-2 text-xs text-ink/40">
@@ -91,15 +104,15 @@ export default async function GuidePage({
 
         {headings.length > 1 && (
           <nav className="sticky top-20 hidden max-h-[calc(100dvh-6rem)] w-56 shrink-0 self-start overflow-y-auto lg:block">
-            <p className="mb-3 text-xs font-medium uppercase tracking-widest text-ink/40">
-              目录
+            <p className="mb-3 flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-ink/40">
+              <span className="inline-block h-3 w-0.5 bg-[#1f6bab]" /> 目录
             </p>
             <ul className="space-y-1.5 border-l border-ink/10">
               {headings.map((h) => (
                 <li key={h.id}>
                   <a
                     href={`#${h.id}`}
-                    className="block truncate border-l-2 border-transparent pl-3 text-sm text-ink/60 transition-colors hover:border-[#2a7fc4] hover:text-ink"
+                    className="block truncate border-l-2 border-transparent pl-3 text-sm text-ink/60 transition-all hover:border-[#1f6bab] hover:pl-4 hover:text-ink"
                     style={{ marginLeft: (h.depth - 1) * 10 }}
                   >
                     {h.text}

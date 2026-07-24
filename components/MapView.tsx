@@ -35,45 +35,81 @@ export interface MapViewHandle {
 interface Props {
   mode: 'world' | 'cn';
   onSelect: (sel: RegionSel | null) => void;
+  onView?: (v: { lng: number; lat: number; zoom: number }) => void;
 }
 
 const C = {
-  ocean: '#0e1a2b',
-  land: '#1e2d40',
-  landLit: '#27405c',
-  hover: '#33547a',
-  selected: '#3d6288',
+  ocean: '#0c1a2e',
+  land: '#1b2a3d',
+  hover: '#3a6d97',
+  selected: '#5aa0d8',
   line: '#31445c',
   accent: '#5cc8ff',
   space: '#05080f',
 };
 
-const fillColor = (litProp: string) => [
-  'case',
-  ['boolean', ['feature-state', 'selected'], false], C.selected,
-  ['boolean', ['feature-state', 'hover'], false], C.hover,
-  ['boolean', ['get', litProp], false], C.landLit,
-  C.land,
-] as unknown as string;
+// 攻略覆盖热力色阶：收录越多，陆地越亮、越偏电光青（0 篇即暗陆地色）。
+// hover / selected 优先级最高。
+const heatFill = (countProp = 'guideCount') =>
+  [
+    'case',
+    ['boolean', ['feature-state', 'selected'], false], C.selected,
+    ['boolean', ['feature-state', 'hover'], false], C.hover,
+    [
+      'interpolate',
+      ['linear'],
+      ['coalesce', ['get', countProp], 0],
+      0, C.land,
+      1, '#294c62',
+      2, '#2f6478',
+      4, '#37879b',
+      7, '#43a6bd',
+      10, '#58cfe0',
+    ],
+  ] as unknown as string;
+
+// 国界发光：hover / selected 时沿边描一圈青色辉光；selected 的透明度由 RAF 做呼吸。
+const glowOpacity = (selVal: number) =>
+  [
+    'case',
+    ['boolean', ['feature-state', 'selected'], false], selVal,
+    ['boolean', ['feature-state', 'hover'], false], 0.5,
+    0,
+  ] as unknown as number;
+
+// 国界描边随攻略数微微提亮，给“有内容”的地区一点存在感
+const lineColor = (countProp = 'guideCount') =>
+  [
+    'interpolate',
+    ['linear'],
+    ['coalesce', ['get', countProp], 0],
+    0, C.line,
+    3, '#3d5f7e',
+    10, '#4f83a6',
+  ] as unknown as string;
 
 const SKY = {
-  'sky-color': '#0b1830',
-  'horizon-color': '#123252',
-  'fog-color': '#0b1220',
-  'sky-horizon-blend': 0.6,
-  'horizon-fog-blend': 0.7,
-  'fog-ground-blend': 0.9,
+  'sky-color': '#0a1c34',
+  'sky-horizon-blend': 0.55,
+  'horizon-color': '#1f5a8a',
+  'horizon-fog-blend': 0.55,
+  'fog-color': '#0a1526',
+  'fog-ground-blend': 0.85,
   'atmosphere-blend': [
-    'interpolate', ['linear'], ['zoom'], 0, 0.5, 6, 0,
+    'interpolate', ['linear'], ['zoom'], 0, 0.75, 5, 0.25, 8, 0,
   ] as unknown as number,
 };
 
 const style: StyleSpecification = {
   version: 8,
   projection: { type: 'globe' },
+  glyphs: 'https://fonts.openmaptiles.org/{fontstack}/{range}.pbf',
   sources: {
     countries: { type: 'geojson', data: '/geo/countries.geojson' },
     china: { type: 'geojson', data: '/geo/china-provinces.geojson', promoteId: 'adcode' },
+    // 标注专用单点源（构建期每要素一个锚点，避免 MultiPolygon 重复标签）
+    'country-pts': { type: 'geojson', data: '/geo/countries-labels.geojson' },
+    'china-pts': { type: 'geojson', data: '/geo/china-labels.geojson' },
   },
   layers: [
     { id: 'bg', type: 'background', paint: { 'background-color': C.ocean } },
@@ -81,13 +117,24 @@ const style: StyleSpecification = {
       id: 'countries-fill',
       type: 'fill',
       source: 'countries',
-      paint: { 'fill-color': fillColor('hasGuide') },
+      paint: { 'fill-color': heatFill() },
+    },
+    {
+      id: 'countries-glow',
+      type: 'line',
+      source: 'countries',
+      paint: {
+        'line-color': C.accent,
+        'line-blur': 3,
+        'line-width': ['interpolate', ['linear'], ['zoom'], 1, 1.5, 5, 3.5],
+        'line-opacity': glowOpacity(0.85),
+      },
     },
     {
       id: 'countries-line',
       type: 'line',
       source: 'countries',
-      paint: { 'line-color': C.line, 'line-width': 0.6 },
+      paint: { 'line-color': lineColor(), 'line-width': 0.6 },
     },
     // 中国整体用 DataV 数据覆盖绘制（含台湾省与南海诸岛，合规边界）
     {
@@ -95,27 +142,79 @@ const style: StyleSpecification = {
       type: 'fill',
       source: 'china',
       filter: ['!', ['get', 'isNineDash']],
-      paint: { 'fill-color': fillColor('hasGuide') },
+      paint: { 'fill-color': heatFill() },
+    },
+    {
+      id: 'china-glow',
+      type: 'line',
+      source: 'china',
+      filter: ['!', ['get', 'isNineDash']],
+      paint: {
+        'line-color': C.accent,
+        'line-blur': 3,
+        'line-width': ['interpolate', ['linear'], ['zoom'], 2, 1.5, 5, 3.5],
+        'line-opacity': glowOpacity(0.85),
+      },
     },
     {
       id: 'china-line',
       type: 'line',
       source: 'china',
       paint: {
-        'line-color': C.line,
+        'line-color': lineColor(),
         'line-width': ['interpolate', ['linear'], ['zoom'], 2, 0.3, 5, 1],
+      },
+    },
+    // ── 中文标注：CJK 由 localIdeographFontFamily 本地渲染，随缩放渐显 ──
+    {
+      id: 'country-labels',
+      type: 'symbol',
+      source: 'country-pts',
+      layout: {
+        'text-field': ['get', 'nameZh'],
+        'text-font': ['Noto Sans Regular'],
+        'text-size': ['interpolate', ['linear'], ['zoom'], 1.2, 9, 3, 13, 6, 17],
+        'symbol-sort-key': ['-', 0, ['coalesce', ['get', 'guideCount'], 0]],
+        'text-max-width': 6,
+        'text-padding': 6,
+      },
+      paint: {
+        'text-color': '#dbe7f5',
+        'text-halo-color': '#081320',
+        'text-halo-width': 1.3,
+        'text-halo-blur': 0.6,
+        'text-opacity': ['interpolate', ['linear'], ['zoom'], 1.1, 0, 1.9, 0.92],
+      },
+    },
+    {
+      id: 'china-labels',
+      type: 'symbol',
+      source: 'china-pts',
+      layout: {
+        'text-field': ['get', 'name'],
+        'text-font': ['Noto Sans Regular'],
+        'text-size': ['interpolate', ['linear'], ['zoom'], 2.8, 10, 5, 15],
+        'text-padding': 4,
+      },
+      paint: {
+        'text-color': '#e6eef8',
+        'text-halo-color': '#081320',
+        'text-halo-width': 1.2,
+        // 进入分省模式（放大到中国）才浮现，世界视角不打扰
+        'text-opacity': ['interpolate', ['linear'], ['zoom'], 2.6, 0, 3.4, 1],
       },
     },
   ],
 };
 
 const MapView = forwardRef<MapViewHandle, Props>(function MapView(
-  { mode, onSelect },
+  { mode, onSelect, onView },
   ref,
 ) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MLMap | null>(null);
   const modeRef = useRef(mode);
+  const onViewRef = useRef(onView);
   const hoverRef = useRef<{ source: string; id: string | number } | null>(null);
   const selRef = useRef<{ source: string; id: string | number } | null>(null);
   const interactedRef = useRef(false);
@@ -123,6 +222,7 @@ const MapView = forwardRef<MapViewHandle, Props>(function MapView(
   const [pos, setPos] = useState({ x: 0, y: 0 });
 
   modeRef.current = mode;
+  onViewRef.current = onView;
 
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
@@ -135,6 +235,9 @@ const MapView = forwardRef<MapViewHandle, Props>(function MapView(
       maxZoom: 9,
       attributionControl: { compact: true },
       canvasContextAttributes: { antialias: true },
+      // CJK 字形本地渲染（无需从 glyphs 服务器下载中文），标注全是中文即零外部字体请求
+      localIdeographFontFamily:
+        "'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif",
     });
     mapRef.current = map;
     // 容器尺寸可能在样式就绪后才稳定，主动补一次 resize
@@ -259,14 +362,47 @@ const MapView = forwardRef<MapViewHandle, Props>(function MapView(
     map.on('wheel', stopRotate);
     map.on('touchstart', stopRotate);
     let raf = 0;
+    let lastPulse = 0;
+    let lastView = 0;
+    let lastLng = NaN, lastLat = NaN, lastZoom = NaN;
+    // 仅在相机真正移动时才 setState 上报，避免地图静止时每 200ms 空转触发整棵组件树重渲染
+    const reportView = () => {
+      const c = map.getCenter();
+      const z = map.getZoom();
+      if (
+        Math.abs(c.lng - lastLng) < 1e-4 &&
+        Math.abs(c.lat - lastLat) < 1e-4 &&
+        Math.abs(z - lastZoom) < 1e-3
+      ) {
+        return;
+      }
+      lastLng = c.lng;
+      lastLat = c.lat;
+      lastZoom = z;
+      onViewRef.current?.({ lng: c.lng, lat: c.lat, zoom: z });
+    };
     const rotate = () => {
+      const now = performance.now();
       if (!interactedRef.current && modeRef.current === 'world') {
         const c = map.getCenter();
         map.setCenter([c.lng + 0.012, c.lat]);
       }
+      // 选中区域的边界辉光做缓慢呼吸（约 60ms 一跳，节流避免逐帧重编译表达式）
+      if (selRef.current && now - lastPulse > 60) {
+        lastPulse = now;
+        const p = 0.4 + 0.45 * (0.5 + 0.5 * Math.sin(now / 650));
+        map.setPaintProperty('countries-glow', 'line-opacity', glowOpacity(p));
+        map.setPaintProperty('china-glow', 'line-opacity', glowOpacity(p));
+      }
+      // 坐标 HUD 上报（节流 ~5fps，无需逐帧）
+      if (onViewRef.current && now - lastView > 200) {
+        lastView = now;
+        reportView();
+      }
       raf = requestAnimationFrame(rotate);
     };
     map.on('load', () => {
+      reportView();
       raf = requestAnimationFrame(rotate);
     });
 
@@ -318,9 +454,10 @@ const MapView = forwardRef<MapViewHandle, Props>(function MapView(
       <div ref={containerRef} className="h-full w-full" />
       {hoverName && (
         <div
-          className="pointer-events-none absolute z-20 rounded-md border border-[#31445c] bg-[#101b2e]/90 px-2.5 py-1 text-sm text-bright backdrop-blur"
+          className="panel-glass pointer-events-none absolute z-20 flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm text-bright"
           style={{ left: pos.x + 14, top: pos.y + 14 }}
         >
+          <span className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_6px_var(--color-accent)]" />
           {hoverName}
         </div>
       )}

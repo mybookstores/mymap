@@ -81,6 +81,127 @@ const NO_ISO_ZH = {
   'Northern Cyprus': '北塞浦路斯',
 };
 
+// 一个地区收录的攻略篇数（主攻略 + 延伸阅读），用于地图上的热力色阶
+const countGuides = (region) =>
+  region ? (region.primary ? 1 : 0) + (region.extra?.length || 0) : 0;
+
+// ── 标注锚点：为每个（多）多边形要素取"最大外环质心"作单一标签位置 ──
+// symbol 层直接吃多边形源会给 MultiPolygon 的每个岛屿各放一个标签（俄罗斯×3、
+// 印尼×N），故改为构建期生成单点源，一个要素一个标签。
+function ringArea(ring) {
+  let a = 0;
+  for (let i = 0, n = ring.length; i < n; i++) {
+    const [x1, y1] = ring[i];
+    const [x2, y2] = ring[(i + 1) % n];
+    a += x1 * y2 - x2 * y1;
+  }
+  return a / 2;
+}
+function ringCentroid(ring) {
+  let a = 0, cx = 0, cy = 0;
+  for (let i = 0, n = ring.length; i < n; i++) {
+    const [x1, y1] = ring[i];
+    const [x2, y2] = ring[(i + 1) % n];
+    const cross = x1 * y2 - x2 * y1;
+    a += cross;
+    cx += (x1 + x2) * cross;
+    cy += (y1 + y2) * cross;
+  }
+  a /= 2;
+  if (Math.abs(a) < 1e-9) {
+    let sx = 0, sy = 0;
+    for (const [x, y] of ring) { sx += x; sy += y; }
+    return [sx / ring.length, sy / ring.length];
+  }
+  return [cx / (6 * a), cy / (6 * a)];
+}
+
+// 射线法：点是否在单个环内
+function pointInRing([px, py], ring) {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i];
+    const [xj, yj] = ring[j];
+    if ((yi > py) !== (yj > py) && px < ((xj - xi) * (py - yi)) / (yj - yi) + xi) {
+      inside = !inside;
+    }
+  }
+  return inside;
+}
+// 在外环内且不在任何孔洞内
+function pointInPolygon(pt, rings) {
+  if (!pointInRing(pt, rings[0])) return false;
+  for (let k = 1; k < rings.length; k++) if (pointInRing(pt, rings[k])) return false;
+  return true;
+}
+// 点到线段距离（度，仅用于比较，无需地理精确）
+function distToSeg([px, py], [ax, ay], [bx, by]) {
+  const dx = bx - ax, dy = by - ay;
+  const len2 = dx * dx + dy * dy;
+  let t = len2 ? ((px - ax) * dx + (py - ay) * dy) / len2 : 0;
+  t = Math.max(0, Math.min(1, t));
+  const qx = ax + t * dx, qy = ay + t * dy;
+  return Math.hypot(px - qx, py - qy);
+}
+function distToPolygon(pt, rings) {
+  let min = Infinity;
+  for (const ring of rings) {
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const d = distToSeg(pt, ring[j], ring[i]);
+      if (d < min) min = d;
+    }
+  }
+  return min;
+}
+// 极点不可达点近似：外环 bbox 上打网格，取落在多边形内、距边界最远的内点
+// （凹形/新月形国家的面积质心会落到境外，此法保证锚点在境内）
+function poleOfInaccessibility(rings) {
+  const outer = rings[0];
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  for (const [x, y] of outer) {
+    if (x < minX) minX = x;
+    if (x > maxX) maxX = x;
+    if (y < minY) minY = y;
+    if (y > maxY) maxY = y;
+  }
+  const N = 48;
+  let best = null, bestD = -Infinity;
+  for (let i = 0; i < N; i++) {
+    for (let j = 0; j < N; j++) {
+      const x = minX + ((i + 0.5) * (maxX - minX)) / N;
+      const y = minY + ((j + 0.5) * (maxY - minY)) / N;
+      if (!pointInPolygon([x, y], rings)) continue;
+      const d = distToPolygon([x, y], rings);
+      if (d > bestD) { bestD = d; best = [x, y]; }
+    }
+  }
+  return best;
+}
+function labelPoint(geom) {
+  if (!geom) return null;
+  // 取最大外环面积的那个多边形（连同其孔洞环，用于避开孔洞）
+  let bestPoly = null, bestA = -1;
+  const consider = (poly) => {
+    if (!poly || !poly[0]) return;
+    const A = Math.abs(ringArea(poly[0]));
+    if (A > bestA) { bestA = A; bestPoly = poly; }
+  };
+  if (geom.type === 'Polygon') consider(geom.coordinates);
+  else if (geom.type === 'MultiPolygon') for (const poly of geom.coordinates) consider(poly);
+  if (!bestPoly) return null;
+
+  let pt = ringCentroid(bestPoly[0]);
+  // 质心落到境外/孔洞里时，回退到境内极点不可达点
+  if (!Number.isFinite(pt[0]) || !Number.isFinite(pt[1]) || !pointInPolygon(pt, bestPoly)) {
+    pt = poleOfInaccessibility(bestPoly) || pt;
+  }
+  if (!pt || !Number.isFinite(pt[0]) || !Number.isFinite(pt[1])) return null;
+  let [lng, lat] = pt;
+  lng = (((lng + 180) % 360) + 360) % 360 - 180; // 解卷后经度可能越界，归一化回 ±180
+  return [lng, lat];
+}
+const hasCJK = (s) => /[一-鿿]/.test(s || '');
+
 async function main() {
   let mapping = { countries: {}, provinces: {} };
   try {
@@ -110,13 +231,41 @@ async function main() {
       f.properties.nameZh = '中国台湾';
     }
     const effIso = f.properties.overrideIso || iso2;
-    f.properties.hasGuide = Boolean(effIso && mapping.countries?.[effIso]);
+    const region = effIso ? mapping.countries?.[effIso] : null;
+    f.properties.hasGuide = Boolean(region);
+    f.properties.guideCount = countGuides(region);
   });
   await fs.mkdir(path.join(ROOT, 'public/geo'), { recursive: true });
   await fs.writeFile(
     path.join(ROOT, 'public/geo/countries.geojson'),
     JSON.stringify(fc),
   );
+
+  // 国家标注点：单点一标签，跳过无中文名要素（如南极洲，避免拉丁字形依赖 glyphs 服务器）
+  const countryLabels = {
+    type: 'FeatureCollection',
+    features: fc.features
+      .filter((f) => hasCJK(f.properties.nameZh))
+      .map((f) => {
+        const pt = labelPoint(f.geometry);
+        return pt
+          ? {
+              type: 'Feature',
+              geometry: { type: 'Point', coordinates: pt },
+              properties: {
+                nameZh: f.properties.nameZh,
+                guideCount: f.properties.guideCount,
+              },
+            }
+          : null;
+      })
+      .filter(Boolean),
+  };
+  await fs.writeFile(
+    path.join(ROOT, 'public/geo/countries-labels.geojson'),
+    JSON.stringify(countryLabels),
+  );
+  console.log(`countries-labels.geojson: ${countryLabels.features.length} 个标注点`);
   const withIso = fc.features.filter((f) => f.properties.iso2).length;
   console.log(
     `countries.geojson: ${fc.features.length} features (${withIso} 带 iso2), hasGuide=${fc.features.filter((f) => f.properties.hasGuide).length}`,
@@ -136,11 +285,13 @@ async function main() {
   const china = await read('data/geo/china-provinces.json');
   for (const f of china.features) {
     const adcode = String(f.properties.adcode);
+    const region = mapping.provinces?.[adcode];
     f.properties = {
       adcode,
       name: f.properties.name || '',
       isNineDash: adcode.includes('JD'),
-      hasGuide: Boolean(mapping.provinces?.[adcode]),
+      hasGuide: Boolean(region),
+      guideCount: countGuides(region),
       center: f.properties.center || null,
     };
   }
@@ -151,6 +302,33 @@ async function main() {
   console.log(
     `china-provinces.geojson: ${china.features.length} features, hasGuide=${china.features.filter((f) => f.properties.hasGuide).length}`,
   );
+
+  // 省份标注点：优先用 DataV 提供的 center，缺失则回退到最大外环质心
+  const chinaLabels = {
+    type: 'FeatureCollection',
+    features: china.features
+      .filter((f) => !f.properties.isNineDash && hasCJK(f.properties.name))
+      .map((f) => {
+        const c = f.properties.center;
+        const pt = Array.isArray(c) && c.length === 2 ? c : labelPoint(f.geometry);
+        return pt
+          ? {
+              type: 'Feature',
+              geometry: { type: 'Point', coordinates: pt },
+              properties: {
+                name: f.properties.name,
+                guideCount: f.properties.guideCount,
+              },
+            }
+          : null;
+      })
+      .filter(Boolean),
+  };
+  await fs.writeFile(
+    path.join(ROOT, 'public/geo/china-labels.geojson'),
+    JSON.stringify(chinaLabels),
+  );
+  console.log(`china-labels.geojson: ${chinaLabels.features.length} 个标注点`);
 }
 
 main().catch((e) => {

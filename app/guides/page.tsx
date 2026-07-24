@@ -31,8 +31,11 @@ export default function GuidesPage() {
   }
 
   return (
-    <div className="min-h-dvh bg-space text-body">
-      <header className="sticky top-0 z-40 border-b border-landline bg-space/95 backdrop-blur">
+    <div className="relative min-h-dvh bg-space text-body">
+      {/* 深空氛围背景，与地图页统一（纯 CSS，无 canvas 开销） */}
+      <div className="space-backdrop pointer-events-none fixed inset-0 z-0" />
+
+      <header className="sticky top-0 z-40 border-b border-landline bg-space/90 backdrop-blur">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-5 py-3">
           <Link
             href="/"
@@ -41,47 +44,66 @@ export default function GuidesPage() {
             <span aria-hidden>←</span> 返回地图
           </Link>
           <p className="text-sm font-bold tracking-wide text-bright">图寻测绘台</p>
-          <span className="font-mono text-xs text-body/50">{docs.length} 篇</span>
+          <span className="font-mono text-xs text-body/70">{docs.length} 篇</span>
         </div>
+        <div className="h-px bg-gradient-to-r from-accent/60 via-mint/30 to-transparent" />
       </header>
 
-      <main className="mx-auto max-w-5xl px-5 py-10">
-        <h1 className="text-3xl font-bold text-bright">全部攻略</h1>
-        <p className="mt-2 text-sm text-body/60">
-          按《图寻文档》原目录组织 · 也可以回到地图上按区域浏览
+      <main className="relative z-10 mx-auto max-w-5xl px-5 py-12">
+        <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-accent/70">
+          <span className="inline-block h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_8px_var(--color-accent)]" />
+          guide library · 攻略库
+        </p>
+        <h1 className="mt-3 text-4xl font-bold tracking-tight text-bright">全部攻略</h1>
+        <p className="mt-3 max-w-xl text-sm leading-relaxed text-body/60">
+          共收录 <span className="font-mono text-bright">{docs.length}</span> 篇，按《图寻文档》原目录组织 ·
+          也可以回到地图上按区域浏览。
         </p>
 
-        <div className="mt-10 space-y-12">
-          {[...groups.entries()].map(([top, subs]) => (
-            <section key={top}>
-              <h2 className="mb-4 border-b border-landline pb-2 text-xl font-semibold text-bright">
-                {top}
-              </h2>
-              <div className="space-y-6">
-                {[...subs.entries()].map(([sub, items]) => (
-                  <div key={sub}>
-                    {sub !== '·' && (
-                      <h3 className="mb-2 text-xs font-medium uppercase tracking-widest text-accent/70">
-                        {sub}
-                      </h3>
-                    )}
-                    <ul className="grid gap-2 sm:grid-cols-2">
-                      {items.map((d) => (
-                        <li key={d.slug}>
-                          <Link
-                            href={`/guide/${d.slug}/`}
-                            className="block truncate rounded-lg border border-landline/60 bg-panel/40 px-4 py-2.5 text-sm transition-colors hover:border-accent/50 hover:text-accent"
-                          >
-                            {d.title}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-            </section>
-          ))}
+        <div className="mt-12 space-y-14">
+          {[...groups.entries()].map(([top, subs]) => {
+            const count = [...subs.values()].reduce((n, arr) => n + arr.length, 0);
+            return (
+              <section key={top}>
+                <h2 className="mb-5 flex items-baseline gap-3 border-b border-landline pb-2.5">
+                  <span className="inline-block h-4 w-1 rounded-full bg-accent" />
+                  <span className="text-xl font-semibold text-bright">{top}</span>
+                  <span className="font-mono text-xs text-body/60">{count} 篇</span>
+                </h2>
+                <div className="space-y-7">
+                  {[...subs.entries()].map(([sub, items]) => (
+                    <div key={sub}>
+                      {sub !== '·' && (
+                        <h3 className="mb-2.5 text-xs font-medium uppercase tracking-[0.18em] text-accent/70">
+                          {sub}
+                        </h3>
+                      )}
+                      <ul className="grid gap-2.5 sm:grid-cols-2">
+                        {items.map((d) => (
+                          <li key={d.slug}>
+                            <Link
+                              href={`/guide/${d.slug}/`}
+                              className="group flex items-center justify-between gap-3 rounded-xl border border-landline/60 bg-panel/40 px-4 py-3 text-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/50 hover:bg-panel/70 hover:shadow-[0_8px_24px_-14px_var(--color-accent)]"
+                            >
+                              <span className="min-w-0 truncate text-body/90 transition-colors group-hover:text-bright">
+                                {d.title}
+                              </span>
+                              <span
+                                aria-hidden
+                                className="shrink-0 text-body/30 transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-accent"
+                              >
+                                →
+                              </span>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            );
+          })}
         </div>
       </main>
     </div>
