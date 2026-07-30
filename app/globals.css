@@ -233,3 +233,67 @@ body {
   border-top: 1px solid #e3e9f2;
   margin: 2em 0;
 }
+
+/* ── Pagefind 站内搜索（/guides 吸顶栏）─────────────────────────
+   pagefind-ui.css 是构建期生成的，选择器普遍带 svelte 哈希且多为
+   .a.svelte-x.svelte-x（0,3,0）这种高特异度，又由 Search.tsx 运行期注入到
+   <head> 末尾——同分时它后来居上。所以这里的策略是：能用它暴露的 CSS 变量
+   就用变量（继承，不参与特异度竞争），必须直接改的属性才手动垫够层级，
+   并且只改它自己没声明过的属性，避免和 .pagefind-ui__hidden 那条
+   display:none!important 打架。 */
+.pf-search {
+  --pagefind-ui-scale: 0.62; /* 输入框高 64×0.62 ≈ 40px，正好嵌进吸顶栏 */
+  --pagefind-ui-primary: var(--color-accent);
+  --pagefind-ui-text: var(--color-bright);
+  --pagefind-ui-background: rgba(16, 27, 46, 0.72);
+  --pagefind-ui-border: rgba(92, 200, 255, 0.2);
+  --pagefind-ui-tag: rgba(92, 200, 255, 0.12);
+  --pagefind-ui-border-width: 1px;
+  --pagefind-ui-border-radius: 10px;
+  --pagefind-ui-font: var(--font-sans);
+}
+
+/* 结果面板浮出为下拉层，不把吸顶栏撑高；超长时自己滚 */
+.pf-search .pagefind-ui__drawer {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: 50;
+  max-height: min(68vh, 620px);
+  overflow-y: auto;
+  padding: 0 18px 14px;
+  border: 1px solid rgba(92, 200, 255, 0.16);
+  border-radius: 12px;
+  background: rgba(8, 14, 26, 0.97);
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.85);
+}
+.pf-search .pagefind-ui .pagefind-ui__search-input::placeholder {
+  color: var(--color-body);
+  opacity: 0.42; /* 原样式 .2，在深色底上几乎看不见 */
+}
+.pf-search .pagefind-ui__message {
+  color: var(--color-accent);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+.pf-search .pagefind-ui .pagefind-ui__results .pagefind-ui__result {
+  padding: 14px 0 16px; /* 原值按 scale 折算偏松，下拉层里挤不下几条 */
+}
+.pf-search .pagefind-ui__result-excerpt {
+  color: var(--color-body);
+  line-height: 1.65;
+}
+.pf-search .pagefind-ui mark {
+  background: rgba(92, 200, 255, 0.22);
+  color: var(--color-bright);
+  border-radius: 3px;
+  padding: 0 2px;
+}
+.pf-search .pagefind-ui__drawer::-webkit-scrollbar {
+  width: 8px;
+}
+.pf-search .pagefind-ui__drawer::-webkit-scrollbar-thumb {
+  background: rgba(92, 200, 255, 0.22);
+  border-radius: 4px;
+}

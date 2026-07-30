@@ -3,6 +3,7 @@ import Link from 'next/link';
 import fs from 'node:fs';
 import path from 'node:path';
 import { listDocSlugs } from '@/lib/content';
+import Search from '@/components/Search';
 
 export const metadata: Metadata = { title: '全部攻略' };
 
@@ -45,6 +46,11 @@ export default function GuidesPage() {
           </Link>
           <p className="text-sm font-bold tracking-wide text-bright">图寻测绘台</p>
           <span className="font-mono text-xs text-body/70">{docs.length} 篇</span>
+        </div>
+        {/* 搜索框留在 sticky header 里：列表有 266 条，滚到哪儿都得能搜。
+            结果面板以绝对定位浮出（见 globals.css），不撑高吸顶栏。 */}
+        <div className="relative mx-auto max-w-5xl px-5 pb-3">
+          <Search />
         </div>
         <div className="h-px bg-gradient-to-r from-accent/60 via-mint/30 to-transparent" />
       </header>

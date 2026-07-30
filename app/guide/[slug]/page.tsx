@@ -62,7 +62,9 @@ export default async function GuidePage({
       </header>
 
       <div className="mx-auto flex max-w-5xl gap-10 px-5 py-10">
-        <article className="min-w-0 flex-1">
+        {/* data-pagefind-body：Pagefind 只索引带此标记的页面，首页地图与 /guides 列表
+            这类导航页因此自动排除；同时顶部导航与右侧目录也不会进索引 */}
+        <article data-pagefind-body className="min-w-0 flex-1">
           <header className="mb-8 border-b border-ink/10 pb-6">
             {meta.path && meta.path.length > 0 && (
               <p className="mb-3 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-[#1f6bab]">
@@ -70,8 +72,15 @@ export default async function GuidePage({
                 {meta.path.join(' · ')}
               </p>
             )}
-            <h1 className="text-3xl font-bold leading-tight sm:text-4xl">{meta.title}</h1>
-            <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink/55">
+            <h1 data-pagefind-meta="title" className="text-3xl font-bold leading-tight sm:text-4xl">
+              {meta.title}
+            </h1>
+            {/* 字数/日期/「语雀原文」与版权声明每篇一模一样，进索引只会让任意
+                查询都命中全站 266 篇，故排除 */}
+            <p
+              data-pagefind-ignore
+              className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink/55"
+            >
               {meta.wordCount > 0 && (
                 <span className="font-mono">{meta.wordCount.toLocaleString()} 字</span>
               )}
@@ -95,7 +104,7 @@ export default async function GuidePage({
                 </>
               )}
             </p>
-            <p className="mt-2 text-xs text-ink/40">
+            <p data-pagefind-ignore className="mt-2 text-xs text-ink/40">
               本文来自图寻社区《图寻文档》，版权归原作者所有
             </p>
           </header>
