@@ -1,9 +1,14 @@
 #!/usr/bin/env node
 /**
  * 处理地理边界数据：
- *  - world-atlas countries-110m (TopoJSON) -> GeoJSON，注入 iso2 / 中文名 / hasGuide
+ *  - world-atlas countries-50m (TopoJSON) -> 注入 iso2 / 中文名 / hasGuide -> 重新拓扑化后回写 TopoJSON
  *  - DataV 中国省界 -> 规范 adcode 字符串，注入 hasGuide
- * 产物: public/geo/countries.geojson, public/geo/china-provinces.geojson
+ * 产物: public/geo/countries.topo.json, public/geo/china-provinces.geojson
+ *
+ * 为什么国界产物是 TopoJSON 而不是 GeoJSON：50m 精度下 GeoJSON 会把每条共享国界
+ * 存两遍（相邻两国各一份），实测 gzip 后 551KB；TopoJSON 共享 arc + 量化整数编码，
+ * 同样精度只要 227KB。unwrap / 极环闭合 / 属性注入全部在构建期烘焙进去，
+ * 客户端（MapView）只需一次 feature() 展开，代价约 1KB gzip。
  *
  * 合规处理：world-atlas 的台湾要素标记 overrideIso=CN（点击并入中国，不作为国家）；
  * 渲染层中国整体由 DataV 数据（含台湾省、南海诸岛与九段线）覆盖绘制。
@@ -12,10 +17,20 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { feature } from 'topojson-client';
+import { topology } from 'topojson-server';
 import countriesLib from 'i18n-iso-countries';
 import zhLocale from 'i18n-iso-countries/langs/zh.json' with { type: 'json' };
 
 countriesLib.registerLocale(zhLocale);
+
+/**
+ * 回写 TopoJSON 的量化档位。解卷后的 bbox 宽约 372°（少数环会越过 ±180 一点），
+ * 故 1e5 对应格子 0.0037°（≈410m）——恰好等于 world-atlas 50m 源数据自身的量化
+ * 精度 0.0036°，即"零额外精度损失"的最小档位。调低会压扁摩纳哥、皮特凯恩这类
+ * 微型国（正是本次升级要补的目标），调高只是徒增体积。
+ */
+const QUANTIZATION = 1e5;
+
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const read = (p) => fs.readFile(path.join(ROOT, p), 'utf8').then(JSON.parse);
@@ -41,14 +56,23 @@ function unwrapRing(ring) {
     return [x, Math.max(-LAT_LIMIT, Math.min(LAT_LIMIT, lat))];
   });
 }
+function unwrapPolygon(rings) {
+  // 丢掉零面积的退化环：world-atlas 把南极的 -90° 极线单独存成多边形的第一个环，
+  // 它面积为零却因排在首位被渲染器当成外环，真正的海岸线环反被当作孔洞挖掉
+  // （表现为南极大片没有填充、只剩描边）。零面积环对填充毫无贡献，直接丢弃后
+  // 海岸线环自然回到外环位置。110m 的南极只有一个环，所以升级前没暴露。
+  return rings
+    .map((r) => closePolarRing(unwrapRing(r)))
+    .filter((r) => Math.abs(ringArea(r)) > 1e-9);
+}
 function unwrapGeometry(geom) {
   if (!geom) return;
   if (geom.type === 'Polygon') {
-    geom.coordinates = geom.coordinates.map((r) => closePolarRing(unwrapRing(r)));
+    geom.coordinates = unwrapPolygon(geom.coordinates);
   } else if (geom.type === 'MultiPolygon') {
-    geom.coordinates = geom.coordinates.map((poly) =>
-      poly.map((r) => closePolarRing(unwrapRing(r))),
-    );
+    geom.coordinates = geom.coordinates
+      .map((poly) => unwrapPolygon(poly))
+      .filter((poly) => poly.length);
   }
 }
 
@@ -202,6 +226,35 @@ function labelPoint(geom) {
 }
 const hasCJK = (s) => /[一-鿿]/.test(s || '');
 
+// 最大外环面积（度²，仅用于同名要素间比大小）
+function maxRingArea(geom) {
+  if (!geom) return 0;
+  const polys = geom.type === 'Polygon' ? [geom.coordinates] : geom.coordinates || [];
+  let best = 0;
+  for (const poly of polys) {
+    if (poly?.[0]) best = Math.max(best, Math.abs(ringArea(poly[0])));
+  }
+  return best;
+}
+
+/**
+ * 同一国家被源数据拆成多个要素时（如澳大利亚本土 + 阿什莫尔礁，两者共用 id=036），
+ * 逐要素生成标注会在那粒礁石上再标一次"澳大利亚"。按名字归并，只保留最大的那块。
+ */
+function dedupeLabels(features, nameKey) {
+  const best = new Map();
+  for (const f of features) {
+    const k = f.properties[nameKey];
+    const prev = best.get(k);
+    if (!prev || f.properties._area > prev.properties._area) best.set(k, f);
+  }
+  return [...best.values()].map(({ properties: { _area, ...rest }, ...f }) => ({
+    ...f,
+    properties: rest,
+  }));
+}
+
+
 async function main() {
   let mapping = { countries: {}, provinces: {} };
   try {
@@ -211,7 +264,7 @@ async function main() {
   }
 
   // ── 世界国家 ──
-  const topo = await read('data/geo/countries-110m.json');
+  const topo = await read('data/geo/countries-50m.json');
   const fc = feature(topo, topo.objects.countries);
   fc.features.forEach((f, i) => {
     unwrapGeometry(f.geometry);
@@ -236,48 +289,111 @@ async function main() {
     f.properties.guideCount = countGuides(region);
   });
   await fs.mkdir(path.join(ROOT, 'public/geo'), { recursive: true });
-  await fs.writeFile(
-    path.join(ROOT, 'public/geo/countries.geojson'),
-    JSON.stringify(fc),
-  );
 
   // 国家标注点：单点一标签，跳过无中文名要素（如南极洲，避免拉丁字形依赖 glyphs 服务器）
+  // 必须在拓扑化之前算：锚点用全精度几何，且 topology() 可能改写入参。
   const countryLabels = {
     type: 'FeatureCollection',
-    features: fc.features
-      .filter((f) => hasCJK(f.properties.nameZh))
-      .map((f) => {
-        const pt = labelPoint(f.geometry);
-        return pt
-          ? {
-              type: 'Feature',
-              geometry: { type: 'Point', coordinates: pt },
-              properties: {
-                nameZh: f.properties.nameZh,
-                guideCount: f.properties.guideCount,
-              },
-            }
-          : null;
-      })
-      .filter(Boolean),
+    features: dedupeLabels(
+      fc.features
+        .filter((f) => hasCJK(f.properties.nameZh))
+        .map((f) => {
+          const pt = labelPoint(f.geometry);
+          return pt
+            ? {
+                type: 'Feature',
+                geometry: { type: 'Point', coordinates: pt },
+                properties: {
+                  nameZh: f.properties.nameZh,
+                  guideCount: f.properties.guideCount,
+                  _area: maxRingArea(f.geometry),
+                },
+              }
+            : null;
+        })
+        .filter(Boolean),
+      'nameZh',
+    ),
   };
   await fs.writeFile(
     path.join(ROOT, 'public/geo/countries-labels.geojson'),
     JSON.stringify(countryLabels),
   );
   console.log(`countries-labels.geojson: ${countryLabels.features.length} 个标注点`);
-  const withIso = fc.features.filter((f) => f.properties.iso2).length;
+
+  // 重新拓扑化回写（共享 arc + 量化整数编码，见文件头说明）
+  const outTopo = topology({ countries: fc }, QUANTIZATION);
+  const outPath = path.join(ROOT, 'public/geo/countries.topo.json');
+  await fs.writeFile(outPath, JSON.stringify(outTopo));
+  // 迁移遗留：曾产出的 GeoJSON 已无消费方，留着会被静态导出白白打包进 out/
+  await fs.rm(path.join(ROOT, 'public/geo/countries.geojson'), { force: true });
+
+  // 按客户端真正会拿到的东西自检：对回写产物做一次 feature() 还原再统计，
+  // 而不是拿拓扑化之前的 fc —— 否则量化压扁了微型国也发现不了。
+  const check = feature(outTopo, outTopo.objects.countries);
+  const live = check.features.filter((f) => f.geometry);
+  const withIso = live.filter((f) => f.properties.iso2).length;
+  const bytes = (await fs.stat(outPath)).size;
   console.log(
-    `countries.geojson: ${fc.features.length} features (${withIso} 带 iso2), hasGuide=${fc.features.filter((f) => f.properties.hasGuide).length}`,
+    `countries.topo.json: ${(bytes / 1024).toFixed(0)}KB, ${check.features.length} features ` +
+      `(${withIso} 带 iso2), hasGuide=${live.filter((f) => f.properties.hasGuide).length}`,
   );
+  const dropped = check.features.length - live.length;
+  if (dropped) {
+    console.warn(`⚠ ${dropped} 个要素在量化后几何为空——QUANTIZATION 调得过低`);
+  }
   // 有攻略但在当前精度边界中无面要素的国家（多为小岛国）——提醒而非静默丢失
   const seenIso = new Set(
-    fc.features.map((f) => f.properties.overrideIso || f.properties.iso2).filter(Boolean),
+    live.map((f) => f.properties.overrideIso || f.properties.iso2).filter(Boolean),
   );
   const missing = Object.keys(mapping.countries || {}).filter((iso) => !seenIso.has(iso));
   if (missing.length) {
     console.warn(
-      `⚠ ${missing.length} 个有攻略的国家在 110m 边界中无面要素（地图上不可点，待升级 50m）: ${missing.join(', ')}`,
+      `⚠ ${missing.length} 个有攻略的国家在 50m 边界中无独立面要素（地图上不可点）: ${missing.join(', ')}\n` +
+        `   预期恰好 7 个：RE/MQ 并入法国、SJ 并入挪威、CX/CC 混在无 id 的 Indian Ocean Ter. 里、GI/UM 在 50m 中不存在。\n` +
+        `   多出任何一个都说明 QUANTIZATION 把微型国压扁了。`,
+    );
+  }
+
+  // 两类不会报错、只会在地图上表现为"整块没了"的几何问题，各栽过一次，钉成自检：
+  //  - 多边形整体落在标准世界之外：解卷偏移未归位，geojson-vt 切片时被裁掉（南极只剩描边）
+  //  - 首环不是最大环：渲染器把首环当外环、其余当孔洞，真正的陆地反被挖空
+  let offWorld = 0;
+  let ringOrder = 0;
+  for (const f of live) {
+    const polys =
+      f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates;
+    for (const poly of polys) {
+      if (poly[0].every(([x]) => x < -190 || x > 190)) offWorld++;
+      const outerArea = Math.abs(ringArea(poly[0]));
+      if (poly.some((r, i) => i && Math.abs(ringArea(r)) > outerArea)) ringOrder++;
+    }
+  }
+  if (offWorld) console.warn(`⚠ ${offWorld} 个多边形整体落在 ±190° 之外——解卷偏移未归位`);
+  if (ringOrder) console.warn(`⚠ ${ringOrder} 个多边形的首环不是最大环——会被当成孔洞挖空`);
+
+  // 标注锚点必须落在本国面内：labelPoint 算的是拓扑化之前的全精度几何，
+  // 量化会挪动边界，需按客户端实际拿到的几何复验一遍。
+  const geomsByName = new Map();
+  for (const f of live) {
+    const k = f.properties.nameZh;
+    if (!geomsByName.has(k)) geomsByName.set(k, []);
+    geomsByName.get(k).push(f.geometry);
+  }
+  const strayLabels = countryLabels.features.filter((L) => {
+    const pt = L.geometry.coordinates;
+    return !(geomsByName.get(L.properties.nameZh) || []).some((g) => {
+      const polys = g.type === 'Polygon' ? [g.coordinates] : g.coordinates;
+      // 几何允许略微越过 ±180，锚点却已归一化回 ±180，故三个世界副本都试
+      return [0, 360, -360].some((off) =>
+        polys.some((poly) => pointInPolygon([pt[0] + off, pt[1]], poly)),
+      );
+    });
+  });
+  if (strayLabels.length) {
+    console.warn(
+      `⚠ ${strayLabels.length} 个标注锚点落到了本国面外: ` +
+        strayLabels.map((L) => L.properties.nameZh).join(', '),
     );
   }
 

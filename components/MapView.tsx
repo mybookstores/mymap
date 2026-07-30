@@ -10,9 +10,13 @@ import {
 import {
   Map as MLMap,
   setWorkerUrl,
+  type GeoJSONSource,
   type MapMouseEvent,
   type StyleSpecification,
 } from 'maplibre-gl';
+import { feature } from 'topojson-client';
+import type { GeometryCollection, Topology } from 'topojson-specification';
+import type { FeatureCollection } from 'geojson';
 import 'maplibre-gl/dist/maplibre-gl.css';
 
 // v6 的 worker 地址依赖 import.meta.url，经打包后失效（样式永远加载不完）。
@@ -100,12 +104,19 @@ const SKY = {
   ] as unknown as number,
 };
 
+// 国界源的初始占位。真实数据是 TopoJSON，需到端后 feature() 展开再灌进来
+// （见下方 useEffect），故这里不能直接写 URL。
+const EMPTY_FC: FeatureCollection = { type: 'FeatureCollection', features: [] };
+type CountriesTopology = Topology<{
+  countries: GeometryCollection<{ [k: string]: unknown }>;
+}>;
+
 const style: StyleSpecification = {
   version: 8,
   projection: { type: 'globe' },
   glyphs: 'https://fonts.openmaptiles.org/{fontstack}/{range}.pbf',
   sources: {
-    countries: { type: 'geojson', data: '/geo/countries.geojson' },
+    countries: { type: 'geojson', data: EMPTY_FC },
     china: { type: 'geojson', data: '/geo/china-provinces.geojson', promoteId: 'adcode' },
     // 标注专用单点源（构建期每要素一个锚点，避免 MultiPolygon 重复标签）
     'country-pts': { type: 'geojson', data: '/geo/countries-labels.geojson' },
@@ -257,6 +268,29 @@ const MapView = forwardRef<MapViewHandle, Props>(function MapView(
       }
     });
 
+    // ── 国界数据：TopoJSON 到端后展开 ──────────────────────────────
+    // 50m 精度下等价 GeoJSON gzip 后 551KB，TopoJSON 只要 227KB（共享 arc，
+    // 每条国界只存一份）。unwrap / 极环闭合 / 属性注入都已在构建期烘焙进去，
+    // 这里只需一次 feature()。与样式和 worker 初始化并行拉取，不阻塞地图创建。
+    let disposed = false;
+    const styleReady = new Promise<void>((resolve) => {
+      if (map.isStyleLoaded()) resolve();
+      else map.once('style.load', () => resolve());
+    });
+    Promise.all([
+      fetch('/geo/countries.topo.json').then((r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json() as Promise<CountriesTopology>;
+      }),
+      styleReady,
+    ])
+      .then(([topo]) => {
+        if (disposed) return;
+        const fc = feature(topo, topo.objects.countries) as FeatureCollection;
+        (map.getSource('countries') as GeoJSONSource | undefined)?.setData(fc);
+      })
+      .catch((e) => console.error('国界数据加载失败:', e));
+
     const setHover = (source: string, id: string | number | undefined, name?: string) => {
       if (hoverRef.current) {
         map.setFeatureState(
@@ -407,6 +441,7 @@ const MapView = forwardRef<MapViewHandle, Props>(function MapView(
     });
 
     return () => {
+      disposed = true;
       cancelAnimationFrame(raf);
       map.remove();
       mapRef.current = null;
