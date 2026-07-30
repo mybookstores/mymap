@@ -6,6 +6,7 @@ public/images/
 .DS_Store
 *.log
 .env*
+!.env.example
 shots/
 public/vendor/
 tsconfig.tsbuildinfo

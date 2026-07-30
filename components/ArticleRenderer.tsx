@@ -1,7 +1,9 @@
 import ReactMarkdown from 'react-markdown';
+import type { ExtraProps } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
 import { slugifyHeading } from '@/lib/content';
+import { resolveImage } from '@/lib/image-map.mjs';
 import type { ComponentProps, ReactNode } from 'react';
 
 /** 从 heading 的 React children 中还原纯文本（与 extractHeadings 的取文规则对应） */
@@ -32,16 +34,25 @@ export default function ArticleRenderer({ markdown }: { markdown: string }) {
           h1: heading('h1'),
           h2: heading('h2'),
           h3: heading('h3'),
-          img: (props: ComponentProps<'img'>) => (
+          // react-markdown 会额外塞一个 node（hast 元素）进来，不能跟着 {...props}
+          // 铺到 DOM 上：既渲染出无效属性 node="[object Object]"，又把整棵 hast
+          // （含替换前的语雀原链）序列化进 RSC payload，白白拖大每个页面
+          img: ({ node, ...props }: ComponentProps<'img'> & ExtraProps) => (
             // eslint-disable-next-line @next/next/no-img-element
             <img
               {...props}
+              // 已迁移到 R2 的换成自有链接，其余原样走语雀（rehype-raw 让正文里
+              // 少数原始 <img> 也走这里）。本组件是 Server Component，替换发生在
+              // 构建期，映射表不进客户端包——加 'use client' 会把 3-4MB 表带进去。
+              // React 19 起 img.src 的类型含 Blob（markdown 里不可能出现），原样放行
+              src={typeof props.src === 'string' ? resolveImage(props.src) : props.src}
               alt={props.alt ?? ''}
               loading="lazy"
+              // 仍有图回退语雀时需要它绕防盗链；对 R2 无副作用
               referrerPolicy="no-referrer"
             />
           ),
-          a: (props: ComponentProps<'a'>) => {
+          a: ({ node, ...props }: ComponentProps<'a'> & ExtraProps) => {
             const external = /^https?:\/\//.test(props.href ?? '');
             return (
               <a

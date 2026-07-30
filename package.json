@@ -11,7 +11,8 @@
     "sync": "node scripts/fetch-docs.mjs && node scripts/build-index.mjs",
     "geo": "node scripts/build-geo.mjs",
     "index": "node scripts/build-index.mjs",
-    "postinstall": "node scripts/copy-maplibre-worker.mjs"
+    "postinstall": "node scripts/copy-maplibre-worker.mjs",
+    "migrate:images": "node scripts/migrate-images.mjs"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",
@@ -25,12 +26,14 @@
     "topojson-client": "^3.1.0"
   },
   "devDependencies": {
+    "@aws-sdk/client-s3": "^3.1098.0",
     "@tailwindcss/postcss": "^4.1.0",
     "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@types/topojson-client": "^3.1.5",
     "i18n-iso-countries": "^7.14.0",
+    "p-limit": "^7.3.1",
     "pagefind": "^1.5.2",
     "playwright-core": "^1.61.1",
     "sharp": "^0.34.0",
