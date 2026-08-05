@@ -10,8 +10,9 @@
  * 同样精度只要 227KB。unwrap / 极环闭合 / 属性注入全部在构建期烘焙进去，
  * 客户端（MapView）只需一次 feature() 展开，代价约 1KB gzip。
  *
- * 合规处理：world-atlas 的台湾要素标记 overrideIso=CN（点击并入中国，不作为国家）；
- * 渲染层中国整体由 DataV 数据（含台湾省、南海诸岛与九段线）覆盖绘制。
+ * 合规处理：world-atlas 的台湾要素标记 overrideIso=CN（点击并入中国，不作为国家），
+ * 且不进国家标注层（由 DataV 出「台湾省」）；渲染层中国整体由 DataV 数据
+ * （含台湾省、南海诸岛与九段线）覆盖绘制。
  */
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -297,6 +298,10 @@ async function main() {
     features: dedupeLabels(
       fc.features
         .filter((f) => hasCJK(f.properties.nameZh))
+        // 台湾不进国家标注层：DataV 已按省级出「台湾省」标注，两者会重叠压在同一
+        // 个岛上；且这一层是与各主权国家并列的国名层，台湾不该出现在其中。面要素
+        // 保留（overrideIso=CN，被 china-fill 盖住），只是不再单独出国名标签。
+        .filter((f) => f.properties.iso2 !== 'TW')
         .map((f) => {
           const pt = labelPoint(f.geometry);
           return pt

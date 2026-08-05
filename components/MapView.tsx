@@ -48,6 +48,7 @@ const C = {
   hover: '#3a6d97',
   selected: '#5aa0d8',
   line: '#31445c',
+  nineDash: '#7bb0dc', // 南海断续线：国界级符号，比省界/国界都亮，海面上必须一眼可辨
   accent: '#5cc8ff',
   space: '#05080f',
 };
@@ -171,9 +172,46 @@ const style: StyleSpecification = {
       id: 'china-line',
       type: 'line',
       source: 'china',
+      filter: ['!', ['get', 'isNineDash']],
       paint: {
         'line-color': lineColor(),
         'line-width': ['interpolate', ['linear'], ['zoom'], 2, 0.3, 5, 1],
+      },
+    },
+    // ── 南海断续线（九段线）──
+    // 它是国界级符号，必须在任何视图下都看得见。DataV 把每一段画成细长闭合面，
+    // 所以既填充（高缩放下才是实心短划，只描边会成空心圈）又描边（低缩放下面
+    // 退化成亚像素，靠线宽下限撑住）。原先它混在 china-line 里，拿的是省界色
+    // #31445c + 0.3px，在 #0c1a2e 的海面上等于没画。
+    {
+      id: 'nine-dash-glow',
+      type: 'line',
+      source: 'china',
+      filter: ['get', 'isNineDash'],
+      paint: {
+        'line-color': C.accent,
+        'line-blur': 4,
+        'line-width': ['interpolate', ['linear'], ['zoom'], 0, 3, 3, 5, 6, 8],
+        'line-opacity': 0.22,
+      },
+    },
+    {
+      id: 'nine-dash-fill',
+      type: 'fill',
+      source: 'china',
+      filter: ['get', 'isNineDash'],
+      paint: { 'fill-color': C.nineDash },
+    },
+    {
+      id: 'nine-dash-line',
+      type: 'line',
+      source: 'china',
+      filter: ['get', 'isNineDash'],
+      paint: {
+        'line-color': C.nineDash,
+        // 低缩放下各段都退化成亚像素细面，整条线全靠这个描边撑着（尤其 119°E
+        // 那段只有 0.02° 宽，比邻段窄一个量级），所以下限给足
+        'line-width': ['interpolate', ['linear'], ['zoom'], 0, 1.4, 2, 1.8, 5, 2.4, 8, 3.2],
       },
     },
     // ── 中文标注：CJK 由 localIdeographFontFamily 本地渲染，随缩放渐显 ──
