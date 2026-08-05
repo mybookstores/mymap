@@ -79,8 +79,11 @@ const ENV = {
 };
 
 // ── 收集图片 URL ──────────────────────────────────────────────
-// markdown 图片语法 + rehype-raw 会渲染的原始 <img>，两种都要
-const IMG_RE = /(?:!\[[^\]]*\]\(|<img[^>]+src=["'])(https?:\/\/[^)"'\s>]+)/g;
+// markdown 图片语法 + rehype-raw 会渲染的原始 <img>，两种都要。
+// alt 允许一层嵌套方括号（CommonMark 平衡括号规则）——正文里确有 `![某某地图[6]](...)`
+// 这种带角标的 alt，`[^\]]*` 会在第一个 ] 断掉、整张图漏迁（实测漏了 11 张）
+const IMG_RE =
+  /(?:!\[(?:[^[\]]|\[[^\]]*\])*\]\(|<img[^>]+src=["'])(https?:\/\/[^)"'\s>]+)/g;
 
 async function collectUrls() {
   const files = (await fs.readdir(RAW_DIR)).filter((f) => f.endsWith('.md'));
