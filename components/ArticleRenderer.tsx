@@ -4,6 +4,7 @@ import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
 import { slugifyHeading } from '@/lib/content';
 import { resolveImage } from '@/lib/image-map.mjs';
+import { normalizeYuqueMarkdown, remarkNoIndentedCode } from '@/lib/markdown-quirks';
 import type { ComponentProps, ReactNode } from 'react';
 
 /** 从 heading 的 React children 中还原纯文本（与 extractHeadings 的取文规则对应） */
@@ -28,7 +29,7 @@ export default function ArticleRenderer({ markdown }: { markdown: string }) {
   return (
     <div className="article-body">
       <ReactMarkdown
-        remarkPlugins={[remarkGfm]}
+        remarkPlugins={[remarkGfm, remarkNoIndentedCode]}
         rehypePlugins={[rehypeRaw]}
         components={{
           h1: heading('h1'),
@@ -64,7 +65,7 @@ export default function ArticleRenderer({ markdown }: { markdown: string }) {
           },
         }}
       >
-        {markdown}
+        {normalizeYuqueMarkdown(markdown)}
       </ReactMarkdown>
     </div>
   );

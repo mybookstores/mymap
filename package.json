@@ -42,6 +42,7 @@
     "sharp": "^0.34.0",
     "tailwindcss": "^4.1.0",
     "topojson-server": "^3.0.1",
-    "typescript": "^5"
+    "typescript": "^5",
+    "unified": "^11.0.5"
   }
 }

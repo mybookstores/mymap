@@ -84,7 +84,13 @@ export default function GuidesPage() {
                           {sub}
                         </h3>
                       )}
-                      <ul className="grid gap-2.5 sm:grid-cols-2">
+                      {/* grid-cols-1 不是冗余：不写的话窄屏走隐式轨道，尺寸取
+                          min-content，而卡片标题是 truncate（nowrap）的，其
+                          min-content 等于整条标题宽——轨道被撑到 424px 塞进
+                          350px 容器，整页横向溢出。grid-cols-1 是
+                          repeat(1,minmax(0,1fr))，下限归零，truncate 才生效。
+                          宽屏的 sm:grid-cols-2 同理，所以一直没暴露。 */}
+                      <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                         {items.map((d) => (
                           <li key={d.slug}>
                             <Link
