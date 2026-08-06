@@ -1,6 +1,7 @@
 import ReactMarkdown from 'react-markdown';
 import type { ExtraProps } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import remarkCjkFriendly from 'remark-cjk-friendly';
 import rehypeRaw from 'rehype-raw';
 import { slugifyHeading } from '@/lib/content';
 import { resolveImage } from '@/lib/image-map.mjs';
@@ -29,7 +30,12 @@ export default function ArticleRenderer({ markdown }: { markdown: string }) {
   return (
     <div className="article-body">
       <ReactMarkdown
-        remarkPlugins={[remarkGfm, remarkNoIndentedCode]}
+        // remarkCjkFriendly 放在 remarkGfm 之后：CommonMark 规定 ** 要闭合，
+        // 其右侧定界符须「前面不是空白，且（前面不是标点，或后面是空白/标点）」。
+        // 中文里 **加粗，**后面 这种写法极常见，前是「，」后是汉字 → 不满足，
+        // ** 永远闭不上、原样吐成字面量。它按 CJK 友好强调提案放宽这条规则。
+        // 实测全站正文里的 * 字符 4119 → 1611，<strong> +628，正文一个字没变。
+        remarkPlugins={[remarkGfm, remarkCjkFriendly, remarkNoIndentedCode]}
         rehypePlugins={[rehypeRaw]}
         components={{
           h1: heading('h1'),

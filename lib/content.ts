@@ -51,7 +51,11 @@ export function extractHeadings(markdown: string): Heading[] {
     const text = m[2]
       .replace(/!\[(?:[^[\]]|\[[^\]]*\])*\]\([^)]*\)/g, '')
       .replace(/\[((?:[^[\]]|\[[^\]]*\])*)\]\([^)]*\)/g, '$1')
-      .replace(/<[^>]+>/g, '')
+      // 标签名必须以 ASCII 字母打头——HTML 分词器就是这么定的，`<` 后面跟别的
+      // 字符根本不开标签。hubei 的「# <壹> 基本要素」里 <壹> 是普通文本，页面上
+      // 照原样显示；这里若按 /<[^>]+>/ 一并剥掉，算出的 id 是「基本要素」，而
+      // 渲染端拿到的是「<壹> 基本要素」→「壹-基本要素」，目录点了跳不动。
+      .replace(/<\/?[A-Za-z][^>]*>/g, '')
       .replace(/[*`]/g, '')
       .trim();
     const id = slugifyHeading(text, seen);

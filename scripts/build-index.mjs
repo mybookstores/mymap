@@ -30,7 +30,9 @@ function parseDoc(md) {
       const text = m[2]
         .replace(/!\[(?:[^[\]]|\[[^\]]*\])*\]\([^)]*\)/g, '')
         .replace(/\[((?:[^[\]]|\[[^\]]*\])*)\]\([^)]*\)/g, '$1')
-        .replace(/<[^>]+>/g, '')
+        // 标签名须以 ASCII 字母打头，与 lib/content.ts 的 extractHeadings 一致：
+        // 「<壹>」这类不是标签，页面上原样显示，抽屉预览里也应当留着
+        .replace(/<\/?[A-Za-z][^>]*>/g, '')
         .replace(/[*`]/g, '')
         .trim();
       if (text) headings.push({ depth: m[1].length, text });
