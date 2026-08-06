@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { listDocSlugs, readDoc, extractHeadings } from '@/lib/content';
+import { listDocSlugs, readDoc, extractHeadings, excerpt, imageUrls } from '@/lib/content';
+import { absUrl, SITE_NAME } from '@/lib/site';
+import { resolveImageMeta } from '@/lib/image-map.mjs';
 import ArticleRenderer from '@/components/ArticleRenderer';
 
 export function generateStaticParams() {
@@ -17,7 +19,45 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const doc = readDoc(slug);
-  return { title: doc?.meta.title ?? '攻略' };
+  if (!doc) return { title: '攻略' };
+  const { meta, content } = doc;
+
+  // 7 篇纯图册（各类分布图、气候图）抽不出正文，退回模板文案，
+  // 总比让搜索结果和分享卡片显示全站同一句站点简介强
+  const description =
+    excerpt(content) ||
+    `${meta.title}｜图寻街景识别攻略${meta.path?.length ? `（${meta.path.join(' · ')}）` : ''}，来自图寻社区《图寻文档》。`;
+
+  // 封面从正文靠前的图里挑。跳过源站已失效的（resolveImageMeta 标了 dead）；
+  // 用 master 档而不是缩略图——社交平台只抓一次，清晰度优先。
+  // 优先挑接近卡片比例的那张：japan 的首图是 1600×300 的横幅，各家卡片按 1.91:1
+  // 裁，这种细长条出来只剩中间一道。挑不到就退回第一张能用的。
+  const usable = imageUrls(content, 8)
+    .map((u) => resolveImageMeta(u))
+    .filter((m) => !m.dead && m.width && m.height);
+  const ratio = (m: { width?: number; height?: number }) => m.width! / m.height!;
+  const cover =
+    usable.find((m) => m.width! >= 600 && ratio(m) >= 1.1 && ratio(m) <= 2.6) ?? usable[0];
+
+  const url = absUrl(`/guide/${slug}/`);
+  return {
+    title: meta.title,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      type: 'article',
+      siteName: SITE_NAME,
+      locale: 'zh_CN',
+      url,
+      title: `${meta.title} · ${SITE_NAME}`,
+      description,
+      modifiedTime: meta.updatedAt ?? undefined,
+      ...(cover && {
+        images: [{ url: cover.src, width: cover.width, height: cover.height, alt: meta.title }],
+      }),
+    },
+    twitter: { card: cover ? 'summary_large_image' : 'summary' },
+  };
 }
 
 const fmtDate = (s: string | null | undefined) =>

@@ -3,9 +3,22 @@ import Link from 'next/link';
 import fs from 'node:fs';
 import path from 'node:path';
 import { listDocSlugs } from '@/lib/content';
+import { absUrl } from '@/lib/site';
 import Search from '@/components/Search';
 
-export const metadata: Metadata = { title: '全部攻略' };
+const DESC = '《图寻文档》全部 266 篇街景识别攻略，按原目录组织，支持中文全文搜索。';
+
+export const metadata: Metadata = {
+  title: '全部攻略',
+  description: DESC,
+  alternates: { canonical: absUrl('/guides/') },
+  openGraph: {
+    type: 'website',
+    url: absUrl('/guides/'),
+    title: '全部攻略 · 图寻测绘台',
+    description: DESC,
+  },
+};
 
 interface TocDoc {
   slug: string;

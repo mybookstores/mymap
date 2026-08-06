@@ -29,6 +29,62 @@ export function readDoc(slug: string): { meta: DocMeta; content: string } | null
   return { meta: data as DocMeta, content };
 }
 
+/**
+ * 抽一段纯文本摘要，给 <meta name="description"> 和分享卡片用。
+ *
+ * 语雀正文脏得很，直接截前 N 个字会得到一堆 `<font style="color:...">` 源码或者
+ * 图片 URL。所以按行过一遍，跳过这些「不是给人读的第一句话」的东西：
+ *   - ``` 代码块、::: 提示块（后者在本库里几乎全是版权声明与免责条款，
+ *     hubei 开头就是两大段，拿它当摘要等于每篇都在讲版权）
+ *   - 标题、纯图片行、表格、分割线、<a name=...> 这类锚点残留
+ * 剩下的行再剥掉行内标记（图片、链接壳、粗斜体、行内代码、HTML 标签）。
+ */
+export function excerpt(markdown: string, max = 150): string {
+  const parts: string[] = [];
+  let inCode = false;
+  let inFence = false;
+  for (const raw of markdown.split('\n')) {
+    const line = raw.trim();
+    if (/^```/.test(line)) { inCode = !inCode; continue; }
+    if (/^:::/.test(line)) { inFence = !/^:::\s*$/.test(line); continue; } // `:::danger` 开、裸 `:::` 关
+    if (inCode || inFence) continue;
+    if (!line) continue;
+    if (/^#{1,6}\s/.test(line)) continue;
+    if (/^([-*_])\s*(\1\s*){2,}$/.test(line)) continue; // 分割线
+    if (/^\|/.test(line)) continue; // 表格
+
+    const text = line
+      .replace(/^[>\s]+/, '') // 引用标记
+      .replace(/^(?:[-+*]|\d+[.)])\s+/, '') // 列表标记
+      .replace(/!\[(?:[^[\]]|\[[^\]]*\])*\]\([^)]*\)/g, '') // 图片整体丢弃
+      .replace(/\[((?:[^[\]]|\[[^\]]*\])*)\]\([^)]*\)/g, '$1') // 链接只留文字
+      .replace(/<\/?[A-Za-z][^>]*>/g, '') // HTML 标签（<font>/<u>/<br> 等）
+      .replace(/[*_`~]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (!text) continue;
+
+    parts.push(text);
+    if (parts.join(' ').length >= max) break;
+  }
+  const s = parts.join(' ');
+  // 截断落在词/句中间不好看，但中文没有词边界，按标点回退一格最省事
+  if (s.length <= max) return s;
+  const cut = s.slice(0, max);
+  const stop = Math.max(cut.lastIndexOf('。'), cut.lastIndexOf('，'), cut.lastIndexOf('、'));
+  return (stop > max * 0.6 ? cut.slice(0, stop + 1) : cut) + '…';
+}
+
+/** 正文里出现的图片 URL，按文档顺序。取分享卡片的封面用，只需要前几张。 */
+export function imageUrls(markdown: string, limit = 5): string[] {
+  const out: string[] = [];
+  for (const m of markdown.matchAll(/!\[[^\]]*\]\((https?:\/\/[^)\s]+)/g)) {
+    out.push(m[1]);
+    if (out.length >= limit) break;
+  }
+  return out;
+}
+
 export interface Heading {
   depth: number;
   text: string;
