@@ -4,7 +4,7 @@ import remarkGfm from 'remark-gfm';
 import remarkCjkFriendly from 'remark-cjk-friendly';
 import rehypeRaw from 'rehype-raw';
 import { slugifyHeading } from '@/lib/content';
-import { resolveImageMeta } from '@/lib/image-map.mjs';
+import { IMG_SIZES, resolveImageMeta } from '@/lib/image-map.mjs';
 import { normalizeYuqueMarkdown, remarkNoIndentedCode } from '@/lib/markdown-quirks';
 import type { ComponentProps, ReactNode } from 'react';
 
@@ -60,6 +60,10 @@ export default function ArticleRenderer({ markdown }: { markdown: string }) {
                 // `max-width:100%; height:auto` 保证这只提供比例、不锁死显示尺寸。
                 // 未迁移的图查不到尺寸，此处不写，行为与迁移前一致。
                 {...(hit?.width && { width: hit.width, height: hit.height })}
+                // 有小档才写 srcset：正文栏 720 CSS px，1x 桌面/2x 手机取 800 档
+                // 就够，别让所有人都下 1600 档（hubei 单页差 17MB）。
+                // sizes 必须跟着写，否则浏览器按 100vw 估算、一路取最大档。
+                {...(hit?.srcSet && { srcSet: hit.srcSet, sizes: IMG_SIZES })}
                 alt={props.alt ?? ''}
                 loading="lazy"
                 // 仍有图回退语雀时需要它绕防盗链；对 R2 无副作用

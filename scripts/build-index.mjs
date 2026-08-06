@@ -9,7 +9,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { resolveImage } from '../lib/image-map.mjs';
+import { resolveImageThumb } from '../lib/image-map.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const read = (p) => fs.readFile(path.join(ROOT, p), 'utf8');
@@ -41,8 +41,9 @@ function parseDoc(md) {
   }
   const img = /!\[[^\]]*\]\((https?:\/\/[^)\s]+)/.exec(body);
   // 首图直接落进 guides-index.json 供抽屉运行期消费，所以替换也在这里做完，
-  // GuideDrawer 无需改（与 ArticleRenderer 共用同一张表、同一套 key 规则）
-  return { headings, hero: img ? resolveImage(img[1]) : null };
+  // GuideDrawer 无需改（与 ArticleRenderer 共用同一张表、同一套 key 规则）。
+  // 抽屉里它只是一条 h-32 的窄带，取最小档就够。
+  return { headings, hero: img ? resolveImageThumb(img[1]) : null };
 }
 
 async function docInfo(slug, manifest) {

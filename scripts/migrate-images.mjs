@@ -14,6 +14,7 @@
  *   --match SUBSTR     只处理 URL 含该子串的图（取特定样本，如 x-oss-process）
  *   --concurrency N    并发数，默认 12
  *   --force            忽略已有映射，全部重新处理
+ *   --tiers            不迁移，只为已有 master 补 srcset 小档（见 TIERS）
  *   --prune            不迁移，只删除 bucket 里不在当前 KEY_PREFIX 下的旧对象
  *
  * 设计要点:
@@ -24,12 +25,13 @@
  *   - 保真：带 ?x-oss-process 的图按「处理后的那一张」下载与入库（那段 query 决定
  *     裁剪/缩放/水印，换成原图会让构图和尺寸都变样），key 里掺 query 的哈希区分。
  *
- * 表结构（v2）:
- *   { "原URL": ["R2 URL", 宽, 高] }
+ * 表结构（v3）:
+ *   { "原URL": ["R2 URL", 宽, 高, [已上传的小档宽度…]] }
  *   宽高是给渲染端写 <img width height> 用的——没有它就没有内在宽高比，图一到位
  *   就把下方内容顶开，实测 /guide/japan/ CLS 0.19、hubei 0.10，两次大跳全部来自
- *   IMG。v1 是 { "原URL": "R2 URL" }，lib/image-map.mjs 两种都认，所以迁移跑到
- *   一半也能照常构建（旧条目继续用、只是没有宽高）。
+ *   IMG。第 4 项是 srcset 的小档清单，只记确认上传成功的宽度。
+ *   v2 是无第 4 项、v1 是 { "原URL": "R2 URL" }，lib/image-map.mjs 三种都认，
+ *   所以迁移跑到一半也能照常构建（旧条目继续用、只是少 srcset / 少宽高）。
  */
 import fs from 'node:fs/promises';
 import fsSync from 'node:fs';
@@ -38,7 +40,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import pLimit from 'p-limit';
-import { imageKey } from '../lib/image-map.mjs';
+import { imageKey, tierUrl } from '../lib/image-map.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const MAP_PATH = path.join(ROOT, 'data/image-map.json');
@@ -61,6 +63,17 @@ const MAX_W = 1600;
  */
 const KEY_PREFIX = `img/w${MAX_W}/`;
 
+/**
+ * srcset 的小档。正文栏只有 720 CSS px（布局推导见 lib/image-map.mjs 的 IMG_SIZES），
+ * 让所有人都下 1600 档纯属浪费——实测 /guide/hubei/ 226 张图 27.6MB，800 档只要 10.8MB。
+ *   800  → 1x 桌面(720) 与 2x 手机(390×2=780)，绝大多数访问落这一档
+ *   1200 → 3x 手机(390×3=1170) 与 1.5x 桌面
+ *   1600 → 2x 桌面(1440)，即 master 本身
+ * 小档从 R2 上的 master 缩，不再回源语雀：master 已经是 1600 档的成品，再拉一遍
+ * 23.5GB 原图既慢又是白占别人带宽，而降采样本身会把 q80 的伪影一起低通掉。
+ */
+const TIERS = [800, 1200];
+
 const argv = process.argv.slice(2);
 const has = (f) => argv.includes(f);
 const num = (f, d) => {
@@ -74,6 +87,7 @@ const str = (f) => {
 const DRY = has('--dry-run');
 const FORCE = has('--force');
 const PRUNE = has('--prune');
+const TIERS_ONLY = has('--tiers');
 const LIMIT = num('--limit', Infinity);
 const MATCH = str('--match');
 const CONCURRENCY = num('--concurrency', 12);
@@ -256,7 +270,7 @@ async function readMap() {
  * 那些必须重做。按 URL 前缀判定，换档位时自动全量重跑，不用手动 --force。
  */
 const isCurrent = (v) =>
-  Array.isArray(v) && v.length === 3 && typeof v[0] === 'string' && v[0].includes(`/${KEY_PREFIX}`);
+  Array.isArray(v) && v.length >= 3 && typeof v[0] === 'string' && v[0].includes(`/${KEY_PREFIX}`);
 
 // key 排序 + 每行一条：增量迁移的 diff 才是纯追加，而不是整文件重写。
 // 手写而不用 JSON.stringify(_, null, 1)：那样每个 [url, w, h] 会被拆成 5 行。
@@ -339,8 +353,118 @@ async function prune() {
   console.log(`\n删除完成 ${deleted} 个对象，释放约 ${(bytes / 1048576).toFixed(1)}MB`);
 }
 
+/**
+ * 为已有 master 补 srcset 小档。独立一条路径：master 迁移已经跑完并上线，
+ * 这一步是纯增量，中断了重跑即可（表里记了哪些档已成，不会重传）。
+ */
+async function buildTiers() {
+  const { s3, S3Cmd } = await makeS3();
+  const map = await readMap();
+
+  let skipNonWebp = 0;
+  const todo = [];
+  for (const [url, v] of Object.entries(map)) {
+    if (!isCurrent(v)) continue;
+    if (MATCH && !url.includes(MATCH)) continue;
+    // 只给 webp master 拆档：留原图的（gif/png 转 webp 不划算的那 192 张、svg、
+    // 转码失败的）扩展名不是 .webp，拆档就得让小档换扩展名，档位间的纯路径替换
+    // 也就不成立了。这些图本来就小（正因为小才没转成 webp）。
+    if (!v[0].endsWith('.webp')) {
+      skipNonWebp++;
+      continue;
+    }
+    const have = v[3] || [];
+    // 只做比 master 明显小的档：1389px 的图再切 1200 档，省不下几个字节
+    const want = TIERS.filter((t) => v[1] > t * 1.1 && !have.includes(t));
+    if (want.length) todo.push({ url, v, have, want });
+  }
+  const capped = todo.slice(0, LIMIT);
+
+  console.log(
+    `表内 master ${Object.values(map).filter(isCurrent).length} 张` +
+      `｜留原图不拆档 ${skipNonWebp}｜待补小档 ${todo.length} 张（本次处理 ${capped.length}）`,
+  );
+  console.log(`档位 ${TIERS.join('/')}｜模式: ${DRY ? 'dry-run（不上传、不写表）' : '上传'}｜并发 ${CONCURRENCY}`);
+
+  const limit = pLimit(CONCURRENCY);
+  const stats = { made: 0, failed: 0, bytesMaster: 0, bytesTier: 0 };
+  const failures = [];
+  let done = 0;
+  let dirty = 0;
+
+  await Promise.all(
+    capped.map(({ url, v, have, want }) =>
+      limit(async () => {
+        try {
+          const masterKey = new URL(v[0]).pathname.replace(/^\/+/, '');
+          const obj = await s3.send(
+            new S3Cmd.GetObjectCommand({ Bucket: ENV.bucket, Key: masterKey }),
+          );
+          const buf = Buffer.from(await obj.Body.transformToByteArray());
+          stats.bytesMaster += buf.length;
+
+          // gif 源转出来的 master 是动图 webp，不加 animated 会只留第一帧
+          const animated = srcExt(url) === '.gif';
+          const png = srcExt(url) === '.png';
+          const made = [];
+          for (const t of want) {
+            const img = sharp(buf, { animated }).resize({ width: t, withoutEnlargement: true });
+            const cands = [await img.clone().webp({ quality: 80 }).toBuffer()];
+            if (png) cands.push(await img.clone().webp({ lossless: true }).toBuffer());
+            const body = cands.reduce((a, b) => (b.length < a.length ? b : a));
+            const dims = await dimsOf(body, animated);
+            stats.bytesTier += body.length;
+            if (!DRY) {
+              await s3.send(
+                new S3Cmd.PutObjectCommand({
+                  Bucket: ENV.bucket,
+                  Key: tierUrl(masterKey, t),
+                  Body: body,
+                  ContentType: 'image/webp',
+                  CacheControl: 'public, max-age=31536000, immutable',
+                  ...(dims && { Metadata: { w: String(dims.w), h: String(dims.h) } }),
+                }),
+              );
+            }
+            made.push(t);
+            stats.made++;
+          }
+          if (!DRY && made.length) {
+            map[url] = [v[0], v[1], v[2], [...have, ...made].sort((a, b) => a - b)];
+            dirty++;
+          }
+          if (DRY)
+            console.log(`  ${v[1]}px master ${(buf.length / 1024).toFixed(0)}KB → 补 ${made.join('/')} 档`);
+        } catch (e) {
+          // 补档失败不写表 → 该图继续只用 master，srcset 里不会出现坏链
+          stats.failed++;
+          failures.push(`${url} :: ${e.message}`);
+        } finally {
+          if (++done % 200 === 0) {
+            if (dirty && !DRY) await writeMap(map);
+            dirty = 0;
+            console.log(`  ${done}/${capped.length} …`);
+          }
+        }
+      }),
+    ),
+  );
+
+  if (!DRY) await writeMap(map);
+  console.log(`\n生成小档 ${stats.made} 个｜失败 ${stats.failed} 张`);
+  console.log(
+    `读取 master ${(stats.bytesMaster / 1048576).toFixed(1)}MB → 小档合计 ${(stats.bytesTier / 1048576).toFixed(1)}MB`,
+  );
+  if (failures.length) {
+    console.warn(`\n⚠ ${failures.length} 张补档失败（这些图仍只用 master，重跑会再试）:`);
+    failures.slice(0, 20).forEach((f) => console.warn('  ' + f));
+    if (failures.length > 20) console.warn(`  …另有 ${failures.length - 20} 条`);
+  }
+}
+
 async function main() {
   if (PRUNE) return prune();
+  if (TIERS_ONLY) return buildTiers();
 
   const { urls: all, skipped } = await collectUrls();
   const map = FORCE ? {} : await readMap();
