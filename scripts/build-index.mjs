@@ -39,11 +39,17 @@ function parseDoc(md) {
     }
     if (headings.length >= 30) break;
   }
-  const img = /!\[[^\]]*\]\((https?:\/\/[^)\s]+)/.exec(body);
   // 首图直接落进 guides-index.json 供抽屉运行期消费，所以替换也在这里做完，
   // GuideDrawer 无需改（与 ArticleRenderer 共用同一张表、同一套 key 规则）。
   // 抽屉里它只是一条 h-32 的窄带，取最小档就够。
-  return { headings, hero: img ? resolveImageThumb(img[1]) : null };
+  // 逐张往下找而不是只取第一张：首图可能正好是源站已失效的那种（resolveImageThumb
+  // 返回 null），那就顺延到下一张，别让整个抽屉少一条 hero。
+  let hero = null;
+  for (const m of body.matchAll(/!\[[^\]]*\]\((https?:\/\/[^)\s]+)/g)) {
+    hero = resolveImageThumb(m[1]);
+    if (hero) break;
+  }
+  return { headings, hero };
 }
 
 async function docInfo(slug, manifest) {

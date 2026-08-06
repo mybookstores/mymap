@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 /**
- * 把语雀 CDN 上的图片迁移到自建 Cloudflare R2，产出 data/image-map.json
+ * 把正文里的外链图片迁移到自建 Cloudflare R2，产出 data/image-map.json
  * （原链 → R2 链接）。渲染侧由 lib/image-map.mjs 查这张表做构建期替换。
+ * 主体是语雀 CDN 的 2.5 万张，另有 30 张 squarespace / googleusercontent 的
+ * 第三方图一并迁走——留着直链就是多一处别人手里的命门。
  *
  * 这是一次性/增量的手动脚本，**不进 build 主流程**：它很重（2.5 万张图）且需要凭证。
  *
@@ -15,13 +17,13 @@
  *   --concurrency N    并发数，默认 12
  *   --force            忽略已有映射，全部重新处理
  *   --tiers            不迁移，只为已有 master 补 srcset 小档（见 TIERS）
- *   --prune            不迁移，只删除 bucket 里不在当前 KEY_PREFIX 下的旧对象
+ *   --prune            不迁移，只删除 bucket 里没被 image-map.json 引用的对象
  *
  * 设计要点:
  *   - 幂等：已在 image-map.json 里的图直接跳过（断点续传的主路径）；表丢了还有
  *     HeadObject 兜底，命中就只补写表、不重传。
- *   - 可回退：只有确认上传成功的图才写进表，失败的图查不到 → 渲染时原样走语雀。
- *     所以中途中断、部分迁移都能直接上线。
+ *   - 可回退：只有确认上传成功的图才写进表，失败的图查不到 → 渲染时原样走原链。
+ *     所以中途中断、部分迁移都能直接上线。例外是源站 404/410 的图，见表结构。
  *   - 保真：带 ?x-oss-process 的图按「处理后的那一张」下载与入库（那段 query 决定
  *     裁剪/缩放/水印，换成原图会让构图和尺寸都变样），key 里掺 query 的哈希区分。
  *
@@ -32,6 +34,9 @@
  *   IMG。第 4 项是 srcset 的小档清单，只记确认上传成功的宽度。
  *   v2 是无第 4 项、v1 是 { "原URL": "R2 URL" }，lib/image-map.mjs 三种都认，
  *   所以迁移跑到一半也能照常构建（旧条目继续用、只是少 srcset / 少宽高）。
+ *
+ *   还有一种值 0，表示「源站已 404/410」：这种图回退原链也是碎图标，渲染端见 0
+ *   直接不输出 <img>。0 不满足 isCurrent，每次重跑都会再拉一遍，图回来了自动转正。
  */
 import fs from 'node:fs/promises';
 import fsSync from 'node:fs';
@@ -127,48 +132,60 @@ const IMG_RE =
 async function collectUrls() {
   const files = (await fs.readdir(RAW_DIR)).filter((f) => f.endsWith('.md'));
   const urls = new Set();
-  let skipped = 0;
   for (const f of files) {
     const text = await fs.readFile(path.join(RAW_DIR, f), 'utf8');
-    for (const m of text.matchAll(IMG_RE)) {
-      const key = imageKey(m[1]);
-      // 只迁语雀：squarespace / googleusercontent 那几十张是别人的图床，不碰
-      if (key.includes('cdn.nlark.com')) urls.add(key);
-      else skipped++;
-    }
+    for (const m of text.matchAll(IMG_RE)) urls.add(imageKey(m[1]));
   }
-  return { urls: [...urls].sort(), skipped };
+  const sorted = [...urls].sort();
+  // 一并迁走 squarespace / googleusercontent 那 30 张第三方图：留着它们直链，
+  // 就等于站点还有一处命门捏在别人手里（denmark 那两张已经 404 了就是先例）。
+  // 何况我们本来就在热链人家的带宽，转存反而不再消耗对方。
+  const hosts = {};
+  for (const u of sorted) {
+    const h = new URL(u).host;
+    hosts[h] = (hosts[h] || 0) + 1;
+  }
+  return { urls: sorted, hosts };
 }
+
+const sha1 = (s) => crypto.createHash('sha1').update(s).digest('hex');
 
 /**
  * R2 对象 key。用语雀 path 尾（时间戳 + uuid，天然唯一）作主体；带 query 的
  * 再掺 8 位 query 哈希——同一张原图会被不同水印参数引用多次（实测 50 组），
  * 不区分就会互相覆盖。
+ *
+ * 第三方图床（squarespace / googleusercontent 那 30 张）的文件名是人起的
+ * （`Denmark_Bus_Sign_Map.png`），不具备唯一性，所以另起一套：`ext-<路径哈希>-<名>`。
+ * 前缀分开也让它们在 bucket 里一眼可辨。语雀那 24,981 个 key 的规则一个字没动，
+ * 不会因此触发重传。
  */
 function r2Key(url, ext) {
   const u = new URL(url);
   const base = u.pathname.split('/').pop() || 'image';
   const stem = base.replace(/\.[^.]+$/, '');
-  const q = u.search
-    ? '-' + crypto.createHash('sha1').update(u.search).digest('hex').slice(0, 8)
-    : '';
-  return `${KEY_PREFIX}${stem}${q}${ext}`;
+  const q = u.search ? '-' + sha1(u.search).slice(0, 8) : '';
+  if (u.host.endsWith('cdn.nlark.com')) return `${KEY_PREFIX}${stem}${q}${ext}`;
+  const safe = stem.replace(/[^A-Za-z0-9._-]+/g, '-').slice(0, 40);
+  return `${KEY_PREFIX}ext-${sha1(u.origin + u.pathname).slice(0, 12)}-${safe}${q}${ext}`;
 }
 
 const srcExt = (url) =>
   (new URL(url).pathname.match(/\.[a-z0-9]+$/i)?.[0] || '.bin').toLowerCase();
 
 // ── 下载（沿用 fetch-docs.mjs 的头与退避策略）────────────────────
-const HEADERS = {
-  'User-Agent':
-    'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36',
-  referer: 'https://www.yuque.com/chaofun/tuxun',
-};
+const UA =
+  'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36';
+// 语雀 CDN 认 referer 防盗链；第三方图床不认，带上反而像在冒充，只给 UA
+const headersFor = (url) =>
+  new URL(url).host.endsWith('cdn.nlark.com')
+    ? { 'User-Agent': UA, referer: 'https://www.yuque.com/chaofun/tuxun' }
+    : { 'User-Agent': UA };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function download(url, attempt = 1) {
   try {
-    const res = await fetch(url, { headers: HEADERS });
+    const res = await fetch(url, { headers: headersFor(url) });
     if (!res.ok) {
       const e = new Error(`HTTP ${res.status}`);
       e.status = res.status;
@@ -224,13 +241,19 @@ async function transcode(buf, url) {
     return { body: buf, ext: '.svg', type: 'image/svg+xml', dims: await dimsOf(buf, false) };
 
   const animated = ext === '.gif';
-  const keepOriginal = async (extra) => ({
-    body: buf,
-    ext,
-    type: MIME[ext] || 'application/octet-stream',
-    dims: await dimsOf(buf, animated),
-    ...extra,
-  });
+  const keepOriginal = async (extra) => {
+    // 第三方图床的 URL 未必带扩展名（googleusercontent 那张就没有），
+    // 靠 sharp 嗅探真实格式定 ContentType——传成 octet-stream 浏览器不会当图渲染
+    let type = MIME[ext];
+    if (!type) {
+      const f = await sharp(buf)
+        .metadata()
+        .then((m) => m.format)
+        .catch(() => null);
+      type = MIME[`.${f}`] || 'application/octet-stream';
+    }
+    return { body: buf, ext, type, dims: await dimsOf(buf, animated), ...extra };
+  };
   try {
     const img = sharp(buf, { animated });
     const src = await img.metadata();
@@ -304,11 +327,31 @@ async function makeS3() {
 }
 
 /**
- * 清理换档位后遗留的旧对象（不在当前 KEY_PREFIX 下的一切）。
- * 单独一条路径、不与迁移混跑：先把新档位全部传完、确认站点正常，再来删旧的。
- * `--prune --dry-run` 只列不删，先看清楚要删什么。
+ * 清理 bucket 里没被 data/image-map.json 引用的对象（换档位后遗留的旧档等）。
+ *
+ * 判据取「表里引用了没有」而不是「key 前缀对不对」：前缀判据会把 srcset 小档
+ * （img/w800、img/w1200）当成旧档一起删光，而且漏掉当前前缀下的孤儿。表是渲染端
+ * 唯一的真相来源——表里没有的对象，站点上任何一处都不会引用到。
+ *
+ * 单独一条路径、不与迁移混跑：先把新档全传完、site 上线确认正常，再来删旧的。
+ * `--prune --dry-run` 只列不删，先看清楚要删什么。删除不可逆。
  */
 async function prune() {
+  const map = await readMap();
+  const live = new Set();
+  for (const v of Object.values(map)) {
+    if (typeof v === 'string') live.add(new URL(v).pathname.replace(/^\/+/, ''));
+    else if (Array.isArray(v)) {
+      const key = new URL(v[0]).pathname.replace(/^\/+/, '');
+      live.add(key);
+      for (const t of v[3] || []) live.add(tierUrl(key, t));
+    }
+  }
+  if (!live.size) {
+    console.error('✗ data/image-map.json 是空的——那样会删光整个 bucket，拒绝执行。');
+    process.exit(1);
+  }
+
   const { s3, S3Cmd } = await makeS3();
   const victims = [];
   let total = 0;
@@ -319,16 +362,19 @@ async function prune() {
     );
     for (const o of page.Contents || []) {
       total++;
-      if (!o.Key.startsWith(KEY_PREFIX)) victims.push({ Key: o.Key, size: o.Size || 0 });
+      if (!live.has(o.Key)) victims.push({ Key: o.Key, size: o.Size || 0 });
     }
     token = page.IsTruncated ? page.NextContinuationToken : undefined;
   } while (token);
 
   const bytes = victims.reduce((n, v) => n + v.size, 0);
+  const missing = live.size - (total - victims.length);
   console.log(
-    `bucket 共 ${total} 个对象｜不在 ${KEY_PREFIX} 下的 ${victims.length} 个` +
+    `bucket 共 ${total} 个对象｜表里引用 ${live.size} 个｜表里没引用的 ${victims.length} 个` +
       `（${(bytes / 1048576).toFixed(1)}MB）`,
   );
+  if (missing > 0)
+    console.warn(`⚠ 表里有 ${missing} 个 key 在 bucket 里找不到——这些图线上会 404，建议先查清再删`);
   if (!victims.length) return;
   if (DRY) {
     victims.slice(0, 10).forEach((v) => console.log(`  会删 ${v.Key}`));
@@ -466,7 +512,7 @@ async function main() {
   if (PRUNE) return prune();
   if (TIERS_ONLY) return buildTiers();
 
-  const { urls: all, skipped } = await collectUrls();
+  const { urls: all, hosts } = await collectUrls();
   const map = FORCE ? {} : await readMap();
 
   // key 冲突会让两张不同的图互相覆盖，且事后极难发现，宁可当场停下
@@ -485,9 +531,14 @@ async function main() {
     .slice(0, LIMIT);
   const stale = all.filter((u) => map[u] && !isCurrent(map[u])).length;
   console.log(
-    `语雀图 ${all.length} 张（另有 ${skipped} 处非语雀外链不迁）` +
-      `｜已是 ${KEY_PREFIX} 档 ${all.filter((u) => isCurrent(map[u])).length}` +
-      `｜旧档待重做 ${stale}｜本次待处理 ${todo.length}`,
+    `图 ${all.length} 张（${Object.entries(hosts)
+      .sort((a, b) => b[1] - a[1])
+      .map(([h, n]) => `${h} ${n}`)
+      .join('｜')}）`,
+  );
+  console.log(
+    `已是 ${KEY_PREFIX} 档 ${all.filter((u) => isCurrent(map[u])).length}` +
+      `｜旧档/失败待重做 ${stale}｜本次待处理 ${todo.length}`,
   );
   console.log(`模式: ${DRY ? 'dry-run（不建客户端、不上传、不写表）' : '上传'}｜并发 ${CONCURRENCY}｜上限宽 ${MAX_W}px`);
 
@@ -498,7 +549,7 @@ async function main() {
   const base = ENV.publicBase || 'https://<R2_PUBLIC_BASE>';
   const limit = pLimit(CONCURRENCY);
   const stats = {
-    uploaded: 0, existed: 0, failed: 0, bytesIn: 0, bytesOut: 0,
+    uploaded: 0, existed: 0, failed: 0, dead: 0, bytesIn: 0, bytesOut: 0,
     fellBack: 0, kept: 0, resized: 0, noDims: 0,
   };
   const failures = [];
@@ -567,9 +618,18 @@ async function main() {
                 `  ${dims ? `${dims.w}×${dims.h}` : '尺寸未知'}${resized ? ' (已缩放)' : ''}  ${base}/${key}`,
             );
         } catch (e) {
-          // 永久失败不写表 → 该图继续走语雀原链，不影响上线
+          // 永久失败不写表 → 该图继续走原链，不影响上线
           stats.failed++;
           failures.push(`${url} :: ${e.message}`);
+          // 但 404/410 是「源站上这张图没了」，回退原链只会渲染出一个碎图标
+          // （denmark 那两张 squarespace 图就是）。记成 0 让渲染端整个跳过它。
+          // 标记不是终态：0 不满足 isCurrent，下次重跑照样会再去拉一遍，
+          // 图要是回来了就自动转正。
+          if ((e.status === 404 || e.status === 410) && !DRY) {
+            map[url] = 0;
+            stats.dead++;
+            dirty++;
+          }
         } finally {
           // 边跑边落盘：2.5 万张跑一半崩了也不用从头再来
           if (++done % 200 === 0) {
@@ -587,6 +647,7 @@ async function main() {
   const pct = stats.bytesIn ? (100 - (stats.bytesOut / stats.bytesIn) * 100).toFixed(1) : '0';
   console.log(
     `\n上传 ${stats.uploaded}｜已存在 ${stats.existed}｜失败 ${stats.failed}` +
+      (stats.dead ? `（其中源站已 404/410 ${stats.dead} 张，标记为不渲染）` : '') +
       (stats.kept ? `｜转 webp 不划算保留原图 ${stats.kept}` : '') +
       (stats.fellBack ? `｜转码失败保留原图 ${stats.fellBack}` : ''),
   );

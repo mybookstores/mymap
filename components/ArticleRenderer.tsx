@@ -50,6 +50,9 @@ export default function ArticleRenderer({ markdown }: { markdown: string }) {
             // 构建期，映射表不进客户端包——加 'use client' 会把 5MB 表带进去。
             // React 19 起 img.src 的类型含 Blob（markdown 里不可能出现），原样放行
             const hit = typeof props.src === 'string' ? resolveImageMeta(props.src) : null;
+            // 源站已 404 的图（迁移脚本探到并记了 0）整个不渲染：链接指向的东西
+            // 已经没了，留个 <img> 只会在正文中间摆一个碎图标。正文照常读得通。
+            if (hit?.dead) return null;
             return (
               // eslint-disable-next-line @next/next/no-img-element
               <img
