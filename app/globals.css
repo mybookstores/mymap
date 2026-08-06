@@ -172,6 +172,12 @@ body {
   max-width: 100%;
   height: auto;
   box-shadow: 0 2px 12px rgba(30, 36, 48, 0.08);
+  /* 页面上显示的是 800 档、R2 上还有 1600 档 master，点开有东西可看（见 Lightbox） */
+  cursor: zoom-in;
+}
+/* 包在链接里的图保留跳转语义，灯箱也不接管它们 */
+.article-body a img {
+  cursor: pointer;
 }
 .article-body a {
   color: #1a7fd4;

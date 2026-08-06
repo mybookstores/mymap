@@ -5,6 +5,7 @@ import { listDocSlugs, readDoc, extractHeadings, excerpt, imageUrls } from '@/li
 import { absUrl, SITE_NAME } from '@/lib/site';
 import { resolveImageMeta } from '@/lib/image-map.mjs';
 import ArticleRenderer from '@/components/ArticleRenderer';
+import Lightbox from '@/components/Lightbox';
 
 export function generateStaticParams() {
   return listDocSlugs().map((slug) => ({ slug }));
@@ -150,6 +151,9 @@ export default async function GuidePage({
           </header>
           <ArticleRenderer markdown={content} />
         </article>
+        {/* 正文图点开看 1600px 原图。挂在 article 外面、用事件委托抓点击，
+            ArticleRenderer 因此不必变成 client 组件（那会把 5.9MB 映射表带进 bundle） */}
+        <Lightbox />
 
         {headings.length > 1 && (
           <nav className="sticky top-20 hidden max-h-[calc(100dvh-6rem)] w-56 shrink-0 self-start overflow-y-auto lg:block">
