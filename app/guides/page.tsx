@@ -93,8 +93,16 @@ export default function GuidesPage() {
                       <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                         {items.map((d) => (
                           <li key={d.slug}>
+                            {/* prefetch={false} 不能省：本页有 266 个 Link，默认策略会
+                                在卡片进视口时各拉一份 RSC payload。而攻略页的 payload
+                                是整篇文章的序列化 React 树，guide/*　/index.txt 全站 19MB、
+                                单篇最高 1.04MB（cn_taxi_all）。实测滑到底：桌面 155 个
+                                请求 8.95MB，手机单列进视口的更多，249 个请求 14.97MB
+                                ——用户只是扫一眼目录就下完了小半个站。攻略是长文，
+                                预取省下的那点感知延迟远抵不上这份流量。 */}
                             <Link
                               href={`/guide/${d.slug}/`}
+                              prefetch={false}
                               className="group flex items-center justify-between gap-3 rounded-xl border border-landline/60 bg-panel/40 px-4 py-3 text-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/50 hover:bg-panel/70 hover:shadow-[0_8px_24px_-14px_var(--color-accent)]"
                             >
                               <span className="min-w-0 truncate text-body/90 transition-colors group-hover:text-bright">
