@@ -14,6 +14,7 @@
  *   --match SUBSTR     只处理 URL 含该子串的图（取特定样本，如 x-oss-process）
  *   --concurrency N    并发数，默认 12
  *   --force            忽略已有映射，全部重新处理
+ *   --prune            不迁移，只删除 bucket 里不在当前 KEY_PREFIX 下的旧对象
  *
  * 设计要点:
  *   - 幂等：已在 image-map.json 里的图直接跳过（断点续传的主路径）；表丢了还有
@@ -22,6 +23,13 @@
  *     所以中途中断、部分迁移都能直接上线。
  *   - 保真：带 ?x-oss-process 的图按「处理后的那一张」下载与入库（那段 query 决定
  *     裁剪/缩放/水印，换成原图会让构图和尺寸都变样），key 里掺 query 的哈希区分。
+ *
+ * 表结构（v2）:
+ *   { "原URL": ["R2 URL", 宽, 高] }
+ *   宽高是给渲染端写 <img width height> 用的——没有它就没有内在宽高比，图一到位
+ *   就把下方内容顶开，实测 /guide/japan/ CLS 0.19、hubei 0.10，两次大跳全部来自
+ *   IMG。v1 是 { "原URL": "R2 URL" }，lib/image-map.mjs 两种都认，所以迁移跑到
+ *   一半也能照常构建（旧条目继续用、只是没有宽高）。
  */
 import fs from 'node:fs/promises';
 import fsSync from 'node:fs';
@@ -35,7 +43,23 @@ import { imageKey } from '../lib/image-map.mjs';
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const MAP_PATH = path.join(ROOT, 'data/image-map.json');
 const RAW_DIR = path.join(ROOT, 'content/raw');
-const KEY_PREFIX = 'img/';
+
+/**
+ * 正文栏固定 720 CSS px，2x 屏要 1440、3x 手机（宽 ~350）要 1050，1600 全覆盖还留余量。
+ * 首轮迁移只转格式没缩放，于是 4000×2250 的原图被塞进 720px 的栏里：/guide/hubei/
+ * 单页 194 张图 40.4MB，其中 139 张的原图宽超过显示宽两倍以上。
+ */
+const MAX_W = 1600;
+
+/**
+ * key 里带宽度档位，不是为了好看：
+ *  - 首轮的对象是全尺寸的，沿用同一个 key 就得覆盖写。而对象带
+ *    `immutable, max-age=31536000`，已经缓存到浏览器/CDN 的旧大图不会失效，
+ *    省流量的目的直接落空。换 key 等于天然的缓存击穿。
+ *  - HeadObject 幂等判定也才有意义：新档位下命中 = 这张确实缩放过了。
+ * 迁完用 --prune 清掉旧的 img/*（首轮 24981 个对象 2.04GB）。
+ */
+const KEY_PREFIX = `img/w${MAX_W}/`;
 
 const argv = process.argv.slice(2);
 const has = (f) => argv.includes(f);
@@ -49,6 +73,7 @@ const str = (f) => {
 };
 const DRY = has('--dry-run');
 const FORCE = has('--force');
+const PRUNE = has('--prune');
 const LIMIT = num('--limit', Infinity);
 const MATCH = str('--match');
 const CONCURRENCY = num('--concurrency', 12);
@@ -154,29 +179,63 @@ const MIME = {
 };
 
 /**
- * 转码。目标是「更小且不更糊」，所以是取最优而不是无脑压：
- *  - svg 矢量原样传，栅格化只会又糊又大
+ * 读宽高。animated 时 metadata().height 是整条雪碧图的高（页数 × 单页高），
+ * 要的是单页高，否则写进 <img height> 会离谱地大。
+ * metadata() 只解头部不解码全图，25k 张也不算负担。
+ */
+async function dimsOf(buf, animated) {
+  try {
+    const m = await sharp(buf, { animated }).metadata();
+    const h = m.pageHeight ?? m.height;
+    return m.width && h ? { w: m.width, h } : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * 缩放 + 转码。目标是「更小且不更糊」，所以是取最优而不是无脑压：
+ *  - 超过 MAX_W 的一律缩到 MAX_W（withoutEnlargement 保证小图不会被放大糊掉）
+ *  - svg 矢量原样传，栅格化只会又糊又大；宽高从头部读
  *  - png 多为界面/地图截图（大片纯色 + 细小文字），无损 webp 常比有损还小，
  *    而路牌、车牌这些细节正是本站的内容本身，能无损就无损
- *  - 任何候选都不比原图小就留原图（实测小 png 有损后反而胀一倍）
- *  - 转码失败（少数损坏/异格式）也留原图，总比丢图强
+ *  - 转码失败（少数损坏/异格式）留原图，总比丢图强
+ *
+ * 「候选不比原图小就留原图」这条只在**没缩放**时成立：缩过的图尺寸已经不同，
+ * 原图不是它的替代品，再小也不能拿来顶替。
  */
 async function transcode(buf, url) {
   const ext = srcExt(url);
-  if (ext === '.svg') return { body: buf, ext: '.svg', type: 'image/svg+xml' };
-  const keepOriginal = (extra) => ({
+  if (ext === '.svg')
+    return { body: buf, ext: '.svg', type: 'image/svg+xml', dims: await dimsOf(buf, false) };
+
+  const animated = ext === '.gif';
+  const keepOriginal = async (extra) => ({
     body: buf,
     ext,
     type: MIME[ext] || 'application/octet-stream',
+    dims: await dimsOf(buf, animated),
     ...extra,
   });
   try {
-    const img = sharp(buf, { animated: ext === '.gif' });
-    const cands = [await img.clone().webp({ quality: 80 }).toBuffer()];
-    if (ext === '.png') cands.push(await img.clone().webp({ lossless: true }).toBuffer());
+    const img = sharp(buf, { animated });
+    const src = await img.metadata();
+    const resized = src.width > MAX_W;
+    const pipe = () =>
+      resized ? img.clone().resize({ width: MAX_W, withoutEnlargement: true }) : img.clone();
+
+    const cands = [await pipe().webp({ quality: 80 }).toBuffer()];
+    if (ext === '.png') cands.push(await pipe().webp({ lossless: true }).toBuffer());
     const best = cands.reduce((a, b) => (b.length < a.length ? b : a));
-    if (best.length >= buf.length) return keepOriginal({ kept: true });
-    return { body: best, ext: '.webp', type: 'image/webp' };
+
+    if (!resized && best.length >= buf.length) return keepOriginal({ kept: true });
+    return {
+      body: best,
+      ext: '.webp',
+      type: 'image/webp',
+      dims: await dimsOf(best, animated),
+      resized,
+    };
   } catch (e) {
     return keepOriginal({ fellBack: e.message });
   }
@@ -190,15 +249,99 @@ async function readMap() {
     return {};
   }
 }
-// key 排序 + 每行一条：增量迁移的 diff 才是纯追加，而不是整文件重写
+
+/**
+ * 这张图是否已经是本轮（当前 MAX_W 档位）的成果。
+ * 光看「表里有没有」不够：首轮留下的是 v1 字符串条目、指向全尺寸对象，
+ * 那些必须重做。按 URL 前缀判定，换档位时自动全量重跑，不用手动 --force。
+ */
+const isCurrent = (v) =>
+  Array.isArray(v) && v.length === 3 && typeof v[0] === 'string' && v[0].includes(`/${KEY_PREFIX}`);
+
+// key 排序 + 每行一条：增量迁移的 diff 才是纯追加，而不是整文件重写。
+// 手写而不用 JSON.stringify(_, null, 1)：那样每个 [url, w, h] 会被拆成 5 行。
 async function writeMap(map) {
-  const sorted = Object.fromEntries(Object.keys(map).sort().map((k) => [k, map[k]]));
+  const lines = Object.keys(map)
+    .sort()
+    .map((k) => ` ${JSON.stringify(k)}: ${JSON.stringify(map[k])}`);
   const tmp = MAP_PATH + '.tmp';
-  await fs.writeFile(tmp, JSON.stringify(sorted, null, 1) + '\n');
+  await fs.writeFile(tmp, `{\n${lines.join(',\n')}\n}\n`);
   await fs.rename(tmp, MAP_PATH); // 原子替换，中断不会留下半张表
 }
 
+/** 建 S3 客户端（顺带校验凭证齐全）。dry-run 不走这里，所以缺凭证也能验管道。 */
+async function makeS3() {
+  const missing = Object.entries(ENV).filter(([, v]) => !v).map(([k]) => k);
+  if (missing.length) {
+    console.error(
+      `✗ 缺少 R2 配置: ${missing.join(', ')}\n` +
+        `   请照 .env.example 建 .env.local（不会入库，.gitignore 已含 .env*），\n` +
+        `   开通步骤见 R2-SETUP.md。只想验证管道可加 --dry-run。`,
+    );
+    process.exit(1);
+  }
+  const S3Cmd = await import('@aws-sdk/client-s3');
+  const s3 = new S3Cmd.S3Client({
+    region: 'auto',
+    endpoint: `https://${ENV.accountId}.r2.cloudflarestorage.com`,
+    credentials: { accessKeyId: ENV.accessKeyId, secretAccessKey: ENV.secretAccessKey },
+  });
+  return { s3, S3Cmd };
+}
+
+/**
+ * 清理换档位后遗留的旧对象（不在当前 KEY_PREFIX 下的一切）。
+ * 单独一条路径、不与迁移混跑：先把新档位全部传完、确认站点正常，再来删旧的。
+ * `--prune --dry-run` 只列不删，先看清楚要删什么。
+ */
+async function prune() {
+  const { s3, S3Cmd } = await makeS3();
+  const victims = [];
+  let total = 0;
+  let token;
+  do {
+    const page = await s3.send(
+      new S3Cmd.ListObjectsV2Command({ Bucket: ENV.bucket, ContinuationToken: token }),
+    );
+    for (const o of page.Contents || []) {
+      total++;
+      if (!o.Key.startsWith(KEY_PREFIX)) victims.push({ Key: o.Key, size: o.Size || 0 });
+    }
+    token = page.IsTruncated ? page.NextContinuationToken : undefined;
+  } while (token);
+
+  const bytes = victims.reduce((n, v) => n + v.size, 0);
+  console.log(
+    `bucket 共 ${total} 个对象｜不在 ${KEY_PREFIX} 下的 ${victims.length} 个` +
+      `（${(bytes / 1048576).toFixed(1)}MB）`,
+  );
+  if (!victims.length) return;
+  if (DRY) {
+    victims.slice(0, 10).forEach((v) => console.log(`  会删 ${v.Key}`));
+    if (victims.length > 10) console.log(`  …另有 ${victims.length - 10} 个`);
+    console.log('dry-run：未删除任何对象。去掉 --dry-run 才会真删。');
+    return;
+  }
+  // DeleteObjects 单次上限 1000
+  let deleted = 0;
+  for (let i = 0; i < victims.length; i += 1000) {
+    const batch = victims.slice(i, i + 1000);
+    const res = await s3.send(
+      new S3Cmd.DeleteObjectsCommand({
+        Bucket: ENV.bucket,
+        Delete: { Objects: batch.map(({ Key }) => ({ Key })), Quiet: true },
+      }),
+    );
+    deleted += batch.length - (res.Errors?.length || 0);
+    (res.Errors || []).forEach((e) => console.warn(`  ✗ ${e.Key}: ${e.Message}`));
+    console.log(`  已删 ${deleted}/${victims.length} …`);
+  }
+  console.log(`\n删除完成 ${deleted} 个对象，释放约 ${(bytes / 1048576).toFixed(1)}MB`);
+}
+
 async function main() {
+  if (PRUNE) return prune();
+
   const { urls: all, skipped } = await collectUrls();
   const map = FORCE ? {} : await readMap();
 
@@ -214,38 +357,26 @@ async function main() {
   }
 
   const todo = all
-    .filter((u) => !map[u] && (!MATCH || u.includes(MATCH)))
+    .filter((u) => !isCurrent(map[u]) && (!MATCH || u.includes(MATCH)))
     .slice(0, LIMIT);
+  const stale = all.filter((u) => map[u] && !isCurrent(map[u])).length;
   console.log(
     `语雀图 ${all.length} 张（另有 ${skipped} 处非语雀外链不迁）` +
-      `｜已在表内 ${all.length - all.filter((u) => !map[u]).length}｜本次待处理 ${todo.length}`,
+      `｜已是 ${KEY_PREFIX} 档 ${all.filter((u) => isCurrent(map[u])).length}` +
+      `｜旧档待重做 ${stale}｜本次待处理 ${todo.length}`,
   );
-  console.log(`模式: ${DRY ? 'dry-run（不建客户端、不上传、不写表）' : '上传'}｜并发 ${CONCURRENCY}`);
+  console.log(`模式: ${DRY ? 'dry-run（不建客户端、不上传、不写表）' : '上传'}｜并发 ${CONCURRENCY}｜上限宽 ${MAX_W}px`);
 
   let s3 = null;
   let S3Cmd = null;
-  if (!DRY) {
-    const missing = Object.entries(ENV).filter(([, v]) => !v).map(([k]) => k);
-    if (missing.length) {
-      console.error(
-        `✗ 缺少 R2 配置: ${missing.join(', ')}\n` +
-          `   请照 .env.example 建 .env.local（不会入库，.gitignore 已含 .env*），\n` +
-          `   开通步骤见 R2-SETUP.md。只想验证管道可加 --dry-run。`,
-      );
-      process.exit(1);
-    }
-    const sdk = await import('@aws-sdk/client-s3');
-    S3Cmd = sdk;
-    s3 = new sdk.S3Client({
-      region: 'auto',
-      endpoint: `https://${ENV.accountId}.r2.cloudflarestorage.com`,
-      credentials: { accessKeyId: ENV.accessKeyId, secretAccessKey: ENV.secretAccessKey },
-    });
-  }
+  if (!DRY) ({ s3, S3Cmd } = await makeS3());
 
   const base = ENV.publicBase || 'https://<R2_PUBLIC_BASE>';
   const limit = pLimit(CONCURRENCY);
-  const stats = { uploaded: 0, existed: 0, failed: 0, bytesIn: 0, bytesOut: 0, fellBack: 0, kept: 0 };
+  const stats = {
+    uploaded: 0, existed: 0, failed: 0, bytesIn: 0, bytesOut: 0,
+    fellBack: 0, kept: 0, resized: 0, noDims: 0,
+  };
   const failures = [];
   let done = 0;
   let dirty = 0;
@@ -254,35 +385,38 @@ async function main() {
     todo.map((url) =>
       limit(async () => {
         try {
-          // 表丢了但对象还在时的兜底：命中就只补写表，不重传。
+          // 表丢了但对象还在时的兜底：命中就只补写表、不重传。宽高存在对象的
+          // 用户元数据里，正是为了这条路径——否则命中也拿不到宽高，只能退回重传。
           // 候选两个 key——转码后是 .webp，留原图时是原扩展名（见 transcode）
           if (s3) {
-            let hit = null;
             for (const ext of [...new Set(['.webp', srcExt(url)])]) {
               const key = r2Key(url, ext);
               try {
-                await s3.send(new S3Cmd.HeadObjectCommand({ Bucket: ENV.bucket, Key: key }));
-                hit = key;
-                break;
+                const head = await s3.send(
+                  new S3Cmd.HeadObjectCommand({ Bucket: ENV.bucket, Key: key }),
+                );
+                const w = Number(head.Metadata?.w);
+                const h = Number(head.Metadata?.h);
+                if (!(w > 0 && h > 0)) break; // 元数据缺失：当没传过，往下重做
+                map[url] = [`${base}/${key}`, w, h];
+                stats.existed++;
+                dirty++;
+                return;
               } catch {
                 /* 不存在，试下一个 */
               }
             }
-            if (hit) {
-              map[url] = `${base}/${hit}`;
-              stats.existed++;
-              dirty++;
-              return;
-            }
           }
 
           const raw = await download(url);
-          const { body, ext, type, fellBack, kept } = await transcode(raw, url);
+          const { body, ext, type, fellBack, kept, dims, resized } = await transcode(raw, url);
           const key = r2Key(url, ext);
           stats.bytesIn += raw.length;
           stats.bytesOut += body.length;
           if (fellBack) stats.fellBack++;
           if (kept) stats.kept++;
+          if (resized) stats.resized++;
+          if (!dims) stats.noDims++;
 
           if (!DRY) {
             await s3.send(
@@ -291,15 +425,23 @@ async function main() {
                 Key: key,
                 Body: body,
                 ContentType: type,
-                // key 含内容指纹（时间戳+uuid[+query 哈希]），内容永不变，可以放心长缓存
+                // key 含内容指纹（时间戳+uuid[+query 哈希]）与宽度档位，内容永不变，
+                // 可以放心长缓存；换档位是换 key，不会撞上这里的 immutable
                 CacheControl: 'public, max-age=31536000, immutable',
+                ...(dims && { Metadata: { w: String(dims.w), h: String(dims.h) } }),
               }),
             );
-            map[url] = `${base}/${key}`;
+            // 读不出宽高的（极少数损坏/异格式）退回 v1 字符串条目：
+            // 渲染端照样能替换 src，只是这张不写 width/height
+            map[url] = dims ? [`${base}/${key}`, dims.w, dims.h] : `${base}/${key}`;
             dirty++;
           }
           stats.uploaded++;
-          if (DRY) console.log(`  ${(raw.length / 1024).toFixed(0)}KB → ${(body.length / 1024).toFixed(0)}KB  ${base}/${key}`);
+          if (DRY)
+            console.log(
+              `  ${(raw.length / 1024).toFixed(0)}KB → ${(body.length / 1024).toFixed(0)}KB` +
+                `  ${dims ? `${dims.w}×${dims.h}` : '尺寸未知'}${resized ? ' (已缩放)' : ''}  ${base}/${key}`,
+            );
         } catch (e) {
           // 永久失败不写表 → 该图继续走语雀原链，不影响上线
           stats.failed++;
@@ -323,6 +465,10 @@ async function main() {
     `\n上传 ${stats.uploaded}｜已存在 ${stats.existed}｜失败 ${stats.failed}` +
       (stats.kept ? `｜转 webp 不划算保留原图 ${stats.kept}` : '') +
       (stats.fellBack ? `｜转码失败保留原图 ${stats.fellBack}` : ''),
+  );
+  console.log(
+    `缩到 ${MAX_W}px ${stats.resized} 张` +
+      (stats.noDims ? `｜读不出宽高 ${stats.noDims} 张（这些不写 width/height）` : ''),
   );
   console.log(
     `体积 ${(stats.bytesIn / 1048576).toFixed(1)}MB → ${(stats.bytesOut / 1048576).toFixed(1)}MB（省 ${pct}%）`,

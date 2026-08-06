@@ -4,7 +4,7 @@ import remarkGfm from 'remark-gfm';
 import remarkCjkFriendly from 'remark-cjk-friendly';
 import rehypeRaw from 'rehype-raw';
 import { slugifyHeading } from '@/lib/content';
-import { resolveImage } from '@/lib/image-map.mjs';
+import { resolveImageMeta } from '@/lib/image-map.mjs';
 import { normalizeYuqueMarkdown, remarkNoIndentedCode } from '@/lib/markdown-quirks';
 import type { ComponentProps, ReactNode } from 'react';
 
@@ -44,21 +44,29 @@ export default function ArticleRenderer({ markdown }: { markdown: string }) {
           // react-markdown 会额外塞一个 node（hast 元素）进来，不能跟着 {...props}
           // 铺到 DOM 上：既渲染出无效属性 node="[object Object]"，又把整棵 hast
           // （含替换前的语雀原链）序列化进 RSC payload，白白拖大每个页面
-          img: ({ node, ...props }: ComponentProps<'img'> & ExtraProps) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              {...props}
-              // 已迁移到 R2 的换成自有链接，其余原样走语雀（rehype-raw 让正文里
-              // 少数原始 <img> 也走这里）。本组件是 Server Component，替换发生在
-              // 构建期，映射表不进客户端包——加 'use client' 会把 3-4MB 表带进去。
-              // React 19 起 img.src 的类型含 Blob（markdown 里不可能出现），原样放行
-              src={typeof props.src === 'string' ? resolveImage(props.src) : props.src}
-              alt={props.alt ?? ''}
-              loading="lazy"
-              // 仍有图回退语雀时需要它绕防盗链；对 R2 无副作用
-              referrerPolicy="no-referrer"
-            />
-          ),
+          img: ({ node, ...props }: ComponentProps<'img'> & ExtraProps) => {
+            // 已迁移到 R2 的换成自有链接，其余原样走语雀（rehype-raw 让正文里
+            // 少数原始 <img> 也走这里）。本组件是 Server Component，替换发生在
+            // 构建期，映射表不进客户端包——加 'use client' 会把 5MB 表带进去。
+            // React 19 起 img.src 的类型含 Blob（markdown 里不可能出现），原样放行
+            const hit = typeof props.src === 'string' ? resolveImageMeta(props.src) : null;
+            return (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                {...props}
+                src={hit ? hit.src : props.src}
+                // 写内在宽高，图片才有宽高比可占位：否则每张懒加载的图一到位就把
+                // 下方内容顶开（实测 /guide/japan/ CLS 0.19）。globals.css 里
+                // `max-width:100%; height:auto` 保证这只提供比例、不锁死显示尺寸。
+                // 未迁移的图查不到尺寸，此处不写，行为与迁移前一致。
+                {...(hit?.width && { width: hit.width, height: hit.height })}
+                alt={props.alt ?? ''}
+                loading="lazy"
+                // 仍有图回退语雀时需要它绕防盗链；对 R2 无副作用
+                referrerPolicy="no-referrer"
+              />
+            );
+          },
           a: ({ node, ...props }: ComponentProps<'a'> & ExtraProps) => {
             const external = /^https?:\/\//.test(props.href ?? '');
             return (
