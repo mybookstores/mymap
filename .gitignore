@@ -10,3 +10,4 @@ public/images/
 shots/
 public/vendor/
 tsconfig.tsbuildinfo
+.vercel
