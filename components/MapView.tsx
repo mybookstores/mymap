@@ -39,8 +39,12 @@ export interface MapViewHandle {
 interface Props {
   mode: 'world' | 'cn';
   onSelect: (sel: RegionSel | null) => void;
-  onView?: (v: { lng: number; lat: number; zoom: number }) => void;
 }
+
+/** 交互后暂停自转的时长。太短会跟用户抢镜头，太长就等于没有自转 */
+const IDLE_RESUME_MS = 8000;
+/** 命中容差：正点没打中时再按这个半径扩框重查一次，手机上才点得中小国家 */
+const HIT_SLOP = 8;
 
 const C = {
   ocean: '#0c1a2e',
@@ -104,6 +108,24 @@ const SKY = {
     'interpolate', ['linear'], ['zoom'], 0, 0.75, 5, 0.25, 8, 0,
   ] as unknown as number,
 };
+
+/**
+ * 命中检测：先按正点查，没打中再扩到 ±HIT_SLOP 的方框重查一次。
+ * 两段式而不是直接扩框，是为了不牺牲精度——正点打中时结果和以前完全一样，
+ * 只有落空（手机上点摩纳哥、马耳他这种一两像素的国家）时才吃这份容差。
+ */
+function hitTest(map: MLMap, pt: { x: number; y: number }) {
+  const layers = { layers: ['china-fill', 'countries-fill'] };
+  const exact = map.queryRenderedFeatures([pt.x, pt.y], layers)[0];
+  if (exact) return exact;
+  return map.queryRenderedFeatures(
+    [
+      [pt.x - HIT_SLOP, pt.y - HIT_SLOP],
+      [pt.x + HIT_SLOP, pt.y + HIT_SLOP],
+    ],
+    layers,
+  )[0];
+}
 
 // 国界源的初始占位。真实数据是 TopoJSON，需到端后 feature() 展开再灌进来
 // （见下方 useEffect），故这里不能直接写 URL。
@@ -257,21 +279,21 @@ const style: StyleSpecification = {
 };
 
 const MapView = forwardRef<MapViewHandle, Props>(function MapView(
-  { mode, onSelect, onView },
+  { mode, onSelect },
   ref,
 ) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MLMap | null>(null);
   const modeRef = useRef(mode);
-  const onViewRef = useRef(onView);
   const hoverRef = useRef<{ source: string; id: string | number } | null>(null);
   const selRef = useRef<{ source: string; id: string | number } | null>(null);
-  const interactedRef = useRef(false);
+  // 最后一次人为操作的时间戳。原先这里是个 boolean，一旦置 true 就再也不会翻回来，
+  // 而「点一个国家看攻略」正好触发 mousedown——于是用户点完第一下，自转就永远没了
+  const lastInteractRef = useRef(0);
   const [hoverName, setHoverName] = useState<string | null>(null);
   const [pos, setPos] = useState({ x: 0, y: 0 });
 
   modeRef.current = mode;
-  onViewRef.current = onView;
 
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
@@ -350,28 +372,29 @@ const MapView = forwardRef<MapViewHandle, Props>(function MapView(
       }
     };
 
-    map.on('mousemove', (e: MapMouseEvent) => {
-      setPos({ x: e.point.x, y: e.point.y });
-      const feats = map.queryRenderedFeatures(e.point, {
-        layers: ['china-fill', 'countries-fill'],
-      });
-      const f = feats[0];
-      if (!f) return setHover('', undefined);
-      if (f.layer.id === 'china-fill') {
-        if (modeRef.current === 'cn') {
-          setHover('china', f.id as string, f.properties.name as string);
+    // 触屏上 maplibre 会把 tap 合成一次 mousemove，于是手指点哪儿哪儿冒出个跟随
+    // tooltip，还赖着不走。只有真有悬停能力的设备才挂这套。
+    if (window.matchMedia('(hover: hover)').matches) {
+      map.on('mousemove', (e: MapMouseEvent) => {
+        setPos({ x: e.point.x, y: e.point.y });
+        const f = hitTest(map, e.point);
+        if (!f) return setHover('', undefined);
+        if (f.layer.id === 'china-fill') {
+          if (modeRef.current === 'cn') {
+            setHover('china', f.id as string, f.properties.name as string);
+          } else {
+            // 世界模式下中国按整体交互：不点亮光标下的单省，只给提示与手型
+            setHover('', undefined, '中国');
+          }
         } else {
-          // 世界模式下中国按整体交互：不点亮光标下的单省，只给提示与手型
-          setHover('', undefined, '中国');
+          const name = (f.properties.nameZh as string) || (f.properties.nameEn as string);
+          setHover('countries', f.id as number, name);
         }
-      } else {
-        const name = (f.properties.nameZh as string) || (f.properties.nameEn as string);
-        setHover('countries', f.id as number, name);
-      }
-    });
+      });
 
-    // 指针离开画布（移入覆盖层按钮或窗口外）时清掉悬停高亮与 tooltip
-    map.on('mouseout', () => setHover('', undefined));
+      // 指针离开画布（移入覆盖层按钮或窗口外）时清掉悬停高亮与 tooltip
+      map.on('mouseout', () => setHover('', undefined));
+    }
 
     const select = (source: string, id: string | number | undefined) => {
       if (selRef.current) {
@@ -388,10 +411,7 @@ const MapView = forwardRef<MapViewHandle, Props>(function MapView(
     };
 
     map.on('click', (e: MapMouseEvent) => {
-      const feats = map.queryRenderedFeatures(e.point, {
-        layers: ['china-fill', 'countries-fill'],
-      });
-      const f = feats[0];
+      const f = hitTest(map, e.point);
       if (!f) {
         select('', undefined);
         onSelect(null);
@@ -426,38 +446,27 @@ const MapView = forwardRef<MapViewHandle, Props>(function MapView(
       });
     });
 
-    // 闲置时缓慢自转，任何交互即永久停止
-    const stopRotate = () => {
-      interactedRef.current = true;
+    // 交互后暂停自转，闲置够久自己恢复。自转本身只调 setCenter，触发的是 move，
+    // 不会走到这几个监听里，所以不存在自锁。
+    const pauseRotate = () => {
+      lastInteractRef.current = performance.now();
     };
-    map.on('mousedown', stopRotate);
-    map.on('wheel', stopRotate);
-    map.on('touchstart', stopRotate);
+    map.on('mousedown', pauseRotate);
+    map.on('wheel', pauseRotate);
+    map.on('touchstart', pauseRotate);
+    const stillMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let raf = 0;
     let lastPulse = 0;
-    let lastView = 0;
-    let lastLng = NaN, lastLat = NaN, lastZoom = NaN;
-    // 仅在相机真正移动时才 setState 上报，避免地图静止时每 200ms 空转触发整棵组件树重渲染
-    const reportView = () => {
-      const c = map.getCenter();
-      const z = map.getZoom();
-      if (
-        Math.abs(c.lng - lastLng) < 1e-4 &&
-        Math.abs(c.lat - lastLat) < 1e-4 &&
-        Math.abs(z - lastZoom) < 1e-3
-      ) {
-        return;
-      }
-      lastLng = c.lng;
-      lastLat = c.lat;
-      lastZoom = z;
-      onViewRef.current?.({ lng: c.lng, lat: c.lat, zoom: z });
-    };
     const rotate = () => {
       const now = performance.now();
-      if (!interactedRef.current && modeRef.current === 'world') {
+      if (
+        modeRef.current === 'world' &&
+        !selRef.current && // 抽屉开着不转，否则刚选中的国家会自己飘出视野
+        now - lastInteractRef.current > IDLE_RESUME_MS &&
+        !stillMotion.matches
+      ) {
         const c = map.getCenter();
-        map.setCenter([c.lng + 0.012, c.lat]);
+        map.setCenter([c.lng + 0.012, c.lat]); // ≈0.72°/s，绕一圈约 8 分钟
       }
       // 选中区域的边界辉光做缓慢呼吸（约 60ms 一跳，节流避免逐帧重编译表达式）
       if (selRef.current && now - lastPulse > 60) {
@@ -466,17 +475,15 @@ const MapView = forwardRef<MapViewHandle, Props>(function MapView(
         map.setPaintProperty('countries-glow', 'line-opacity', glowOpacity(p));
         map.setPaintProperty('china-glow', 'line-opacity', glowOpacity(p));
       }
-      // 坐标 HUD 上报（节流 ~5fps，无需逐帧）
-      if (onViewRef.current && now - lastView > 200) {
-        lastView = now;
-        reportView();
-      }
       raf = requestAnimationFrame(rotate);
     };
-    map.on('load', () => {
-      reportView();
-      raf = requestAnimationFrame(rotate);
-    });
+    // 直接起 rAF，不等 map 'load'。
+    // 这才是「自转没了」的真凶：'load' 要求首帧「视觉完整」，而样式里挂着
+    // glyphs: fonts.openmaptiles.org——那台字体服务器一慢/一挂，事件就永远不来，
+    // 循环压根没启动过（连带选中辉光的呼吸、当年那个坐标 HUD 也一直是死的）。
+    // 循环里只用 getCenter/setCenter，样式没就绪也安全；setPaintProperty 那支
+    // 要选中了才走，那时图层早在了。
+    raf = requestAnimationFrame(rotate);
 
     return () => {
       disposed = true;
@@ -498,10 +505,12 @@ const MapView = forwardRef<MapViewHandle, Props>(function MapView(
       selRef.current = null;
     },
     drillChina() {
-      interactedRef.current = true;
+      // 只是把闲置计时器推后，不再永久落锁——退回世界模式后自转还得能起来
+      lastInteractRef.current = performance.now();
       mapRef.current?.flyTo({ center: [104.5, 36], zoom: 3.4, duration: 1600 });
     },
     exitChina() {
+      lastInteractRef.current = performance.now();
       mapRef.current?.flyTo({ center: [105, 25], zoom: 1.6, duration: 1400 });
     },
     setProjection(p) {
@@ -527,10 +536,9 @@ const MapView = forwardRef<MapViewHandle, Props>(function MapView(
       <div ref={containerRef} className="h-full w-full" />
       {hoverName && (
         <div
-          className="panel-glass pointer-events-none absolute z-20 flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm text-bright"
+          className="panel-glass pointer-events-none absolute z-20 rounded-lg px-3 py-1.5 text-sm text-bright"
           style={{ left: pos.x + 14, top: pos.y + 14 }}
         >
-          <span className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_6px_var(--color-accent)]" />
           {hoverName}
         </div>
       )}
