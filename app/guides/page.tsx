@@ -5,6 +5,7 @@ import path from 'node:path';
 import { listDocSlugs } from '@/lib/content';
 import { absUrl } from '@/lib/site';
 import Search from '@/components/Search';
+import { ArrowLeft, ArrowRight } from '@/components/icons';
 
 const DESC = '《图寻文档》全部 266 篇街景识别攻略，按原目录组织，支持中文全文搜索。';
 
@@ -55,10 +56,11 @@ export default function GuidesPage() {
             href="/"
             className="flex items-center gap-2 text-sm font-medium text-body transition-colors hover:text-accent"
           >
-            <span aria-hidden>←</span> 返回地图
+            <ArrowLeft size={16} />
+            返回地图
           </Link>
           <p className="text-sm font-bold tracking-wide text-bright">图寻测绘台</p>
-          <span className="font-mono text-xs text-body/70">{docs.length} 篇</span>
+          <span className="font-mono text-xs text-muted">{docs.length} 篇</span>
         </div>
         {/* 搜索框留在 sticky header 里：列表有 266 条，滚到哪儿都得能搜。
             结果面板以绝对定位浮出（见 globals.css），不撑高吸顶栏。 */}
@@ -69,12 +71,10 @@ export default function GuidesPage() {
       </header>
 
       <main className="relative z-10 mx-auto max-w-5xl px-5 py-12">
-        <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-accent/70">
-          <span className="inline-block h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_8px_var(--color-accent)]" />
-          guide library · 攻略库
-        </p>
-        <h1 className="mt-3 text-4xl font-bold tracking-tight text-bright">全部攻略</h1>
-        <p className="mt-3 max-w-xl text-sm leading-relaxed text-body/60">
+        {/* 这儿原本顶着一行「● GUIDE LIBRARY · 攻略库」的大写英文小标签，
+            下面紧跟着的 h1 就叫「全部攻略」——同一件事说两遍，第二遍还是装饰体 */}
+        <h1 className="text-4xl font-bold tracking-tight text-bright">全部攻略</h1>
+        <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted">
           共收录 <span className="font-mono text-bright">{docs.length}</span> 篇，按《图寻文档》原目录组织 ·
           也可以回到地图上按区域浏览。
         </p>
@@ -87,15 +87,13 @@ export default function GuidesPage() {
                 <h2 className="mb-5 flex items-baseline gap-3 border-b border-landline pb-2.5">
                   <span className="inline-block h-4 w-1 rounded-full bg-accent" />
                   <span className="text-xl font-semibold text-bright">{top}</span>
-                  <span className="font-mono text-xs text-body/60">{count} 篇</span>
+                  <span className="font-mono text-xs text-muted">{count} 篇</span>
                 </h2>
                 <div className="space-y-7">
                   {[...subs.entries()].map(([sub, items]) => (
                     <div key={sub}>
                       {sub !== '·' && (
-                        <h3 className="mb-2.5 text-xs font-medium uppercase tracking-[0.18em] text-accent/70">
-                          {sub}
-                        </h3>
+                        <h3 className="mb-2.5 text-sm font-medium text-muted">{sub}</h3>
                       )}
                       {/* grid-cols-1 不是冗余：不写的话窄屏走隐式轨道，尺寸取
                           min-content，而卡片标题是 truncate（nowrap）的，其
@@ -118,15 +116,13 @@ export default function GuidesPage() {
                               prefetch={false}
                               className="group flex items-center justify-between gap-3 rounded-xl border border-landline/60 bg-panel/40 px-4 py-3 text-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/50 hover:bg-panel/70 hover:shadow-[0_8px_24px_-14px_var(--color-accent)]"
                             >
-                              <span className="min-w-0 truncate text-body/90 transition-colors group-hover:text-bright">
+                              <span className="min-w-0 truncate text-body transition-colors group-hover:text-bright">
                                 {d.title}
                               </span>
-                              <span
-                                aria-hidden
-                                className="shrink-0 text-body/30 transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-accent"
-                              >
-                                →
-                              </span>
+                              <ArrowRight
+                                size={16}
+                                className="shrink-0 text-faint transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-accent"
+                              />
                             </Link>
                           </li>
                         ))}

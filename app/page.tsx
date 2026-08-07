@@ -5,6 +5,7 @@ import dynamic from 'next/dynamic';
 import type { MapViewHandle, RegionSel } from '@/components/MapView';
 import GuideDrawer, { RegionGuide } from '@/components/GuideDrawer';
 import Starfield from '@/components/Starfield';
+import { ArrowLeft, ChevronDown, Globe, List, MapFlat } from '@/components/icons';
 
 const MapView = dynamic(() => import('@/components/MapView'), { ssr: false });
 
@@ -14,17 +15,10 @@ interface GuidesIndex {
   topics: { slug: string; title: string; group: string }[];
 }
 
-interface ViewState {
-  lng: number;
-  lat: number;
-  zoom: number;
-}
-
-const fmtLat = (v: number) => `${Math.abs(v).toFixed(1)}°${v >= 0 ? 'N' : 'S'}`;
-const fmtLng = (v: number) => {
-  const l = ((((v + 180) % 360) + 360) % 360) - 180; // 归一化到 ±180
-  return `${Math.abs(l).toFixed(1)}°${l >= 0 ? 'E' : 'W'}`;
-};
+const PROJECTIONS = [
+  { id: 'globe', label: '3D 地球', Icon: Globe },
+  { id: 'mercator', label: '2D 平面', Icon: MapFlat },
+] as const;
 
 export default function Home() {
   const mapRef = useRef<MapViewHandle>(null);
@@ -32,7 +26,8 @@ export default function Home() {
   const [selected, setSelected] = useState<RegionSel | null>(null);
   const [mode, setMode] = useState<'world' | 'cn'>('world');
   const [projection, setProjection] = useState<'globe' | 'mercator'>('globe');
-  const [view, setView] = useState<ViewState>({ lng: 105, lat: 25, zoom: 1.6 });
+  // 小屏折叠态。390 宽的屏上这块面板展开要吃掉近三分之一视野，而这是一张地图站
+  const [panelOpen, setPanelOpen] = useState(false);
 
   useEffect(() => {
     fetch('/data/guides-index.json')
@@ -41,29 +36,21 @@ export default function Home() {
       .catch((e) => console.error('load guides-index failed', e));
   }, []);
 
-  // 收录规模统计（去重按 slug），用于顶部仪表盘
+  // 收录规模（去重按 slug）。只报「篇 / 国 / 省」三个数——原先还并排了一个
+  // 「累计字数 83万」，那是作者的 KPI，读者拿它做不了任何决定
   const stats = useMemo(() => {
     if (!index) return null;
     const seen = new Set<string>();
-    let docs = 0;
-    let words = 0;
     for (const r of [
       ...Object.values(index.countries),
       ...Object.values(index.provinces),
     ]) {
-      for (const d of [r.primary, ...r.extra]) {
-        if (!d || seen.has(d.slug)) continue;
-        seen.add(d.slug);
-        docs += 1;
-        words += d.wordCount || 0;
-      }
+      for (const d of [r.primary, ...r.extra]) if (d) seen.add(d.slug);
     }
     return {
       countries: Object.keys(index.countries).length,
       provinces: Object.keys(index.provinces).length,
-      topics: index.topics.length,
-      docs,
-      words,
+      docs: seen.size,
     };
   }, [index]);
 
@@ -102,100 +89,110 @@ export default function Home() {
     mapRef.current?.exitChina();
   };
 
-  const toggleProjection = () => {
-    const next = projection === 'globe' ? 'mercator' : 'globe';
+  const pickProjection = (next: 'globe' | 'mercator') => {
+    if (next === projection) return;
     setProjection(next);
     mapRef.current?.setProjection(next);
   };
 
+  // 小屏折叠、sm 以上永远展开。用 hidden 而不是条件渲染，是为了让 sm: 断点能直接
+  // 覆盖回来——否则窄窗口拉宽时面板还得等一次 state 变化才回来
+  const fold = panelOpen ? '' : 'hidden';
+
   return (
     <main className="relative h-dvh w-full overflow-hidden bg-space-deep">
       <Starfield />
-      <MapView ref={mapRef} mode={mode} onSelect={handleSelect} onView={setView} />
+      <MapView ref={mapRef} mode={mode} onSelect={handleSelect} />
 
-      {/* 顶部左侧：标题 + 仪表盘 + 操作区（避开右侧抽屉） */}
-      <header className="pointer-events-none absolute left-5 top-4 z-20 flex flex-col items-start gap-2.5">
-        <div className="panel-glass pointer-events-auto overflow-hidden rounded-2xl px-4 py-3">
-          <div className="flex items-center gap-2.5">
-            <span className="stat-dot h-2 w-2 rounded-full bg-accent shadow-[0_0_8px_var(--color-accent)]" />
+      {/* 左上角唯一的控制面板。原先是四块磨砂玻璃分踞四角（标题卡、按钮组、
+          左下图例、底部坐标条），信息量撑不起这个排场，只是把视野切碎。
+          现在标题 / 操作 / 图例并成一块，地图那一大片留给地图。 */}
+      <header className="panel-glass absolute inset-x-3 top-3 z-20 overflow-hidden rounded-xl sm:inset-x-auto sm:left-5 sm:top-4 sm:w-80">
+        <div className="flex items-start gap-2 px-4 py-3">
+          <div className="min-w-0 flex-1">
             <h1 className="text-lg font-bold tracking-wide text-bright">图寻测绘台</h1>
-            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent/70">
-              cartography
-            </span>
+            {/* 返回世界地图不参与折叠：小屏下进了分省模式，这是唯一的退路 */}
+            {mode === 'cn' ? (
+              <button
+                onClick={exitChina}
+                className="mt-1.5 inline-flex items-center gap-1.5 text-xs text-mint transition-colors hover:text-mint/75"
+              >
+                <ArrowLeft size={14} />
+                分省模式 · 返回世界地图
+              </button>
+            ) : (
+              <p className={`mt-1 text-xs text-muted ${fold} sm:block`}>
+                点击任意国家 / 省份，查看街景识别攻略
+              </p>
+            )}
+            {stats && (
+              // 「已覆盖」不是废话：这里数的是能从地图点到的 200 篇，而 /guides
+              // 列的是全部 253 篇（专题、总论那些挂不到具体区域上）。不加限定词，
+              // 两个页面的数字就会互相打脸
+              <p className={`mt-2 text-xs tabular-nums text-faint ${fold} sm:block`}>
+                已覆盖 {stats.countries} 国家 · {stats.provinces} 省份 · {stats.docs} 篇攻略
+              </p>
+            )}
           </div>
-          <p className="mt-1 hidden text-xs text-body/55 sm:block">
-            点击任意国家 / 省份，查看街景识别攻略
-          </p>
-          {stats && (
-            <div className="mt-3 flex items-stretch gap-3 border-t border-white/5 pt-2.5">
-              <Stat value={stats.docs} label="篇攻略" />
-              <Divider />
-              <Stat value={`${(stats.words / 10000).toFixed(0)}万`} label="累计字数" />
-              <Divider />
-              <Stat value={stats.countries} label="国家" />
-              <Divider />
-              <Stat value={stats.provinces} label="省份" />
-            </div>
-          )}
+          <button
+            onClick={() => setPanelOpen((v) => !v)}
+            aria-expanded={panelOpen}
+            aria-label={panelOpen ? '收起面板' : '展开面板'}
+            className="-mr-1.5 -mt-0.5 shrink-0 rounded-lg p-1.5 text-muted transition-colors hover:text-accent sm:hidden"
+          >
+            <ChevronDown
+              size={18}
+              className={`transition-transform duration-200 ${panelOpen ? 'rotate-180' : ''}`}
+            />
+          </button>
         </div>
 
-        <nav className="pointer-events-auto flex items-center gap-2">
-          {mode === 'cn' && (
-            <button
-              onClick={exitChina}
-              className="panel-glass rounded-xl px-4 py-2.5 text-sm font-medium text-mint transition-colors hover:bg-mint/10"
-            >
-              ← 返回世界
-            </button>
-          )}
-          <button
-            onClick={toggleProjection}
-            className="panel-glass rounded-xl px-4 py-2.5 text-sm font-medium text-body transition-colors hover:text-accent"
-            title="切换 3D 地球 / 2D 平面"
+        <div className={`flex items-center gap-2 border-t border-white/10 px-3 py-2.5 ${fold} sm:flex`}>
+          {/* 原先是一个按钮显示「当前模式」、点一下切换——看不出还能切到哪去。
+              分段控件把两个选项同时摆出来，当前档高亮 */}
+          <div
+            role="group"
+            aria-label="地图投影"
+            className="flex rounded-lg border border-white/10 p-0.5"
           >
-            {projection === 'globe' ? '🌐 3D 地球' : '🗺️ 2D 平面'}
-          </button>
+            {PROJECTIONS.map(({ id, label, Icon }) => (
+              <button
+                key={id}
+                onClick={() => pickProjection(id)}
+                aria-pressed={projection === id}
+                className={`flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs transition-colors ${
+                  projection === id
+                    ? 'bg-accent/15 text-accent'
+                    : 'text-muted hover:text-body'
+                }`}
+              >
+                <Icon size={14} />
+                {label}
+              </button>
+            ))}
+          </div>
           <a
             href="/guides/"
-            className="panel-glass rounded-xl px-4 py-2.5 text-sm font-medium text-body transition-colors hover:text-accent"
+            className="ml-auto flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-xs text-muted transition-colors hover:text-accent"
           >
+            <List size={14} />
             全部攻略
           </a>
-        </nav>
-      </header>
+        </div>
 
-      {/* 左下角图例：攻略覆盖热力色阶 */}
-      <div className="panel-glass pointer-events-none absolute bottom-8 left-5 z-20 rounded-xl px-4 py-3">
-        <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.2em] text-body/70">
-          {mode === 'cn' ? 'CHINA · 分省模式' : 'WORLD · 全球模式'}
-        </p>
-        <div className="flex items-center gap-2">
-          <span className="text-[10px] text-body/80">少</span>
+        <div className={`flex items-center gap-2 border-t border-white/10 px-4 py-2.5 ${fold} sm:flex`}>
+          <span className="text-[11px] text-muted">攻略密度</span>
+          <span className="text-[10px] text-faint">少</span>
           <span
-            className="h-2.5 w-28 rounded-full"
+            className="h-1.5 flex-1 rounded-full"
             style={{
               background:
                 'linear-gradient(90deg,#1b2a3d,#294c62,#2f6478,#37879b,#43a6bd,#58cfe0)',
             }}
           />
-          <span className="text-[10px] text-body/80">多</span>
+          <span className="text-[10px] text-faint">多</span>
         </div>
-        <p className="mt-1.5 text-[11px] text-body/70">攻略收录密度 · 越亮越多</p>
-      </div>
-
-      {/* 底部居中：坐标 HUD 状态栏 */}
-      <div className="pointer-events-none absolute bottom-8 left-1/2 z-20 hidden -translate-x-1/2 md:block">
-        <div className="hud-sweep panel-glass relative flex items-center gap-4 overflow-hidden rounded-full px-5 py-2 font-mono text-xs text-body/80">
-          <HudCell label="LNG" value={fmtLng(view.lng)} />
-          <HudCell label="LAT" value={fmtLat(view.lat)} />
-          <HudCell label="ZOOM" value={view.zoom.toFixed(2)} />
-          <HudCell
-            label="PROJ"
-            value={projection === 'globe' ? 'GLOBE' : 'PLANE'}
-            accent
-          />
-        </div>
-      </div>
+      </header>
 
       <GuideDrawer
         open={Boolean(selected)}
@@ -207,37 +204,5 @@ export default function Home() {
         onClose={closeDrawer}
       />
     </main>
-  );
-}
-
-function Stat({ value, label }: { value: number | string; label: string }) {
-  return (
-    <div className="flex flex-col">
-      <span className="font-mono text-base font-semibold leading-none text-bright">
-        {value}
-      </span>
-      <span className="mt-1 text-[10px] tracking-wide text-body/80">{label}</span>
-    </div>
-  );
-}
-
-function Divider() {
-  return <span className="w-px self-stretch bg-white/8" />;
-}
-
-function HudCell({
-  label,
-  value,
-  accent,
-}: {
-  label: string;
-  value: string;
-  accent?: boolean;
-}) {
-  return (
-    <span className="flex items-baseline gap-1.5">
-      <span className="text-[9px] tracking-[0.15em] text-body/80">{label}</span>
-      <span className={accent ? 'text-accent' : 'text-bright'}>{value}</span>
-    </span>
   );
 }

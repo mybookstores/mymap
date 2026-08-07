@@ -6,6 +6,7 @@ import { absUrl, SITE_NAME } from '@/lib/site';
 import { resolveImageMeta } from '@/lib/image-map.mjs';
 import ArticleRenderer from '@/components/ArticleRenderer';
 import Lightbox from '@/components/Lightbox';
+import { ArrowLeft } from '@/components/icons';
 
 export function generateStaticParams() {
   return listDocSlugs().map((slug) => ({ slug }));
@@ -88,7 +89,8 @@ export default async function GuidePage({
             href="/"
             className="flex items-center gap-2 text-sm font-medium text-body transition-colors hover:text-accent"
           >
-            <span aria-hidden>←</span> 返回地图
+            <ArrowLeft size={16} />
+            返回地图
           </Link>
           <p className="text-sm font-bold tracking-wide text-bright">图寻测绘台</p>
           <Link
@@ -107,11 +109,10 @@ export default async function GuidePage({
             这类导航页因此自动排除；同时顶部导航与右侧目录也不会进索引 */}
         <article data-pagefind-body className="min-w-0 flex-1">
           <header className="mb-8 border-b border-ink/10 pb-6">
+            {/* 面包屑就是面包屑。uppercase 对中文无效、0.18em 字距只是把它拉散，
+                再配一个小圆点——三样装饰叠在一条导航信息上 */}
             {meta.path && meta.path.length > 0 && (
-              <p className="mb-3 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-[#1f6bab]">
-                <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#1f6bab]" />
-                {meta.path.join(' · ')}
-              </p>
+              <p className="mb-3 text-xs text-[#1f6bab]">{meta.path.join(' · ')}</p>
             )}
             <h1 data-pagefind-meta="title" className="text-3xl font-bold leading-tight sm:text-4xl">
               {meta.title}
@@ -157,9 +158,7 @@ export default async function GuidePage({
 
         {headings.length > 1 && (
           <nav className="sticky top-20 hidden max-h-[calc(100dvh-6rem)] w-56 shrink-0 self-start overflow-y-auto lg:block">
-            <p className="mb-3 flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-ink/40">
-              <span className="inline-block h-3 w-0.5 bg-[#1f6bab]" /> 目录
-            </p>
+            <p className="mb-3 text-xs font-medium text-ink-soft">目录</p>
             <ul className="space-y-1.5 border-l border-ink/10">
               {headings.map((h) => (
                 <li key={h.id}>
