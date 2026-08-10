@@ -5,7 +5,7 @@ import dynamic from 'next/dynamic';
 import type { MapViewHandle, RegionSel } from '@/components/MapView';
 import GuideDrawer, { RegionGuide } from '@/components/GuideDrawer';
 import Starfield from '@/components/Starfield';
-import { ArrowLeft, ChevronDown, Globe, List, MapFlat } from '@/components/icons';
+import { ArrowLeft, ChevronDown, Globe, MapFlat } from '@/components/icons';
 
 const MapView = dynamic(() => import('@/components/MapView'), { ssr: false });
 
@@ -104,15 +104,20 @@ export default function Home() {
       <Starfield />
       <MapView ref={mapRef} mode={mode} onSelect={handleSelect} />
 
-      {/* 左上角唯一的控制面板。原先是四块磨砂玻璃分踞四角（标题卡、按钮组、
-          左下图例、底部坐标条），信息量撑不起这个排场，只是把视野切碎。
-          现在标题 / 操作 / 图例并成一块，地图那一大片留给地图。 */}
+      {/* 左上角唯一的控制面板。
+          之前它是个三层楼的 dashboard 卡片：标题舱 / 控件舱 / 图例舱，两条
+          横分隔线，270px 高。可里面统共就一个站名、两个按钮、一个链接、一条
+          色带——分区线是在暗示「这里信息多到需要组织」，其实没有。
+          现在只剩「是什么」和「怎么操作」两段，一条线，160px。 */}
       <header className="panel-glass absolute inset-x-3 top-3 z-20 overflow-hidden rounded-xl sm:inset-x-auto sm:left-5 sm:top-4 sm:w-80">
         <div className="flex items-start gap-2 px-4 py-3">
           <div className="min-w-0 flex-1">
-            <h1 className="text-lg font-bold tracking-wide text-bright">图寻测绘台</h1>
+            <h1 className="text-lg font-bold text-bright">图寻测绘台</h1>
+            {/* 这儿原本还有一句「点击任意国家 / 省份，查看街景识别攻略」。
+                地图 hover 有高亮有 tooltip、点下去就出抽屉——写这句等于在门上
+                贴「此门可推」。不信任界面本身、拿文案去补说明，是 AI 味的大头 */}
             {/* 返回世界地图不参与折叠：小屏下进了分省模式，这是唯一的退路 */}
-            {mode === 'cn' ? (
+            {mode === 'cn' && (
               <button
                 onClick={exitChina}
                 className="mt-1.5 inline-flex items-center gap-1.5 text-xs text-mint transition-colors hover:text-mint/75"
@@ -120,17 +125,13 @@ export default function Home() {
                 <ArrowLeft size={14} />
                 分省模式 · 返回世界地图
               </button>
-            ) : (
-              <p className={`mt-1 text-xs text-muted ${fold} sm:block`}>
-                点击任意国家 / 省份，查看街景识别攻略
-              </p>
             )}
             {stats && (
               // 「已覆盖」不是废话：这里数的是能从地图点到的 200 篇，而 /guides
               // 列的是全部 253 篇（专题、总论那些挂不到具体区域上）。不加限定词，
               // 两个页面的数字就会互相打脸
-              <p className={`mt-2 text-xs tabular-nums text-faint ${fold} sm:block`}>
-                已覆盖 {stats.countries} 国家 · {stats.provinces} 省份 · {stats.docs} 篇攻略
+              <p className={`mt-1 text-xs tabular-nums text-faint ${fold} sm:block`}>
+                已覆盖 {stats.countries} 国 · {stats.provinces} 省 · {stats.docs} 篇攻略
               </p>
             )}
           </div>
@@ -147,53 +148,61 @@ export default function Home() {
           </button>
         </div>
 
-        <div className={`flex items-center gap-2 border-t border-hairline px-3 py-2.5 ${fold} sm:flex`}>
-          {/* 原先是一个按钮显示「当前模式」、点一下切换——看不出还能切到哪去。
-              分段控件把两个选项同时摆出来，当前档高亮。
-              选中态曾经是 bg-accent/15 + text-accent：地图上真正需要青色的是
-              被选中的那个国家，控件不该跟它抢。分段控件本来就靠「抬起来的那一格」
-              表意，中性提亮 + 字色对比足够读出当前档。 */}
-          <div
-            role="group"
-            aria-label="地图投影"
-            className="flex rounded-lg border border-hairline p-0.5"
-          >
-            {PROJECTIONS.map(({ id, label, Icon }) => (
-              <button
-                key={id}
-                onClick={() => pickProjection(id)}
-                aria-pressed={projection === id}
-                className={`flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs transition-colors duration-150 ${
-                  projection === id
-                    ? 'bg-white/[0.09] text-bright'
-                    : 'text-muted hover:text-body'
-                }`}
-              >
-                <Icon size={14} />
-                {label}
-              </button>
-            ))}
+        <div className={`border-t border-hairline px-4 py-2.5 ${fold} sm:block`}>
+          <div className="flex items-center">
+            {/* 原先是一个按钮显示「当前模式」、点一下切换——看不出还能切到哪去。
+                分段控件把两个选项同时摆出来，当前档高亮。
+                选中态曾经是 bg-accent/15 + text-accent：地图上真正需要青色的是
+                被选中的那个国家，控件不该跟它抢。分段控件本来就靠「抬起来的那一格」
+                表意，中性提亮 + 字色对比足够读出当前档。
+                外面那圈 border + p-0.5 的凹槽也去了：面板里再画一个框，就是盒中盒。
+                -ml-2.5 抵消按钮自己的内缩，让「3D」的字头与站名左缘对齐。 */}
+            <div role="group" aria-label="地图投影" className="-ml-2.5 flex">
+              {PROJECTIONS.map(({ id, label, Icon }) => (
+                <button
+                  key={id}
+                  onClick={() => pickProjection(id)}
+                  aria-pressed={projection === id}
+                  className={`flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs transition-colors duration-150 ${
+                    projection === id
+                      ? 'bg-white/[0.09] text-bright'
+                      : 'text-muted hover:text-body'
+                  }`}
+                >
+                  <Icon size={14} />
+                  {label}
+                </button>
+              ))}
+            </div>
+            {/* 这个链接本来也配了个 List 图标。3D / 2D 的图标是在辨识两种投影，
+                一组两个；再给旁边的文字链接挂第三个，图标就成了摆设 */}
+            <a
+              href="/guides/"
+              className="-mr-2 ml-auto rounded-md px-2 py-1.5 text-xs text-muted transition-colors duration-150 hover:text-bright"
+            >
+              全部攻略
+            </a>
           </div>
-          <a
-            href="/guides/"
-            className="ml-auto flex items-center gap-1.5 rounded-md px-2 py-1.5 text-xs text-muted transition-colors duration-150 hover:text-bright"
-          >
-            <List size={14} />
-            全部攻略
-          </a>
-        </div>
 
-        <div className={`flex items-center gap-2 border-t border-hairline px-4 py-2.5 ${fold} sm:flex`}>
-          <span className="text-[11px] text-muted">攻略密度</span>
-          <span className="text-[10px] text-faint">少</span>
-          <span
-            className="h-1.5 flex-1 rounded-full"
-            style={{
-              background:
-                'linear-gradient(90deg,#1b2a3d,#294c62,#2f6478,#37879b,#43a6bd,#58cfe0)',
-            }}
-          />
-          <span className="text-[10px] text-faint">多</span>
+          {/* 图例原本自己占一个舱室、还带一条分隔线。它是地图的注解，跟投影切换
+              同属「读图工具」，并进同一段就够了。色带六段与 MapView 的
+              fill-color 插值逐档对齐（0 / 1 / 2 / 4 / 7 / 10 篇） */}
+          {/* label 与刻度分两组：四个 span 平铺一行 gap-2 时读出来是
+              「攻略密度 少 …… 多」，前两个词连读像在说「密度很少」 */}
+          <div className="mt-2 flex items-center gap-3">
+            <span className="text-[10px] text-faint">攻略密度</span>
+            <span className="flex flex-1 items-center gap-1.5">
+              <span className="text-[10px] text-faint">少</span>
+              <span
+                className="h-1 flex-1 rounded-full"
+                style={{
+                  background:
+                    'linear-gradient(90deg,#1b2a3d,#294c62,#2f6478,#37879b,#43a6bd,#58cfe0)',
+                }}
+              />
+              <span className="text-[10px] text-faint">多</span>
+            </span>
+          </div>
         </div>
       </header>
 

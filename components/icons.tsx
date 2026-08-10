@@ -5,7 +5,7 @@
  * 混在整站单色青蓝里格外扎眼，而且各平台长得都不一样。换成自绘 SVG 后描边
  * 粗细、端点、尺寸全站统一，颜色跟着 currentColor 走。
  *
- * 不引图标库：只用到 8 个，自绘的字节数远小于任何 npm 包的 tree-shake 残留，
+ * 不引图标库：只用到 7 个，自绘的字节数远小于任何 npm 包的 tree-shake 残留，
  * 也和全站「字体走系统栈、搜索用构建产物」的零外部依赖取向一致。
  *
  * 没有 'use client'——纯函数组件，服务端页面和客户端组件都能直接引。
@@ -58,16 +58,6 @@ export function MapFlat(p: IconProps) {
     <Svg {...p}>
       <path d="M9 4 3 6.5v13L9 17l6 3 6-2.5v-13L15 7Z" />
       <path d="M9 4v13M15 7v13" />
-    </Svg>
-  );
-}
-
-/** 目录 / 全部攻略 */
-export function List(p: IconProps) {
-  return (
-    <Svg {...p}>
-      <path d="M8.5 6h12M8.5 12h12M8.5 18h12" />
-      <path d="M3.6 6h.01M3.6 12h.01M3.6 18h.01" />
     </Svg>
   );
 }
