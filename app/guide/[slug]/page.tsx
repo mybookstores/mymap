@@ -83,7 +83,7 @@ export default async function GuidePage({
   return (
     <div className="min-h-dvh bg-paper text-ink">
       {/* 顶部导航（暗色，与地图页一致） */}
-      <header className="sticky top-0 z-40 border-b border-landline bg-space/95 backdrop-blur">
+      <header className="sticky top-0 z-40 border-b border-hairline bg-space/95 backdrop-blur">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-5 py-3">
           <Link
             href="/"
@@ -100,8 +100,6 @@ export default async function GuidePage({
             全部攻略
           </Link>
         </div>
-        {/* 一道极细的辉光分隔，衔接暗色导航与亮色正文 */}
-        <div className="h-px bg-gradient-to-r from-accent/70 via-mint/40 to-transparent" />
       </header>
 
       <div className="mx-auto flex max-w-5xl gap-10 px-5 py-10">
@@ -124,7 +122,7 @@ export default async function GuidePage({
               className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink/55"
             >
               {meta.wordCount > 0 && (
-                <span className="font-mono">{meta.wordCount.toLocaleString()} 字</span>
+                <span className="tabular-nums">{meta.wordCount.toLocaleString()} 字</span>
               )}
               {date && (
                 <>

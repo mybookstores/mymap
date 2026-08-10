@@ -175,7 +175,7 @@ export default function Lightbox() {
       onTouchEnd={onTouchEnd}
     >
       <div className="flex shrink-0 items-center justify-between gap-3 px-4 py-3">
-        <span className="font-mono text-xs text-white/60">
+        <span className="text-xs tabular-nums text-white/60">
           {i + 1} / {shots.length}
           {shot.w > 0 && <span className="ml-2 text-white/35">{shot.w}×{shot.h}</span>}
         </span>
@@ -246,7 +246,7 @@ export default function Lightbox() {
       <div className="shrink-0 px-4 py-3 text-center">
         {shot.alt && <p className="mx-auto max-w-2xl text-sm text-white/70">{shot.alt}</p>}
         {/* 手机上没有方向键和 Esc，提示分屏幕给 */}
-        <p className="mt-1 font-mono text-[11px] text-white/30">
+        <p className="mt-1 text-[11px] text-white/30">
           {zoom ? '点图缩回' : '点图看原始像素'}
           <span className="lg:hidden"> · 左右滑动翻页</span>
           <span className="hidden lg:inline"> · ← → 翻页 · Esc 关闭</span>

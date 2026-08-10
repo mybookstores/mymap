@@ -147,22 +147,25 @@ export default function Home() {
           </button>
         </div>
 
-        <div className={`flex items-center gap-2 border-t border-white/10 px-3 py-2.5 ${fold} sm:flex`}>
+        <div className={`flex items-center gap-2 border-t border-hairline px-3 py-2.5 ${fold} sm:flex`}>
           {/* 原先是一个按钮显示「当前模式」、点一下切换——看不出还能切到哪去。
-              分段控件把两个选项同时摆出来，当前档高亮 */}
+              分段控件把两个选项同时摆出来，当前档高亮。
+              选中态曾经是 bg-accent/15 + text-accent：地图上真正需要青色的是
+              被选中的那个国家，控件不该跟它抢。分段控件本来就靠「抬起来的那一格」
+              表意，中性提亮 + 字色对比足够读出当前档。 */}
           <div
             role="group"
             aria-label="地图投影"
-            className="flex rounded-lg border border-white/10 p-0.5"
+            className="flex rounded-lg border border-hairline p-0.5"
           >
             {PROJECTIONS.map(({ id, label, Icon }) => (
               <button
                 key={id}
                 onClick={() => pickProjection(id)}
                 aria-pressed={projection === id}
-                className={`flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs transition-colors ${
+                className={`flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs transition-colors duration-150 ${
                   projection === id
-                    ? 'bg-accent/15 text-accent'
+                    ? 'bg-white/[0.09] text-bright'
                     : 'text-muted hover:text-body'
                 }`}
               >
@@ -173,14 +176,14 @@ export default function Home() {
           </div>
           <a
             href="/guides/"
-            className="ml-auto flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-xs text-muted transition-colors hover:text-accent"
+            className="ml-auto flex items-center gap-1.5 rounded-md px-2 py-1.5 text-xs text-muted transition-colors duration-150 hover:text-bright"
           >
             <List size={14} />
             全部攻略
           </a>
         </div>
 
-        <div className={`flex items-center gap-2 border-t border-white/10 px-4 py-2.5 ${fold} sm:flex`}>
+        <div className={`flex items-center gap-2 border-t border-hairline px-4 py-2.5 ${fold} sm:flex`}>
           <span className="text-[11px] text-muted">攻略密度</span>
           <span className="text-[10px] text-faint">少</span>
           <span
