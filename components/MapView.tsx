@@ -371,8 +371,10 @@ const MapView = forwardRef<MapViewHandle, Props>(function MapView(
     // 每条国界只存一份）。unwrap / 极环闭合 / 属性注入都已在构建期烘焙进去，
     // 这里只需一次 feature()。与样式和 worker 初始化并行拉取，不阻塞地图创建。
     let disposed = false;
+    // 同上：问图层在不在，别问 isStyleLoaded()。这一处目前碰巧是对的（promise
+    // 建在 style.load 之前，once 接得住），但留着同一个错误写法迟早会被抄走
     const styleReady = new Promise<void>((resolve) => {
-      if (map.isStyleLoaded()) resolve();
+      if (map.getLayer('bg')) resolve();
       else map.once('style.load', () => resolve());
     });
     Promise.all([
@@ -538,8 +540,19 @@ const MapView = forwardRef<MapViewHandle, Props>(function MapView(
     const map = mapRef.current;
     if (!map) return;
     const run = () => repaint(map, mapTheme, projRef.current);
-    if (map.isStyleLoaded()) run();
-    else map.once('style.load', run);
+    // 就绪判定必须问「图层在不在」，不能问 isStyleLoaded()。后者要求所有源都
+    // 报完成，而这张图里它在整个会话中恒为 false（跟自转那次是同一个坑：外部
+    // glyphs 服务器 + 几个 geojson 源，凑不齐「视觉完整」这个条件）。于是原先
+    // 这里永远走 else，而 style.load 早在初始化时就发过了，once 再也不触发
+    // ——换主题时 UI 变了、地图一动不动。
+    if (map.getLayer('bg')) {
+      run();
+      return;
+    }
+    map.once('style.load', run);
+    return () => {
+      map.off('style.load', run);
+    };
   }, [mapTheme]);
 
   useImperativeHandle(ref, () => ({
