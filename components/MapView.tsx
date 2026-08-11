@@ -164,10 +164,18 @@ type CountriesTopology = Topology<{
   countries: GeometryCollection<{ [k: string]: unknown }>;
 }>;
 
+// 样式里**故意没有** glyphs。maplibre 的 GlyphManager 第一句判断就是
+// `if (!this.url || charUsesLocalIdeographFontFamily(id))` → 走本地 TinySDF，
+// 也就是说：不给字形服务器地址，所有字形一律在浏览器里画，零网络请求。
+//
+// 原先这里挂着 fonts.openmaptiles.org。全站 271 个标注只有一个非汉字字符
+// （圣赫勒拿…特里斯坦-达库尼亚 里的 ASCII 连字符），却足以让 maplibre 去拉
+// 0-255 那段；而那台服务器在部分网络下解析到 Facebook 的 IP，证书对不上，
+// 请求失败——一次失败把整个 symbol 排版卡死，237 个国名一个都不显示。
+// A/B 对照见 shots/lbl-glyph-{fail,stub}.png。
 const makeStyle = (C: MapTheme): StyleSpecification => ({
   version: 8,
   projection: { type: 'globe' },
-  glyphs: 'https://fonts.openmaptiles.org/{fontstack}/{range}.pbf',
   sources: {
     countries: { type: 'geojson', data: EMPTY_FC },
     china: { type: 'geojson', data: '/geo/china-provinces.geojson', promoteId: 'adcode' },
@@ -266,15 +274,19 @@ const makeStyle = (C: MapTheme): StyleSpecification => ({
         'line-width': ['interpolate', ['linear'], ['zoom'], 0, 1.4, 2, 1.8, 5, 2.4, 8, 3.2],
       },
     },
-    // ── 中文标注：CJK 由 localIdeographFontFamily 本地渲染，随缩放渐显 ──
+    // ── 中文标注 ──────────────────────────────────────────────────
+    // 两层都不写 text-font，用 style-spec 的默认字体栈。这不是省事：
+    // GlyphManager 里 `usesLocalIdeographFontFamily = stack === defaultStack && …`，
+    // 一旦自定义了栈名（这儿原先写的是 'Noto Sans Regular'），条件不成立，
+    // localIdeographFontFamily 那串 PingFang SC 就永远轮不上，中文实际是拿一个
+    // 不存在的字体名交给浏览器兜底画的——macOS 上碰巧还行，别的平台看运气。
     {
       id: 'country-labels',
       type: 'symbol',
       source: 'country-pts',
       layout: {
         'text-field': ['get', 'nameZh'],
-        'text-font': ['Noto Sans Regular'],
-        'text-size': ['interpolate', ['linear'], ['zoom'], 1.2, 9, 3, 13, 6, 17],
+        'text-size': ['interpolate', ['linear'], ['zoom'], 1.2, 10, 3, 13, 6, 17],
         'symbol-sort-key': ['-', 0, ['coalesce', ['get', 'guideCount'], 0]],
         'text-max-width': 6,
         'text-padding': 6,
@@ -284,7 +296,24 @@ const makeStyle = (C: MapTheme): StyleSpecification => ({
         'text-halo-color': C.labelHalo,
         'text-halo-width': 1.3,
         'text-halo-blur': 0.6,
-        'text-opacity': ['interpolate', ['linear'], ['zoom'], 1.1, 0, 1.9, 0.92],
+        // 有攻略的国家在世界视角就报出名字（0.9→1.4 淡入，默认 zoom 1.6 已经满），
+        // 没攻略的要放大到 2.2 才开始浮现，且只到 0.62。这就是被删掉的「攻略密度
+        // 图例」的替代品：不再用一块色卡解释深浅代表什么，地图直接把有内容的地方
+        // 念出来。碰撞时谁赢由上面的 symbol-sort-key（-guideCount）决定，两者配套。
+        //
+        // 写法上必须是「外层一个 zoom interpolate + 各档取值再按数据分支」，
+        // 不能写成 ['case', 有攻略, interpolate(zoom), interpolate(zoom)]：
+        // 一个表达式里只允许出现一个 zoom 子表达式，两个会被样式校验整体驳回，
+        // 连带整张样式加载失败（错误信息是 layers[10].paint.text-opacity）。
+        'text-opacity': [
+          'interpolate',
+          ['linear'],
+          ['zoom'],
+          0.9, 0,
+          1.4, ['case', ['>', ['coalesce', ['get', 'guideCount'], 0], 0], 0.95, 0],
+          2.2, ['case', ['>', ['coalesce', ['get', 'guideCount'], 0], 0], 0.95, 0],
+          3.0, ['case', ['>', ['coalesce', ['get', 'guideCount'], 0], 0], 0.95, 0.62],
+        ],
       },
     },
     {
@@ -293,7 +322,6 @@ const makeStyle = (C: MapTheme): StyleSpecification => ({
       source: 'china-pts',
       layout: {
         'text-field': ['get', 'name'],
-        'text-font': ['Noto Sans Regular'],
         'text-size': ['interpolate', ['linear'], ['zoom'], 2.8, 10, 5, 15],
         'text-padding': 4,
       },
@@ -342,7 +370,8 @@ const MapView = forwardRef<MapViewHandle, Props>(function MapView(
       maxZoom: 9,
       attributionControl: { compact: true },
       canvasContextAttributes: { antialias: true },
-      // CJK 字形本地渲染（无需从 glyphs 服务器下载中文），标注全是中文即零外部字体请求
+      // 配合样式里不写 glyphs（见 makeStyle 上方注释）：整张图零外部字体请求，
+      // 中文用这里指定的系统字体在 canvas 上现画成 SDF
       localIdeographFontFamily:
         "'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif",
     });
@@ -518,11 +547,12 @@ const MapView = forwardRef<MapViewHandle, Props>(function MapView(
       raf = requestAnimationFrame(rotate);
     };
     // 直接起 rAF，不等 map 'load'。
-    // 这才是「自转没了」的真凶：'load' 要求首帧「视觉完整」，而样式里挂着
+    // 当年「自转没了」就是因为等它：'load' 要求首帧「视觉完整」，而样式里挂着
     // glyphs: fonts.openmaptiles.org——那台字体服务器一慢/一挂，事件就永远不来，
     // 循环压根没启动过（连带选中辉光的呼吸、当年那个坐标 HUD 也一直是死的）。
-    // 循环里只用 getCenter/setCenter，样式没就绪也安全；setPaintProperty 那支
-    // 要选中了才走，那时图层早在了。
+    // 那个外部依赖现在已经拆掉了，但这里继续不等 'load'：一个只用
+    // getCenter/setCenter 的循环，没有任何理由把自己拴在「首帧视觉完整」上。
+    // setPaintProperty 那支要选中了才走，那时图层早在了。
     raf = requestAnimationFrame(rotate);
 
     return () => {
