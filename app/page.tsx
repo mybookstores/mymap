@@ -1,11 +1,13 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import type { MapViewHandle, RegionSel } from '@/components/MapView';
 import GuideDrawer, { RegionGuide } from '@/components/GuideDrawer';
 import Starfield from '@/components/Starfield';
-import { ArrowLeft, ChevronDown, Globe, MapFlat } from '@/components/icons';
+import ThemeSwitcher from '@/components/ThemeSwitcher';
+import { useTheme } from '@/components/ThemeProvider';
+import { ArrowLeft, Globe, MapFlat } from '@/components/icons';
 
 const MapView = dynamic(() => import('@/components/MapView'), { ssr: false });
 
@@ -20,14 +22,21 @@ const PROJECTIONS = [
   { id: 'mercator', label: '2D 平面', Icon: MapFlat },
 ] as const;
 
+/**
+ * 底部控件条与左下切换器共用：躲开 iPhone 的 home indicator。
+ * 两个断点各写一遍完整字面量——Tailwind 是扫源码文本生成类的，
+ * `sm:${SAFE_BOTTOM}` 这种拼出来的名字它看不见，样式不会被生成。
+ */
+const SAFE_BOTTOM = 'bottom-[max(1.25rem,calc(env(safe-area-inset-bottom)+0.5rem))]';
+const SAFE_BOTTOM_SM = 'sm:bottom-[max(1.25rem,calc(env(safe-area-inset-bottom)+0.5rem))]';
+
 export default function Home() {
   const mapRef = useRef<MapViewHandle>(null);
   const [index, setIndex] = useState<GuidesIndex | null>(null);
   const [selected, setSelected] = useState<RegionSel | null>(null);
   const [mode, setMode] = useState<'world' | 'cn'>('world');
   const [projection, setProjection] = useState<'globe' | 'mercator'>('globe');
-  // 小屏折叠态。390 宽的屏上这块面板展开要吃掉近三分之一视野，而这是一张地图站
-  const [panelOpen, setPanelOpen] = useState(false);
+  const { theme } = useTheme();
 
   useEffect(() => {
     fetch('/data/guides-index.json')
@@ -35,24 +44,6 @@ export default function Home() {
       .then(setIndex)
       .catch((e) => console.error('load guides-index failed', e));
   }, []);
-
-  // 收录规模（去重按 slug）。只报「篇 / 国 / 省」三个数——原先还并排了一个
-  // 「累计字数 83万」，那是作者的 KPI，读者拿它做不了任何决定
-  const stats = useMemo(() => {
-    if (!index) return null;
-    const seen = new Set<string>();
-    for (const r of [
-      ...Object.values(index.countries),
-      ...Object.values(index.provinces),
-    ]) {
-      for (const d of [r.primary, ...r.extra]) if (d) seen.add(d.slug);
-    }
-    return {
-      countries: Object.keys(index.countries).length,
-      provinces: Object.keys(index.provinces).length,
-      docs: seen.size,
-    };
-  }, [index]);
 
   // 关抽屉的 300ms 滑出动画期间继续渲染最后一次的内容，避免闪变成空状态
   const lastSelRef = useRef<RegionSel | null>(null);
@@ -95,78 +86,46 @@ export default function Home() {
     mapRef.current?.setProjection(next);
   };
 
-  // 小屏折叠、sm 以上永远展开。用 hidden 而不是条件渲染，是为了让 sm: 断点能直接
-  // 覆盖回来——否则窄窗口拉宽时面板还得等一次 state 变化才回来
-  const fold = panelOpen ? '' : 'hidden';
-
   return (
     <main className="relative h-dvh w-full overflow-hidden bg-space-deep">
-      <Starfield />
+      {/* 氛围底色一直在（明色主题下它就是一层极淡的纸面不匀），
+          闪烁的星点只在暗色主题下画——白底星空是没有的东西 */}
+      <div aria-hidden className="space-backdrop pointer-events-none absolute inset-0 z-0" />
+      {theme.mode === 'dark' && <Starfield />}
       <MapView ref={mapRef} mode={mode} onSelect={handleSelect} />
 
-      {/* 左上角唯一的控制面板。
-          之前它是个三层楼的 dashboard 卡片：标题舱 / 控件舱 / 图例舱，两条
-          横分隔线，270px 高。可里面统共就一个站名、两个按钮、一个链接、一条
-          色带——分区线是在暗示「这里信息多到需要组织」，其实没有。
-          现在只剩「是什么」和「怎么操作」两段，一条线，160px。 */}
-      <header className="panel-glass absolute inset-x-3 top-3 z-20 overflow-hidden rounded-xl sm:inset-x-auto sm:left-5 sm:top-4 sm:w-80">
-        <div className="flex items-start gap-2 px-4 py-3">
-          <div className="min-w-0 flex-1">
-            <h1 className="text-lg font-bold text-bright">图寻测绘台</h1>
-            {/* 这儿原本还有一句「点击任意国家 / 省份，查看街景识别攻略」。
-                地图 hover 有高亮有 tooltip、点下去就出抽屉——写这句等于在门上
-                贴「此门可推」。不信任界面本身、拿文案去补说明，是 AI 味的大头 */}
-            {/* 返回世界地图不参与折叠：小屏下进了分省模式，这是唯一的退路 */}
-            {mode === 'cn' && (
-              <button
-                onClick={exitChina}
-                className="mt-1.5 inline-flex items-center gap-1.5 text-xs text-mint transition-colors hover:text-mint/75"
-              >
-                <ArrowLeft size={14} />
-                分省模式 · 返回世界地图
-              </button>
-            )}
-            {stats && (
-              // 「已覆盖」不是废话：这里数的是能从地图点到的 200 篇，而 /guides
-              // 列的是全部 253 篇（专题、总论那些挂不到具体区域上）。不加限定词，
-              // 两个页面的数字就会互相打脸
-              <p className={`mt-1 text-xs tabular-nums text-faint ${fold} sm:block`}>
-                已覆盖 {stats.countries} 国 · {stats.provinces} 省 · {stats.docs} 篇攻略
-              </p>
-            )}
-          </div>
-          <button
-            onClick={() => setPanelOpen((v) => !v)}
-            aria-expanded={panelOpen}
-            aria-label={panelOpen ? '收起面板' : '展开面板'}
-            className="-mr-1.5 -mt-0.5 shrink-0 rounded-lg p-1.5 text-muted transition-colors hover:text-accent sm:hidden"
-          >
-            <ChevronDown
-              size={18}
-              className={`transition-transform duration-200 ${panelOpen ? 'rotate-180' : ''}`}
-            />
-          </button>
-        </div>
+      {/* 视觉上首页没有站名——地图自己就是内容，不需要一张卡片来介绍它。
+          但 h1 不能没有：屏幕阅读器靠它定位，搜索引擎靠它理解这一页是什么。 */}
+      <h1 className="sr-only">图寻测绘台 · 全球街景识别攻略地图</h1>
 
-        <div className={`border-t border-hairline px-4 py-2.5 ${fold} sm:block`}>
-          <div className="flex items-center">
-            {/* 原先是一个按钮显示「当前模式」、点一下切换——看不出还能切到哪去。
-                分段控件把两个选项同时摆出来，当前档高亮。
-                选中态曾经是 bg-accent/15 + text-accent：地图上真正需要青色的是
-                被选中的那个国家，控件不该跟它抢。分段控件本来就靠「抬起来的那一格」
-                表意，中性提亮 + 字色对比足够读出当前档。
-                外面那圈 border + p-0.5 的凹槽也去了：面板里再画一个框，就是盒中盒。
-                -ml-2.5 抵消按钮自己的内缩，让「3D」的字头与站名左缘对齐。 */}
-            <div role="group" aria-label="地图投影" className="-ml-2.5 flex">
+      {/* 底部唯一的控件条。
+          之前这些东西装在左上角一块磨砂玻璃面板里，连同站名、收录统计、
+          攻略密度图例——一张地图站，却先用三分之一的注意力讲自己。
+          现在整个视口只剩地球，操作沉到底部一条 pill 里：读图时它在余光外，
+          要用时手指够得着（拇指热区）。 */}
+      <div
+        className={`pointer-events-none fixed ${SAFE_BOTTOM} left-1/2 z-20 -translate-x-1/2`}
+      >
+        <div className="pointer-events-auto flex items-center gap-1 rounded-full bg-surface p-1 shadow-[var(--shadow-lift)]">
+          {mode === 'world' ? (
+            // 分段开关：滑块指出「现在在哪一档」，两个选项同时可见。
+            // 原先是一个按钮显示当前模式、点一下切换——看不出还能切到哪去。
+            <div role="group" aria-label="地图投影" className="relative flex">
+              <span
+                aria-hidden
+                className={`absolute inset-y-0 left-0 w-1/2 rounded-full bg-surface-hi transition-transform duration-200 ease-out ${
+                  projection === 'mercator' ? 'translate-x-full' : ''
+                }`}
+              />
               {PROJECTIONS.map(({ id, label, Icon }) => (
                 <button
                   key={id}
                   onClick={() => pickProjection(id)}
                   aria-pressed={projection === id}
-                  className={`flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs transition-colors duration-150 ${
-                    projection === id
-                      ? 'bg-white/[0.09] text-bright'
-                      : 'text-muted hover:text-body'
+                  // min-h-11 = 44px，Apple HIG 的最小热区。桌面上鼠标够精准，
+                  // 收回 py-1.5 的 28px，不然这条 pill 在 1440 屏上显得笨重
+                  className={`relative flex min-h-11 flex-1 basis-1/2 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs transition-colors duration-150 sm:min-h-0 ${
+                    projection === id ? 'text-bright' : 'text-muted hover:text-body'
                   }`}
                 >
                   <Icon size={14} />
@@ -174,37 +133,32 @@ export default function Home() {
                 </button>
               ))}
             </div>
-            {/* 这个链接本来也配了个 List 图标。3D / 2D 的图标是在辨识两种投影，
-                一组两个；再给旁边的文字链接挂第三个，图标就成了摆设 */}
-            <a
-              href="/guides/"
-              className="-mr-2 ml-auto rounded-md px-2 py-1.5 text-xs text-muted transition-colors duration-150 hover:text-bright"
+          ) : (
+            // 俯视中国时切投影没意义，而这是退出分省模式的唯一出口，不能藏
+            <button
+              onClick={exitChina}
+              className="flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs text-mint transition-colors duration-150 hover:bg-surface-hi sm:min-h-0"
             >
-              全部攻略
-            </a>
-          </div>
+              <ArrowLeft size={14} />
+              返回世界地图
+            </button>
+          )}
 
-          {/* 图例原本自己占一个舱室、还带一条分隔线。它是地图的注解，跟投影切换
-              同属「读图工具」，并进同一段就够了。色带六段与 MapView 的
-              fill-color 插值逐档对齐（0 / 1 / 2 / 4 / 7 / 10 篇） */}
-          {/* label 与刻度分两组：四个 span 平铺一行 gap-2 时读出来是
-              「攻略密度 少 …… 多」，前两个词连读像在说「密度很少」 */}
-          <div className="mt-2 flex items-center gap-3">
-            <span className="text-[10px] text-faint">攻略密度</span>
-            <span className="flex flex-1 items-center gap-1.5">
-              <span className="text-[10px] text-faint">少</span>
-              <span
-                className="h-1 flex-1 rounded-full"
-                style={{
-                  background:
-                    'linear-gradient(90deg,#1b2a3d,#294c62,#2f6478,#37879b,#43a6bd,#58cfe0)',
-                }}
-              />
-              <span className="text-[10px] text-faint">多</span>
-            </span>
-          </div>
+          <span aria-hidden className="h-4 w-px shrink-0 bg-hairline" />
+
+          <a
+            href="/guides/"
+            className="flex min-h-11 items-center whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs text-muted transition-colors duration-150 hover:bg-surface-hi hover:text-bright sm:min-h-0"
+          >
+            全部攻略
+          </a>
         </div>
-      </header>
+      </div>
+
+      {/* 小屏放左上：390 宽的屏幕上，居中的控件条从 x=60 铺到 330，左下角那枚
+          配色胶囊会正好压在它上面（不只是难看，还会抢走 3D 按钮的点击）。
+          桌面宽度够，仍旧收在左下角，离视线中心远。 */}
+      <ThemeSwitcher className={`fixed left-4 top-4 z-20 sm:top-auto ${SAFE_BOTTOM_SM}`} />
 
       <GuideDrawer
         open={Boolean(selected)}

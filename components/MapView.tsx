@@ -18,6 +18,8 @@ import { feature } from 'topojson-client';
 import type { GeometryCollection, Topology } from 'topojson-specification';
 import type { FeatureCollection } from 'geojson';
 import 'maplibre-gl/dist/maplibre-gl.css';
+import { useTheme } from '@/components/ThemeProvider';
+import type { MapTheme } from '@/lib/theme';
 
 // v6 的 worker 地址依赖 import.meta.url，经打包后失效（样式永远加载不完）。
 // 显式指向 public/vendor/ 下的拷贝（见 scripts/copy-maplibre-worker.mjs）。
@@ -46,38 +48,27 @@ const IDLE_RESUME_MS = 8000;
 /** 命中容差：正点没打中时再按这个半径扩框重查一次，手机上才点得中小国家 */
 const HIT_SLOP = 8;
 
-const C = {
-  ocean: '#0c1a2e',
-  land: '#1b2a3d',
-  hover: '#3a6d97',
-  selected: '#5aa0d8',
-  line: '#31445c',
-  nineDash: '#7bb0dc', // 南海断续线：国界级符号，比省界/国界都亮，海面上必须一眼可辨
-  accent: '#5cc8ff',
-  space: '#05080f',
-};
-
-// 攻略覆盖热力色阶：收录越多，陆地越亮、越偏电光青（0 篇即暗陆地色）。
-// hover / selected 优先级最高。
-const heatFill = (countProp = 'guideCount') =>
+// 攻略覆盖热力色阶：收录越多陆地越深/越亮（0 篇即基准陆地色），
+// 五档与 lib/theme.ts 里的 ramp 一一对应。hover / selected 优先级最高。
+const heatFill = (t: MapTheme, countProp = 'guideCount') =>
   [
     'case',
-    ['boolean', ['feature-state', 'selected'], false], C.selected,
-    ['boolean', ['feature-state', 'hover'], false], C.hover,
+    ['boolean', ['feature-state', 'selected'], false], t.selected,
+    ['boolean', ['feature-state', 'hover'], false], t.hover,
     [
       'interpolate',
       ['linear'],
       ['coalesce', ['get', countProp], 0],
-      0, C.land,
-      1, '#294c62',
-      2, '#2f6478',
-      4, '#37879b',
-      7, '#43a6bd',
-      10, '#58cfe0',
+      0, t.land,
+      1, t.ramp[0],
+      2, t.ramp[1],
+      4, t.ramp[2],
+      7, t.ramp[3],
+      10, t.ramp[4],
     ],
   ] as unknown as string;
 
-// 国界发光：hover / selected 时沿边描一圈青色辉光；selected 的透明度由 RAF 做呼吸。
+// 国界发光：hover / selected 时沿边描一圈辉光；selected 的透明度由 RAF 做呼吸。
 const glowOpacity = (selVal: number) =>
   [
     'case',
@@ -87,27 +78,66 @@ const glowOpacity = (selVal: number) =>
   ] as unknown as number;
 
 // 国界描边随攻略数微微提亮，给“有内容”的地区一点存在感
-const lineColor = (countProp = 'guideCount') =>
+const lineColor = (t: MapTheme, countProp = 'guideCount') =>
   [
     'interpolate',
     ['linear'],
     ['coalesce', ['get', countProp], 0],
-    0, C.line,
-    3, '#3d5f7e',
-    10, '#4f83a6',
+    0, t.line,
+    3, t.lineMid,
+    10, t.lineHi,
   ] as unknown as string;
 
-const SKY = {
-  'sky-color': '#0a1c34',
-  'sky-horizon-blend': 0.55,
-  'horizon-color': '#1f5a8a',
-  'horizon-fog-blend': 0.55,
-  'fog-color': '#0a1526',
-  'fog-ground-blend': 0.85,
-  'atmosphere-blend': [
-    'interpolate', ['linear'], ['zoom'], 0, 0.75, 5, 0.25, 8, 0,
-  ] as unknown as number,
+const sky = (t: MapTheme, projection: 'globe' | 'mercator') => {
+  const s = {
+    'sky-color': t.sky,
+    'sky-horizon-blend': 0.55,
+    'horizon-color': t.horizon,
+    'horizon-fog-blend': 0.55,
+    'fog-color': t.fog,
+    'fog-ground-blend': 0.85,
+    // 强度由主题给（暖色系必须压低，否则球缘一圈绿，见 lib/theme.ts 的注释）；
+    // 递减形状固定：贴近地面时大气就该退场，否则分省视图上像蒙了层灰
+    'atmosphere-blend': [
+      'interpolate', ['linear'], ['zoom'],
+      0, t.atmosphere,
+      5, t.atmosphere / 3,
+      8, 0,
+    ] as unknown as number,
+  };
+  // 大气效果只适合球面，2D 下会画出横向条带瑕疵
+  return projection === 'globe'
+    ? s
+    : { ...s, 'atmosphere-blend': 0, 'fog-ground-blend': 0, 'horizon-fog-blend': 0 };
 };
+
+/**
+ * 主题切换时逐个改 paint 属性，而不是 setStyle 重建——重建会丢掉 feature-state
+ * （选中/悬停高亮）、丢掉已灌进 countries 源的 TopoJSON，还会闪一帧空地图。
+ */
+function repaint(map: MLMap, t: MapTheme, projection: 'globe' | 'mercator') {
+  // setPaintProperty 的第二参是 keyof AllPaintProperties（各图层类型的联合），
+  // 图层 id 在这儿是运行期字符串，静态对不上，只能在这一处收口断言
+  const set = (layer: string, prop: string, val: string) => {
+    if (map.getLayer(layer)) map.setPaintProperty(layer, prop as 'fill-color', val);
+  };
+  set('bg', 'background-color', t.ocean);
+  for (const id of ['countries-fill', 'china-fill']) set(id, 'fill-color', heatFill(t));
+  for (const id of ['countries-line', 'china-line']) set(id, 'line-color', lineColor(t));
+  for (const id of ['countries-glow', 'china-glow', 'nine-dash-glow'])
+    set(id, 'line-color', t.glow);
+  set('nine-dash-fill', 'fill-color', t.nineDash);
+  set('nine-dash-line', 'line-color', t.nineDash);
+  for (const id of ['country-labels', 'china-labels']) {
+    set(id, 'text-color', t.label);
+    set(id, 'text-halo-color', t.labelHalo);
+  }
+  try {
+    map.setSky(sky(t, projection));
+  } catch {
+    // 老显卡上 sky 不受支持，配色其余部分照常生效
+  }
+}
 
 /**
  * 命中检测：先按正点查，没打中再扩到 ±HIT_SLOP 的方框重查一次。
@@ -134,7 +164,7 @@ type CountriesTopology = Topology<{
   countries: GeometryCollection<{ [k: string]: unknown }>;
 }>;
 
-const style: StyleSpecification = {
+const makeStyle = (C: MapTheme): StyleSpecification => ({
   version: 8,
   projection: { type: 'globe' },
   glyphs: 'https://fonts.openmaptiles.org/{fontstack}/{range}.pbf',
@@ -151,14 +181,14 @@ const style: StyleSpecification = {
       id: 'countries-fill',
       type: 'fill',
       source: 'countries',
-      paint: { 'fill-color': heatFill() },
+      paint: { 'fill-color': heatFill(C) },
     },
     {
       id: 'countries-glow',
       type: 'line',
       source: 'countries',
       paint: {
-        'line-color': C.accent,
+        'line-color': C.glow,
         'line-blur': 3,
         'line-width': ['interpolate', ['linear'], ['zoom'], 1, 1.5, 5, 3.5],
         'line-opacity': glowOpacity(0.85),
@@ -168,7 +198,7 @@ const style: StyleSpecification = {
       id: 'countries-line',
       type: 'line',
       source: 'countries',
-      paint: { 'line-color': lineColor(), 'line-width': 0.6 },
+      paint: { 'line-color': lineColor(C), 'line-width': 0.6 },
     },
     // 中国整体用 DataV 数据覆盖绘制（含台湾省与南海诸岛，合规边界）
     {
@@ -176,7 +206,7 @@ const style: StyleSpecification = {
       type: 'fill',
       source: 'china',
       filter: ['!', ['get', 'isNineDash']],
-      paint: { 'fill-color': heatFill() },
+      paint: { 'fill-color': heatFill(C) },
     },
     {
       id: 'china-glow',
@@ -184,7 +214,7 @@ const style: StyleSpecification = {
       source: 'china',
       filter: ['!', ['get', 'isNineDash']],
       paint: {
-        'line-color': C.accent,
+        'line-color': C.glow,
         'line-blur': 3,
         'line-width': ['interpolate', ['linear'], ['zoom'], 2, 1.5, 5, 3.5],
         'line-opacity': glowOpacity(0.85),
@@ -196,7 +226,7 @@ const style: StyleSpecification = {
       source: 'china',
       filter: ['!', ['get', 'isNineDash']],
       paint: {
-        'line-color': lineColor(),
+        'line-color': lineColor(C),
         'line-width': ['interpolate', ['linear'], ['zoom'], 2, 0.3, 5, 1],
       },
     },
@@ -211,7 +241,7 @@ const style: StyleSpecification = {
       source: 'china',
       filter: ['get', 'isNineDash'],
       paint: {
-        'line-color': C.accent,
+        'line-color': C.glow,
         'line-blur': 4,
         'line-width': ['interpolate', ['linear'], ['zoom'], 0, 3, 3, 5, 6, 8],
         'line-opacity': 0.22,
@@ -250,8 +280,8 @@ const style: StyleSpecification = {
         'text-padding': 6,
       },
       paint: {
-        'text-color': '#dbe7f5',
-        'text-halo-color': '#081320',
+        'text-color': C.label,
+        'text-halo-color': C.labelHalo,
         'text-halo-width': 1.3,
         'text-halo-blur': 0.6,
         'text-opacity': ['interpolate', ['linear'], ['zoom'], 1.1, 0, 1.9, 0.92],
@@ -268,15 +298,15 @@ const style: StyleSpecification = {
         'text-padding': 4,
       },
       paint: {
-        'text-color': '#e6eef8',
-        'text-halo-color': '#081320',
+        'text-color': C.label,
+        'text-halo-color': C.labelHalo,
         'text-halo-width': 1.2,
         // 进入分省模式（放大到中国）才浮现，世界视角不打扰
         'text-opacity': ['interpolate', ['linear'], ['zoom'], 2.6, 0, 3.4, 1],
       },
     },
   ],
-};
+});
 
 const MapView = forwardRef<MapViewHandle, Props>(function MapView(
   { mode, onSelect },
@@ -293,13 +323,19 @@ const MapView = forwardRef<MapViewHandle, Props>(function MapView(
   const [hoverName, setHoverName] = useState<string | null>(null);
   const [pos, setPos] = useState({ x: 0, y: 0 });
 
+  const mapTheme = useTheme().theme.map;
+  // 初始化 effect 的依赖是空数组（地图只建一次），拿不到最新的 theme，走 ref
+  const themeRef = useRef(mapTheme);
+  themeRef.current = mapTheme;
+  const projRef = useRef<'globe' | 'mercator'>('globe');
+
   modeRef.current = mode;
 
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
     const map = new MLMap({
       container: containerRef.current,
-      style,
+      style: makeStyle(themeRef.current),
       center: [105, 25],
       zoom: 1.6,
       minZoom: 0.8,
@@ -315,14 +351,16 @@ const MapView = forwardRef<MapViewHandle, Props>(function MapView(
     requestAnimationFrame(() => map.resize());
     map.once('load', () => map.resize());
     map.on('error', (e) => console.error('map error:', e.error?.message ?? e));
-    if (process.env.NODE_ENV !== 'production') {
+    // dev 下常开；生产构建要显式带 ?debug 才挂上——视觉回归脚本跑的是 out/ 里的
+    // 静态产物，没这个把手就只能靠截图肉眼比对，验不了「paint 属性真的换了」
+    if (process.env.NODE_ENV !== 'production' || location.search.includes('debug')) {
       (window as unknown as { __map?: MLMap }).__map = map;
     }
 
     map.on('style.load', () => {
       // 大气层与太空色（sky 属性对 globe 生效；失败不致命）
       try {
-        map.setSky({ ...SKY });
+        map.setSky(sky(themeRef.current, projRef.current));
       } catch (e) {
         console.warn('setSky unsupported', e);
       }
@@ -494,6 +532,16 @@ const MapView = forwardRef<MapViewHandle, Props>(function MapView(
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // 换主题。首次挂载时这里跑一遍是空转（样式就是拿同一套色建的），
+  // 但 ThemeProvider 晚一帧才从 <html data-theme> 校准 id，所以不能省。
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    const run = () => repaint(map, mapTheme, projRef.current);
+    if (map.isStyleLoaded()) run();
+    else map.once('style.load', run);
+  }, [mapTheme]);
+
   useImperativeHandle(ref, () => ({
     clearSelection() {
       const map = mapRef.current;
@@ -514,16 +562,12 @@ const MapView = forwardRef<MapViewHandle, Props>(function MapView(
       mapRef.current?.flyTo({ center: [105, 25], zoom: 1.6, duration: 1400 });
     },
     setProjection(p) {
+      projRef.current = p;
       try {
         const map = mapRef.current;
         if (!map) return;
         map.setProjection({ type: p });
-        // 大气效果只适合球面，2D 下会画出横向条带瑕疵
-        map.setSky(
-          p === 'globe'
-            ? { ...SKY }
-            : { ...SKY, 'atmosphere-blend': 0, 'fog-ground-blend': 0, 'horizon-fog-blend': 0 },
-        );
+        map.setSky(sky(themeRef.current, p));
       } catch (e) {
         console.warn('setProjection failed', e);
       }
@@ -536,7 +580,7 @@ const MapView = forwardRef<MapViewHandle, Props>(function MapView(
       <div ref={containerRef} className="h-full w-full" />
       {hoverName && (
         <div
-          className="panel-glass pointer-events-none absolute z-20 rounded-lg px-3 py-1.5 text-sm text-bright"
+          className="pointer-events-none absolute z-20 rounded-lg bg-surface px-3 py-1.5 text-sm text-bright shadow-[var(--shadow-lift)]"
           style={{ left: pos.x + 14, top: pos.y + 14 }}
         >
           {hoverName}

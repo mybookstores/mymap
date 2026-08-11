@@ -80,15 +80,6 @@ export function ArrowRight(p: IconProps) {
   );
 }
 
-/** 小屏面板的展开 / 收起（展开态旋转 180°） */
-export function ChevronDown(p: IconProps) {
-  return (
-    <Svg {...p}>
-      <path d="m6 9 6 6 6-6" />
-    </Svg>
-  );
-}
-
 export function Close(p: IconProps) {
   return (
     <Svg {...p}>

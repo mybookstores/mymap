@@ -6,6 +6,9 @@ import { useEffect, useRef } from 'react';
  * 地图画布之下的星野。globe 投影在球体之外是透明的，星野透出来 → 悬浮的地球。
  * 纯 canvas 绘制：一次性铺星点，少量星做低频闪烁；随窗口尺寸重铺。
  * 尊重 prefers-reduced-motion（关闭闪烁）。
+ *
+ * 只画星点，不再自带 .space-backdrop 那层底：明色主题下星野整个不渲染，
+ * 但氛围底色还得在，所以那层挪到了调用方（app/page.tsx）。
  */
 export default function Starfield() {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -103,10 +106,7 @@ export default function Starfield() {
   }, []);
 
   return (
-    <div
-      aria-hidden="true"
-      className="space-backdrop pointer-events-none absolute inset-0 z-0"
-    >
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
       <canvas ref={ref} className="h-full w-full" />
     </div>
   );

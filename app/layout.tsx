@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { absUrl, SITE_NAME, SITE_URL } from '@/lib/site';
+import { themeBootScript } from '@/lib/theme';
+import ThemeProvider from '@/components/ThemeProvider';
 
 const DESC =
   '点击地球上的任意国家或中国省份，查看该地区的街景识别技巧与图寻攻略。收录 266 篇，内容来自图寻社区《图寻文档》。';
@@ -38,7 +40,14 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="zh-CN">
-      <body>{children}</body>
+      <head>
+        {/* 必须在 body 之前同步执行：主题变量套晚了，暗↔明之间会闪一帧默认色。
+            Next 会原样保留这段 inline script（无 src，不参与打包）。 */}
+        <script dangerouslySetInnerHTML={{ __html: themeBootScript() }} />
+      </head>
+      <body>
+        <ThemeProvider>{children}</ThemeProvider>
+      </body>
     </html>
   );
 }

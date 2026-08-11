@@ -42,7 +42,7 @@ const fmtWords = (n: number) =>
  */
 function Thumb({ src }: { src: string }) {
   return (
-    <div className="h-[72px] w-[72px] shrink-0 overflow-hidden rounded-md bg-white/[0.05] p-1">
+    <div className="h-[72px] w-[72px] shrink-0 overflow-hidden rounded-md bg-hairline p-1">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={src}
@@ -183,7 +183,7 @@ export default function GuideDrawer({
         aria-hidden
         onClick={onClose}
         // z-10 压在地图之上、左上面板（z-20）之下：sheet 开着也还能收起那块面板
-        className={`absolute inset-0 z-10 bg-black/40 transition-opacity duration-300 sm:hidden ${
+        className={`absolute inset-0 z-10 bg-scrim transition-opacity duration-300 sm:hidden ${
           open ? 'opacity-100' : 'pointer-events-none opacity-0'
         }`}
       />
@@ -192,7 +192,7 @@ export default function GuideDrawer({
         onTouchEnd={onTouchEnd}
         // 小屏：底部升起的 sheet，最高 85dvh，地图上半截始终露着。
         // sm 起：还是右侧那条满高抽屉。
-        className={`absolute inset-x-0 bottom-0 z-30 flex max-h-[85dvh] transform flex-col rounded-t-xl border-t border-hairline bg-panel shadow-[0_-24px_60px_-30px_rgba(0,0,0,0.8)] backdrop-blur-xl transition-transform duration-300 ease-out sm:inset-y-0 sm:left-auto sm:right-0 sm:max-h-none sm:w-full sm:max-w-md sm:rounded-none sm:border-l sm:border-t-0 sm:shadow-[-24px_0_60px_-30px_rgba(0,0,0,0.8)] ${
+        className={`absolute inset-x-0 bottom-0 z-30 flex max-h-[85dvh] transform flex-col rounded-t-xl border-t border-hairline bg-panel shadow-[0_-24px_60px_-30px_var(--shadow)] backdrop-blur-xl transition-transform duration-300 ease-out sm:inset-y-0 sm:left-auto sm:right-0 sm:max-h-none sm:w-full sm:max-w-md sm:rounded-none sm:border-l sm:border-t-0 sm:shadow-[-24px_0_60px_-30px_var(--shadow)] ${
           open ? 'translate-y-0 sm:translate-x-0' : 'translate-y-full sm:translate-x-full sm:translate-y-0'
         }`}
         aria-hidden={!open}
@@ -200,7 +200,7 @@ export default function GuideDrawer({
         inert={!open}
       >
         {/* 抓手：告诉用户这东西能往下推 */}
-        <span aria-hidden className="mx-auto mt-2 h-1 w-9 shrink-0 rounded-full bg-white/20 sm:hidden" />
+        <span aria-hidden className="mx-auto mt-2 h-1 w-9 shrink-0 rounded-full bg-faint/60 sm:hidden" />
         {/* 这儿原本还有一道左缘青色辉光。抽屉左边已经有一条发丝边界了，
             再叠一层渐变光只是又一处 accent —— 装饰不该和主强调色抢同一支笔 */}
         <header className="flex items-start justify-between gap-4 border-b border-hairline px-5 py-4 sm:px-6 sm:py-5">
