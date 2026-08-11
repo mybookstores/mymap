@@ -39,7 +39,11 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="zh-CN">
+    // 首屏脚本会在 hydration 之前往 <html> 上写 data-theme 和一整排 --color-*
+    // 内联变量，服务端渲染的 HTML 里没有这些——React 一比对就报 attribute 不匹配，
+    // dev 下直接弹红屏。suppressHydrationWarning 只作用于这一个元素的属性比对，
+    // 不影响子树；这也是 next-themes 一类库处理防闪脚本的标准做法。
+    <html lang="zh-CN" suppressHydrationWarning>
       <head>
         {/* 必须在 body 之前同步执行：主题变量套晚了，暗↔明之间会闪一帧默认色。
             Next 会原样保留这段 inline script（无 src，不参与打包）。 */}
