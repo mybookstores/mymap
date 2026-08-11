@@ -31,22 +31,45 @@ export interface RegionSel {
   name: string;
 }
 
+/** 一个「有攻略的地区」：搜索的条目，同时也是巡览辉光的候选 */
+export interface RegionPin {
+  kind: 'country' | 'province';
+  /** ISO alpha-2 或 adcode */
+  code: string;
+  /** guides-index 里的正式名（印度尼西亚） */
+  name: string;
+  /** 地图标注上的短名（印尼）。两个都能搜到 */
+  alias?: string;
+  count: number;
+  /** 7 个有攻略但 50m 边界里没有独立面要素的地区没有坐标（RE/GI/SJ/MQ/UM/CX/CC） */
+  lngLat?: [number, number];
+}
+
 export interface MapViewHandle {
   clearSelection: () => void;
   drillChina: () => void;
   exitChina: () => void;
   setProjection: (p: 'globe' | 'mercator') => void;
+  focusRegion: (r: Pick<RegionPin, 'kind' | 'code' | 'lngLat'>) => void;
 }
 
 interface Props {
   mode: 'world' | 'cn';
   onSelect: (sel: RegionSel | null) => void;
+  /** 只用来挑巡览辉光的目标；搜索本身在 page.tsx 里 */
+  pins?: RegionPin[];
 }
 
 /** 交互后暂停自转的时长。太短会跟用户抢镜头，太长就等于没有自转 */
 const IDLE_RESUME_MS = 8000;
 /** 命中容差：正点没打中时再按这个半径扩框重查一次，手机上才点得中小国家 */
 const HIT_SLOP = 8;
+/** 巡览辉光只点篇数够多的，免得整个自转过程一路乱闪 */
+const HINT_MIN_GUIDES = 3;
+/** 离视野中心超过这么多度就当作转到背面了，宁可不点 */
+const HINT_MAX_DEG = 35;
+/** 挑目标不必逐帧，半秒一次足够跟上 0.72°/s 的自转 */
+const HINT_PICK_MS = 500;
 
 // 攻略覆盖热力色阶：收录越多陆地越深/越亮（0 篇即基准陆地色），
 // 五档与 lib/theme.ts 里的 ramp 一一对应。hover / selected 优先级最高。
@@ -68,14 +91,28 @@ const heatFill = (t: MapTheme, countProp = 'guideCount') =>
     ],
   ] as unknown as string;
 
-// 国界发光：hover / selected 时沿边描一圈辉光；selected 的透明度由 RAF 做呼吸。
-const glowOpacity = (selVal: number) =>
+// 国界发光：hover / selected / hint 时沿边描一圈辉光，透明度由 RAF 做呼吸。
+// hint 是闲置自转时的「巡览辉光」——离视野中心最近的那个高攻略国家亮一圈，
+// 替代被删掉的密度图例，让地图自己说清楚内容在哪。它排在 hover 之后：
+// 手指底下的反馈永远优先于环境提示。默认 0 是给初始样式和 repaint() 用的，
+// 那两处不知道当前该亮多少，等 RAF 下一跳（≤60ms）写进来。
+const glowOpacity = (selVal: number, hintVal = 0) =>
   [
     'case',
     ['boolean', ['feature-state', 'selected'], false], selVal,
     ['boolean', ['feature-state', 'hover'], false], 0.5,
+    ['boolean', ['feature-state', 'hint'], false], hintVal,
     0,
   ] as unknown as number;
+
+/** 两点球面夹角（度）。只用来比远近，不需要真实距离 */
+const angDist = (a: [number, number], b: [number, number]) => {
+  const R = Math.PI / 180;
+  const c =
+    Math.sin(a[1] * R) * Math.sin(b[1] * R) +
+    Math.cos(a[1] * R) * Math.cos(b[1] * R) * Math.cos((a[0] - b[0]) * R);
+  return Math.acos(Math.min(1, Math.max(-1, c))) / R;
+};
 
 // 国界描边随攻略数微微提亮，给“有内容”的地区一点存在感
 const lineColor = (t: MapTheme, countProp = 'guideCount') =>
@@ -337,7 +374,7 @@ const makeStyle = (C: MapTheme): StyleSpecification => ({
 });
 
 const MapView = forwardRef<MapViewHandle, Props>(function MapView(
-  { mode, onSelect },
+  { mode, onSelect, pins },
   ref,
 ) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -345,6 +382,25 @@ const MapView = forwardRef<MapViewHandle, Props>(function MapView(
   const modeRef = useRef(mode);
   const hoverRef = useRef<{ source: string; id: string | number } | null>(null);
   const selRef = useRef<{ source: string; id: string | number } | null>(null);
+  const hintRef = useRef<string | number | null>(null);
+  // ISO2 → 面要素 id。setFeatureState 只认 id，而搜索和巡览辉光手上只有 ISO 码。
+  // countries 源没有 promoteId（构建期已保证每个要素都带 id），所以得自己建这张表。
+  const isoToFidRef = useRef(new Map<string, string | number>());
+  // 巡览辉光的候选。中国排除：它被 china-fill 盖着，countries-glow 画的是
+  // Natural Earth 那版轮廓（无九段线、无台湾），亮出来是合规问题；
+  // 何况首屏本来就居中在它上面，不需要再指一次。
+  const hintCandRef = useRef<{ code: string; lngLat: [number, number] }[]>([]);
+  hintCandRef.current = (pins ?? [])
+    .filter(
+      (p): p is RegionPin & { lngLat: [number, number] } =>
+        p.kind === 'country' && p.code !== 'CN' && p.count >= HINT_MIN_GUIDES && Boolean(p.lngLat),
+    )
+    .map((p) => ({ code: p.code, lngLat: p.lngLat }));
+  // select() 建在初始化 effect 里（它闭包着 map），而 focusRegion 挂在 handle 上，
+  // 两边够不着，用这个 ref 递一手
+  const selectRef = useRef<((source: string, id: string | number | undefined) => void) | null>(
+    null,
+  );
   // 最后一次人为操作的时间戳。原先这里是个 boolean，一旦置 true 就再也不会翻回来，
   // 而「点一个国家看攻略」正好触发 mousedown——于是用户点完第一下，自转就永远没了
   const lastInteractRef = useRef(0);
@@ -417,6 +473,14 @@ const MapView = forwardRef<MapViewHandle, Props>(function MapView(
         if (disposed) return;
         const fc = feature(topo, topo.objects.countries) as FeatureCollection;
         (map.getSource('countries') as GeoJSONSource | undefined)?.setData(fc);
+        // 顺手建 ISO2 → id 表。用原始 iso2 而不是 overrideIso：后者只有台湾一处，
+        // 拿它建表会让 CN 指到台湾那个要素上去。
+        const m = new Map<string, string | number>();
+        for (const f of fc.features) {
+          const iso = f.properties?.iso2 as string | undefined;
+          if (iso && f.id !== undefined && !m.has(iso)) m.set(iso, f.id);
+        }
+        isoToFidRef.current = m;
       })
       .catch((e) => console.error('国界数据加载失败:', e));
 
@@ -478,6 +542,7 @@ const MapView = forwardRef<MapViewHandle, Props>(function MapView(
         selRef.current = { source, id };
       }
     };
+    selectRef.current = select;
 
     map.on('click', (e: MapMouseEvent) => {
       const f = hitTest(map, e.point);
@@ -524,25 +589,59 @@ const MapView = forwardRef<MapViewHandle, Props>(function MapView(
     map.on('wheel', pauseRotate);
     map.on('touchstart', pauseRotate);
     const stillMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const setHint = (id: string | number | null) => {
+      if (hintRef.current === id) return;
+      if (hintRef.current !== null)
+        map.setFeatureState({ source: 'countries', id: hintRef.current }, { hint: false });
+      hintRef.current = id;
+      if (id !== null) map.setFeatureState({ source: 'countries', id }, { hint: true });
+    };
     let raf = 0;
     let lastPulse = 0;
+    let lastPick = 0;
     const rotate = () => {
       const now = performance.now();
+      const idle = now - lastInteractRef.current > IDLE_RESUME_MS;
       if (
         modeRef.current === 'world' &&
         !selRef.current && // 抽屉开着不转，否则刚选中的国家会自己飘出视野
-        now - lastInteractRef.current > IDLE_RESUME_MS &&
+        idle &&
         !stillMotion.matches
       ) {
         const c = map.getCenter();
         map.setCenter([c.lng + 0.012, c.lat]); // ≈0.72°/s，绕一圈约 8 分钟
       }
-      // 选中区域的边界辉光做缓慢呼吸（约 60ms 一跳，节流避免逐帧重编译表达式）
-      if (selRef.current && now - lastPulse > 60) {
+      // 巡览辉光：自转把世界一个个转过来，这一层只负责在转到的地方标出「这里有内容」。
+      // 不新建镜头控制、不跟自转抢方向盘——所以自转那 10 项断言原样成立。
+      // 有人在看（未闲置）、抽屉开着、或进了分省模式，都退场。
+      if (now - lastPick > HINT_PICK_MS) {
+        lastPick = now;
+        if (modeRef.current !== 'world' || selRef.current || !idle) {
+          setHint(null);
+        } else {
+          const c = map.getCenter();
+          const here: [number, number] = [c.lng, c.lat];
+          let best: string | null = null;
+          let bestD = HINT_MAX_DEG;
+          for (const p of hintCandRef.current) {
+            const d = angDist(here, p.lngLat);
+            if (d < bestD) {
+              bestD = d;
+              best = p.code;
+            }
+          }
+          setHint((best && isoToFidRef.current.get(best)) ?? null);
+        }
+      }
+      // 选中区域和巡览目标的边界辉光都做缓慢呼吸（约 60ms 一跳，节流避免逐帧重编译
+      // 表达式）。巡览那档在 0.20~0.40 之间摆，比选中的 0.4~0.85 弱一档，不抢戏；
+      // reduced-motion 下取固定 0.30——提示还在，只是不动。
+      if ((selRef.current || hintRef.current !== null) && now - lastPulse > 60) {
         lastPulse = now;
         const p = 0.4 + 0.45 * (0.5 + 0.5 * Math.sin(now / 650));
-        map.setPaintProperty('countries-glow', 'line-opacity', glowOpacity(p));
-        map.setPaintProperty('china-glow', 'line-opacity', glowOpacity(p));
+        const h = stillMotion.matches ? 0.3 : 0.2 + 0.2 * (0.5 + 0.5 * Math.sin(now / 900));
+        map.setPaintProperty('countries-glow', 'line-opacity', glowOpacity(p, h));
+        map.setPaintProperty('china-glow', 'line-opacity', glowOpacity(p, h));
       }
       raf = requestAnimationFrame(rotate);
     };
@@ -603,6 +702,28 @@ const MapView = forwardRef<MapViewHandle, Props>(function MapView(
     exitChina() {
       lastInteractRef.current = performance.now();
       mapRef.current?.flyTo({ center: [105, 25], zoom: 1.6, duration: 1400 });
+    },
+    /**
+     * 搜索选中一个地区：飞过去 + 设选中态。开抽屉由调用方负责（它才知道攻略数据）。
+     * 那 7 个在 50m 边界里没有面要素的地区（RE/GI/SJ/MQ/UM/CX/CC）没有坐标，
+     * 飞过去也没东西可看、更没有要素能点亮，所以只开抽屉、地图不动。
+     */
+    focusRegion({ kind, code, lngLat }) {
+      const map = mapRef.current;
+      if (!map) return;
+      // 必须推后闲置计时器：不然飞完 8 秒自转就接管，把刚找到的地方转走
+      lastInteractRef.current = performance.now();
+      if (!lngLat) return;
+      map.flyTo({ center: lngLat, zoom: kind === 'province' ? 5 : 3.2, duration: 1800 });
+      // 中国只飞不点亮：countries 源里那个要素画的是 Natural Earth 版轮廓
+      // （无九段线、无台湾），描一圈辉光是合规问题。地图上点中国走的也是这条路。
+      if (kind === 'country' && code === 'CN') return selectRef.current?.('', undefined);
+      if (kind === 'province') {
+        selectRef.current?.('china', code); // china 源 promoteId 就是 adcode
+      } else {
+        const fid = isoToFidRef.current.get(code);
+        if (fid !== undefined) selectRef.current?.('countries', fid);
+      }
     },
     setProjection(p) {
       projRef.current = p;

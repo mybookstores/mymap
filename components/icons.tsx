@@ -5,7 +5,7 @@
  * 混在整站单色青蓝里格外扎眼，而且各平台长得都不一样。换成自绘 SVG 后描边
  * 粗细、端点、尺寸全站统一，颜色跟着 currentColor 走。
  *
- * 不引图标库：只用到 7 个，自绘的字节数远小于任何 npm 包的 tree-shake 残留，
+ * 不引图标库：只用到 8 个，自绘的字节数远小于任何 npm 包的 tree-shake 残留，
  * 也和全站「字体走系统栈、搜索用构建产物」的零外部依赖取向一致。
  *
  * 没有 'use client'——纯函数组件，服务端页面和客户端组件都能直接引。
@@ -94,6 +94,16 @@ export function Layers(p: IconProps) {
     <Svg {...p}>
       <path d="m12 3 9 5-9 5-9-5Z" />
       <path d="m3 13 9 5 9-5" />
+    </Svg>
+  );
+}
+
+/** 底部控件条里的地区搜索 */
+export function Search(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.6-3.6" />
     </Svg>
   );
 }

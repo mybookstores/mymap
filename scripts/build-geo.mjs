@@ -309,6 +309,10 @@ async function main() {
                 type: 'Feature',
                 geometry: { type: 'Point', coordinates: pt },
                 properties: {
+                  // iso2 是给首页搜索用的：它要把 guides-index（按 ISO2 索引）和
+                  // 这里的锚点坐标 join 起来，才能「搜到就飞过去」。overrideIso
+                  // 优先，跟面要素那边保持同一个口径。
+                  iso2: f.properties.overrideIso || f.properties.iso2,
                   nameZh: f.properties.nameZh,
                   guideCount: f.properties.guideCount,
                   _area: maxRingArea(f.geometry),
@@ -437,6 +441,9 @@ async function main() {
               type: 'Feature',
               geometry: { type: 'Point', coordinates: pt },
               properties: {
+                // 同上：搜索要用 adcode 把省份的攻略数和这个锚点对上。
+                // 它也正好是 china 源的 promoteId，飞过去之后设选中态直接用。
+                adcode: f.properties.adcode,
                 name: f.properties.name,
                 guideCount: f.properties.guideCount,
               },

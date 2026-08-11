@@ -2,12 +2,13 @@
 
 import { useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
-import type { MapViewHandle, RegionSel } from '@/components/MapView';
+import type { MapViewHandle, RegionPin, RegionSel } from '@/components/MapView';
 import GuideDrawer, { RegionGuide } from '@/components/GuideDrawer';
+import RegionSearch from '@/components/RegionSearch';
 import Starfield from '@/components/Starfield';
 import ThemeSwitcher from '@/components/ThemeSwitcher';
 import { useTheme } from '@/components/ThemeProvider';
-import { ArrowLeft, Globe, MapFlat } from '@/components/icons';
+import { ArrowLeft, Globe, MapFlat, Search } from '@/components/icons';
 
 const MapView = dynamic(() => import('@/components/MapView'), { ssr: false });
 
@@ -15,6 +16,54 @@ interface GuidesIndex {
   countries: Record<string, RegionGuide>;
   provinces: Record<string, RegionGuide>;
   topics: { slug: string; title: string; group: string }[];
+}
+
+/** 标注点 geojson 的最小形状：只取 join 用得着的那几个字段 */
+interface LabelFC {
+  features: {
+    geometry: { coordinates: [number, number] };
+    properties: { iso2?: string; adcode?: string | number; nameZh?: string; name?: string };
+  }[];
+}
+
+const countOf = (g: RegionGuide) => (g.primary ? 1 : 0) + g.extra.length;
+
+/**
+ * 搜索项 = guides-index 里有攻略的地区（129 国 + 17 省），坐标从地图的标注点来。
+ * 没攻略的国家不进搜索：点地图就能到，搜出来只会给一个空抽屉。
+ *
+ * 其中 7 个（RE/GI/SJ/MQ/UM/CX/CC）有攻略但 Natural Earth 50m 里没有独立面要素，
+ * 地图上根本点不到——它们没有坐标，搜索是目前唯一的入口。
+ */
+function buildPins(idx: GuidesIndex, cl: LabelFC | null, pl: LabelFC | null): RegionPin[] {
+  const anchor = (fc: LabelFC | null, key: 'iso2' | 'adcode', nameKey: 'nameZh' | 'name') => {
+    const m = new Map<string, { name?: string; lngLat: [number, number] }>();
+    for (const f of fc?.features ?? []) {
+      const k = f.properties?.[key];
+      if (k != null) m.set(String(k), { name: f.properties[nameKey], lngLat: f.geometry.coordinates });
+    }
+    return m;
+  };
+  const cs = anchor(cl, 'iso2', 'nameZh');
+  const ps = anchor(pl, 'adcode', 'name');
+  const pin = (
+    kind: RegionPin['kind'],
+    code: string,
+    g: RegionGuide,
+    a?: { name?: string; lngLat: [number, number] },
+  ): RegionPin => ({
+    kind,
+    code,
+    name: g.name,
+    // 地图上写的是短名（印尼），索引里是正式名（印度尼西亚），两个都得能搜到
+    alias: a?.name && a.name !== g.name ? a.name : undefined,
+    count: countOf(g),
+    lngLat: a?.lngLat,
+  });
+  return [
+    ...Object.entries(idx.countries).map(([code, g]) => pin('country', code, g, cs.get(code))),
+    ...Object.entries(idx.provinces).map(([code, g]) => pin('province', code, g, ps.get(code))),
+  ];
 }
 
 const PROJECTIONS = [
@@ -33,16 +82,48 @@ const SAFE_BOTTOM_SM = 'sm:bottom-[max(1.25rem,calc(env(safe-area-inset-bottom)+
 export default function Home() {
   const mapRef = useRef<MapViewHandle>(null);
   const [index, setIndex] = useState<GuidesIndex | null>(null);
+  const [pins, setPins] = useState<RegionPin[]>([]);
   const [selected, setSelected] = useState<RegionSel | null>(null);
   const [mode, setMode] = useState<'world' | 'cn'>('world');
   const [projection, setProjection] = useState<'globe' | 'mercator'>('globe');
+  const [searching, setSearching] = useState(false);
   const { theme } = useTheme();
 
   useEffect(() => {
-    fetch('/data/guides-index.json')
-      .then((r) => r.json())
-      .then(setIndex)
+    // 两个标注 geojson 地图自己也要请求，这里是浏览器缓存里的第二次命中，不是额外流量。
+    // 拿不到就退化成「搜索能搜到、但选中不飞过去」，不该连带整个索引一起失败。
+    const label = (u: string) =>
+      fetch(u)
+        .then((r) => r.json())
+        .catch(() => null);
+    Promise.all([
+      fetch('/data/guides-index.json').then((r) => r.json()),
+      label('/geo/countries-labels.geojson'),
+      label('/geo/china-labels.geojson'),
+    ])
+      .then(([idx, cl, pl]: [GuidesIndex, LabelFC | null, LabelFC | null]) => {
+        setIndex(idx);
+        setPins(buildPins(idx, cl, pl));
+      })
       .catch((e) => console.error('load guides-index failed', e));
+  }, []);
+
+  // `/` 和 ⌘K 唤起搜索。`/` 要避开输入态，否则在搜索框里打斜杠会自己跟自己抢
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement | null;
+      const typing =
+        t instanceof HTMLElement &&
+        (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable);
+      const hotkey =
+        (e.key === 'k' && (e.metaKey || e.ctrlKey)) ||
+        (e.key === '/' && !typing && !e.metaKey && !e.ctrlKey);
+      if (!hotkey) return;
+      e.preventDefault();
+      setSearching(true);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
   }, []);
 
   // 关抽屉的 300ms 滑出动画期间继续渲染最后一次的内容，避免闪变成空状态
@@ -80,6 +161,20 @@ export default function Home() {
     mapRef.current?.exitChina();
   };
 
+  /**
+   * 搜索里选中一个地区。四条路各不相同：
+   *  - 省份：先进分省模式（世界视角下单省不可交互），再飞过去；
+   *  - 中国：等同在地图上点中国——开总览抽屉、不设单省选中态；
+   *  - 那 7 个没有面要素的：只开抽屉，地图不动（focusRegion 内部按 lngLat 判定）；
+   *  - 其余国家：飞过去 + 选中。
+   */
+  const pickRegion = (p: RegionPin) => {
+    setSearching(false);
+    setMode(p.kind === 'province' ? 'cn' : 'world');
+    setSelected({ kind: p.kind, code: p.code, name: p.name });
+    mapRef.current?.focusRegion({ kind: p.kind, code: p.code, lngLat: p.lngLat });
+  };
+
   const pickProjection = (next: 'globe' | 'mercator') => {
     if (next === projection) return;
     setProjection(next);
@@ -92,7 +187,7 @@ export default function Home() {
           闪烁的星点只在暗色主题下画——白底星空是没有的东西 */}
       <div aria-hidden className="space-backdrop pointer-events-none absolute inset-0 z-0" />
       {theme.mode === 'dark' && <Starfield />}
-      <MapView ref={mapRef} mode={mode} onSelect={handleSelect} />
+      <MapView ref={mapRef} mode={mode} onSelect={handleSelect} pins={pins} />
 
       {/* 视觉上首页没有站名——地图自己就是内容，不需要一张卡片来介绍它。
           但 h1 不能没有：屏幕阅读器靠它定位，搜索引擎靠它理解这一页是什么。 */}
@@ -107,51 +202,71 @@ export default function Home() {
         className={`pointer-events-none fixed ${SAFE_BOTTOM} left-1/2 z-20 -translate-x-1/2`}
       >
         <div className="pointer-events-auto flex items-center gap-1 rounded-full bg-surface p-1 shadow-[var(--shadow-lift)]">
-          {mode === 'world' ? (
-            // 分段开关：滑块指出「现在在哪一档」，两个选项同时可见。
-            // 原先是一个按钮显示当前模式、点一下切换——看不出还能切到哪去。
-            <div role="group" aria-label="地图投影" className="relative flex">
-              <span
-                aria-hidden
-                className={`absolute inset-y-0 left-0 w-1/2 rounded-full bg-surface-hi transition-transform duration-200 ease-out ${
-                  projection === 'mercator' ? 'translate-x-full' : ''
-                }`}
-              />
-              {PROJECTIONS.map(({ id, label, Icon }) => (
-                <button
-                  key={id}
-                  onClick={() => pickProjection(id)}
-                  aria-pressed={projection === id}
-                  // min-h-11 = 44px，Apple HIG 的最小热区。桌面上鼠标够精准，
-                  // 收回 py-1.5 的 28px，不然这条 pill 在 1440 屏上显得笨重
-                  className={`relative flex min-h-11 flex-1 basis-1/2 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs transition-colors duration-150 sm:min-h-0 ${
-                    projection === id ? 'text-bright' : 'text-muted hover:text-body'
-                  }`}
-                >
-                  <Icon size={14} />
-                  {label}
-                </button>
-              ))}
-            </div>
+          {searching ? (
+            // 就地展开：整条 pill 变成输入框，结果浮在它正上方。
+            // 不是在旁边再开一个面板——底部只该有一条东西。
+            <RegionSearch
+              pins={pins}
+              onPick={pickRegion}
+              onClose={() => setSearching(false)}
+            />
           ) : (
-            // 俯视中国时切投影没意义，而这是退出分省模式的唯一出口，不能藏
-            <button
-              onClick={exitChina}
-              className="flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs text-mint transition-colors duration-150 hover:bg-surface-hi sm:min-h-0"
-            >
-              <ArrowLeft size={14} />
-              返回世界地图
-            </button>
+            <>
+              {mode === 'world' ? (
+                // 分段开关：滑块指出「现在在哪一档」，两个选项同时可见。
+                // 原先是一个按钮显示当前模式、点一下切换——看不出还能切到哪去。
+                <div role="group" aria-label="地图投影" className="relative flex">
+                  <span
+                    aria-hidden
+                    className={`absolute inset-y-0 left-0 w-1/2 rounded-full bg-surface-hi transition-transform duration-200 ease-out ${
+                      projection === 'mercator' ? 'translate-x-full' : ''
+                    }`}
+                  />
+                  {PROJECTIONS.map(({ id, label, Icon }) => (
+                    <button
+                      key={id}
+                      onClick={() => pickProjection(id)}
+                      aria-pressed={projection === id}
+                      // min-h-11 = 44px，Apple HIG 的最小热区。桌面上鼠标够精准，
+                      // 收回 py-1.5 的 28px，不然这条 pill 在 1440 屏上显得笨重
+                      className={`relative flex min-h-11 flex-1 basis-1/2 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs transition-colors duration-150 sm:min-h-0 ${
+                        projection === id ? 'text-bright' : 'text-muted hover:text-body'
+                      }`}
+                    >
+                      <Icon size={14} />
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                // 俯视中国时切投影没意义，而这是退出分省模式的唯一出口，不能藏
+                <button
+                  onClick={exitChina}
+                  className="flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs text-mint transition-colors duration-150 hover:bg-surface-hi sm:min-h-0"
+                >
+                  <ArrowLeft size={14} />
+                  返回世界地图
+                </button>
+              )}
+
+              <span aria-hidden className="h-4 w-px shrink-0 bg-hairline" />
+
+              <a
+                href="/guides/"
+                className="flex min-h-11 items-center whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs text-muted transition-colors duration-150 hover:bg-surface-hi hover:text-bright sm:min-h-0"
+              >
+                全部攻略
+              </a>
+
+              <button
+                onClick={() => setSearching(true)}
+                aria-label="搜索地区"
+                className="flex min-h-11 items-center rounded-full px-3 text-muted transition-colors duration-150 hover:bg-surface-hi hover:text-bright sm:min-h-0 sm:py-2.5"
+              >
+                <Search size={14} />
+              </button>
+            </>
           )}
-
-          <span aria-hidden className="h-4 w-px shrink-0 bg-hairline" />
-
-          <a
-            href="/guides/"
-            className="flex min-h-11 items-center whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs text-muted transition-colors duration-150 hover:bg-surface-hi hover:text-bright sm:min-h-0"
-          >
-            全部攻略
-          </a>
         </div>
       </div>
 
