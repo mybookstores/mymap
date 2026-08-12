@@ -190,8 +190,18 @@ function repaint(map: MLMap, t: MapTheme, projection: 'globe' | 'mercator') {
  * 命中检测：先按正点查，没打中再扩到 ±HIT_SLOP 的方框重查一次。
  * 两段式而不是直接扩框，是为了不牺牲精度——正点打中时结果和以前完全一样，
  * 只有落空（手机上点摩纳哥、马耳他这种一两像素的国家）时才吃这份容差。
+ *
+ * 开头那道往返投影是必需的：globe 投影下地球之外的太空也能 unproject 出一个
+ * 真经纬度（1440×900、中心 116°E 时，左上角 (60,60) → 21.9°E/31.7°N，正好落在
+ * 利比亚境内），而 queryRenderedFeatures 是在源坐标里判定的，于是「点一下太空」
+ * 会开出一个 90° 开外国家的抽屉，光标在太空里划过也会点亮它。
+ * project(unproject(pt)) 把两类点分得很干净：球面上 0px，刚出边缘 10~30px，
+ * 画面四角 160~537px。放过 HIT_SLOP 以内的，等于边缘外一两像素仍算点中，
+ * 与下面那份容差同一个尺度。mercator 下往返恒等，这段是空转。
  */
 function hitTest(map: MLMap, pt: { x: number; y: number }) {
+  const back = map.project(map.unproject([pt.x, pt.y]));
+  if (Math.hypot(back.x - pt.x, back.y - pt.y) > HIT_SLOP) return undefined;
   const layers = { layers: ['china-fill', 'countries-fill'] };
   const exact = map.queryRenderedFeatures([pt.x, pt.y], layers)[0];
   if (exact) return exact;
