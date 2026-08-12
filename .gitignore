@@ -9,5 +9,7 @@ public/images/
 !.env.example
 shots/
 public/vendor/
+# 个人的权限白名单，一台机器一份；项目级规则在 .claude/settings.json 里
+.claude/settings.local.json
 tsconfig.tsbuildinfo
 .vercel

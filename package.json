@@ -12,7 +12,8 @@
     "geo": "node scripts/build-geo.mjs",
     "index": "node scripts/build-index.mjs",
     "postinstall": "node scripts/copy-maplibre-worker.mjs",
-    "migrate:images": "node scripts/migrate-images.mjs"
+    "migrate:images": "node scripts/migrate-images.mjs",
+    "check": "node checks/all.mjs"
   },
   "engines": {
     "node": ">=22"

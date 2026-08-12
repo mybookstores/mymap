@@ -1,0 +1,174 @@
+import { BASE as B, launch, reporter } from './_harness.mjs';
+
+// 地区搜索的五条路，每条都单独走一遍：
+//  普通国家 / 中国（不设单省选中态）/ 省份（要先进分省模式）/
+//  没有面要素的 7 个之一（只开抽屉、地图不动）/ 无结果。
+// 外加键盘：⌘K 唤起、↑↓ 选、Esc 关。
+//
+// reducedMotion 是为了停掉自转：不然「地图不动」这条断言在 8 秒闲置后必然假失败。
+
+const browser = await launch();
+const p = await (
+  await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' })
+).newPage();
+const errs = [];
+p.on('console', (m) => m.type() === 'error' && errs.push('console: ' + m.text()));
+p.on('pageerror', (e) => errs.push('pageerror: ' + e.message));
+
+const { ok, fails, done } = reporter();
+
+await p.goto(B + '/?debug', { waitUntil: 'domcontentloaded' });
+await p.waitForTimeout(12000);
+
+const view = () =>
+  p.evaluate(() => {
+    const m = window.__map;
+    const c = m.getCenter();
+    return { lng: +c.lng.toFixed(2), lat: +c.lat.toFixed(2), zoom: +m.getZoom().toFixed(2) };
+  });
+// 抽屉关掉后仍留在 DOM 里（只是 translate 出视口），所以 isVisible() 恒为 true，
+// 靠它判断「开没开」会全程假通过；aria-hidden 才是真状态。
+const drawer = () =>
+  p.evaluate(() => {
+    const a = document.querySelector('aside');
+    return {
+      open: Boolean(a) && a.getAttribute('aria-hidden') !== 'true',
+      title: a?.querySelector('h2')?.textContent ?? '',
+    };
+  });
+const open = async () => {
+  await p.locator('button[aria-label="搜索地区"]').click();
+  await p.waitForTimeout(200);
+};
+const rows = () => p.locator('[role="option"]');
+// 抽屉关掉再进下一条，否则 selRef 还占着，focusRegion 的选中态会串。
+// 抽屉自己监听 Escape，不用去点那个已经移出视口的关闭按钮。
+const reset = async () => {
+  await p.keyboard.press('Escape');
+  await p.waitForTimeout(600);
+};
+
+// ── 1. 普通国家：印 → 印度尼西亚 10 篇 ──────────────────────────
+await open();
+await p.locator('input[aria-label="搜索地区"]').fill('印');
+await p.waitForTimeout(300);
+const first = await rows().first().innerText();
+console.log(`\n「印」首条：${first.replace(/\n/g, ' ')}（共 ${await rows().count()} 条）`);
+ok(/印度尼西亚/.test(first) && /10 篇/.test(first), '首条是印度尼西亚 10 篇');
+ok(/印尼/.test(first), '短名「印尼」作为别名显示（地图上写的是它）');
+await p.keyboard.press('Enter');
+await p.waitForTimeout(2600);
+const vID = await view();
+console.log(`飞到 ${JSON.stringify(vID)}`);
+ok(Math.abs(vID.zoom - 3.2) < 0.05, `zoom 落在 3.2（实到 ${vID.zoom}）`);
+ok(vID.lng > 100 && vID.lng < 125 && vID.lat > -8 && vID.lat < 5, '中心落在印尼');
+const dID = await drawer();
+ok(dID.open && dID.title === '印度尼西亚', `抽屉开着，标题是印度尼西亚（实到 ${dID.open ? dID.title : '未开'}）`);
+const selID = await p.evaluate(() => {
+  const m = window.__map;
+  return m
+    .queryRenderedFeatures({ layers: ['countries-fill'] })
+    .filter((f) => m.getFeatureState({ source: 'countries', id: f.id })?.selected).length;
+});
+ok(selID >= 1, `印尼面要素设了 selected（${selID} 个）`);
+await reset();
+
+// ── 2. 中国：等同点中国，飞过去但不设选中态 ────────────────────
+await open();
+await p.locator('input[aria-label="搜索地区"]').fill('中国');
+await p.waitForTimeout(300);
+await p.keyboard.press('Enter');
+await p.waitForTimeout(2600);
+const vCN = await view();
+console.log(`中国 → ${JSON.stringify(vCN)}`);
+ok(vCN.lng > 90 && vCN.lng < 120 && vCN.lat > 25 && vCN.lat < 45, '中心落在中国');
+const selCN = await p.evaluate(() => {
+  const m = window.__map;
+  const any = (layer, source) =>
+    m
+      .queryRenderedFeatures({ layers: [layer] })
+      .filter((f) => m.getFeatureState({ source, id: f.id })?.selected).length;
+  return any('countries-fill', 'countries') + any('china-fill', 'china');
+});
+ok(selCN === 0, `中国不点亮任何要素（合规：countries 里那版轮廓无九段线，实到 ${selCN}）`);
+const dCN = await drawer();
+ok(dCN.open && dCN.title === '中国', `中国总览抽屉打开（实到 ${dCN.open ? dCN.title : '未开'}）`);
+await reset();
+
+// ── 3. 省份：要先进分省模式 ─────────────────────────────────────
+// 用四川不用北京：北京一篇攻略都没有，本来就不该进搜索
+await open();
+await p.locator('input[aria-label="搜索地区"]').fill('四川');
+await p.waitForTimeout(300);
+await p.keyboard.press('Enter');
+await p.waitForTimeout(2600);
+const vSC = await view();
+console.log(`四川 → ${JSON.stringify(vSC)}`);
+ok(Math.abs(vSC.zoom - 5) < 0.05, `省份 zoom 5（实到 ${vSC.zoom}）`);
+ok(vSC.lng > 99 && vSC.lng < 109 && vSC.lat > 26 && vSC.lat < 35, '中心落在四川');
+ok(
+  await p.locator('button:has-text("返回世界地图")').isVisible(),
+  '进了分省模式（控件条上出现返回世界地图）',
+);
+const selSC = await p.evaluate(
+  () => window.__map.getFeatureState({ source: 'china', id: '510000' })?.selected === true,
+);
+ok(selSC, '四川面要素设了 selected（adcode 就是 promoteId）');
+await p.locator('button:has-text("返回世界地图")').click();
+await reset();
+
+// ── 4. 留尼汪：有攻略但 50m 里没有面要素 → 只开抽屉，地图不动 ────
+const before = await view();
+await open();
+await p.locator('input[aria-label="搜索地区"]').fill('留尼汪');
+await p.waitForTimeout(300);
+const nRE = await rows().count();
+await p.keyboard.press('Enter');
+await p.waitForTimeout(2600);
+const after = await view();
+console.log(`留尼汪：${nRE} 条，镜头 ${JSON.stringify(before)} → ${JSON.stringify(after)}`);
+ok(nRE >= 1, '留尼汪能搜到（地图上点不到，搜索是唯一入口）');
+ok(
+  before.lng === after.lng && before.lat === after.lat && before.zoom === after.zoom,
+  '选中它地图不动',
+);
+const dRE = await drawer();
+ok(dRE.open && /留尼汪/.test(dRE.title), `抽屉照样打开（实到 ${dRE.open ? dRE.title : '未开'}）`);
+await reset();
+
+// ── 5. 无结果 ───────────────────────────────────────────────────
+await open();
+// 不用「蒙古」：它是「内蒙古自治区」的子串，照样出结果。乍得才是真的一篇没有
+await p.locator('input[aria-label="搜索地区"]').fill('乍得');
+await p.waitForTimeout(300);
+ok(await rows().count() === 0, '乍得没有攻略，不出结果');
+ok(await p.locator('text=没有找到相关地区').isVisible(), '给了「没有找到相关地区」');
+ok(
+  await p.locator('#region-search-list a[href="/guides/"]').isVisible(),
+  '给了去 /guides 搜正文的出口',
+);
+await p.keyboard.press('Escape');
+await p.waitForTimeout(300);
+ok(await p.locator('input[aria-label="搜索地区"]').count() === 0, 'Esc 收回输入框');
+
+// ── 6. 键盘：⌘K 唤起 + ↑↓ 选 ────────────────────────────────────
+await p.keyboard.press('Meta+k');
+await p.waitForTimeout(300);
+ok(await p.locator('input[aria-label="搜索地区"]').count() === 1, '⌘K 唤起搜索');
+await p.keyboard.type('岛');
+await p.waitForTimeout(300);
+const n = await rows().count();
+const sel0 = await rows().nth(0).getAttribute('aria-selected');
+await p.keyboard.press('ArrowDown');
+const sel1 = await rows().nth(1).getAttribute('aria-selected');
+await p.keyboard.press('ArrowUp');
+const back0 = await rows().nth(0).getAttribute('aria-selected');
+console.log(`「岛」${n} 条，↓ 后第二条 aria-selected=${sel1}，↑ 回到第一条=${back0}`);
+ok(sel0 === 'true' && sel1 === 'true' && back0 === 'true', '↑↓ 在结果间移动高亮');
+ok(n <= 8, `最多 8 条（实到 ${n}）`);
+
+console.log(errs.length ? '\n页面错误：\n' + errs.join('\n') : '\n无 console/page 错误');
+if (errs.length) fails.push('有 console/page 错误');
+await p.screenshot({ path: 'shots/search.png' });
+await browser.close();
+done();

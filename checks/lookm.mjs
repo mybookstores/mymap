@@ -1,0 +1,101 @@
+import { BASE as B, launch, reporter } from './_harness.mjs';
+
+// 移动端回归。首页已经没有 header 面板了，这轮要验的是那条底部控件：
+// 不被 home indicator 压住、手指点得中、点地球能开抽屉。
+const VH = 844;
+// iPhone 14 Pro 的 home indicator 占底部 34pt。headless Chrome 不会真的报
+// env(safe-area-inset-bottom)（那是壳层的事），所以按物理值自己算：
+// 控件条底边到视口底的距离必须 ≥ 34，否则真机上会被那根横条压住。
+const HOME_INDICATOR = 34;
+
+const browser = await launch();
+const ctx = await browser.newContext({
+  viewport: { width: 390, height: VH },
+  deviceScaleFactor: 3,
+  isMobile: true,
+  hasTouch: true,
+});
+const p = await ctx.newPage();
+const { ok, fails, done } = reporter();
+
+await p.goto(B + '/?debug', { waitUntil: 'domcontentloaded' });
+await p.waitForTimeout(12000);
+
+// 1. 旧面板真的没了（抽屉自己也有个 header，所以只数 main 的直接子级）
+ok(
+  (await p.locator('main > header').count()) === 0,
+  '首页无 header 面板',
+);
+
+// 2. 底部控件条：位置、尺寸、可点
+const bar = await p.locator('a[href="/guides/"]').first().boundingBox();
+ok(Boolean(bar), '控件条在');
+// headless 里 env(safe-area-inset-bottom) 恒为 0，量到的是 max() 的另一支
+// （1.25rem）。真机上那支会变成 34+8，所以这里分两步验：
+//   a) 无 inset 时也留够 20px，不至于贴边；
+//   b) 类名里确实写了 safe-area 那支，真机才有 34pt 可用。
+const gap = VH - (bar.y + bar.height);
+ok(gap >= 20, `控件条底边距视口底 ${Math.round(gap)}px（无 inset 时 ≥20）`);
+ok(
+  await p.evaluate(() =>
+    [...document.querySelectorAll('div')].some((d) =>
+      /safe-area-inset-bottom/.test(d.className) && d.className.includes('left-1/2'),
+    ),
+  ),
+  `控件条吃 env(safe-area-inset-bottom)（真机再让出 ${HOME_INDICATOR}pt）`,
+);
+const swBox = await p.locator('[aria-label="地图投影"]').boundingBox();
+ok(swBox.height >= 44, `开关高 ${Math.round(swBox.height)}px（HIG 最小热区 44）`);
+ok(bar.height >= 44, `「全部攻略」高 ${Math.round(bar.height)}px`);
+ok(bar.x >= 0 && bar.x + bar.width <= 390, '控件条未溢出屏幕');
+
+// 配色按钮（临时件）不该和控件条打架：小屏它挪去了左上
+const sw = await p.locator('button[aria-label^="切换配色"]').boundingBox();
+ok(sw.y + sw.height < swBox.y, `配色按钮在控件条上方（底缘 ${Math.round(sw.y + sw.height)} < ${Math.round(swBox.y)}）`);
+
+// 展开的列表得向下开、且整块在屏内（左上角向上展开会飞出视口）
+await p.locator('button[aria-label^="切换配色"]').tap();
+await p.waitForTimeout(400);
+const list = await p.locator('[role="listbox"]').boundingBox();
+ok(list.y > sw.y, `列表向下展开（顶边 ${Math.round(list.y)} > 按钮顶边 ${Math.round(sw.y)}）`);
+ok(list.y + list.height <= VH && list.x + list.width <= 390, '列表未溢出视口');
+await p.screenshot({ path: 'shots/lookm-switcher.png' });
+await p.locator('button[aria-label^="切换配色"]').tap(); // 收起，别点地图（会开抽屉）
+await p.waitForTimeout(400);
+
+await p.screenshot({ path: 'shots/lookm-home.png' });
+
+// 3. 3D/2D 开关点得动
+await p.locator('button[aria-pressed]').nth(1).tap();
+await p.waitForTimeout(1500);
+ok(
+  (await p.locator('button[aria-pressed="true"]').first().innerText()).includes('2D'),
+  '点 2D 后 aria-pressed 跟着走',
+);
+await p.locator('button[aria-pressed]').first().tap();
+await p.waitForTimeout(1500);
+
+// 4. 点地球开抽屉（用 project 现算，别和自转赛跑）
+const jp = await p.evaluate(() => {
+  const { x, y } = window.__map.project([138.3, 36.2]);
+  return { x, y };
+});
+await p.touchscreen.tap(jp.x, jp.y);
+await p.waitForTimeout(2500);
+const title = await p.evaluate(() => document.querySelector('aside h2')?.textContent);
+ok(Boolean(title), `抽屉：${title}`);
+// sheet 最高 85dvh，地球上半截得露着
+const sheet = await p.locator('aside').boundingBox();
+ok(sheet.y > VH * 0.14, `sheet 顶边 ${Math.round(sheet.y)}px（应 >${Math.round(VH * 0.14)}）`);
+await p.screenshot({ path: 'shots/lookm-drawer.png' });
+
+// 5. /guides 横向不溢出
+await p.goto(B + '/guides/', { waitUntil: 'domcontentloaded' });
+await p.waitForTimeout(3000);
+const over = await p.evaluate(() =>
+  document.documentElement.scrollWidth - document.documentElement.clientWidth);
+ok(over === 0, `/guides 横向溢出 ${over}px`);
+await p.screenshot({ path: 'shots/lookm-guides.png' });
+
+await browser.close();
+done();
