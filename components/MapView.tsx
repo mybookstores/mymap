@@ -58,16 +58,26 @@ interface Props {
   onSelect: (sel: RegionSel | null) => void;
   /** 只用来挑巡览辉光的目标；搜索本身在 page.tsx 里 */
   pins?: RegionPin[];
+  /**
+   * 抽屉是否开着。不能靠内部的 selRef 推断：点中国走的是
+   * select('countries', undefined)——那版轮廓无九段线，不设选中态是刻意的——
+   * 于是 selRef 留在 null，MapView 就以为没人在读攻略，自转和巡览辉光照跑。
+   * 原先 8 秒的恢复延迟正好盖住了这个洞，收到 1 秒就露出来了。
+   */
+  drawerOpen?: boolean;
 }
 
-/** 交互后暂停自转的时长。太短会跟用户抢镜头，太长就等于没有自转 */
-const IDLE_RESUME_MS = 8000;
+/**
+ * 交互后暂停自转的时长。
+ * 原先 8s：一次触控板轻扫（算 wheel）就让地球停 8 秒，看着像「有时候有动画有时候没有」。
+ * 收到 1s 后必须把拖拽也算作交互（见下面 pauseRotate 挂的那串事件）——
+ * 否则拖超过 1 秒，自转就会在手指还按着的时候接管，跟人抢方向盘。
+ */
+const IDLE_RESUME_MS = 1000;
 /** 命中容差：正点没打中时再按这个半径扩框重查一次，手机上才点得中小国家 */
 const HIT_SLOP = 8;
 /** 巡览辉光只点篇数够多的，免得整个自转过程一路乱闪 */
 const HINT_MIN_GUIDES = 3;
-/** 离视野中心超过这么多度就当作转到背面了，宁可不点 */
-const HINT_MAX_DEG = 35;
 /** 挑目标不必逐帧，半秒一次足够跟上 0.72°/s 的自转 */
 const HINT_PICK_MS = 500;
 
@@ -374,7 +384,7 @@ const makeStyle = (C: MapTheme): StyleSpecification => ({
 });
 
 const MapView = forwardRef<MapViewHandle, Props>(function MapView(
-  { mode, onSelect, pins },
+  { mode, onSelect, pins, drawerOpen },
   ref,
 ) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -402,8 +412,11 @@ const MapView = forwardRef<MapViewHandle, Props>(function MapView(
     null,
   );
   // 最后一次人为操作的时间戳。原先这里是个 boolean，一旦置 true 就再也不会翻回来，
-  // 而「点一个国家看攻略」正好触发 mousedown——于是用户点完第一下，自转就永远没了
+  // 而「点一个国家看攻略」正好触发 mousedown——于是用户点完第一下，自转就永远没了。
+  // 真正的初值在建图时种（见 IDLE_RESUME_MS 那段注释），这里的 0 只是占位。
   const lastInteractRef = useRef(0);
+  /** 鼠标/手指是否正按着。按住不动时时间戳不会被推后，得靠它兜住 */
+  const heldRef = useRef(false);
   const [hoverName, setHoverName] = useState<string | null>(null);
   const [pos, setPos] = useState({ x: 0, y: 0 });
 
@@ -414,6 +427,8 @@ const MapView = forwardRef<MapViewHandle, Props>(function MapView(
   const projRef = useRef<'globe' | 'mercator'>('globe');
 
   modeRef.current = mode;
+  const drawerRef = useRef(false);
+  drawerRef.current = Boolean(drawerOpen);
 
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
@@ -582,12 +597,36 @@ const MapView = forwardRef<MapViewHandle, Props>(function MapView(
 
     // 交互后暂停自转，闲置够久自己恢复。自转本身只调 setCenter，触发的是 move，
     // 不会走到这几个监听里，所以不存在自锁。
+    //
+    // drag / zoom / rotate / pitch 是后补的：暂停只有 1 秒，而 mousedown 在一次
+    // 拖拽里只响一次，光靠它，拖过 1 秒自转就在手指还按着的时候接管了。这几个
+    // 事件在整个手势期间持续触发，等于「手没停，计时器就一直被推后」。
+    // 它们也会被 flyTo/easeTo 触发（drillChina、搜索飞行），那同样该算「镜头正忙」。
     const pauseRotate = () => {
       lastInteractRef.current = performance.now();
     };
-    map.on('mousedown', pauseRotate);
-    map.on('wheel', pauseRotate);
-    map.on('touchstart', pauseRotate);
+    for (const ev of ['mousedown', 'wheel', 'touchstart', 'drag', 'zoom', 'rotate', 'pitch'] as const)
+      map.on(ev, pauseRotate);
+    // 按住不动是上面那串事件的盲区：mousedown 只响一次，手停着 drag 也不再来，
+    // 于是 1 秒后自转会在按键还没松的时候接管，把地球从光标底下抽走。
+    // 松键可能发生在画布外（拖出视口再松），所以监听挂 window 而不是 map。
+    const release = () => {
+      heldRef.current = false;
+      lastInteractRef.current = performance.now();
+    };
+    const grab = () => {
+      heldRef.current = true;
+    };
+    map.on('mousedown', grab);
+    map.on('touchstart', grab);
+    window.addEventListener('mouseup', release);
+    window.addEventListener('touchend', release);
+    window.addEventListener('touchcancel', release);
+    // 计时器种在挂载这一刻，而不是留着 useRef(0)。留 0 等于「上次交互发生在页面
+    // 时间原点」，首次起转的等待就变成 IDLE_RESUME_MS 减去加载耗时——加载一慢过
+    // 这个数，地图一出来就直接转。实测同一份构建挂载在 0.3s 和 1.0s，
+    // 首转都固定落在 8035ms，等待被吃掉了 0.7 秒。
+    lastInteractRef.current = performance.now();
     const stillMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const setHint = (id: string | number | null) => {
       if (hintRef.current === id) return;
@@ -601,10 +640,11 @@ const MapView = forwardRef<MapViewHandle, Props>(function MapView(
     let lastPick = 0;
     const rotate = () => {
       const now = performance.now();
-      const idle = now - lastInteractRef.current > IDLE_RESUME_MS;
+      const idle = !heldRef.current && now - lastInteractRef.current > IDLE_RESUME_MS;
       if (
         modeRef.current === 'world' &&
         !selRef.current && // 抽屉开着不转，否则刚选中的国家会自己飘出视野
+        !drawerRef.current && // 中国总览那条路 selRef 是空的，得看抽屉自己
         idle &&
         !stillMotion.matches
       ) {
@@ -616,13 +656,17 @@ const MapView = forwardRef<MapViewHandle, Props>(function MapView(
       // 有人在看（未闲置）、抽屉开着、或进了分省模式，都退场。
       if (now - lastPick > HINT_PICK_MS) {
         lastPick = now;
-        if (modeRef.current !== 'world' || selRef.current || !idle) {
+        if (modeRef.current !== 'world' || selRef.current || drawerRef.current || !idle) {
           setHint(null);
         } else {
+          // 永远点最近的那一个，不设距离上限。设过 35°：一圈 8 分钟里有 3 分钟
+          // 一个都够不上，只有葡萄牙/美国/菲律宾轮得到，篇数最多的印尼永远不亮，
+          // 断断续续看着像坏了。实测最近候选离中心中位 29°、最远 60°，
+          // 全程都落在可见半球里（zoom 1.6 大约能看到 ±70°），所以不会点到背面去。
           const c = map.getCenter();
           const here: [number, number] = [c.lng, c.lat];
           let best: string | null = null;
-          let bestD = HINT_MAX_DEG;
+          let bestD = Infinity;
           for (const p of hintCandRef.current) {
             const d = angDist(here, p.lngLat);
             if (d < bestD) {
@@ -657,6 +701,9 @@ const MapView = forwardRef<MapViewHandle, Props>(function MapView(
     return () => {
       disposed = true;
       cancelAnimationFrame(raf);
+      window.removeEventListener('mouseup', release);
+      window.removeEventListener('touchend', release);
+      window.removeEventListener('touchcancel', release);
       map.remove();
       mapRef.current = null;
     };

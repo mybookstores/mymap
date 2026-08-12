@@ -187,7 +187,13 @@ export default function Home() {
           闪烁的星点只在暗色主题下画——白底星空是没有的东西 */}
       <div aria-hidden className="space-backdrop pointer-events-none absolute inset-0 z-0" />
       {theme.mode === 'dark' && <Starfield />}
-      <MapView ref={mapRef} mode={mode} onSelect={handleSelect} pins={pins} />
+      <MapView
+        ref={mapRef}
+        mode={mode}
+        onSelect={handleSelect}
+        pins={pins}
+        drawerOpen={Boolean(selected)}
+      />
 
       {/* 视觉上首页没有站名——地图自己就是内容，不需要一张卡片来介绍它。
           但 h1 不能没有：屏幕阅读器靠它定位，搜索引擎靠它理解这一页是什么。 */}
