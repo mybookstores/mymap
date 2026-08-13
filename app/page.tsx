@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import type { MapViewHandle, RegionPin, RegionSel } from '@/components/MapView';
 import GuideDrawer, { RegionGuide } from '@/components/GuideDrawer';
-import RegionSearch from '@/components/RegionSearch';
+import RegionSearch, { TopicPin } from '@/components/RegionSearch';
 import Starfield from '@/components/Starfield';
 import ThemeSwitcher from '@/components/ThemeSwitcher';
 import { useTheme } from '@/components/ThemeProvider';
@@ -15,7 +15,8 @@ const MapView = dynamic(() => import('@/components/MapView'), { ssr: false });
 interface GuidesIndex {
   countries: Record<string, RegionGuide>;
   provinces: Record<string, RegionGuide>;
-  topics: { slug: string; title: string; group: string }[];
+  /** 归不到任何地区的 50 篇（比赛、电线杆Meta、语言文字…），地图上没有入口，只在搜索里 */
+  topics: TopicPin[];
 }
 
 /** 标注点 geojson 的最小形状：只取 join 用得着的那几个字段 */
@@ -242,6 +243,7 @@ export default function Home() {
             // 不是在旁边再开一个面板——底部只该有一条东西。
             <RegionSearch
               pins={pins}
+              topics={index?.topics ?? []}
               onPick={pickRegion}
               onClose={() => setSearching(false)}
             />
@@ -295,7 +297,7 @@ export default function Home() {
 
               <button
                 onClick={() => setSearching(true)}
-                aria-label="搜索地区"
+                aria-label="搜索地区或专题"
                 className="flex min-h-11 items-center rounded-full px-3 text-muted transition-colors duration-150 hover:bg-surface-hi hover:text-bright sm:min-h-0 sm:py-2.5"
               >
                 <Search size={14} />

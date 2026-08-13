@@ -35,7 +35,7 @@ node checks/hint.mjs http://localhost:3000 # 单跑一个，指定基地址
 
 **必须在仓库根目录跑**：截图往 `shots/`（已 gitignore）写，路径是相对 CWD 的。
 
-全套顺序跑，199 条断言，7～9 分钟。不并行——大半脚本在量动效时序（起转等待 1s、
+全套顺序跑，208 条断言，7～9 分钟。不并行——大半脚本在量动效时序（起转等待 1s、
 辉光呼吸 60ms、主题重绘 ~1s），几个 Chrome 一起抢 CPU 这些数就飘，假失败比省下的
 时间贵。
 
@@ -61,7 +61,7 @@ cd out && python3 -m http.server 8899 --bind 127.0.0.1 &
 | `devcheck.mjs` | 页面打得开、`__map` 挂上、图层齐、无 console/page/request 错误 |
 | `hit.mjs` | 点太空不开抽屉、不点亮、不冒 tooltip；点球面照旧命中，边圈没变死区 |
 | `lbl.mjs` | 零外部字形请求；有攻略的国家世界视角显名、没攻略的放大才浮现 |
-| `search.mjs` | 地区搜索五条路（普通国家 / 中国 / 省份 / 无面要素的 7 个 / 无结果）+ ⌘K ↑↓ Esc |
+| `search.mjs` | 搜索七条路（普通国家 / 中国 / 省份 / 无面要素的 7 个 / 无结果 / 地区专题混排 / 专题跳文章）+ ⌘K ↑↓ Esc |
 | `nav.mjs` | 文章页底部三样导航；`?region=` 深链四条路（含 maplibre chunk 迟到 3s 那条）；404 页；访问统计请求发出 |
 | `anim.mjs` | 起转等待从挂载算起 ≈1s、按住不动不转、松手与滚轮误触后 1s 恢复 |
 | `rot.mjs` | 自转三段状态机。**刻意不加 `?debug`**，拿不到 `__map`，纯比画面 sha1 |
@@ -69,7 +69,7 @@ cd out && python3 -m http.server 8899 --bind 127.0.0.1 &
 | `live.mjs` | 运行时点切换器换主题，地图 paint 属性跟着走（和 `look.mjs` 走的是两套代码） |
 | `look.mjs` | 6 套主题刷新后的静态观感、控件条对比度 ≥4.5:1、星野只在暗色出 |
 | `persist.mjs` | 主题写进 localStorage、刷新后 14 帧采样无暗帧 |
-| `lookm.mjs` | 390×844：控件条不被 home indicator 压住、热区 ≥44px、`/guides` 不横向溢出 |
+| `lookm.mjs` | 390×844：控件条不被 home indicator 压住、热区 ≥44px、搜索列表与 `/guides` 不横向溢出 |
 
 ## 探针上的坑（都是真踩过的）
 

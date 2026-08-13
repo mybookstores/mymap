@@ -65,7 +65,26 @@ await p.waitForTimeout(400);
 
 await p.screenshot({ path: 'shots/lookm-home.png' });
 
-// 3. 3D/2D 开关点得动
+// 3. 搜索展开后那块列表也得留在屏内
+// 专题行的标题最长有 34 个全角字（「西湖十景-曲院风荷 An Integrated World 题库配比」），
+// 靠 truncate 收在 250px 宽的列表里；少了它，这一行的 min-content 就是整条标题宽，
+// 把列表连页面一起撑宽——/guides 和文章页导航都栽过同一个坑。
+await p.locator('button[aria-label="搜索地区或专题"]').tap();
+await p.waitForTimeout(300);
+await p.locator('input[aria-label="搜索地区或专题"]').fill('电线杆');
+await p.waitForTimeout(400);
+const sl = await p.locator('#region-search-list').boundingBox();
+const slOver = await p.evaluate(
+  () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+);
+console.log(`搜索列表 x=${Math.round(sl.x)} 宽 ${Math.round(sl.width)}，横向溢出 ${slOver}px`);
+ok(sl.x >= 0 && sl.x + sl.width <= 390, '搜索结果列表未溢出屏幕');
+ok(slOver === 0, `搜索展开后横向溢出 ${slOver}px`);
+await p.screenshot({ path: 'shots/lookm-search.png' });
+await p.keyboard.press('Escape');
+await p.waitForTimeout(300);
+
+// 4. 3D/2D 开关点得动
 await p.locator('button[aria-pressed]').nth(1).tap();
 await p.waitForTimeout(1500);
 ok(
@@ -75,7 +94,7 @@ ok(
 await p.locator('button[aria-pressed]').first().tap();
 await p.waitForTimeout(1500);
 
-// 4. 点地球开抽屉（用 project 现算，别和自转赛跑）
+// 5. 点地球开抽屉（用 project 现算，别和自转赛跑）
 const jp = await p.evaluate(() => {
   const { x, y } = window.__map.project([138.3, 36.2]);
   return { x, y };
@@ -89,7 +108,7 @@ const sheet = await p.locator('aside').boundingBox();
 ok(sheet.y > VH * 0.14, `sheet 顶边 ${Math.round(sheet.y)}px（应 >${Math.round(VH * 0.14)}）`);
 await p.screenshot({ path: 'shots/lookm-drawer.png' });
 
-// 5. /guides 横向不溢出
+// 6. /guides 横向不溢出
 await p.goto(B + '/guides/', { waitUntil: 'domcontentloaded' });
 await p.waitForTimeout(3000);
 const over = await p.evaluate(() =>
@@ -97,7 +116,7 @@ const over = await p.evaluate(() =>
 ok(over === 0, `/guides 横向溢出 ${over}px`);
 await p.screenshot({ path: 'shots/lookm-guides.png' });
 
-// 6. 文章页底部导航在 390 宽下不溢出
+// 7. 文章页底部导航在 390 宽下不溢出
 // 上/下一篇是两张 basis-56（224px）的卡片并排：390 的屏上必须换行而不是把页面
 // 撑宽。标题最长的那篇有 20 多个全角字，靠 min-w-0 + truncate 收住——两者缺一，
 // grid/flex 子项的 min-content 就等于整条标题宽（/guides 页踩过同一个坑）。

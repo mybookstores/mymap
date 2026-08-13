@@ -1,9 +1,13 @@
 import { BASE as B, isBeaconNoise, launch, reporter } from './_harness.mjs';
 
-// 地区搜索的五条路，每条都单独走一遍：
+// 搜索的七条路，每条都单独走一遍：
 //  普通国家 / 中国（不设单省选中态）/ 省份（要先进分省模式）/
-//  没有面要素的 7 个之一（只开抽屉、地图不动）/ 无结果。
+//  没有面要素的 7 个之一（只开抽屉、地图不动）/ 无结果 /
+//  地区与专题混排（地区在前，专题保底两行）/ 专题（跳文章页，不动地图）。
 // 外加键盘：⌘K 唤起、↑↓ 选、Esc 关。
+//
+// 地区行是 <button>，专题行是 <a href="/guide/…">——分辨两类就靠标签名，
+// 不用去猜行里那串文字。
 //
 // reducedMotion 是为了停掉自转：不然「地图不动」这条断言在 8 秒闲置后必然假失败。
 
@@ -41,7 +45,7 @@ const drawer = () =>
     };
   });
 const open = async () => {
-  await p.locator('button[aria-label="搜索地区"]').click();
+  await p.locator('button[aria-label="搜索地区或专题"]').click();
   await p.waitForTimeout(200);
 };
 const rows = () => p.locator('[role="option"]');
@@ -54,7 +58,7 @@ const reset = async () => {
 
 // ── 1. 普通国家：印 → 印度尼西亚 10 篇 ──────────────────────────
 await open();
-await p.locator('input[aria-label="搜索地区"]').fill('印');
+await p.locator('input[aria-label="搜索地区或专题"]').fill('印');
 await p.waitForTimeout(300);
 const first = await rows().first().innerText();
 console.log(`\n「印」首条：${first.replace(/\n/g, ' ')}（共 ${await rows().count()} 条）`);
@@ -79,7 +83,7 @@ await reset();
 
 // ── 2. 中国：等同点中国，飞过去但不设选中态 ────────────────────
 await open();
-await p.locator('input[aria-label="搜索地区"]').fill('中国');
+await p.locator('input[aria-label="搜索地区或专题"]').fill('中国');
 await p.waitForTimeout(300);
 await p.keyboard.press('Enter');
 await p.waitForTimeout(2600);
@@ -102,7 +106,7 @@ await reset();
 // ── 3. 省份：要先进分省模式 ─────────────────────────────────────
 // 用四川不用北京：北京一篇攻略都没有，本来就不该进搜索
 await open();
-await p.locator('input[aria-label="搜索地区"]').fill('四川');
+await p.locator('input[aria-label="搜索地区或专题"]').fill('四川');
 await p.waitForTimeout(300);
 await p.keyboard.press('Enter');
 await p.waitForTimeout(2600);
@@ -124,7 +128,7 @@ await reset();
 // ── 4. 留尼汪：有攻略但 50m 里没有面要素 → 只开抽屉，地图不动 ────
 const before = await view();
 await open();
-await p.locator('input[aria-label="搜索地区"]').fill('留尼汪');
+await p.locator('input[aria-label="搜索地区或专题"]').fill('留尼汪');
 await p.waitForTimeout(300);
 const nRE = await rows().count();
 await p.keyboard.press('Enter');
@@ -143,22 +147,57 @@ await reset();
 // ── 5. 无结果 ───────────────────────────────────────────────────
 await open();
 // 不用「蒙古」：它是「内蒙古自治区」的子串，照样出结果。乍得才是真的一篇没有
-await p.locator('input[aria-label="搜索地区"]').fill('乍得');
+await p.locator('input[aria-label="搜索地区或专题"]').fill('乍得');
 await p.waitForTimeout(300);
 ok(await rows().count() === 0, '乍得没有攻略，不出结果');
-ok(await p.locator('text=没有找到相关地区').isVisible(), '给了「没有找到相关地区」');
+ok(
+  await p.locator('text=没有找到相关地区或专题').isVisible(),
+  '给了「没有找到相关地区或专题」',
+);
 ok(
   await p.locator('#region-search-list a[href="/guides/"]').isVisible(),
   '给了去 /guides 搜正文的出口',
 );
 await p.keyboard.press('Escape');
 await p.waitForTimeout(300);
-ok(await p.locator('input[aria-label="搜索地区"]').count() === 0, 'Esc 收回输入框');
+ok(await p.locator('input[aria-label="搜索地区或专题"]').count() === 0, 'Esc 收回输入框');
 
-// ── 6. 键盘：⌘K 唤起 + ↑↓ 选 ────────────────────────────────────
+// ── 6. 混排：地区在前，但不能把专题挤没 ─────────────────────────
+// 「国」是最挤的那种前缀：9 个地区（孟加拉国/中国/韩国/泰国…，加上别名更多）
+// 撞上 16 篇专题（跨国越境街景、各国电线杆 meta…）。8 行里必须留得下专题，
+// 否则「专题进搜索」这件事在最常见的输入下等于没做。
+await open();
+await p.locator('input[aria-label="搜索地区或专题"]').fill('国');
+await p.waitForTimeout(300);
+const nReg = await p.locator('#region-search-list button[role="option"]').count();
+const nTop = await p.locator('#region-search-list a[role="option"]').count();
+const kinds = await rows().evaluateAll((els) => els.map((e) => e.tagName));
+console.log(`\n「国」${nReg} 地区 + ${nTop} 专题，顺序 ${kinds.join(',')}`);
+ok(nReg + nTop === 8, `一共 8 行（实到 ${nReg + nTop}）`);
+ok(nTop === 2, `专题保底两行（实到 ${nTop}）`);
+ok(
+  kinds.slice(0, nReg).every((t) => t === 'BUTTON') && kinds.slice(nReg).every((t) => t === 'A'),
+  '地区全排在专题前面',
+);
+ok(
+  await p.locator('#region-search-list p[aria-hidden="true"]', { hasText: '专题攻略' }).isVisible(),
+  '专题那一段有「专题攻略」小标题',
+);
+const hrefs = await p.locator('#region-search-list a[role="option"]').evaluateAll((els) =>
+  els.map((e) => new URL(e.href).pathname),
+);
+ok(
+  hrefs.every((h) => /^\/guide\/[^/]+\/$/.test(h)),
+  `专题行是真链接（${hrefs.join(' ')}）`,
+);
+await p.screenshot({ path: 'shots/search.png' });
+await p.keyboard.press('Escape');
+await p.waitForTimeout(300);
+
+// ── 7. 键盘：⌘K 唤起 + ↑↓ 选 ────────────────────────────────────
 await p.keyboard.press('Meta+k');
 await p.waitForTimeout(300);
-ok(await p.locator('input[aria-label="搜索地区"]').count() === 1, '⌘K 唤起搜索');
+ok(await p.locator('input[aria-label="搜索地区或专题"]').count() === 1, '⌘K 唤起搜索');
 await p.keyboard.type('岛');
 await p.waitForTimeout(300);
 const n = await rows().count();
@@ -171,8 +210,25 @@ console.log(`「岛」${n} 条，↓ 后第二条 aria-selected=${sel1}，↑ �
 ok(sel0 === 'true' && sel1 === 'true' && back0 === 'true', '↑↓ 在结果间移动高亮');
 ok(n <= 8, `最多 8 条（实到 ${n}）`);
 
+// ── 8. 专题：回车离开地图，落到文章页 ───────────────────────────
+// 放最后：这一条会真的跳走，后面的地区断言就没有 window.__map 了。
+// 「电线杆」三篇的标题里都带它、分组也叫「电线杆Meta」，一个地区都不匹配。
+await p.locator('input[aria-label="搜索地区或专题"]').fill('电线杆');
+await p.waitForTimeout(300);
+const nDX = await rows().count();
+const kindsDX = await rows().evaluateAll((els) => els.map((e) => e.tagName));
+// 行文字是「标题 + 分组」两段，取第一段
+const firstTitle = (await rows().first().innerText()).split('\n')[0].trim();
+console.log(`\n「电线杆」${nDX} 条（${kindsDX.join(',')}），首条「${firstTitle}」`);
+ok(nDX === 3 && kindsDX.every((t) => t === 'A'), `三篇专题、没有地区（实到 ${nDX} 条）`);
+await p.keyboard.press('Enter');
+await p.waitForURL(/\/guide\/[^/]+\//, { timeout: 15000 });
+const h1 = (await p.locator('h1').first().innerText()).trim();
+console.log(`回车落到 ${new URL(p.url()).pathname}，h1「${h1}」`);
+ok(h1 === firstTitle, `跳到的正是那一篇（h1「${h1}」）`);
+await p.screenshot({ path: 'shots/search-topic.png' });
+
 console.log(errs.length ? '\n页面错误：\n' + errs.join('\n') : '\n无 console/page 错误');
 if (errs.length) fails.push('有 console/page 错误');
-await p.screenshot({ path: 'shots/search.png' });
 await browser.close();
 done();
