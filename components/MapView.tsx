@@ -406,6 +406,9 @@ const MapView = forwardRef<MapViewHandle, Props>(function MapView(
   // ISO2 → 面要素 id。setFeatureState 只认 id，而搜索和巡览辉光手上只有 ISO 码。
   // countries 源没有 promoteId（构建期已保证每个要素都带 id），所以得自己建这张表。
   const isoToFidRef = useRef(new Map<string, string | number>());
+  // 「样式已就绪 + 国界数据已落地」的那一拍。深链（文章页的「在地图上看」）会在这
+  // 之前就调 focusRegion，那时点亮所需的东西一个都还没有，见 focusRegion 里的用法。
+  const readyRef = useRef<Promise<unknown> | null>(null);
   // 巡览辉光的候选。中国排除：它被 china-fill 盖着，countries-glow 画的是
   // Natural Earth 那版轮廓（无九段线、无台湾），亮出来是合规问题；
   // 何况首屏本来就居中在它上面，不需要再指一次。
@@ -487,7 +490,7 @@ const MapView = forwardRef<MapViewHandle, Props>(function MapView(
       if (map.getLayer('bg')) resolve();
       else map.once('style.load', () => resolve());
     });
-    Promise.all([
+    readyRef.current = Promise.all([
       fetch('/geo/countries.topo.json').then((r) => {
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         return r.json() as Promise<CountriesTopology>;
@@ -772,15 +775,23 @@ const MapView = forwardRef<MapViewHandle, Props>(function MapView(
       lastInteractRef.current = performance.now();
       if (!lngLat) return;
       map.flyTo({ center: lngLat, zoom: kind === 'province' ? 5 : 3.2, duration: 1800 });
-      // 中国只飞不点亮：countries 源里那个要素画的是 Natural Earth 版轮廓
-      // （无九段线、无台湾），描一圈辉光是合规问题。地图上点中国走的也是这条路。
-      if (kind === 'country' && code === 'CN') return selectRef.current?.('', undefined);
-      if (kind === 'province') {
-        selectRef.current?.('china', code); // china 源 promoteId 就是 adcode
-      } else {
-        const fid = isoToFidRef.current.get(code);
-        if (fid !== undefined) selectRef.current?.('countries', fid);
-      }
+      const light = () => {
+        // 中国只飞不点亮：countries 源里那个要素画的是 Natural Earth 版轮廓
+        // （无九段线、无台湾），描一圈辉光是合规问题。地图上点中国走的也是这条路。
+        if (kind === 'country' && code === 'CN') return selectRef.current?.('', undefined);
+        if (kind === 'province') {
+          selectRef.current?.('china', code); // china 源 promoteId 就是 adcode
+        } else {
+          const fid = isoToFidRef.current.get(code);
+          if (fid !== undefined) selectRef.current?.('countries', fid);
+        }
+      };
+      // 搜索选中时数据早就位了，直接点亮。深链（/?region=BW，来自文章页的
+      // 「在地图上看」）不一样：它在 guides-index 一到手就调进来，那时样式可能还没
+      // load 完（setFeatureState 会因为 china 源不存在直接抛）、ISO2→id 表也还是空的。
+      // 所以数据没到就挂到 readyRef 那一拍上，飞行动画照旧立即开始。
+      if (isoToFidRef.current.size) light();
+      else readyRef.current?.then(light);
     },
     setProjection(p) {
       projRef.current = p;

@@ -97,5 +97,25 @@ const over = await p.evaluate(() =>
 ok(over === 0, `/guides 横向溢出 ${over}px`);
 await p.screenshot({ path: 'shots/lookm-guides.png' });
 
+// 6. 文章页底部导航在 390 宽下不溢出
+// 上/下一篇是两张 basis-56（224px）的卡片并排：390 的屏上必须换行而不是把页面
+// 撑宽。标题最长的那篇有 20 多个全角字，靠 min-w-0 + truncate 收住——两者缺一，
+// grid/flex 子项的 min-content 就等于整条标题宽（/guides 页踩过同一个坑）。
+await p.goto(B + '/guide/south-africa/', { waitUntil: 'domcontentloaded' });
+await p.waitForTimeout(2500);
+const g = await p.evaluate(() => {
+  const n = document.querySelector('article nav[data-pagefind-ignore]');
+  const r = n?.getBoundingClientRect();
+  return {
+    over: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    right: r ? Math.round(r.right) : -1,
+    links: n?.querySelectorAll('a').length ?? 0,
+  };
+});
+console.log(`文章页导航：${g.links} 条链接，右缘 ${g.right}，横向溢出 ${g.over}px`);
+ok(g.over === 0, `文章页横向溢出 ${g.over}px`);
+ok(g.links >= 4 && g.right <= 390, `导航整块在屏内（右缘 ${g.right}）`);
+await p.screenshot({ path: 'shots/lookm-guide-nav.png' });
+
 await browser.close();
 done();

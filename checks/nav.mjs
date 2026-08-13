@@ -1,0 +1,183 @@
+import { BASE as B, isBeaconNoise, launch, reporter } from './_harness.mjs';
+
+// 文章页的内部导航 + 深链回地图。
+//
+// 266 篇攻略此前彼此不通，读完只有「返回地图」「全部攻略」两个通用出口。
+// 现在每篇底部有三样：同地区的其他攻略、「在地图上看 X」、目录顺序上的上/下一篇。
+// 这里守两头——文章页那几个链接在不在，以及首页接住 ?region= 之后镜头、
+// 抽屉、选中态三件事对不对。
+//
+// 深链这条路比搜索那条更容易碎：搜索发生在人点开搜索框的时候，那会儿样式、
+// 国界数据早就位了；深链是 guides-index 一到手就调 focusRegion，那时
+// isoToFidRef 还是空的、china 源在样式里都还没建起来（setFeatureState 会直接抛）。
+// 所以第 3 条（省份深链）顺带把 console 错误一起收，那是那道修复的唯一证据。
+//
+// 两种 URL 分工：
+//  - 要查 __map 的必须带 ?debug（调试钩子只在带它时挂），写成 /?debug&region=ZA；
+//  - 从文章页点过去那条不能带，它验的就是链接本身写对没写对，只看 DOM。
+// reducedMotion 停掉自转，否则飞完之后镜头还在漂，中心断言必然假失败。
+
+const browser = await launch();
+const ctx = await browser.newContext({
+  viewport: { width: 1440, height: 900 },
+  reducedMotion: 'reduce',
+});
+const p = await ctx.newPage();
+const errs = [];
+const beacons = [];
+// isBeaconNoise 放过访问统计那条必然的 404（理由见 _harness.mjs）
+p.on(
+  'console',
+  (m) => m.type() === 'error' && !isBeaconNoise(m) && errs.push('console: ' + m.text()),
+);
+p.on('pageerror', (e) => errs.push('pageerror: ' + e.message));
+p.on('request', (r) => r.url().includes('/_vercel/insights') && beacons.push(r.url()));
+
+const { ok, fails, done } = reporter();
+
+const drawer = () =>
+  p.evaluate(() => {
+    // 抽屉关掉后仍留在 DOM 里（只是 translate 出视口），isVisible() 恒为 true
+    const a = document.querySelector('aside');
+    return {
+      open: Boolean(a) && a.getAttribute('aria-hidden') !== 'true',
+      title: a?.querySelector('h2')?.textContent ?? '',
+    };
+  });
+const view = () =>
+  p.evaluate(() => {
+    const m = window.__map;
+    const c = m.getCenter();
+    return { lng: +c.lng.toFixed(2), lat: +c.lat.toFixed(2), zoom: +m.getZoom().toFixed(2) };
+  });
+// 深链要等三件事：地图起来、guides-index 到手（深链就挂在它后面）、1.8s 飞行动画
+const deep = async (q) => {
+  await p.goto(`${B}/?debug&${q}`, { waitUntil: 'domcontentloaded' });
+  await p.waitForTimeout(13000);
+};
+
+// ── 1. 文章页底部那三样 ─────────────────────────────────────────
+// 南非是少数有 extra 的 22 个国家之一（3 篇），三样能一次全查到
+await p.goto(B + '/guide/south-africa/', { waitUntil: 'domcontentloaded' });
+const nav = await p.evaluate(() => {
+  const n = document.querySelector('article nav[data-pagefind-ignore]');
+  const hrefs = [...(n?.querySelectorAll('a') ?? [])].map((a) => a.getAttribute('href'));
+  return {
+    has: Boolean(n),
+    hrefs,
+    sibs: n?.querySelector('h2')?.textContent ?? '',
+    label: [...(n?.querySelectorAll('a') ?? [])]
+      .map((a) => a.textContent.trim())
+      .find((t) => t.startsWith('在地图上看')),
+  };
+});
+console.log(`\n南非页导航：${nav.sibs} / ${nav.label}\n  ${nav.hrefs.join('\n  ')}`);
+ok(nav.has, '文章底部有导航区且带 data-pagefind-ignore（每篇都有的东西不该进索引）');
+ok(nav.sibs === '南非 的其他攻略', `列出同地区其他攻略（实到「${nav.sibs}」）`);
+ok(nav.hrefs.filter((h) => h.startsWith('/guide/')).length >= 4, '同地区 2 篇 + 上/下一篇 2 条');
+ok(nav.hrefs.includes('/?region=ZA'), '有回地图的深链 /?region=ZA');
+ok(nav.label === '在地图上看南非', `深链写的是国名（实到「${nav.label}」）`);
+
+// 上/下一篇不能指到不存在的页上去（slug 来自语雀，改名过好几轮）
+const codes = await p.evaluate(async (hrefs) => {
+  const out = {};
+  for (const h of hrefs) out[h] = (await fetch(h, { method: 'HEAD' })).status;
+  return out;
+}, nav.hrefs.filter((h) => h.startsWith('/guide/')));
+console.log(`目标页状态 ${JSON.stringify(codes)}`);
+ok(
+  Object.values(codes).every((c) => c === 200),
+  `导航里的攻略链接全部可达（${Object.values(codes).join('/')}）`,
+);
+
+// ── 2. 从文章页点过去（这条不带 ?debug，只看链接与抽屉）────────
+await p.locator('article nav a:has-text("在地图上看")').click();
+await p.waitForTimeout(13000);
+const url = p.url();
+const dZA = await drawer();
+console.log(`点「在地图上看南非」→ ${url} / 抽屉 ${JSON.stringify(dZA)}`);
+ok(/\?region=ZA$/.test(url), `落到 ?region=ZA（实到 ${url}）`);
+ok(dZA.open && dZA.title === '南非', `抽屉直接开在南非（实到 ${dZA.open ? dZA.title : '未开'}）`);
+
+// ── 3. 省份深链：进分省模式 + 点亮，且不许抛错 ──────────────────
+// 这是修复的靶子：早于样式 load 调 setFeatureState('china', …) 会抛
+// 「There is no source with ID 'china'」，页面看着正常，控制台一条红的。
+errs.length = 0;
+await deep('region=510000'); // 四川
+const vSC = await view();
+const dSC = await drawer();
+const selSC = await p.evaluate(
+  () => window.__map.getFeatureState({ source: 'china', id: '510000' })?.selected === true,
+);
+console.log(`四川深链 → ${JSON.stringify(vSC)} 抽屉 ${JSON.stringify(dSC)} 选中 ${selSC}`);
+ok(Math.abs(vSC.zoom - 5) < 0.05, `省份 zoom 5（实到 ${vSC.zoom}）`);
+ok(vSC.lng > 99 && vSC.lng < 109 && vSC.lat > 26 && vSC.lat < 35, '中心落在四川');
+ok(dSC.open && /四川/.test(dSC.title), `抽屉开在四川（实到 ${dSC.open ? dSC.title : '未开'}）`);
+ok(selSC, '四川面要素设了 selected（等数据到位后补的那一拍生效了）');
+ok(
+  await p.locator('button:has-text("返回世界地图")').isVisible(),
+  '进了分省模式（控件条上出现返回世界地图）',
+);
+console.log(errs.length ? '页面错误：\n' + errs.join('\n') : '无 console/page 错误');
+ok(errs.length === 0, `深链不抛错（实到 ${errs.length} 条）`);
+
+// ── 4. 国家深链：镜头 + 选中态 ─────────────────────────────────
+await deep('region=ZA');
+const vZA = await view();
+const selCount = await p.evaluate(() => {
+  const m = window.__map;
+  return m
+    .queryRenderedFeatures({ layers: ['countries-fill'] })
+    .filter((f) => m.getFeatureState({ source: 'countries', id: f.id })?.selected).length;
+});
+console.log(`南非深链 → ${JSON.stringify(vZA)} 选中 ${selCount} 个`);
+ok(Math.abs(vZA.zoom - 3.2) < 0.05, `国家 zoom 3.2（实到 ${vZA.zoom}）`);
+ok(vZA.lng > 18 && vZA.lng < 33 && vZA.lat > -35 && vZA.lat < -22, '中心落在南非');
+ok(selCount === 1, `有且仅一个要素点亮（实到 ${selCount}）`);
+
+// ── 5. 中国深链：开总览抽屉但不点亮任何要素 ─────────────────────
+await deep('region=CN');
+const dCN = await drawer();
+const selCN = await p.evaluate(() => {
+  const m = window.__map;
+  const any = (layer, source) =>
+    m
+      .queryRenderedFeatures({ layers: [layer] })
+      .filter((f) => m.getFeatureState({ source, id: f.id })?.selected).length;
+  return any('countries-fill', 'countries') + any('china-fill', 'china');
+});
+ok(dCN.open && dCN.title === '中国', `中国总览抽屉打开（实到 ${dCN.open ? dCN.title : '未开'}）`);
+ok(selCN === 0, `中国不点亮任何要素（合规：那版轮廓无九段线，实到 ${selCN}）`);
+
+// ── 6. 认不出的 code：当没写这个参数，不能开一个空抽屉 ──────────
+// TD 乍得一篇攻略都没有，不在 pins 里；ZZ 根本不是国家
+errs.length = 0;
+await deep('region=ZZ');
+const dZZ = await drawer();
+ok(!dZZ.open, `?region=ZZ 不开抽屉（实到 ${dZZ.open ? dZZ.title : '未开'}）`);
+ok(errs.length === 0, `?region=ZZ 不抛错（实到 ${errs.length} 条）`);
+
+// ── 7. 404 页 ───────────────────────────────────────────────────
+// 静态服务器的未匹配路径走的是它自己那张英文 404，不是 out/404.html
+//（只有 Vercel 会把它当兜底页），所以直接取文件本身。
+await p.goto(B + '/404.html', { waitUntil: 'domcontentloaded' });
+const nf = await p.evaluate(() => ({
+  h1: document.querySelector('h1')?.textContent ?? '',
+  robots: document.querySelector('meta[name="robots"]')?.getAttribute('content') ?? '',
+  outs: [...document.querySelectorAll('a')].map((a) => a.getAttribute('href')),
+}));
+console.log(`\n404：${nf.h1} / robots=${nf.robots} / ${nf.outs.join(' ')}`);
+ok(/坐标/.test(nf.h1), `是站内那张中文 404（实到「${nf.h1}」）`);
+ok(/noindex/.test(nf.robots), `404 不进索引（robots=${nf.robots}）`);
+ok(nf.outs.includes('/') && nf.outs.includes('/guides/'), '两个出口都在（回地图 / 全部攻略）');
+
+// ── 8. 访问统计的 beacon 有没有发出去 ───────────────────────────
+// 只断言「请求发出了」，不看状态码：那个路径由 Vercel 平台提供，本机静态服务器
+// 必然 404，线上则取决于控制台里 Analytics 开关。
+// 注意对着 next dev 跑时这条必然不过——@vercel/analytics 在 dev 下只打一行 debug。
+console.log(`insights 请求 ${beacons.length} 条：${beacons[0] ?? '无'}`);
+ok(beacons.length > 0, `访问统计脚本接上了（${beacons.length} 条 /_vercel/insights 请求）`);
+
+await p.screenshot({ path: 'shots/nav-404.png' });
+await browser.close();
+done();

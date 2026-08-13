@@ -2,11 +2,12 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { listDocSlugs, readDoc, extractHeadings, excerpt, imageUrls } from '@/lib/content';
+import { docNav } from '@/lib/regions';
 import { absUrl, SITE_NAME } from '@/lib/site';
 import { resolveImageMeta } from '@/lib/image-map.mjs';
 import ArticleRenderer from '@/components/ArticleRenderer';
 import Lightbox from '@/components/Lightbox';
-import { ArrowLeft } from '@/components/icons';
+import { ArrowLeft, ArrowRight, Globe } from '@/components/icons';
 
 export function generateStaticParams() {
   return listDocSlugs().map((slug) => ({ slug }));
@@ -75,6 +76,7 @@ export default async function GuidePage({
   if (!doc) notFound();
 
   const { meta, content } = doc;
+  const nav = docNav(slug);
   const headings = extractHeadings(content).filter(
     (h) => h.depth <= 2 && h.text.trim() !== '', // 纯图片标题不进目录
   );
@@ -149,6 +151,82 @@ export default async function GuidePage({
             </p>
           </header>
           <ArticleRenderer markdown={content} />
+
+          {/* 读完之后往哪去。此前这里什么都没有：266 篇之间零内链，同一个国家的
+              几篇互相看不见，想接着读只能回目录页从 253 条里翻。
+              三条出口按「最近的关系」排——同地区 → 地图上的这个国家 → 目录顺序上
+              的邻居。data-pagefind-ignore：这段每篇都有，进索引会让任意查询都命中全站。 */}
+          <nav data-pagefind-ignore className="mt-14 border-t border-ink/10 pt-8">
+            {nav.siblings.length > 0 && (
+              <section className="mb-8">
+                <h2 className="mb-3 text-sm font-semibold text-ink">
+                  {nav.region?.name} 的其他攻略
+                </h2>
+                <ul className="-mx-2.5 grid grid-cols-1 gap-x-6 sm:grid-cols-2">
+                  {nav.siblings.map((s) => (
+                    <li key={s.slug}>
+                      {/* prefetch={false} 同 /guides 页的理由：攻略页的 RSC payload
+                          是整篇文章的序列化 React 树，单篇最高 1.04MB */}
+                      <Link
+                        href={`/guide/${s.slug}/`}
+                        prefetch={false}
+                        className="block truncate rounded-md px-2.5 py-1.5 text-sm text-ink/70 transition-colors hover:bg-ink/5 hover:text-ink"
+                      >
+                        {s.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
+            {nav.region && (
+              // 指名到地区：首页读 ?region= 后直接飞过去并开抽屉，
+              // 比顶部那个「返回地图」（回去还得自己找）近一步
+              <Link
+                href={`/?region=${nav.region.code}`}
+                className="inline-flex items-center gap-2 rounded-full border border-[#1f6bab]/30 px-4 py-2 text-sm text-[#1f6bab] transition-colors hover:bg-[#1f6bab]/8"
+              >
+                <Globe size={15} />
+                在地图上看{nav.region.name}
+              </Link>
+            )}
+
+            {(nav.prev || nav.next) && (
+              <div className="mt-8 flex flex-wrap gap-3 border-t border-ink/10 pt-6">
+                {nav.prev && (
+                  <Link
+                    href={`/guide/${nav.prev.slug}/`}
+                    prefetch={false}
+                    className="group min-w-0 flex-1 basis-56 rounded-lg border border-ink/10 px-4 py-3 transition-colors hover:border-[#1f6bab]/40 hover:bg-ink/[0.02]"
+                  >
+                    <span className="flex items-center gap-1.5 text-xs text-ink/45">
+                      <ArrowLeft size={13} />
+                      上一篇
+                    </span>
+                    <span className="mt-1 block truncate text-sm text-ink/80 group-hover:text-ink">
+                      {nav.prev.title}
+                    </span>
+                  </Link>
+                )}
+                {nav.next && (
+                  <Link
+                    href={`/guide/${nav.next.slug}/`}
+                    prefetch={false}
+                    className="group min-w-0 flex-1 basis-56 rounded-lg border border-ink/10 px-4 py-3 text-right transition-colors hover:border-[#1f6bab]/40 hover:bg-ink/[0.02]"
+                  >
+                    <span className="flex items-center justify-end gap-1.5 text-xs text-ink/45">
+                      下一篇
+                      <ArrowRight size={13} />
+                    </span>
+                    <span className="mt-1 block truncate text-sm text-ink/80 group-hover:text-ink">
+                      {nav.next.title}
+                    </span>
+                  </Link>
+                )}
+              </div>
+            )}
+          </nav>
         </article>
         {/* 正文图点开看 1600px 原图。挂在 article 外面、用事件委托抓点击，
             ArticleRenderer 因此不必变成 client 组件（那会把 5.9MB 映射表带进 bundle） */}

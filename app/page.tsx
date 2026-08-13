@@ -108,6 +108,27 @@ export default function Home() {
       .catch((e) => console.error('load guides-index failed', e));
   }, []);
 
+  /**
+   * 文章页的「在地图上看 X」落到这里：/?region=BW（国家 ISO2）或 /?region=120000
+   * （省份 adcode）。两种码不会撞——一个全字母、一个全数字，所以只用一个参数名，
+   * 直接拿 pins 里的 code 对。
+   *
+   * 挂在 pins 上而不是挂载即读：坐标要等两个标注 geojson 到位，早跑一步就只能开
+   * 抽屉、飞不过去。用 ref 挡住重复执行——pins 只 set 一次，但 StrictMode 下
+   * effect 会跑两遍，flyTo 连着来两次会把第二次的动画掐断在半路。
+   * 不清掉 URL 上的参数：这条地址是可分享的，刷新应该还回到同一个地区。
+   */
+  const deepLinked = useRef(false);
+  useEffect(() => {
+    if (deepLinked.current || pins.length === 0) return;
+    const code = new URLSearchParams(window.location.search).get('region');
+    if (!code) return;
+    const pin = pins.find((p) => p.code === code);
+    if (!pin) return; // 没攻略的地区不在 pins 里，当没写这个参数
+    deepLinked.current = true;
+    pickRegion(pin);
+  }, [pins]);
+
   // `/` 和 ⌘K 唤起搜索。`/` 要避开输入态，否则在搜索框里打斜杠会自己跟自己抢
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
