@@ -106,5 +106,8 @@ cd out && python3 -m http.server 8899 --bind 127.0.0.1 &
     geojson 都是零延迟，异步件之间谁先到全凭巧合，而线上是 CDN 秒回小 JSON、
     512K chunk 慢半拍。要测这类竞态只能自己造：`p.route()` 里 `route.fetch()` 拿到
     body、按内容认出目标 chunk（文件名带 hash，两边不一样）、`setTimeout` 压几秒
-    再 `fulfill`。也因此，**线上跑一遍不是走过场**——`nav.mjs` 那 7 项红是本地
-    198 条一条都照不出来的。
+    再 `fulfill`。也因此，**线上跑一遍不是走过场**：第一次对着线上跑全套，本地
+    全绿的 12 个脚本红了 3 个，一共揪出四件事——深链那 7 项（上面）、辉光退场被
+    关在 500ms 节流里（本地恰好赶上、线上 RAF 被瓦片挤稀就露了）、`persist.mjs`
+    在 `waitUntil:'commit'` 后 `document.body` 还不存在直接抛、以及线上的统计脚本
+    被换成一段随机 hex 路径（本地 5 条线上 0 条）。
