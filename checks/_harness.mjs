@@ -44,19 +44,27 @@ export const base = (fallback = 'http://127.0.0.1:8899') =>
 export const BASE = base();
 
 /**
- * 访问统计的 beacon 不算错。/_vercel/insights/* 是 Vercel 平台注入的路由：
- * 本机静态服务器和 next dev 下必然 404，线上取决于控制台里 Analytics 开关。
- * 它挂了不影响任何功能。
+ * 访问统计的请求，两台机器上长得不一样：
+ *  - 本机静态服务器 / next dev：`/_vercel/insights/script.js`，必然 404；
+ *  - 线上：Vercel 把它换成一段随机 hex 目录 + `/script.js`（实测
+ *    `/9386ce2823f06984/script.js`，200），躲广告屏蔽名单用的代理路径。
+ * 所以两种形状都得认——只按 `/_vercel/insights` 匹配的话，线上那条既不会被
+ * 当噪音放过，也不会被 nav.mjs 数进去（「统计接上了」曾因此在线上假失败）。
+ */
+export const isAnalytics = (u) =>
+  /\/_vercel\/insights|\/[0-9a-f]{12,}\/(script\.js|view|event)\b/.test(u ?? '');
+
+/**
+ * 统计请求挂了不影响任何功能，不算错。
  *
  * 必须连 location() 一起看：资源加载失败那条 console 消息的正文只有
  * 「Failed to load resource: the server responded with a status of 404」，
  * 一个字都不提是谁 404 了，只按 text() 过滤会漏掉。
  */
-const INSIGHTS = '/_vercel/insights';
 export const isBeaconNoise = (m) =>
   typeof m === 'string'
-    ? m.includes(INSIGHTS)
-    : m.text().includes(INSIGHTS) || (m.location?.()?.url ?? '').includes(INSIGHTS);
+    ? isAnalytics(m)
+    : isAnalytics(m.text()) || isAnalytics(m.location?.()?.url);
 
 /** 计分板。done() 负责打总结并把退出码交给 all.mjs */
 export function reporter() {

@@ -1,4 +1,4 @@
-import { BASE as B, isBeaconNoise, launch, reporter } from './_harness.mjs';
+import { BASE as B, isAnalytics, isBeaconNoise, launch, reporter } from './_harness.mjs';
 
 // 文章页的内部导航 + 深链回地图。
 //
@@ -31,7 +31,7 @@ p.on(
   (m) => m.type() === 'error' && !isBeaconNoise(m) && errs.push('console: ' + m.text()),
 );
 p.on('pageerror', (e) => errs.push('pageerror: ' + e.message));
-p.on('request', (r) => r.url().includes('/_vercel/insights') && beacons.push(r.url()));
+p.on('request', (r) => isAnalytics(r.url()) && beacons.push(r.url()));
 
 const { ok, fails, done } = reporter();
 
@@ -135,7 +135,36 @@ ok(Math.abs(vZA.zoom - 3.2) < 0.05, `国家 zoom 3.2（实到 ${vZA.zoom}）`);
 ok(vZA.lng > 18 && vZA.lng < 33 && vZA.lat > -35 && vZA.lat < -22, '中心落在南非');
 ok(selCount === 1, `有且仅一个要素点亮（实到 ${selCount}）`);
 
-// ── 5. 中国深链：开总览抽屉但不点亮任何要素 ─────────────────────
+// ── 5. 慢 chunk 下的深链（线上真出过的回归）─────────────────────
+// MapView 走 dynamic(ssr:false)。线上 guides-index.json 走 CDN 秒回，512K 的
+// maplibre chunk 排在它后面三位，pins 到手时 mapRef.current 还是 null——整个
+// focusRegion 被 `mapRef.current?.` 静静吞掉。抽屉和分省模式是纯 React state，
+// 照常开，症状只剩「镜头没飞、国家没点亮」。本地 8899 万物即时，chunk 总能赢
+// 这场竞态，上面第 3、4 节一路全绿，线上一跑就是 7 项红。
+// 所以这里按内容认出带 maplibre 的那份 chunk（文件名带 hash，线上本地还不一样）
+// 压它 3 秒，把线上的到达顺序搬到本地来。
+const SLOW = '**/_next/static/chunks/*.js';
+await p.route(SLOW, async (route) => {
+  const res = await route.fetch();
+  const body = await res.body();
+  if (body.includes('maplibre')) await new Promise((r) => setTimeout(r, 3000));
+  await route.fulfill({ response: res, body });
+});
+await deep('region=ZA');
+await p.unroute(SLOW);
+const vSlow = await view();
+const selSlow = await p.evaluate(() => {
+  const m = window.__map;
+  return m
+    .queryRenderedFeatures({ layers: ['countries-fill'] })
+    .filter((f) => m.getFeatureState({ source: 'countries', id: f.id })?.selected).length;
+});
+console.log(`慢 chunk 深链 → ${JSON.stringify(vSlow)} 选中 ${selSlow} 个`);
+ok(Math.abs(vSlow.zoom - 3.2) < 0.05, `chunk 迟到也照飞（zoom 实到 ${vSlow.zoom}）`);
+ok(vSlow.lng > 18 && vSlow.lng < 33 && vSlow.lat > -35 && vSlow.lat < -22, '中心仍落在南非');
+ok(selSlow === 1, `仍有且仅一个要素点亮（实到 ${selSlow}）`);
+
+// ── 6. 中国深链：开总览抽屉但不点亮任何要素 ─────────────────────
 await deep('region=CN');
 const dCN = await drawer();
 const selCN = await p.evaluate(() => {
@@ -149,7 +178,7 @@ const selCN = await p.evaluate(() => {
 ok(dCN.open && dCN.title === '中国', `中国总览抽屉打开（实到 ${dCN.open ? dCN.title : '未开'}）`);
 ok(selCN === 0, `中国不点亮任何要素（合规：那版轮廓无九段线，实到 ${selCN}）`);
 
-// ── 6. 认不出的 code：当没写这个参数，不能开一个空抽屉 ──────────
+// ── 7. 认不出的 code：当没写这个参数，不能开一个空抽屉 ──────────
 // TD 乍得一篇攻略都没有，不在 pins 里；ZZ 根本不是国家
 errs.length = 0;
 await deep('region=ZZ');
@@ -157,7 +186,7 @@ const dZZ = await drawer();
 ok(!dZZ.open, `?region=ZZ 不开抽屉（实到 ${dZZ.open ? dZZ.title : '未开'}）`);
 ok(errs.length === 0, `?region=ZZ 不抛错（实到 ${errs.length} 条）`);
 
-// ── 7. 404 页 ───────────────────────────────────────────────────
+// ── 8. 404 页 ───────────────────────────────────────────────────
 // 静态服务器的未匹配路径走的是它自己那张英文 404，不是 out/404.html
 //（只有 Vercel 会把它当兜底页），所以直接取文件本身。
 await p.goto(B + '/404.html', { waitUntil: 'domcontentloaded' });
@@ -171,12 +200,14 @@ ok(/坐标/.test(nf.h1), `是站内那张中文 404（实到「${nf.h1}」）`);
 ok(/noindex/.test(nf.robots), `404 不进索引（robots=${nf.robots}）`);
 ok(nf.outs.includes('/') && nf.outs.includes('/guides/'), '两个出口都在（回地图 / 全部攻略）');
 
-// ── 8. 访问统计的 beacon 有没有发出去 ───────────────────────────
+// ── 9. 访问统计的 beacon 有没有发出去 ───────────────────────────
 // 只断言「请求发出了」，不看状态码：那个路径由 Vercel 平台提供，本机静态服务器
-// 必然 404，线上则取决于控制台里 Analytics 开关。
+// 必然 404（线上实测 200）。两台机器上的 URL 还不一样，认法见 _harness 的
+// isAnalytics——线上是一段随机 hex 目录，最早只按 /_vercel/insights 数，
+// 本地 5 条线上 0 条，是这条断言唯一红过的原因。
 // 注意对着 next dev 跑时这条必然不过——@vercel/analytics 在 dev 下只打一行 debug。
-console.log(`insights 请求 ${beacons.length} 条：${beacons[0] ?? '无'}`);
-ok(beacons.length > 0, `访问统计脚本接上了（${beacons.length} 条 /_vercel/insights 请求）`);
+console.log(`统计请求 ${beacons.length} 条：${beacons[0] ?? '无'}`);
+ok(beacons.length > 0, `访问统计脚本接上了（${beacons.length} 条统计请求）`);
 
 await p.screenshot({ path: 'shots/nav-404.png' });
 await browser.close();

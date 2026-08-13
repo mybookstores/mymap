@@ -81,6 +81,7 @@ const SAFE_BOTTOM_SM = 'sm:bottom-[max(1.25rem,calc(env(safe-area-inset-bottom)+
 
 export default function Home() {
   const mapRef = useRef<MapViewHandle>(null);
+  const [mapReady, setMapReady] = useState(false);
   const [index, setIndex] = useState<GuidesIndex | null>(null);
   const [pins, setPins] = useState<RegionPin[]>([]);
   const [selected, setSelected] = useState<RegionSel | null>(null);
@@ -117,17 +118,23 @@ export default function Home() {
    * 抽屉、飞不过去。用 ref 挡住重复执行——pins 只 set 一次，但 StrictMode 下
    * effect 会跑两遍，flyTo 连着来两次会把第二次的动画掐断在半路。
    * 不清掉 URL 上的参数：这条地址是可分享的，刷新应该还回到同一个地区。
+   *
+   * 还得等 mapReady——这是线上真出过的回归：MapView 走 dynamic(ssr:false)，
+   * 它那份 chunk（maplibre 占大头）比三个 JSON 慢得多。本地 8899 万物即时，
+   * chunk 总能赢；线上 JSON 走 CDN 秒回，pins 到手时 mapRef.current 还是 null，
+   * focusRegion 整个被 ?. 吞掉。抽屉和分省模式是纯 state 所以照常开，症状只是
+   * 「镜头没飞、国家没点亮」，本地 196 条断言一条都照不出来。
    */
   const deepLinked = useRef(false);
   useEffect(() => {
-    if (deepLinked.current || pins.length === 0) return;
+    if (deepLinked.current || pins.length === 0 || !mapReady) return;
     const code = new URLSearchParams(window.location.search).get('region');
     if (!code) return;
     const pin = pins.find((p) => p.code === code);
     if (!pin) return; // 没攻略的地区不在 pins 里，当没写这个参数
     deepLinked.current = true;
     pickRegion(pin);
-  }, [pins]);
+  }, [pins, mapReady]);
 
   // `/` 和 ⌘K 唤起搜索。`/` 要避开输入态，否则在搜索框里打斜杠会自己跟自己抢
   useEffect(() => {
@@ -214,6 +221,7 @@ export default function Home() {
         onSelect={handleSelect}
         pins={pins}
         drawerOpen={Boolean(selected)}
+        onReady={() => setMapReady(true)}
       />
 
       {/* 视觉上首页没有站名——地图自己就是内容，不需要一张卡片来介绍它。

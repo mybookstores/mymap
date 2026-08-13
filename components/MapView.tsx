@@ -65,6 +65,13 @@ interface Props {
    * 原先 8 秒的恢复延迟正好盖住了这个洞，收到 1 秒就露出来了。
    */
   drawerOpen?: boolean;
+  /**
+   * maplibre 实例已创建（不是样式/数据就绪，那两件 focusRegion 内部自己等）。
+   * 深链必须等这一拍：本组件是 dynamic(ssr:false) 加载的，句柄出现得比
+   * guides-index.json 到手晚，早调进来会被 mapRef.current?. 静静吞掉。
+   * 从实例创建那个 effect 里发出，所以收到它时 ref 早已挂好（commit 先于 effect）。
+   */
+  onReady?: () => void;
 }
 
 /**
@@ -394,7 +401,7 @@ const makeStyle = (C: MapTheme): StyleSpecification => ({
 });
 
 const MapView = forwardRef<MapViewHandle, Props>(function MapView(
-  { mode, onSelect, pins, drawerOpen },
+  { mode, onSelect, pins, drawerOpen, onReady },
   ref,
 ) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -442,6 +449,8 @@ const MapView = forwardRef<MapViewHandle, Props>(function MapView(
   modeRef.current = mode;
   const drawerRef = useRef(false);
   drawerRef.current = Boolean(drawerOpen);
+  const onReadyRef = useRef(onReady);
+  onReadyRef.current = onReady;
 
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
@@ -511,6 +520,12 @@ const MapView = forwardRef<MapViewHandle, Props>(function MapView(
         isoToFidRef.current = m;
       })
       .catch((e) => console.error('国界数据加载失败:', e));
+
+    // 放在 readyRef 建好之后才报「我起来了」：深链听到这一声就会立刻调
+    // focusRegion，而它点亮那半步是挂在 readyRef 上的——早报一拍，
+    // readyRef 还是 null，`readyRef.current?.then` 又会把它静静吞掉，
+    // 就是上面那个 ?. 的翻版。
+    onReadyRef.current?.();
 
     const setHover = (source: string, id: string | number | undefined, name?: string) => {
       if (hoverRef.current) {

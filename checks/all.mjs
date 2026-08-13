@@ -8,7 +8,7 @@ import { BASE } from './_harness.mjs';
 //
 // 顺序跑，不并行。这些脚本大半在量动效时序（起转等待 1s、辉光呼吸 60ms、
 // 主题重绘 ~1s），几个 Chrome 一起抢 CPU 时这些数会飘，假失败比省下的时间贵。
-// 全套 196 条断言，7～9 分钟。
+// 全套 198 条断言，7～9 分钟。
 const HERE = dirname(fileURLToPath(import.meta.url));
 const CHECKS = [
   ['devcheck', '页面打得开、无 console/page 错误'],
