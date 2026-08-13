@@ -1,4 +1,4 @@
-import { BASE as B, launch, reporter } from './_harness.mjs';
+import { BASE as B, isBeaconNoise, launch, reporter } from './_harness.mjs';
 
 // 地区搜索的五条路，每条都单独走一遍：
 //  普通国家 / 中国（不设单省选中态）/ 省份（要先进分省模式）/
@@ -12,7 +12,11 @@ const p = await (
   await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' })
 ).newPage();
 const errs = [];
-p.on('console', (m) => m.type() === 'error' && errs.push('console: ' + m.text()));
+// isBeaconNoise 放过访问统计那条必然的 404（理由见 _harness.mjs）
+p.on(
+  'console',
+  (m) => m.type() === 'error' && !isBeaconNoise(m) && errs.push('console: ' + m.text()),
+);
 p.on('pageerror', (e) => errs.push('pageerror: ' + e.message));
 
 const { ok, fails, done } = reporter();

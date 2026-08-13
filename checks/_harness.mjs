@@ -43,6 +43,21 @@ export const base = (fallback = 'http://127.0.0.1:8899') =>
 
 export const BASE = base();
 
+/**
+ * 访问统计的 beacon 不算错。/_vercel/insights/* 是 Vercel 平台注入的路由：
+ * 本机静态服务器和 next dev 下必然 404，线上取决于控制台里 Analytics 开关。
+ * 它挂了不影响任何功能。
+ *
+ * 必须连 location() 一起看：资源加载失败那条 console 消息的正文只有
+ * 「Failed to load resource: the server responded with a status of 404」，
+ * 一个字都不提是谁 404 了，只按 text() 过滤会漏掉。
+ */
+const INSIGHTS = '/_vercel/insights';
+export const isBeaconNoise = (m) =>
+  typeof m === 'string'
+    ? m.includes(INSIGHTS)
+    : m.text().includes(INSIGHTS) || (m.location?.()?.url ?? '').includes(INSIGHTS);
+
 /** 计分板。done() 负责打总结并把退出码交给 all.mjs */
 export function reporter() {
   const fails = [];

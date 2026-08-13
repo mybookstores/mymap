@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Analytics } from '@vercel/analytics/next';
 import './globals.css';
 import { absUrl, SITE_NAME, SITE_URL } from '@/lib/site';
 import { themeBootScript } from '@/lib/theme';
@@ -51,6 +52,14 @@ export default function RootLayout({
       </head>
       <body>
         <ThemeProvider>{children}</ThemeProvider>
+        {/* 访问统计。选 Vercel 自带这套的理由：无 cookie、不采集 IP（服务端按天做
+            哈希算独立访客）、脚本 1KB 级，且不需要往仓库里放任何 token——数据面板
+            在 Vercel 控制台开关。App Router 的客户端跳转（/guides → /guide/xxx 全是
+            软导航）它会自己上报，所以不能只贴一个 <script>。
+            dev 下不发请求，只在控制台打一行 debug。
+            前提：Vercel 项目里 Analytics 开关要打开，否则 /_vercel/insights/script.js
+            返回 404（checks/devcheck.mjs 因此放过这一条，见那边注释）。 */}
+        <Analytics />
       </body>
     </html>
   );

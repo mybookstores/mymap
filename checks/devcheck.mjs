@@ -1,4 +1,4 @@
-import { base, launch, reporter } from './_harness.mjs';
+import { base, isBeaconNoise, launch, reporter } from './_harness.mjs';
 
 // 最便宜的一道关：这页打不打得开。
 // HTTP 200 不等于没事——SSR 抛错会给 500，但 hydration 崩、maplibre 起不来
@@ -13,10 +13,17 @@ const browser = await launch();
 const { ok, done } = reporter();
 
 const p = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
+// isBeaconNoise 放过访问统计那条必然的 404（理由见 _harness.mjs）
 const errs = [];
-p.on('console', (m) => m.type() === 'error' && errs.push('console: ' + m.text()));
+p.on(
+  'console',
+  (m) => m.type() === 'error' && !isBeaconNoise(m) && errs.push('console: ' + m.text()),
+);
 p.on('pageerror', (e) => errs.push('pageerror: ' + e.message));
-p.on('requestfailed', (r) => errs.push(`requestfailed: ${r.url()} ${r.failure()?.errorText}`));
+p.on(
+  'requestfailed',
+  (r) => !isBeaconNoise(r.url()) && errs.push(`requestfailed: ${r.url()} ${r.failure()?.errorText}`),
+);
 
 const resp = await p.goto(B + '/?debug', { waitUntil: 'domcontentloaded' });
 await p.waitForTimeout(12000);
