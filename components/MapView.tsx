@@ -682,28 +682,31 @@ const MapView = forwardRef<MapViewHandle, Props>(function MapView(
       // 巡览辉光：自转把世界一个个转过来，这一层只负责在转到的地方标出「这里有内容」。
       // 不新建镜头控制、不跟自转抢方向盘——所以自转那 10 项断言原样成立。
       // 有人在看（未闲置）、抽屉开着、或进了分省模式，都退场。
-      if (now - lastPick > HINT_PICK_MS) {
+      // 退场不进节流：它只是几个布尔的与或，而挑目标要算九个球面距离——节流是为后者
+      // 设的。原先两支都关在里面，于是「点一下，辉光要等最多半秒才灭」，手感上像没反应。
+      // 线上更明显：RAF 被瓦片解析挤稀，实测 400ms 后还亮着（hint.mjs 那条只在线上红）。
+      const retire =
+        modeRef.current !== 'world' || selRef.current || drawerRef.current || !idle;
+      if (retire) {
+        setHint(null);
+      } else if (now - lastPick > HINT_PICK_MS) {
         lastPick = now;
-        if (modeRef.current !== 'world' || selRef.current || drawerRef.current || !idle) {
-          setHint(null);
-        } else {
-          // 永远点最近的那一个，不设距离上限。设过 35°：一圈 8 分钟里有 3 分钟
-          // 一个都够不上，只有葡萄牙/美国/菲律宾轮得到，篇数最多的印尼永远不亮，
-          // 断断续续看着像坏了。实测最近候选离中心中位 29°、最远 60°，
-          // 全程都落在可见半球里（zoom 1.6 大约能看到 ±70°），所以不会点到背面去。
-          const c = map.getCenter();
-          const here: [number, number] = [c.lng, c.lat];
-          let best: string | null = null;
-          let bestD = Infinity;
-          for (const p of hintCandRef.current) {
-            const d = angDist(here, p.lngLat);
-            if (d < bestD) {
-              bestD = d;
-              best = p.code;
-            }
+        // 永远点最近的那一个，不设距离上限。设过 35°：一圈 8 分钟里有 3 分钟
+        // 一个都够不上，只有葡萄牙/美国/菲律宾轮得到，篇数最多的印尼永远不亮，
+        // 断断续续看着像坏了。实测最近候选离中心中位 29°、最远 60°，
+        // 全程都落在可见半球里（zoom 1.6 大约能看到 ±70°），所以不会点到背面去。
+        const c = map.getCenter();
+        const here: [number, number] = [c.lng, c.lat];
+        let best: string | null = null;
+        let bestD = Infinity;
+        for (const p of hintCandRef.current) {
+          const d = angDist(here, p.lngLat);
+          if (d < bestD) {
+            bestD = d;
+            best = p.code;
           }
-          setHint((best && isoToFidRef.current.get(best)) ?? null);
         }
+        setHint((best && isoToFidRef.current.get(best)) ?? null);
       }
       // 选中区域和巡览目标的边界辉光都做缓慢呼吸（约 60ms 一跳，节流避免逐帧重编译
       // 表达式）。巡览那档在 0.20~0.40 之间摆，比选中的 0.4~0.85 弱一档，不抢戏；

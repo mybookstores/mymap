@@ -95,9 +95,16 @@ const emptyPt = await p1.evaluate(() => {
 });
 ok(Boolean(emptyPt), `找到一个空处可点（${JSON.stringify(emptyPt)}）`);
 await p1.mouse.click(emptyPt.x, emptyPt.y);
-// 采样赶在 1s 之内：恢复延迟已经收到 1s，晚了就看见它又回来了（那是下一条断言）
-await p1.waitForTimeout(400);
-const cleared = await hinted(p1);
+// 采样赶在 1s 之内：恢复延迟已经收到 1s，晚了就看见它又回来了（那是下一条断言）。
+// 但也不能死等一个固定数：退场发生在下一个 RAF，线上瓦片解析把 RAF 挤稀，
+// 原先固定等 400ms 量到「还亮着」——这条只在线上红过。改成在窗口内轮询到灭为止。
+const t0 = Date.now();
+let cleared = await hinted(p1);
+while (cleared.list.length && Date.now() - t0 < 700) {
+  await p1.waitForTimeout(50);
+  cleared = await hinted(p1);
+}
+console.log(`点空处后 ${Date.now() - t0}ms 内退场：${cleared.list.length === 0}`);
 const openedByClick = await p1.evaluate(
   () => document.querySelector('aside')?.getAttribute('aria-hidden') !== 'true',
 );

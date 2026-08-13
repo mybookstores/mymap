@@ -31,11 +31,19 @@ ok(
 await p.goto(B + '/', { waitUntil: 'commit' });
 // 读的是 body 的计算背景色而不是截图像素：它就是浏览器这一刻要画的颜色，
 // 且在首帧尚未合成时也已经有值，比等截图更早、更准
+// waitUntil:'commit' 只等到响应头落地，document.body 可能还不存在——线上就是这么
+// 炸的：getComputedStyle(null) 直接抛 TypeError，整个脚本挂在这儿。本机 8899 的
+// HTML 和响应头同一拍到，body 早就在了，所以只在线上出。
+// 没有 body 的那一刻画面上还什么都没画，那一帧不算样本：跳过，补采到 14 个为止。
 const lums = [];
-for (let i = 0; i < 14; i++) {
-  lums.push(await p.evaluate(() => getComputedStyle(document.body).backgroundColor));
+for (let i = 0; i < 40 && lums.length < 14; i++) {
+  const c = await p.evaluate(() =>
+    document.body ? getComputedStyle(document.body).backgroundColor : null,
+  );
+  if (c) lums.push(c);
   await p.waitForTimeout(45);
 }
+ok(lums.length === 14, `采到 14 帧（实到 ${lums.length}，不足则下一条断言不作数）`);
 const dark = lums.filter((c) => {
   const [r, g, b] = (c.match(/\d+/g) ?? ['255', '255', '255']).map(Number);
   return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 < 0.5;

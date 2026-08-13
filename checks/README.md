@@ -14,7 +14,7 @@
   那个国家的抽屉（1440×900 下 844/3149 个采样点中招）→ `hit.mjs`
 - `?region=` 深链只在**线上**碎：MapView 走 `dynamic(ssr:false)`，512K 的 maplibre
   chunk 比 CDN 上的 guides-index.json 慢，`mapRef.current?.focusRegion()` 被 `?.`
-  静静吞掉，抽屉照开、镜头不飞。本地 198 条断言全绿。现在按内容认出那份 chunk
+  静静吞掉，抽屉照开、镜头不飞。本地 199 条断言全绿。现在按内容认出那份 chunk
   压 3 秒，把线上的到达顺序搬回本地 → `nav.mjs` 第 5 节
 
 ## 跑
@@ -35,7 +35,7 @@ node checks/hint.mjs http://localhost:3000 # 单跑一个，指定基地址
 
 **必须在仓库根目录跑**：截图往 `shots/`（已 gitignore）写，路径是相对 CWD 的。
 
-全套顺序跑，198 条断言，7～9 分钟。不并行——大半脚本在量动效时序（起转等待 1s、
+全套顺序跑，199 条断言，7～9 分钟。不并行——大半脚本在量动效时序（起转等待 1s、
 辉光呼吸 60ms、主题重绘 ~1s），几个 Chrome 一起抢 CPU 这些数就飘，假失败比省下的
 时间贵。
 
