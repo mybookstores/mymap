@@ -1,0 +1,403 @@
+{
+  "_doc": [
+    "scripts/mine-compare.mjs 的产物（A2 段），**别手改**：每次重跑整体覆盖。",
+    "来源是「拿两个国家对着讲」的段落：四篇易混国家专题的对比表 + 国别攻略里的",
+    "「独有 / 共有 / 与X不同 / 相似之处」小节。共有节的图同时挂在两国名下，",
+    "于是 build-features 的「多国共用图不出题」那条规则会把它从题库排除——这是故意的。"
+  ],
+  "dim": "pole-material",
+  "source": "auto:compare",
+  "claims": [
+    {
+      "c": "BD",
+      "text": "",
+      "src": {
+        "slug": "confused_2",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1687045184686-f0a1ddd7-83b4-45e3-9505-9cc95add935b.jpeg"
+      ]
+    },
+    {
+      "c": "CA",
+      "text": "〔作者列在「1.2 - 美加共有特征」一节〕薄金属杆子比较常见。它们一般有非常小的孔，或者被折成U形",
+      "src": {
+        "slug": "united-states",
+        "anchor": "1-2-美加共有特征",
+        "heading": "1.2 - 美加共有特征"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2025/png/52538357/1743259946401-d97e925c-48e0-4a97-8e1d-1cd5fb7a77f3.png"
+      ]
+    },
+    {
+      "c": "CA",
+      "text": "〔作者列在「1.2 - 美加共有特征」一节〕北美主要使用木制电线杆",
+      "src": {
+        "slug": "united-states",
+        "anchor": "1-2-美加共有特征",
+        "heading": "1.2 - 美加共有特征"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/36002122/1697216315036-e5553c79-5bf3-4dbc-bf36-3f13b7abd129.png"
+      ]
+    },
+    {
+      "c": "CO",
+      "text": "",
+      "src": {
+        "slug": "confused_4",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1688295514435-196efe5c-2696-4a3a-861e-79e7977a381e.jpeg",
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1688295515675-6d6d953a-deff-49c3-9d2b-1e476f6eb8ab.jpeg"
+      ]
+    },
+    {
+      "c": "EC",
+      "text": "",
+      "src": {
+        "slug": "confused_4",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1688295524239-08cb7697-030e-4ab9-bd73-a93234f3fdeb.jpeg"
+      ]
+    },
+    {
+      "c": "ES",
+      "text": "西班牙特色 分段式电线杆（注意不要将其与法国智利巴西等地电线杆弄混。具体情况具体分析不再过多赘述）",
+      "src": {
+        "slug": "confused_1",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1686840550216-ff33fc9a-7ab9-4ec5-b196-80e51d3da80e.jpeg"
+      ]
+    },
+    {
+      "c": "GB",
+      "text": "〔作者列在「1.2-爱尔兰与英国的相似之处」一节〕爱尔兰和英国都使用木质电线杆。线栓常常出现在杆的侧面，它们的形状像水平放置的细金属棒",
+      "src": {
+        "slug": "ireland",
+        "anchor": "1-2-爱尔兰与英国的相似之处",
+        "heading": "1.2-爱尔兰与英国的相似之处"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/38432828/1690943594410-fdd47e97-a8e0-4f60-9445-45cf7b3edaff.png"
+      ]
+    },
+    {
+      "c": "GR",
+      "text": "希腊木质电线杆",
+      "src": {
+        "slug": "confused_1",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1686840516578-004dd028-bbe1-4dca-8aec-5b4021b3300d.jpeg"
+      ]
+    },
+    {
+      "c": "ID",
+      "text": "",
+      "src": {
+        "slug": "confused_2",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1686928048876-e2c5d30a-d1e6-471f-b27f-0de674d233eb.jpeg"
+      ]
+    },
+    {
+      "c": "IE",
+      "text": "电线杆上的黄色警示贴纸也能很好地区分开爱尔兰和英国。两国贴纸最显著的区别是：英国的贴纸上会有一个被雷电击中的小人（见上图），而爱尔兰的贴纸上只有雷电没有小人（见上上左图）",
+      "src": {
+        "slug": "ireland",
+        "anchor": "1-1-区分爱尔兰与英国",
+        "heading": "1.1-区分爱尔兰与英国"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/38432828/1690936307161-8ac403d2-2391-40ca-9564-dc2b6f60aea3.png",
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/38432828/1693011027744-7d0cd4ce-c970-4ac1-9316-7d69d747a789.jpeg"
+      ]
+    },
+    {
+      "c": "IE",
+      "text": "爱尔兰和英国都使用木质电线杆。线栓常常出现在杆的侧面，它们的形状像水平放置的细金属棒",
+      "src": {
+        "slug": "ireland",
+        "anchor": "1-2-爱尔兰与英国的相似之处",
+        "heading": "1.2-爱尔兰与英国的相似之处"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/38432828/1690943594410-fdd47e97-a8e0-4f60-9445-45cf7b3edaff.png"
+      ]
+    },
+    {
+      "c": "IN",
+      "text": "",
+      "src": {
+        "slug": "confused_2",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1687045195966-9bb2614e-5298-4aec-b8ca-4c29d581b15b.jpeg",
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1687045196964-0b52108f-52ad-489f-86b5-e18ee9c7f96f.jpeg"
+      ]
+    },
+    {
+      "c": "KE",
+      "text": "",
+      "src": {
+        "slug": "confused_3",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1687218739335-3c34e8b6-ff7f-4fda-861e-77e768d61b4c.jpeg"
+      ]
+    },
+    {
+      "c": "KH",
+      "text": "",
+      "src": {
+        "slug": "confused_2",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1686928005822-18bbe990-6c5d-4c61-a5d2-fdcbc1a86309.jpeg"
+      ]
+    },
+    {
+      "c": "LK",
+      "text": "除此之外斯里兰卡还具无孔多边形电线杆目前没有找到图片有图者可联系我",
+      "src": {
+        "slug": "confused_2",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1687045204232-867d10da-c63f-4f83-9d3c-1ea4b1a3f5e1.jpeg"
+      ]
+    },
+    {
+      "c": "MX",
+      "text": "墨西哥石质木质均有",
+      "src": {
+        "slug": "confused_1",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1686840328336-8a48813b-b385-42cb-9425-c8cfd10c4ba1.jpeg"
+      ]
+    },
+    {
+      "c": "MY",
+      "text": "注意马来半岛电线杆上黑色贴纸",
+      "src": {
+        "slug": "confused_2",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1686928020086-f06958d6-d12b-4105-a244-ad9c207af5d3.jpeg",
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1686928020906-68fd7166-456a-459c-900b-6d9a8f42cd85.jpeg"
+      ]
+    },
+    {
+      "c": "NG",
+      "text": "",
+      "src": {
+        "slug": "confused_3",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1687218725855-00b62dd9-e4fe-4640-97ae-9d0b1b577f21.jpeg"
+      ]
+    },
+    {
+      "c": "PE",
+      "text": "",
+      "src": {
+        "slug": "confused_4",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1688295530846-f2765967-69e6-45ee-b308-d6eb78bca2e3.jpeg"
+      ]
+    },
+    {
+      "c": "PH",
+      "text": "",
+      "src": {
+        "slug": "confused_2",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1686928071192-121e53f7-2191-4d01-adaa-6f6b1cbddfeb.jpeg"
+      ]
+    },
+    {
+      "c": "RU",
+      "text": "〔作者列在「第1.2步 – 与俄罗斯相似的判断技巧」一节〕乌克兰主要使用方形混凝土电杆。杆顶种类多样，底部有时会有白色油漆",
+      "src": {
+        "slug": "ukraine",
+        "anchor": "第1-2步-与俄罗斯相似的判断技巧",
+        "heading": "第1.2步 – 与俄罗斯相似的判断技巧"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/35193536/1689515684545-c13b73b6-e2ff-4d92-badd-265db70a3ea7.png"
+      ]
+    },
+    {
+      "c": "RU",
+      "text": "〔作者列在「第1.2步 – 与俄罗斯相似的判断技巧」一节〕乌克兰的电线杆通常有对角支撑梁",
+      "src": {
+        "slug": "ukraine",
+        "anchor": "第1-2步-与俄罗斯相似的判断技巧",
+        "heading": "第1.2步 – 与俄罗斯相似的判断技巧"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/35193536/1689515685282-1aff4331-d853-4072-9025-ab4c96091f34.png"
+      ]
+    },
+    {
+      "c": "RU",
+      "text": "〔作者列在「第1.2步 – 与俄罗斯相似的判断技巧」一节〕你也可以找到木头电线杆，这些电线杆的底部有时有混凝土支撑块",
+      "src": {
+        "slug": "ukraine",
+        "anchor": "第1-2步-与俄罗斯相似的判断技巧",
+        "heading": "第1.2步 – 与俄罗斯相似的判断技巧"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/35193536/1689515686147-bcb0a403-8552-4fcc-bfdf-e5a9c36079e3.png"
+      ]
+    },
+    {
+      "c": "SK",
+      "text": "在斯洛伐克比在捷克更常见的是木杆，以及白色的混凝土支撑。请注意，由于变化较多，有时上述区别可能互相矛盾",
+      "src": {
+        "slug": "slovakia",
+        "anchor": "第1-2部分-与捷克不同",
+        "heading": "第1.2部分 - 与捷克不同"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/35798360/1684334309626-3c7cd184-1968-4bce-b04a-f33ed721a3e4.png#averageHue=%23414d37&clientId=u0a20a65f-81a5-4&from=paste&height=537&id=u3bdded3d&originHeight=462&originWidth=824&originalType=binary&ratio=1.7144999504089355&rotation=0&showTitle=false&size=715755&status=done&style=none&taskId=u444e4743-7f5f-46bf-81dc-c2e149cac68&title=&width=958.6065979003906"
+      ]
+    },
+    {
+      "c": "SN",
+      "text": "分段式电线杆如图二",
+      "src": {
+        "slug": "confused_3",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1687218716194-911ac649-faf1-4b3c-994b-2fefe4003f43.jpeg",
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1687218731644-7f67a87b-5f0c-4058-9c13-693c9f07a15d.jpeg"
+      ]
+    },
+    {
+      "c": "TH",
+      "text": "四边形电线杆注意与斯里兰卡多边形进行区分",
+      "src": {
+        "slug": "confused_2",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1686927993212-909e83e3-a96a-49bb-90bb-564050d0c471.jpeg"
+      ]
+    },
+    {
+      "c": "TR",
+      "text": "土耳其梯子形电线杆最为常见（图二图三）",
+      "src": {
+        "slug": "confused_1",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1686840411100-cf3b0fc5-6015-493e-8674-effc9968f12a.jpeg",
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1686840412226-adc0f4ef-478b-4978-9b44-5d65ecafc155.jpeg",
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1686840413102-4da21ee6-2dc2-4add-aacc-2befc8004d80.jpeg"
+      ]
+    },
+    {
+      "c": "UA",
+      "text": "乌克兰主要使用方形混凝土电杆。杆顶种类多样，底部有时会有白色油漆",
+      "src": {
+        "slug": "ukraine",
+        "anchor": "第1-2步-与俄罗斯相似的判断技巧",
+        "heading": "第1.2步 – 与俄罗斯相似的判断技巧"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/35193536/1689515684545-c13b73b6-e2ff-4d92-badd-265db70a3ea7.png"
+      ]
+    },
+    {
+      "c": "UA",
+      "text": "乌克兰的电线杆通常有对角支撑梁",
+      "src": {
+        "slug": "ukraine",
+        "anchor": "第1-2步-与俄罗斯相似的判断技巧",
+        "heading": "第1.2步 – 与俄罗斯相似的判断技巧"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/35193536/1689515685282-1aff4331-d853-4072-9025-ab4c96091f34.png"
+      ]
+    },
+    {
+      "c": "UA",
+      "text": "你也可以找到木头电线杆，这些电线杆的底部有时有混凝土支撑块",
+      "src": {
+        "slug": "ukraine",
+        "anchor": "第1-2步-与俄罗斯相似的判断技巧",
+        "heading": "第1.2步 – 与俄罗斯相似的判断技巧"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/35193536/1689515686147-bcb0a403-8552-4fcc-bfdf-e5a9c36079e3.png"
+      ]
+    },
+    {
+      "c": "US",
+      "text": "薄金属杆子比较常见。它们一般有非常小的孔，或者被折成U形",
+      "src": {
+        "slug": "united-states",
+        "anchor": "1-2-美加共有特征",
+        "heading": "1.2 - 美加共有特征"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2025/png/52538357/1743259946401-d97e925c-48e0-4a97-8e1d-1cd5fb7a77f3.png"
+      ]
+    },
+    {
+      "c": "US",
+      "text": "北美主要使用木制电线杆",
+      "src": {
+        "slug": "united-states",
+        "anchor": "1-2-美加共有特征",
+        "heading": "1.2 - 美加共有特征"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/36002122/1697216315036-e5553c79-5bf3-4dbc-bf36-3f13b7abd129.png"
+      ]
+    }
+  ]
+}

@@ -90,7 +90,14 @@ let items;
 if (pool) {
   // 候选池模式：把这个维度**所有**候选图看完，不只是这轮抽中的那 4 张/地区。
   // 这才是让审图收敛的做法——按题库看，每拉黑一张就顶上来一张没看过的，永远看不完。
-  const src = [`data/features/auto/${pool}.json`, `data/features/claims/${pool}.json`]
+  // auto 下一个抽取脚本一个目录（sections / compare），同一个维度两边都可能有
+  const src = [
+    ...fs
+      .readdirSync('data/features/auto', { withFileTypes: true })
+      .filter((d) => d.isDirectory())
+      .map((d) => `data/features/auto/${d.name}/${pool}.json`),
+    `data/features/claims/${pool}.json`,
+  ]
     .filter((f) => fs.existsSync(f))
     .flatMap((f) => JSON.parse(fs.readFileSync(f, 'utf8')).claims ?? []);
   items = [];

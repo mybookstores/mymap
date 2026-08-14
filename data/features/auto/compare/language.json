@@ -1,0 +1,150 @@
+{
+  "_doc": [
+    "scripts/mine-compare.mjs 的产物（A2 段），**别手改**：每次重跑整体覆盖。",
+    "来源是「拿两个国家对着讲」的段落：四篇易混国家专题的对比表 + 国别攻略里的",
+    "「独有 / 共有 / 与X不同 / 相似之处」小节。共有节的图同时挂在两国名下，",
+    "于是 build-features 的「多国共用图不出题」那条规则会把它从题库排除——这是故意的。"
+  ],
+  "dim": "language",
+  "source": "auto:compare",
+  "claims": [
+    {
+      "c": "BD",
+      "text": "",
+      "src": {
+        "slug": "confused_2",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/33645412/1687010415536-9eb790db-a5bc-4131-b902-b95ad8f56e05.png"
+      ]
+    },
+    {
+      "c": "CA",
+      "text": "这对于区分加拿大的英语地区很有用。加拿大使用英式英语，且通常情况下使用公制系统",
+      "src": {
+        "slug": "united-states",
+        "anchor": "1-1-美国独有特征",
+        "heading": "1.1 - 美国独有特征"
+      },
+      "imgs": []
+    },
+    {
+      "c": "ES",
+      "text": "西班牙语（卡斯蒂利亚语）",
+      "src": {
+        "slug": "confused_1",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": []
+    },
+    {
+      "c": "ID",
+      "text": "",
+      "src": {
+        "slug": "confused_2",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1686926677020-818f06fb-ef8f-493f-a074-56a4b79dece7.jpeg"
+      ]
+    },
+    {
+      "c": "IE",
+      "text": "爱尔兰的官方标牌都是双语的，其中英语为普通字体，爱尔兰语为斜体，且地名、短语等都会进行翻译",
+      "src": {
+        "slug": "ireland",
+        "anchor": "1-1-区分爱尔兰与英国",
+        "heading": "1.1-区分爱尔兰与英国"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/38432828/1690935691560-df048252-f973-4ec8-8191-e7b361ba8e7d.png"
+      ]
+    },
+    {
+      "c": "IN",
+      "text": "官方语言印度语，官方文字天城文",
+      "src": {
+        "slug": "confused_2",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1687010545244-caf2ca4b-bba3-4968-b5f9-5c4e08bf6bd4.jpeg"
+      ]
+    },
+    {
+      "c": "KH",
+      "text": "柬埔寨语（高棉语）",
+      "src": {
+        "slug": "confused_2",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1686926577835-2d4f184e-edee-4589-83c7-8c3bea7cb0f6.jpeg"
+      ]
+    },
+    {
+      "c": "LK",
+      "text": "官方语言英语、僧伽罗语、泰米尔语",
+      "src": {
+        "slug": "confused_2",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1687010681060-95df08fd-8e15-4fa1-b074-ea4a52170647.jpeg"
+      ]
+    },
+    {
+      "c": "MY",
+      "text": "",
+      "src": {
+        "slug": "confused_2",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1686926631960-b79d6c71-5823-49ff-826f-958762d7480a.jpeg"
+      ]
+    },
+    {
+      "c": "PH",
+      "text": "英语 菲律宾语",
+      "src": {
+        "slug": "confused_2",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": []
+    },
+    {
+      "c": "TH",
+      "text": "",
+      "src": {
+        "slug": "confused_2",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/gif/33645412/1686926441379-90a0107c-5b4b-4ec9-a7b7-e534881ca4b6.gif"
+      ]
+    },
+    {
+      "c": "US",
+      "text": "美国使用美式英语拼写（例如center，color）。此外，美国主要使用英制系统进行测量",
+      "src": {
+        "slug": "united-states",
+        "anchor": "1-1-美国独有特征",
+        "heading": "1.1 - 美国独有特征"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/36002122/1697196986837-f71da267-f827-40a2-a98a-b226689d690a.png"
+      ]
+    }
+  ]
+}

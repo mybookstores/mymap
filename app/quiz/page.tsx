@@ -54,8 +54,9 @@ export default function QuizPage() {
 
       <main className="relative z-10 mx-auto max-w-3xl px-5 py-10">
         <h1 className="text-4xl font-bold tracking-tight text-bright">看图猜国家</h1>
-        {/* 题库边界写在明面上。「全球街景识别训练」听起来更响，但这套题目前只有
-            三个维度、100 多个国家——含糊过去，玩家第五题就会发现，然后不信这个站了 */}
+        {/* 题库边界写在明面上，而且是从 quiz.json 里读的、不是写死的文案：眼下只有
+            几个维度、100 多个国家。「全球街景识别训练」听起来更响，但含糊过去，
+            玩家第五题就会发现，然后不信这个站了 */}
         <p className="mt-3 text-sm leading-relaxed text-muted">
           题图全部来自攻略原文里已标注国别的实拍照片，答完给证据句和出处。当前题库：
           {quiz.dims.map((d, i) => (

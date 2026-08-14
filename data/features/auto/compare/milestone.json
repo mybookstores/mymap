@@ -1,0 +1,48 @@
+{
+  "_doc": [
+    "scripts/mine-compare.mjs 的产物（A2 段），**别手改**：每次重跑整体覆盖。",
+    "来源是「拿两个国家对着讲」的段落：四篇易混国家专题的对比表 + 国别攻略里的",
+    "「独有 / 共有 / 与X不同 / 相似之处」小节。共有节的图同时挂在两国名下，",
+    "于是 build-features 的「多国共用图不出题」那条规则会把它从题库排除——这是故意的。"
+  ],
+  "dim": "milestone",
+  "source": "auto:compare",
+  "claims": [
+    {
+      "c": "CZ",
+      "text": "捷克公里标记在黑色框架外有黄色轮廓，没有黑色水平中线",
+      "src": {
+        "slug": "czechia",
+        "anchor": "第1-2部分-与斯洛伐克不同",
+        "heading": "第1.2部分 - 与斯洛伐克不同"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/35798360/1684250932453-8f8d7311-35ef-4899-ae7f-2677b9bb018f.png#averageHue=%2361583c&clientId=ude9c7d8b-3942-4&from=paste&height=565&id=u87c88a36&originHeight=464&originWidth=825&originalType=binary&ratio=1.7144999504089355&rotation=0&showTitle=false&size=596347&status=done&style=none&taskId=ue424c726-81a9-4309-8549-91a4810886a&title=&width=1005.1898498535156"
+      ]
+    },
+    {
+      "c": "SK",
+      "text": "斯洛伐克的公里标志通常有一条黑色的水平中线，没有黄色的轮廓",
+      "src": {
+        "slug": "czechia",
+        "anchor": "第1-2部分-与斯洛伐克不同",
+        "heading": "第1.2部分 - 与斯洛伐克不同"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/35193536/1689423506586-8f4fc1f5-1e48-4424-9224-1eca42b6034c.png"
+      ]
+    },
+    {
+      "c": "SK",
+      "text": "斯洛伐克的公里标志通常有两个部分，用一条黑色的水平线划分。最上面的部分包含道路编号",
+      "src": {
+        "slug": "slovakia",
+        "anchor": "第1-2部分-与捷克不同",
+        "heading": "第1.2部分 - 与捷克不同"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/35798360/1684333704152-3cbcc16b-f55d-47f2-ba74-60e3b7010e9c.png#averageHue=%23908549&clientId=u0a20a65f-81a5-4&from=paste&height=553&id=u3764c5f7&originHeight=462&originWidth=824&originalType=binary&ratio=1.7144999504089355&rotation=0&showTitle=false&size=626808&status=done&style=none&taskId=uddcbe745-b740-4ffc-987d-8c87f58af65&title=&width=985.6065979003906"
+      ]
+    }
+  ]
+}

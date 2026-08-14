@@ -1,0 +1,228 @@
+{
+  "_doc": [
+    "scripts/mine-compare.mjs 的产物（A2 段），**别手改**：每次重跑整体覆盖。",
+    "来源是「拿两个国家对着讲」的段落：四篇易混国家专题的对比表 + 国别攻略里的",
+    "「独有 / 共有 / 与X不同 / 相似之处」小节。共有节的图同时挂在两国名下，",
+    "于是 build-features 的「多国共用图不出题」那条规则会把它从题库排除——这是故意的。"
+  ],
+  "dim": "flag",
+  "source": "auto:compare",
+  "claims": [
+    {
+      "c": "BD",
+      "text": "",
+      "src": {
+        "slug": "confused_2",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1687010249525-6f504428-cb33-40b9-89ea-49220beae62d.jpeg"
+      ]
+    },
+    {
+      "c": "CO",
+      "text": "",
+      "src": {
+        "slug": "confused_4",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1688295326383-60f41b75-b8fd-40bd-ab5e-361855c4c658.jpeg"
+      ]
+    },
+    {
+      "c": "EC",
+      "text": "",
+      "src": {
+        "slug": "confused_4",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1688295333673-4dc30612-c60b-4b24-a41c-76a8adefc417.jpeg"
+      ]
+    },
+    {
+      "c": "ES",
+      "text": "",
+      "src": {
+        "slug": "confused_1",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1686883409328-ff3cc67f-5df2-4183-bbb8-21f36eb1cc08.jpeg"
+      ]
+    },
+    {
+      "c": "GR",
+      "text": "",
+      "src": {
+        "slug": "confused_1",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/33645412/1686883416957-bdb5b5e7-bbaa-49a5-ad4a-c2d77bfad5ee.png"
+      ]
+    },
+    {
+      "c": "ID",
+      "text": "背景原因 上红下白并非仅有红条可点开进行查看",
+      "src": {
+        "slug": "confused_2",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1686926196833-c441f707-73c6-4ade-b933-3f7b9e2d3493.jpeg"
+      ]
+    },
+    {
+      "c": "IN",
+      "text": "",
+      "src": {
+        "slug": "confused_2",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1687010304803-95a862a8-e57a-4144-b7ac-2fa2fc3ba764.jpeg"
+      ]
+    },
+    {
+      "c": "KE",
+      "text": "",
+      "src": {
+        "slug": "confused_3",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/33645412/1687218584417-0fd3261f-3420-4669-9291-4bbf1acf69be.png"
+      ]
+    },
+    {
+      "c": "KH",
+      "text": "",
+      "src": {
+        "slug": "confused_2",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1686926180697-df8d98e4-d234-4ffd-9f9e-c7a0b87aa684.jpeg"
+      ]
+    },
+    {
+      "c": "LK",
+      "text": "",
+      "src": {
+        "slug": "confused_2",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/33645412/1687010350571-68282e19-5231-41f1-8b87-e621cad6958a.png"
+      ]
+    },
+    {
+      "c": "MX",
+      "text": "",
+      "src": {
+        "slug": "confused_1",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1686883403276-9837baa8-b23e-4158-be0b-2a1ada490a18.jpeg"
+      ]
+    },
+    {
+      "c": "MY",
+      "text": "",
+      "src": {
+        "slug": "confused_2",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1686926190288-63ca7d76-ec2d-4f3f-8ae9-abc551176cc1.jpeg"
+      ]
+    },
+    {
+      "c": "NG",
+      "text": "",
+      "src": {
+        "slug": "confused_3",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/33645412/1687218578640-9bdf254a-5796-42b3-9145-0055cab7996b.png"
+      ]
+    },
+    {
+      "c": "PE",
+      "text": "",
+      "src": {
+        "slug": "confused_4",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/33645412/1688295365813-8fe4ef4d-7461-4f80-a6a8-2bf1bab95637.png"
+      ]
+    },
+    {
+      "c": "PH",
+      "text": "",
+      "src": {
+        "slug": "confused_2",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1686926206935-3d6cd70b-35b6-47f4-a1a6-0ef3da0cef4b.jpeg"
+      ]
+    },
+    {
+      "c": "SN",
+      "text": "",
+      "src": {
+        "slug": "confused_3",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/33645412/1687218569081-1100c54c-85db-44f0-a1b0-96ab823e1adc.png"
+      ]
+    },
+    {
+      "c": "TH",
+      "text": "",
+      "src": {
+        "slug": "confused_2",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1686926170491-6a27655c-ce43-4a11-9745-ab4960e29375.jpeg"
+      ]
+    },
+    {
+      "c": "TR",
+      "text": "",
+      "src": {
+        "slug": "confused_1",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1686883422551-3f39a12d-25f9-441f-99b8-6956e913ea9a.jpeg"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,304 @@
+{
+  "_doc": [
+    "scripts/mine-compare.mjs 的产物（A2 段），**别手改**：每次重跑整体覆盖。",
+    "来源是「拿两个国家对着讲」的段落：四篇易混国家专题的对比表 + 国别攻略里的",
+    "「独有 / 共有 / 与X不同 / 相似之处」小节。共有节的图同时挂在两国名下，",
+    "于是 build-features 的「多国共用图不出题」那条规则会把它从题库排除——这是故意的。"
+  ],
+  "dim": "bollard",
+  "source": "auto:compare",
+  "claims": [
+    {
+      "c": "BD",
+      "text": "",
+      "src": {
+        "slug": "confused_2",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1687054530088-69a10dd9-fd4a-4932-9975-a861ec039852.jpeg"
+      ]
+    },
+    {
+      "c": "EC",
+      "text": "特点是具有双反光块",
+      "src": {
+        "slug": "confused_4",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1688295939358-915b3135-1fe6-48ac-af07-4038633e0e77.jpeg",
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1688295940237-4c85d644-a3fc-4384-9c87-510dd5b9656a.jpeg",
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1688295941025-c88c763d-8443-48b1-ab80-30c88c112350.jpeg",
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1688295941593-abb3d07f-dad2-4435-860c-26ec8ad04710.jpeg"
+      ]
+    },
+    {
+      "c": "ES",
+      "text": "西班牙路桩种类繁多最后一种灰白路桩注意与土耳其进行区分 （第三，四种与其他某些国家均相似结合其他要素考量，关于第四种绿条路桩分布详见西班牙专题文档",
+      "src": {
+        "slug": "confused_1",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1686877231935-6f1c0126-c932-4910-88c1-ae83070eb70a.jpeg",
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1686877232551-03cfc020-a2d4-4aba-af92-7291b9131c6b.jpeg",
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1686877233269-ad8d015d-3e85-4759-a91d-5cc8c849d57d.jpeg",
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1686877233829-2316e651-091e-4a84-b9c9-547feaf18396.jpeg",
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1686877234423-a93d9e8d-370e-4a22-8334-e6e65766f3e4.jpeg",
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1686920945417-5dc40fc0-73fb-4b83-beab-b9ba4f0fda1d.jpeg"
+      ]
+    },
+    {
+      "c": "GB",
+      "text": "英国诱导标志为黑底白箭头",
+      "src": {
+        "slug": "ireland",
+        "anchor": "1-1-区分爱尔兰与英国",
+        "heading": "1.1-区分爱尔兰与英国"
+      },
+      "imgs": []
+    },
+    {
+      "c": "GR",
+      "text": "中间反光块为方形",
+      "src": {
+        "slug": "confused_1",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1686877375409-b0b6c1df-05c2-4024-8986-633c5d8e5cf7.jpeg"
+      ]
+    },
+    {
+      "c": "ID",
+      "text": "",
+      "src": {
+        "slug": "confused_2",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1687046139464-497b1957-7bca-4bc7-b382-7087cdb15d0e.jpeg",
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1687046140295-512b6c5a-36db-46d3-b968-d9d990e980ce.jpeg",
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1687046141017-68f6ef2f-71d0-4054-9501-bcef101b2566.jpeg",
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1687046141920-8766fa3f-aa12-4e07-8a66-0cbdd7d42c22.jpeg",
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1687046142587-b54faf59-9635-479c-bf2b-a06e2076a2ff.jpeg",
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1687046143450-acaf4a06-3a8b-4890-bff6-077638ba7677.jpeg"
+      ]
+    },
+    {
+      "c": "IE",
+      "text": "爱尔兰的诱导标志是黑底橙箭头，单箭头与多箭头的诱导标志都是如此",
+      "src": {
+        "slug": "ireland",
+        "anchor": "1-1-区分爱尔兰与英国",
+        "heading": "1.1-区分爱尔兰与英国"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/38432828/1690936014031-8c01bb69-33ba-4874-bbc5-b272cc725398.png"
+      ]
+    },
+    {
+      "c": "IE",
+      "text": "绿白相间的路桩可以用来确定是爱尔兰而非英国。这种路桩不只会出现在爱尔兰，但它在判断是英国还是爱尔兰时很有用",
+      "src": {
+        "slug": "ireland",
+        "anchor": "1-1-区分爱尔兰与英国",
+        "heading": "1.1-区分爱尔兰与英国"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/38432828/1690936868867-d7a8dcb8-f6f8-4b97-80a3-d39efe1f44de.png"
+      ]
+    },
+    {
+      "c": "IN",
+      "text": "",
+      "src": {
+        "slug": "confused_2",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1687054579620-0d0fd1e2-81a2-4a6f-a0e6-950c9f6e64db.jpeg",
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1687054580195-3e25abae-95e1-4ae6-acc1-f5681b48b333.jpeg",
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1687054580874-526114e6-2772-47b6-9ad3-512aae8a726f.jpeg"
+      ]
+    },
+    {
+      "c": "KE",
+      "text": "",
+      "src": {
+        "slug": "confused_3",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1687219753513-8f078a06-5220-4fd4-84d0-8bad4ed3eca6.jpeg"
+      ]
+    },
+    {
+      "c": "KH",
+      "text": "",
+      "src": {
+        "slug": "confused_2",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1686990458119-34f62d59-97e8-4fab-beb8-a70bb7a804cb.jpeg",
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1686990458824-2b5c587f-dc3f-4cf1-9f95-84e235a468c3.jpeg",
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1686990459487-ff349cb9-8b69-4d5c-ac28-74675237d876.jpeg",
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1686990460193-2c1f0d3f-f9f3-404e-b6f1-fd8bdd5e1cb8.jpeg",
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1686990461076-e76bc847-433b-42f9-af11-d98fe501d426.jpeg"
+      ]
+    },
+    {
+      "c": "MX",
+      "text": "墨西哥两种路桩 第二种注意与土耳其和希腊路桩通过反光块大小及其位置进行区分",
+      "src": {
+        "slug": "confused_1",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1686877065801-b799217c-f9e6-43f5-b286-a77607250aa5.jpeg",
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1686877098066-4363e515-6d7a-4d93-a095-df671e904b0c.jpeg"
+      ]
+    },
+    {
+      "c": "MY",
+      "text": "第二种双反光块注意与厄瓜多尔进行区分",
+      "src": {
+        "slug": "confused_2",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1687045797674-685e2cbf-df95-4e49-aa6f-747017d4fbad.jpeg",
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1687045798434-d0cbcb0e-ae6e-456d-9fd4-c8fab0fbc825.jpeg",
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1687045799177-f550a16e-f89b-4072-9b94-57df9a2c93be.jpeg",
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1687045800002-93cbffa5-dd44-4686-af51-bdc7a4eda2bb.jpeg",
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1687046164803-d0c18e18-583d-4b75-bab4-3ded3fb90efc.jpeg"
+      ]
+    },
+    {
+      "c": "NG",
+      "text": "",
+      "src": {
+        "slug": "confused_3",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1687219729915-5c77f63d-f5e5-4a03-af58-b4924234b25e.jpeg"
+      ]
+    },
+    {
+      "c": "PE",
+      "text": "",
+      "src": {
+        "slug": "confused_4",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1688295954268-a1c01e5b-53df-4483-a51e-96a7406e7b19.jpeg",
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1688295955000-b820e888-b6a4-45b5-aacb-9ea2320d74f2.jpeg",
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1688295955536-782e3b07-c69f-4a4b-8b28-d3dfccbd2c6e.jpeg"
+      ]
+    },
+    {
+      "c": "PH",
+      "text": "",
+      "src": {
+        "slug": "confused_2",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1687054481933-4937467d-739d-4bc1-8490-83e71111f952.jpeg",
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1687054482763-addbc109-18e6-430e-affc-43a51761acfb.jpeg"
+      ]
+    },
+    {
+      "c": "RU",
+      "text": "〔作者列在「第1.2步 – 与俄罗斯相似的判断技巧」一节〕乌克兰使用红底白箭头的诱导标。俄罗斯和爱沙尼亚亦如此",
+      "src": {
+        "slug": "ukraine",
+        "anchor": "第1-2步-与俄罗斯相似的判断技巧",
+        "heading": "第1.2步 – 与俄罗斯相似的判断技巧"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/35193536/1689515686719-5a9f92fe-d40f-47e1-bda7-46afc6878837.png"
+      ]
+    },
+    {
+      "c": "SK",
+      "text": "斯洛伐克最近切换了它的标准路桩。现在的标准路桩非常像匈牙利的那一款：一个标准的楔形路桩，上面有一个红色的反光片",
+      "src": {
+        "slug": "slovakia",
+        "anchor": "第1-2部分-与捷克不同",
+        "heading": "第1.2部分 - 与捷克不同"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2025/png/52538357/1744475606372-dcb7a297-b79a-4527-87b6-6b37300f6983.png"
+      ]
+    },
+    {
+      "c": "SN",
+      "text": "",
+      "src": {
+        "slug": "confused_3",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1687219917671-8649d390-0d7a-42e8-a064-74b4e991b47f.jpeg"
+      ]
+    },
+    {
+      "c": "TH",
+      "text": "",
+      "src": {
+        "slug": "confused_2",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1687045759432-68eeaeba-8779-4343-89ca-b3ea60194c6e.jpeg",
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1687045760417-8fdd36a4-9d0f-45b4-985f-3b64fd9e2ecc.jpeg",
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1687045761495-dd069d76-0d91-4e95-ae26-0a12b8b3e6a0.jpeg"
+      ]
+    },
+    {
+      "c": "TR",
+      "text": "",
+      "src": {
+        "slug": "confused_1",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1686877392170-117baf92-c451-4d9a-9693-2ac54b687f0a.jpeg",
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1686877392878-0715718b-c185-42fb-93c1-e8200c8755f0.jpeg"
+      ]
+    },
+    {
+      "c": "UA",
+      "text": "乌克兰使用红底白箭头的诱导标。俄罗斯和爱沙尼亚亦如此",
+      "src": {
+        "slug": "ukraine",
+        "anchor": "第1-2步-与俄罗斯相似的判断技巧",
+        "heading": "第1.2步 – 与俄罗斯相似的判断技巧"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/35193536/1689515686719-5a9f92fe-d40f-47e1-bda7-46afc6878837.png"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "_doc": [
+    "scripts/mine-compare.mjs 的产物（A2 段），**别手改**：每次重跑整体覆盖。",
+    "来源是「拿两个国家对着讲」的段落：四篇易混国家专题的对比表 + 国别攻略里的",
+    "「独有 / 共有 / 与X不同 / 相似之处」小节。共有节的图同时挂在两国名下，",
+    "于是 build-features 的「多国共用图不出题」那条规则会把它从题库排除——这是故意的。"
+  ],
+  "dim": "coverage",
+  "source": "auto:compare",
+  "claims": [
+    {
+      "c": "CZ",
+      "text": "大部分的捷克第三代覆盖是冬季，导致非常灰色，偶尔下雪，覆盖",
+      "src": {
+        "slug": "czechia",
+        "anchor": "第1-2部分-与斯洛伐克不同",
+        "heading": "第1.2部分 - 与斯洛伐克不同"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/35798360/1684251065544-b6eb1cea-be66-455c-a561-cdcc7e9926a9.png#averageHue=%235b6058&clientId=ude9c7d8b-3942-4&from=paste&height=552&id=u76674f60&originHeight=465&originWidth=825&originalType=binary&ratio=1.7144999504089355&rotation=0&showTitle=false&size=662977&status=done&style=none&taskId=u39763b8a-861a-4508-b179-7e275d06186&title=&width=979.1898498535156"
+      ]
+    },
+    {
+      "c": "SK",
+      "text": "捷克有很多第三代冬季覆盖，斯洛伐克有很多第三代春季覆盖",
+      "src": {
+        "slug": "slovakia",
+        "anchor": "第1-2部分-与捷克不同",
+        "heading": "第1.2部分 - 与捷克不同"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/35798360/1684334037655-fa7c0c0c-739c-46e1-94e4-bc51b5582966.png#averageHue=%23949795&clientId=u0a20a65f-81a5-4&from=paste&height=483&id=u3fd3cd04&originHeight=464&originWidth=825&originalType=binary&ratio=1.7144999504089355&rotation=0&showTitle=false&size=664049&status=done&style=none&taskId=u20b4bb92-8348-4f1a-b5e6-fa9d91b5f1e&title=&width=859.1898498535156"
+      ]
+    }
+  ]
+}

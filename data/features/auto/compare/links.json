@@ -1,0 +1,522 @@
+{
+  "_doc": [
+    "A2 段自动抽出的跨国关系（生成物，别手改）。",
+    "confusable = 作者并排放在同一张对比表里 / 写在「与X不同」节里；",
+    "same = 「共有特征」「相似之处」节，作者明说这条两国共通。"
+  ],
+  "source": "auto:compare",
+  "links": [
+    {
+      "from": "CZ",
+      "to": [
+        "SK"
+      ],
+      "dim": null,
+      "kind": "confusable",
+      "text": "第1.2部分 - 与斯洛伐克不同",
+      "src": {
+        "slug": "czechia",
+        "anchor": "第1-2部分-与斯洛伐克不同",
+        "heading": "第1.2部分 - 与斯洛伐克不同"
+      }
+    },
+    {
+      "from": "IE",
+      "to": [
+        "GB"
+      ],
+      "dim": null,
+      "kind": "confusable",
+      "text": "1.1-区分爱尔兰与英国",
+      "src": {
+        "slug": "ireland",
+        "anchor": "1-1-区分爱尔兰与英国",
+        "heading": "1.1-区分爱尔兰与英国"
+      }
+    },
+    {
+      "from": "UA",
+      "to": [
+        "RU"
+      ],
+      "dim": null,
+      "kind": "same",
+      "text": "第1.2步 – 与俄罗斯相似的判断技巧",
+      "src": {
+        "slug": "ukraine",
+        "anchor": "第1-2步-与俄罗斯相似的判断技巧",
+        "heading": "第1.2步 – 与俄罗斯相似的判断技巧"
+      }
+    },
+    {
+      "from": "US",
+      "to": [
+        "CA"
+      ],
+      "dim": null,
+      "kind": "confusable",
+      "text": "1.1 - 美国独有特征",
+      "src": {
+        "slug": "united-states",
+        "anchor": "1-1-美国独有特征",
+        "heading": "1.1 - 美国独有特征"
+      }
+    },
+    {
+      "from": "EC",
+      "to": [
+        "PE"
+      ],
+      "dim": "bollard",
+      "kind": "confusable",
+      "text": "作者把它们并排放在同一张对比表里：易混国家（4）——哥伦比亚 厄瓜多尔 秘鲁",
+      "src": {
+        "slug": "confused_4",
+        "anchor": "人文",
+        "heading": "人文"
+      }
+    },
+    {
+      "from": "MX",
+      "to": [
+        "ES",
+        "GR",
+        "TR"
+      ],
+      "dim": "bollard",
+      "kind": "confusable",
+      "text": "作者把它们并排放在同一张对比表里：易混国家（1）——墨西哥 西班牙 希腊 土耳其",
+      "src": {
+        "slug": "confused_1",
+        "anchor": "人文",
+        "heading": "人文"
+      }
+    },
+    {
+      "from": "SN",
+      "to": [
+        "NG",
+        "KE"
+      ],
+      "dim": "bollard",
+      "kind": "confusable",
+      "text": "作者把它们并排放在同一张对比表里：易混国家（3）——塞内加尔 尼日利亚 肯尼亚",
+      "src": {
+        "slug": "confused_3",
+        "anchor": "人文",
+        "heading": "人文"
+      }
+    },
+    {
+      "from": "TH",
+      "to": [
+        "KH",
+        "MY",
+        "ID",
+        "PH",
+        "BD",
+        "IN"
+      ],
+      "dim": "bollard",
+      "kind": "confusable",
+      "text": "作者把它们并排放在同一张对比表里：易混国家（2）——东南亚",
+      "src": {
+        "slug": "confused_2",
+        "anchor": "人文",
+        "heading": "人文"
+      }
+    },
+    {
+      "from": "KH",
+      "to": [
+        "ID",
+        "IN",
+        "LK"
+      ],
+      "dim": "cam-car",
+      "kind": "confusable",
+      "text": "作者把它们并排放在同一张对比表里：易混国家（2）——东南亚",
+      "src": {
+        "slug": "confused_2",
+        "anchor": "人文",
+        "heading": "人文"
+      }
+    },
+    {
+      "from": "SN",
+      "to": [
+        "NG",
+        "KE"
+      ],
+      "dim": "cam-car",
+      "kind": "confusable",
+      "text": "作者把它们并排放在同一张对比表里：易混国家（3）——塞内加尔 尼日利亚 肯尼亚",
+      "src": {
+        "slug": "confused_3",
+        "anchor": "人文",
+        "heading": "人文"
+      }
+    },
+    {
+      "from": "CO",
+      "to": [
+        "EC",
+        "PE"
+      ],
+      "dim": "flag",
+      "kind": "confusable",
+      "text": "作者把它们并排放在同一张对比表里：易混国家（4）——哥伦比亚 厄瓜多尔 秘鲁",
+      "src": {
+        "slug": "confused_4",
+        "anchor": "人文",
+        "heading": "人文"
+      }
+    },
+    {
+      "from": "MX",
+      "to": [
+        "ES",
+        "GR",
+        "TR"
+      ],
+      "dim": "flag",
+      "kind": "confusable",
+      "text": "作者把它们并排放在同一张对比表里：易混国家（1）——墨西哥 西班牙 希腊 土耳其",
+      "src": {
+        "slug": "confused_1",
+        "anchor": "人文",
+        "heading": "人文"
+      }
+    },
+    {
+      "from": "SN",
+      "to": [
+        "NG",
+        "KE"
+      ],
+      "dim": "flag",
+      "kind": "confusable",
+      "text": "作者把它们并排放在同一张对比表里：易混国家（3）——塞内加尔 尼日利亚 肯尼亚",
+      "src": {
+        "slug": "confused_3",
+        "anchor": "人文",
+        "heading": "人文"
+      }
+    },
+    {
+      "from": "TH",
+      "to": [
+        "KH",
+        "MY",
+        "ID",
+        "PH",
+        "BD",
+        "IN",
+        "LK"
+      ],
+      "dim": "flag",
+      "kind": "confusable",
+      "text": "作者把它们并排放在同一张对比表里：易混国家（2）——东南亚",
+      "src": {
+        "slug": "confused_2",
+        "anchor": "人文",
+        "heading": "人文"
+      }
+    },
+    {
+      "from": "ES",
+      "to": [
+        "GR",
+        "TR"
+      ],
+      "dim": "guardrail",
+      "kind": "confusable",
+      "text": "作者把它们并排放在同一张对比表里：易混国家（1）——墨西哥 西班牙 希腊 土耳其",
+      "src": {
+        "slug": "confused_1",
+        "anchor": "人文",
+        "heading": "人文"
+      }
+    },
+    {
+      "from": "TH",
+      "to": [
+        "KH",
+        "MY",
+        "ID",
+        "PH",
+        "BD",
+        "IN",
+        "LK"
+      ],
+      "dim": "language",
+      "kind": "confusable",
+      "text": "作者把它们并排放在同一张对比表里：易混国家（2）——东南亚",
+      "src": {
+        "slug": "confused_2",
+        "anchor": "人文",
+        "heading": "人文"
+      }
+    },
+    {
+      "from": "CO",
+      "to": [
+        "EC",
+        "PE"
+      ],
+      "dim": "line-center",
+      "kind": "confusable",
+      "text": "作者把它们并排放在同一张对比表里：易混国家（4）——哥伦比亚 厄瓜多尔 秘鲁",
+      "src": {
+        "slug": "confused_4",
+        "anchor": "人文",
+        "heading": "人文"
+      }
+    },
+    {
+      "from": "MX",
+      "to": [
+        "ES",
+        "GR",
+        "TR"
+      ],
+      "dim": "line-center",
+      "kind": "confusable",
+      "text": "作者把它们并排放在同一张对比表里：易混国家（1）——墨西哥 西班牙 希腊 土耳其",
+      "src": {
+        "slug": "confused_1",
+        "anchor": "人文",
+        "heading": "人文"
+      }
+    },
+    {
+      "from": "SN",
+      "to": [
+        "NG",
+        "KE"
+      ],
+      "dim": "line-center",
+      "kind": "confusable",
+      "text": "作者把它们并排放在同一张对比表里：易混国家（3）——塞内加尔 尼日利亚 肯尼亚",
+      "src": {
+        "slug": "confused_3",
+        "anchor": "人文",
+        "heading": "人文"
+      }
+    },
+    {
+      "from": "TH",
+      "to": [
+        "KH",
+        "MY",
+        "ID",
+        "PH",
+        "BD",
+        "IN",
+        "LK"
+      ],
+      "dim": "line-center",
+      "kind": "confusable",
+      "text": "作者把它们并排放在同一张对比表里：易混国家（2）——东南亚",
+      "src": {
+        "slug": "confused_2",
+        "anchor": "人文",
+        "heading": "人文"
+      }
+    },
+    {
+      "from": "CO",
+      "to": [
+        "EC",
+        "PE"
+      ],
+      "dim": "line-edge",
+      "kind": "confusable",
+      "text": "作者把它们并排放在同一张对比表里：易混国家（4）——哥伦比亚 厄瓜多尔 秘鲁",
+      "src": {
+        "slug": "confused_4",
+        "anchor": "人文",
+        "heading": "人文"
+      }
+    },
+    {
+      "from": "MX",
+      "to": [
+        "ES",
+        "GR",
+        "TR"
+      ],
+      "dim": "line-edge",
+      "kind": "confusable",
+      "text": "作者把它们并排放在同一张对比表里：易混国家（1）——墨西哥 西班牙 希腊 土耳其",
+      "src": {
+        "slug": "confused_1",
+        "anchor": "人文",
+        "heading": "人文"
+      }
+    },
+    {
+      "from": "SN",
+      "to": [
+        "NG",
+        "KE"
+      ],
+      "dim": "line-edge",
+      "kind": "confusable",
+      "text": "作者把它们并排放在同一张对比表里：易混国家（3）——塞内加尔 尼日利亚 肯尼亚",
+      "src": {
+        "slug": "confused_3",
+        "anchor": "人文",
+        "heading": "人文"
+      }
+    },
+    {
+      "from": "TH",
+      "to": [
+        "KH",
+        "MY",
+        "ID",
+        "PH",
+        "BD",
+        "IN",
+        "LK"
+      ],
+      "dim": "line-edge",
+      "kind": "confusable",
+      "text": "作者把它们并排放在同一张对比表里：易混国家（2）——东南亚",
+      "src": {
+        "slug": "confused_2",
+        "anchor": "人文",
+        "heading": "人文"
+      }
+    },
+    {
+      "from": "CO",
+      "to": [
+        "EC",
+        "PE"
+      ],
+      "dim": "plate",
+      "kind": "confusable",
+      "text": "作者把它们并排放在同一张对比表里：易混国家（4）——哥伦比亚 厄瓜多尔 秘鲁",
+      "src": {
+        "slug": "confused_4",
+        "anchor": "人文",
+        "heading": "人文"
+      }
+    },
+    {
+      "from": "MX",
+      "to": [
+        "ES",
+        "GR",
+        "TR"
+      ],
+      "dim": "plate",
+      "kind": "confusable",
+      "text": "作者把它们并排放在同一张对比表里：易混国家（1）——墨西哥 西班牙 希腊 土耳其",
+      "src": {
+        "slug": "confused_1",
+        "anchor": "人文",
+        "heading": "人文"
+      }
+    },
+    {
+      "from": "CO",
+      "to": [
+        "EC",
+        "PE"
+      ],
+      "dim": "pole-material",
+      "kind": "confusable",
+      "text": "作者把它们并排放在同一张对比表里：易混国家（4）——哥伦比亚 厄瓜多尔 秘鲁",
+      "src": {
+        "slug": "confused_4",
+        "anchor": "人文",
+        "heading": "人文"
+      }
+    },
+    {
+      "from": "MX",
+      "to": [
+        "ES",
+        "GR",
+        "TR"
+      ],
+      "dim": "pole-material",
+      "kind": "confusable",
+      "text": "作者把它们并排放在同一张对比表里：易混国家（1）——墨西哥 西班牙 希腊 土耳其",
+      "src": {
+        "slug": "confused_1",
+        "anchor": "人文",
+        "heading": "人文"
+      }
+    },
+    {
+      "from": "SN",
+      "to": [
+        "NG",
+        "KE"
+      ],
+      "dim": "pole-material",
+      "kind": "confusable",
+      "text": "作者把它们并排放在同一张对比表里：易混国家（3）——塞内加尔 尼日利亚 肯尼亚",
+      "src": {
+        "slug": "confused_3",
+        "anchor": "人文",
+        "heading": "人文"
+      }
+    },
+    {
+      "from": "TH",
+      "to": [
+        "KH",
+        "MY",
+        "ID",
+        "PH",
+        "BD",
+        "IN",
+        "LK"
+      ],
+      "dim": "pole-material",
+      "kind": "confusable",
+      "text": "作者把它们并排放在同一张对比表里：易混国家（2）——东南亚",
+      "src": {
+        "slug": "confused_2",
+        "anchor": "人文",
+        "heading": "人文"
+      }
+    },
+    {
+      "from": "MX",
+      "to": [
+        "ES",
+        "GR",
+        "TR"
+      ],
+      "dim": "sign-arrow",
+      "kind": "confusable",
+      "text": "作者把它们并排放在同一张对比表里：易混国家（1）——墨西哥 西班牙 希腊 土耳其",
+      "src": {
+        "slug": "confused_1",
+        "anchor": "人文",
+        "heading": "人文"
+      }
+    },
+    {
+      "from": "CO",
+      "to": [
+        "EC",
+        "PE"
+      ],
+      "dim": "sign-color",
+      "kind": "confusable",
+      "text": "作者把它们并排放在同一张对比表里：易混国家（4）——哥伦比亚 厄瓜多尔 秘鲁",
+      "src": {
+        "slug": "confused_4",
+        "anchor": "人文",
+        "heading": "人文"
+      }
+    }
+  ]
+}

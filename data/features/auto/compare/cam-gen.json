@@ -1,0 +1,70 @@
+{
+  "_doc": [
+    "scripts/mine-compare.mjs 的产物（A2 段），**别手改**：每次重跑整体覆盖。",
+    "来源是「拿两个国家对着讲」的段落：四篇易混国家专题的对比表 + 国别攻略里的",
+    "「独有 / 共有 / 与X不同 / 相似之处」小节。共有节的图同时挂在两国名下，",
+    "于是 build-features 的「多国共用图不出题」那条规则会把它从题库排除——这是故意的。"
+  ],
+  "dim": "cam-gen",
+  "source": "auto:compare",
+  "claims": [
+    {
+      "c": "CA",
+      "text": "〔作者列在「1.2 - 美加共有特征」一节〕美国和加拿大也有一些四代“小相机”。这种相机比正常相机要低一点",
+      "src": {
+        "slug": "united-states",
+        "anchor": "1-2-美加共有特征",
+        "heading": "1.2 - 美加共有特征"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2025/png/52538357/1761005546795-691f99f3-3d15-4383-afff-db0d2023d8a8.png"
+      ]
+    },
+    {
+      "c": "CZ",
+      "text": "虽然很少见，但在捷克还是有可能找到第二代的",
+      "src": {
+        "slug": "czechia",
+        "anchor": "第1-2部分-与斯洛伐克不同",
+        "heading": "第1.2部分 - 与斯洛伐克不同"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/35798360/1684251277246-3928c4b5-730d-4c2d-a449-9916d7ca4be4.png#averageHue=%23a4aeb9&clientId=ude9c7d8b-3942-4&from=paste&height=571&id=u1d45f932&originHeight=467&originWidth=825&originalType=binary&ratio=1.7144999504089355&rotation=0&showTitle=false&size=680848&status=done&style=none&taskId=u17a874ea-c77b-47c6-9f7a-6c005bae3ca&title=&width=1008.1898498535156"
+      ]
+    },
+    {
+      "c": "MX",
+      "text": "1.2.3.4",
+      "src": {
+        "slug": "confused_1",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": []
+    },
+    {
+      "c": "US",
+      "text": "二代街景在美国本土十分罕见。如果你在北美发现了二代街景覆盖，那么你更有可能位于加拿大",
+      "src": {
+        "slug": "united-states",
+        "anchor": "1-1-美国独有特征",
+        "heading": "1.1 - 美国独有特征"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2025/webp/52538357/1764289189799-68b3b3c6-8066-4422-a255-99439722e50d.webp"
+      ]
+    },
+    {
+      "c": "US",
+      "text": "美国和加拿大也有一些四代“小相机”。这种相机比正常相机要低一点",
+      "src": {
+        "slug": "united-states",
+        "anchor": "1-2-美加共有特征",
+        "heading": "1.2 - 美加共有特征"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2025/png/52538357/1761005546795-691f99f3-3d15-4383-afff-db0d2023d8a8.png"
+      ]
+    }
+  ]
+}

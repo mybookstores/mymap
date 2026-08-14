@@ -2,7 +2,7 @@
 /**
  * 把散在 data/features/ 下的三种来源合成前端产物，并且**逐条校验**：
  *
- *   data/features/auto/<dim>.json    脚本抽的（mine-sections.mjs，整体覆盖）
+ *   data/features/auto/<段>/<dim>.json  脚本抽的（整体覆盖）：sections=A 段、compare=A2 段
  *   data/features/claims/<dim>.json  手写标注的（C 段，增量）
  *   data/features/{links,facts,taxonomy}.json  手写的关系 / 外部常识 / 受控取值
  *        ↓
@@ -100,10 +100,18 @@ const push = (dim, claim) => {
   claimsByDim.get(dim).push(claim);
 };
 
-for (const [dir, source] of [
-  ['data/features/auto', 'auto'],
-  ['data/features/claims', 'manual'],
-]) {
+/**
+ * auto 下**一个抽取脚本一个目录**（`sections` = A 段汇总文档、`compare` = A2 段比较段落）。
+ * 平铺过就出过问题：两段都会抽到 pole-material，后跑的那个把前一个整份盖掉，
+ * 而两边都是「重跑即覆盖」的产物，谁也看不出少了一半。目录一分，各自覆盖各自的。
+ */
+const autoDirs = fs
+  .readdirSync(path.join(ROOT, 'data/features/auto'), { withFileTypes: true })
+  .filter((d) => d.isDirectory())
+  .map((d) => `data/features/auto/${d.name}`)
+  .sort();
+
+for (const [dir, source] of [...autoDirs.map((d) => [d, 'auto']), ['data/features/claims', 'manual']]) {
   for (const file of listJson(dir)) {
     if (file === 'links.json') continue; // 关系单独一份，不是 claim
     const dim = file.replace(/\.json$/, '');
@@ -116,7 +124,7 @@ for (const [dir, source] of [
 
 const links = [];
 for (const [file, source] of [
-  ['data/features/auto/links.json', 'auto'],
+  ...autoDirs.map((d) => [`${d}/links.json`, 'auto']),
   ['data/features/links.json', 'manual'],
 ]) {
   if (!exists(file)) continue;
@@ -164,8 +172,11 @@ for (const [dim, claims] of claimsByDim) {
       for (const v of c.v) check(taxonomy[dim].includes(v), `${at}：取值 ${v} 不在 taxonomy 里`);
     }
 
-    const key = `${dim}|${c.c}|${c.src?.anchor ?? c.source}`;
-    check(!seenClaim.has(key), `${at}：同一维度同一地区同一出处重复了`);
+    // 出处要连 slug 一起算：四篇 confused_* 的表格都在各自文档的 `人文` 节里，
+    // 只按 anchor 去重会把它们判成同一处。证据句也进 key——同一节里一个维度可以有
+    // 好几块（捷克那节 sign-color 有八块，各一句话各一张图），并掉就白丢七条。
+    const key = `${dim}|${c.c}|${c.src?.slug ?? ''}#${c.src?.anchor ?? c.source}|${c.text ?? ''}`;
+    check(!seenClaim.has(key), `${at}：同一维度同一地区同一出处同一句话重复了`);
     seenClaim.add(key);
 
     for (const img of c.imgs ?? []) {
@@ -185,7 +196,9 @@ for (const [dim, claims] of claimsByDim) {
 const linkKeys = new Set();
 for (const l of links) {
   const at = `links ${l.from}→${(l.to ?? []).join(',')}`;
-  check(dimById.has(l.dim), `${at}：dims.json 里没有维度 ${l.dim}`);
+  // dim 为 null = 整节级别的关系（作者拿一整节讲这两国怎么分，不限某个维度）。
+  // 硬挂到某个维度上，/meta 那个维度下就会凭空多出一条关系
+  check(l.dim === null || dimById.has(l.dim), `${at}：dims.json 里没有维度 ${l.dim}`);
   check(Boolean(nameOf(l.from)) && C.hasCode(l.from), `${at}：from 地区码无效`);
   check(Array.isArray(l.to) && l.to.length > 0, `${at}：to 为空`);
   for (const t of l.to ?? []) {
@@ -290,18 +303,25 @@ for (const d of dims) {
   if (!d.ask || !claims?.length) continue; // 没题干的维度不出题（没配图或图里带答案）
   let n = 0;
   const usedImg = new Set();
+  /**
+   * 地区 → 已出题数。**按地区数，不按 claim 数**：一个国家在同一维度下常有好几条
+   * claim（A 段的汇总文档一条、A2 段的比较小节又一条），计数放在 claim 里面的话
+   * PER_REGION 就成了「每条 claim 4 张」，上限形同没有；而且题号 `${dim}:${c}:${n}`
+   * 会在两条 claim 之间从 1 重新数一遍，撞出重复的 React key。
+   */
+  const takenBy = new Map();
   for (const c of claims) {
     if (c.source === 'fact') continue;
-    let taken = 0;
     for (const img of c.imgs ?? []) {
       if (blocked[img]) { dropped.blocked++; continue; }
       if ((ownersOfImg.get(`${d.id}|${img}`)?.size ?? 0) > 1) { dropped.ambiguous++; continue; }
       if (usedImg.has(img)) { dropped.dup++; continue; }
       const meta = resolveImageMeta(img);
       if (meta.dead) { dropped.dead++; continue; }
-      if (taken >= PER_REGION) { dropped.capped++; continue; }
+      const taken = (takenBy.get(c.c) ?? 0) + 1;
+      if (taken > PER_REGION) { dropped.capped++; continue; }
       usedImg.add(img);
-      taken++;
+      takenBy.set(c.c, taken);
       questions.push({
         id: `${d.id}:${c.c}:${taken}`,
         dim: d.id,

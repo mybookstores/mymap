@@ -3,10 +3,12 @@
  * A 段：把「按国家分节」的汇总文档整段抽成结构化特征。**零判断、可重跑**——
  * 国别不是猜的，是文档自己的 `###` 标题写着的。
  *
- *   node scripts/mine-sections.mjs          # 写 data/features/auto/*.json
+ *   node scripts/mine-sections.mjs          # 写 data/features/auto/sections/*.json
  *   node scripts/mine-sections.mjs --dry    # 只看会抽出什么，不落盘
  *
- * 产物是**生成物**，别手改：data/features/auto/<dim>.json 每次重跑整体覆盖。
+ * 产物是**生成物**，别手改：data/features/auto/sections/<dim>.json 每次重跑整体覆盖。
+ * 一个抽取脚本一个目录（A2 段在 auto/compare/）：两段都会抽到 pole-material，
+ * 平铺在 auto/ 下就是后跑的那个把前一个整份盖掉。
  * 手写的标注在 data/features/claims/<dim>.json，两边由 build-features.mjs 合并。
  * 分开放是因为它们的可信度和维护方式完全不同：auto 的错要去改脚本，claims 的错
  * 改文件本身；混在一个文件里，下次重跑就把手工标注冲掉了。
@@ -201,12 +203,12 @@ for (const [dim, claims] of [...byDim].sort()) {
     `${dim.padEnd(16)} ${String(claims.length).padStart(3)} 条 / ${cs.size} 个地区 / ${imgs} 张图` +
       `${noImg ? `（${noImg} 条没图）` : ''}${noText ? `（${noText} 条没证据句）` : ''}`,
   );
-  if (!DRY) console.log('  → ' + writeJson(`data/features/auto/${dim}.json`, stamp(dim, claims)).replace(process.cwd() + '/', ''));
+  if (!DRY) console.log('  → ' + writeJson(`data/features/auto/sections/${dim}.json`, stamp(dim, claims)).replace(process.cwd() + '/', ''));
 }
 if (links.length) {
   links.sort((a, b) => a.from.localeCompare(b.from));
   if (!DRY) {
-    writeJson('data/features/auto/links.json', {
+    writeJson('data/features/auto/sections/links.json', {
       _doc: [
         'A 段自动抽出的跨国关系（生成物，别手改）：作者把几个国家写在同一节里，',
         '本身就是「这几个容易混」的答案。手写的关系放 data/features/links.json。',

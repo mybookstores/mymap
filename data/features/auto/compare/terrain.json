@@ -1,0 +1,36 @@
+{
+  "_doc": [
+    "scripts/mine-compare.mjs 的产物（A2 段），**别手改**：每次重跑整体覆盖。",
+    "来源是「拿两个国家对着讲」的段落：四篇易混国家专题的对比表 + 国别攻略里的",
+    "「独有 / 共有 / 与X不同 / 相似之处」小节。共有节的图同时挂在两国名下，",
+    "于是 build-features 的「多国共用图不出题」那条规则会把它从题库排除——这是故意的。"
+  ],
+  "dim": "terrain",
+  "source": "auto:compare",
+  "claims": [
+    {
+      "c": "CZ",
+      "text": "捷克的地形起伏很大，有很多丘陵和海拔变化，但没有很多高大的山脉。总的来说，斯洛伐克有更多的山脉，但也有更完全平坦的地区",
+      "src": {
+        "slug": "czechia",
+        "anchor": "第1-2部分-与斯洛伐克不同",
+        "heading": "第1.2部分 - 与斯洛伐克不同"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/35798360/1684248495120-209af5e2-5c8f-4727-833c-61b9ed043181.png#averageHue=%23c0c7c3&clientId=ude9c7d8b-3942-4&from=paste&height=535&id=u8651d1ed&originHeight=461&originWidth=824&originalType=binary&ratio=1.7144999504089355&rotation=0&showTitle=false&size=587501&status=done&style=none&taskId=u6df61722-0816-4510-ab72-fe6315f23b2&title=&width=956.6065979003906"
+      ]
+    },
+    {
+      "c": "SK",
+      "text": "斯洛伐克地貌多山，也有完全平坦的区域。而捷克多低矮的山丘",
+      "src": {
+        "slug": "slovakia",
+        "anchor": "第1-2部分-与捷克不同",
+        "heading": "第1.2部分 - 与捷克不同"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/35798360/1684293811232-8ae73fc4-05c0-409a-9e95-5bee469a12d9.png#averageHue=%239da687&clientId=u0a20a65f-81a5-4&from=paste&height=506&id=u204f9df5&originHeight=463&originWidth=822&originalType=binary&ratio=1.7144999504089355&rotation=0&showTitle=false&size=460251&status=done&style=none&taskId=u6344e061-2312-43ad-9c14-276617d2c9d&title=&width=898.4400634765625"
+      ]
+    }
+  ]
+}

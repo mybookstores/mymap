@@ -1,0 +1,116 @@
+{
+  "_doc": [
+    "scripts/mine-compare.mjs 的产物（A2 段），**别手改**：每次重跑整体覆盖。",
+    "来源是「拿两个国家对着讲」的段落：四篇易混国家专题的对比表 + 国别攻略里的",
+    "「独有 / 共有 / 与X不同 / 相似之处」小节。共有节的图同时挂在两国名下，",
+    "于是 build-features 的「多国共用图不出题」那条规则会把它从题库排除——这是故意的。"
+  ],
+  "dim": "plate",
+  "source": "auto:compare",
+  "claims": [
+    {
+      "c": "CO",
+      "text": "",
+      "src": {
+        "slug": "confused_4",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1688296164508-e8dc591d-deed-4e3f-a93b-0ef61533f660.jpeg"
+      ]
+    },
+    {
+      "c": "EC",
+      "text": "",
+      "src": {
+        "slug": "confused_4",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1688296173147-33a51259-7905-421f-b17a-a9e237ddaf3d.jpeg"
+      ]
+    },
+    {
+      "c": "ES",
+      "text": "",
+      "src": {
+        "slug": "confused_1",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1686840734682-ab8c2f48-727f-4581-a228-84d8c6e9493d.jpeg"
+      ]
+    },
+    {
+      "c": "GB",
+      "text": "这种车牌能很好地和英国车牌区分开，后者车前的车牌为白色，车后车牌为黄色，且大多英国车辆车前车牌左边无蓝条",
+      "src": {
+        "slug": "ireland",
+        "anchor": "1-1-区分爱尔兰与英国",
+        "heading": "1.1-区分爱尔兰与英国"
+      },
+      "imgs": []
+    },
+    {
+      "c": "GR",
+      "text": "",
+      "src": {
+        "slug": "confused_1",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1686840747404-91778294-66d9-4cd9-bbaa-ab3f856670dc.jpeg"
+      ]
+    },
+    {
+      "c": "IE",
+      "text": "爱尔兰使用左蓝长白的标准欧盟车牌",
+      "src": {
+        "slug": "ireland",
+        "anchor": "1-1-区分爱尔兰与英国",
+        "heading": "1.1-区分爱尔兰与英国"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/38432828/1690934709171-9b06c908-363d-4029-9446-b4761e2fda9c.png"
+      ]
+    },
+    {
+      "c": "MX",
+      "text": "白色 非欧盟牌没有蓝色条带",
+      "src": {
+        "slug": "confused_1",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": []
+    },
+    {
+      "c": "PE",
+      "text": "",
+      "src": {
+        "slug": "confused_4",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1688296180716-bf57b4f8-1d9d-4ed2-8258-02baa23bcb9d.jpeg"
+      ]
+    },
+    {
+      "c": "TR",
+      "text": "",
+      "src": {
+        "slug": "confused_1",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1686840756384-c02fe31b-d457-4fee-b183-ae604c82ba50.jpeg"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "_doc": [
+    "scripts/mine-compare.mjs 的产物（A2 段），**别手改**：每次重跑整体覆盖。",
+    "来源是「拿两个国家对着讲」的段落：四篇易混国家专题的对比表 + 国别攻略里的",
+    "「独有 / 共有 / 与X不同 / 相似之处」小节。共有节的图同时挂在两国名下，",
+    "于是 build-features 的「多国共用图不出题」那条规则会把它从题库排除——这是故意的。"
+  ],
+  "dim": "guardrail",
+  "source": "auto:compare",
+  "claims": [
+    {
+      "c": "ES",
+      "text": "A型护栏 黃色反光块",
+      "src": {
+        "slug": "confused_1",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": []
+    },
+    {
+      "c": "GR",
+      "text": "A型护栏 红色反光块",
+      "src": {
+        "slug": "confused_1",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": []
+    },
+    {
+      "c": "RU",
+      "text": "〔作者列在「第1.2步 – 与俄罗斯相似的判断技巧」一节〕乌克兰的护栏通常会被漆成黑白相间的样子，与俄罗斯类似",
+      "src": {
+        "slug": "ukraine",
+        "anchor": "第1-2步-与俄罗斯相似的判断技巧",
+        "heading": "第1.2步 – 与俄罗斯相似的判断技巧"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/35193536/1689515688609-36a4c204-aa11-4a91-99a3-d9446aa3c05c.png"
+      ]
+    },
+    {
+      "c": "TR",
+      "text": "AB护栏均有 红色反光块",
+      "src": {
+        "slug": "confused_1",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": []
+    },
+    {
+      "c": "UA",
+      "text": "乌克兰的护栏通常会被漆成黑白相间的样子，与俄罗斯类似",
+      "src": {
+        "slug": "ukraine",
+        "anchor": "第1-2步-与俄罗斯相似的判断技巧",
+        "heading": "第1.2步 – 与俄罗斯相似的判断技巧"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/35193536/1689515688609-36a4c204-aa11-4a91-99a3-d9446aa3c05c.png"
+      ]
+    }
+  ]
+}

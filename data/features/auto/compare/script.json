@@ -1,0 +1,36 @@
+{
+  "_doc": [
+    "scripts/mine-compare.mjs 的产物（A2 段），**别手改**：每次重跑整体覆盖。",
+    "来源是「拿两个国家对着讲」的段落：四篇易混国家专题的对比表 + 国别攻略里的",
+    "「独有 / 共有 / 与X不同 / 相似之处」小节。共有节的图同时挂在两国名下，",
+    "于是 build-features 的「多国共用图不出题」那条规则会把它从题库排除——这是故意的。"
+  ],
+  "dim": "script",
+  "source": "auto:compare",
+  "claims": [
+    {
+      "c": "CZ",
+      "text": "对于不会说捷克语和斯洛伐克语的人来说，捷克语和斯洛伐克语可能看起来很相似，但它们都有一些不同的字母:",
+      "src": {
+        "slug": "czechia",
+        "anchor": "第1-2部分-与斯洛伐克不同",
+        "heading": "第1.2部分 - 与斯洛伐克不同"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/35798360/1684248319654-131bca51-ae92-430d-b1de-ee0c252a2453.png#averageHue=%23cbcbcb&clientId=ude9c7d8b-3942-4&from=paste&height=497&id=u1a2b9607&originHeight=463&originWidth=827&originalType=binary&ratio=1.7144999504089355&rotation=0&showTitle=false&size=197430&status=done&style=none&taskId=u460e3126-77d1-4021-b4cd-d409389d679&title=&width=887.3563537597656"
+      ]
+    },
+    {
+      "c": "SK",
+      "text": "对于不懂捷克语和斯洛伐克语的人来说，它们可能看起来很相似，但有一些不同的字母：。斯洛伐克使用字母Ľ, Ô, Ä, Ŕ, Ĺ",
+      "src": {
+        "slug": "slovakia",
+        "anchor": "第1-2部分-与捷克不同",
+        "heading": "第1.2部分 - 与捷克不同"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2024/png/34598262/1715071192916-802bb466-a38e-438d-9ce3-efe6f626589d.png"
+      ]
+    }
+  ]
+}

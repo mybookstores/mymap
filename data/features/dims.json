@@ -44,9 +44,9 @@
     { "id": "tunnel-bridge", "name": "隧道与桥梁", "family": "road", "batch": 3,
       "kw": ["隧道", "桥梁", "高架", "涵洞"] },
 
-    { "id": "sign-color", "name": "路牌底色", "family": "sign", "batch": 4,
+    { "id": "sign-color", "name": "路牌与标志牌", "family": "sign", "batch": 4,
       "kw": ["路牌", "指示牌", "标志牌", "底色", "蓝底", "绿底", "白底"],
-      "ask": "这块路牌是哪个国家的？" },
+      "ask": "这块牌子是哪个国家的？" },
     { "id": "sign-arrow", "name": "箭头标志", "family": "sign", "batch": 2,
       "kw": ["箭头", "诱导转向", "转向标"] },
     { "id": "milestone", "name": "里程标", "family": "sign", "batch": 1,

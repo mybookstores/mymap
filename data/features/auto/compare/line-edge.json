@@ -1,0 +1,204 @@
+{
+  "_doc": [
+    "scripts/mine-compare.mjs 的产物（A2 段），**别手改**：每次重跑整体覆盖。",
+    "来源是「拿两个国家对着讲」的段落：四篇易混国家专题的对比表 + 国别攻略里的",
+    "「独有 / 共有 / 与X不同 / 相似之处」小节。共有节的图同时挂在两国名下，",
+    "于是 build-features 的「多国共用图不出题」那条规则会把它从题库排除——这是故意的。"
+  ],
+  "dim": "line-edge",
+  "source": "auto:compare",
+  "claims": [
+    {
+      "c": "BD",
+      "text": "白色边线+白色中间",
+      "src": {
+        "slug": "confused_2",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": []
+    },
+    {
+      "c": "CO",
+      "text": "白色边线+黄色中间",
+      "src": {
+        "slug": "confused_4",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": []
+    },
+    {
+      "c": "EC",
+      "text": "白色边线+黄色中间",
+      "src": {
+        "slug": "confused_4",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": []
+    },
+    {
+      "c": "ES",
+      "text": "白色边线+白色中间，黄色边线+白色中间。注意西班牙黄色不常见结合其他信息进行考量",
+      "src": {
+        "slug": "confused_1",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": []
+    },
+    {
+      "c": "GR",
+      "text": "白色边线+白色中间",
+      "src": {
+        "slug": "confused_1",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": []
+    },
+    {
+      "c": "ID",
+      "text": "白边+白中，白边+黄中",
+      "src": {
+        "slug": "confused_2",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": []
+    },
+    {
+      "c": "IE",
+      "text": "在爱尔兰，道路两边的黄色虚线十分常见",
+      "src": {
+        "slug": "ireland",
+        "anchor": "1-1-区分爱尔兰与英国",
+        "heading": "1.1-区分爱尔兰与英国"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/38432828/1690935090969-78e2b5a9-7b25-47af-84a3-6683c3ef9b2a.png"
+      ]
+    },
+    {
+      "c": "IN",
+      "text": "白色边线+白色中间，黄色边线+黄色中间，黄色边线+白色中间",
+      "src": {
+        "slug": "confused_2",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": []
+    },
+    {
+      "c": "KE",
+      "text": "白色边线+黄色中间",
+      "src": {
+        "slug": "confused_3",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": []
+    },
+    {
+      "c": "KH",
+      "text": "白色边线+黄色中间。白色边线+白色中间",
+      "src": {
+        "slug": "confused_2",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": []
+    },
+    {
+      "c": "LK",
+      "text": "白色边线+白色中间，黄色边线+白色中间",
+      "src": {
+        "slug": "confused_2",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": []
+    },
+    {
+      "c": "MX",
+      "text": "白色边线+黄色中间，黄色边线+白色中间，白色边线+白色中间",
+      "src": {
+        "slug": "confused_1",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": []
+    },
+    {
+      "c": "MY",
+      "text": "白色边线+白色中间",
+      "src": {
+        "slug": "confused_2",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": []
+    },
+    {
+      "c": "NG",
+      "text": "黄色边线+白色中间",
+      "src": {
+        "slug": "confused_3",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": []
+    },
+    {
+      "c": "PE",
+      "text": "白色边线+白色中间，白色边线+黄色中间",
+      "src": {
+        "slug": "confused_4",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": []
+    },
+    {
+      "c": "PH",
+      "text": "白色边线+白色中间，白色边线+黄色中间，白色边线+白色和黄色中间",
+      "src": {
+        "slug": "confused_2",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": []
+    },
+    {
+      "c": "SN",
+      "text": "白色边线+白色中间",
+      "src": {
+        "slug": "confused_3",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": []
+    },
+    {
+      "c": "TH",
+      "text": "白色边线+黄色中间。白色边线+白色中间",
+      "src": {
+        "slug": "confused_2",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": []
+    },
+    {
+      "c": "TR",
+      "text": "白色边线+白色中线，黄色边线+黄色中间，白色边线+白色和黄色中间，白色边线+黄色中间",
+      "src": {
+        "slug": "confused_1",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": []
+    }
+  ]
+}

@@ -1,0 +1,240 @@
+{
+  "_doc": [
+    "scripts/mine-compare.mjs 的产物（A2 段），**别手改**：每次重跑整体覆盖。",
+    "来源是「拿两个国家对着讲」的段落：四篇易混国家专题的对比表 + 国别攻略里的",
+    "「独有 / 共有 / 与X不同 / 相似之处」小节。共有节的图同时挂在两国名下，",
+    "于是 build-features 的「多国共用图不出题」那条规则会把它从题库排除——这是故意的。"
+  ],
+  "dim": "line-center",
+  "source": "auto:compare",
+  "claims": [
+    {
+      "c": "BD",
+      "text": "白色边线+白色中间",
+      "src": {
+        "slug": "confused_2",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": []
+    },
+    {
+      "c": "CO",
+      "text": "白色边线+黄色中间",
+      "src": {
+        "slug": "confused_4",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": []
+    },
+    {
+      "c": "CZ",
+      "text": "捷克通常有外白实线，没有中心线",
+      "src": {
+        "slug": "czechia",
+        "anchor": "第1-2部分-与斯洛伐克不同",
+        "heading": "第1.2部分 - 与斯洛伐克不同"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/35193536/1698594714990-c3e148af-d859-4bc8-881a-249df32414a6.png"
+      ]
+    },
+    {
+      "c": "EC",
+      "text": "白色边线+黄色中间",
+      "src": {
+        "slug": "confused_4",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": []
+    },
+    {
+      "c": "ES",
+      "text": "白色边线+白色中间，黄色边线+白色中间。注意西班牙黄色不常见结合其他信息进行考量",
+      "src": {
+        "slug": "confused_1",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": []
+    },
+    {
+      "c": "GB",
+      "text": "〔作者列在「1.2-爱尔兰与英国的相似之处」一节〕在爱尔兰市区及其周边地区，你可能在道路边看到双黄线，这表示此处禁止停车。这种线在英国也相当常见",
+      "src": {
+        "slug": "ireland",
+        "anchor": "1-2-爱尔兰与英国的相似之处",
+        "heading": "1.2-爱尔兰与英国的相似之处"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/38432828/1690944273575-1dd0a94b-eca7-4237-9399-42f0417b1d7d.png"
+      ]
+    },
+    {
+      "c": "GR",
+      "text": "白色边线+白色中间",
+      "src": {
+        "slug": "confused_1",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": []
+    },
+    {
+      "c": "ID",
+      "text": "白边+白中，白边+黄中",
+      "src": {
+        "slug": "confused_2",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": []
+    },
+    {
+      "c": "IE",
+      "text": "在爱尔兰市区及其周边地区，你可能在道路边看到双黄线，这表示此处禁止停车。这种线在英国也相当常见",
+      "src": {
+        "slug": "ireland",
+        "anchor": "1-2-爱尔兰与英国的相似之处",
+        "heading": "1.2-爱尔兰与英国的相似之处"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/38432828/1690944273575-1dd0a94b-eca7-4237-9399-42f0417b1d7d.png"
+      ]
+    },
+    {
+      "c": "IN",
+      "text": "白色边线+白色中间，黄色边线+黄色中间，黄色边线+白色中间",
+      "src": {
+        "slug": "confused_2",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": []
+    },
+    {
+      "c": "KE",
+      "text": "白色边线+黄色中间",
+      "src": {
+        "slug": "confused_3",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": []
+    },
+    {
+      "c": "KH",
+      "text": "白色边线+黄色中间。白色边线+白色中间",
+      "src": {
+        "slug": "confused_2",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": []
+    },
+    {
+      "c": "LK",
+      "text": "白色边线+白色中间，黄色边线+白色中间",
+      "src": {
+        "slug": "confused_2",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": []
+    },
+    {
+      "c": "MX",
+      "text": "白色边线+黄色中间，黄色边线+白色中间，白色边线+白色中间",
+      "src": {
+        "slug": "confused_1",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": []
+    },
+    {
+      "c": "MY",
+      "text": "白色边线+白色中间",
+      "src": {
+        "slug": "confused_2",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": []
+    },
+    {
+      "c": "NG",
+      "text": "黄色边线+白色中间",
+      "src": {
+        "slug": "confused_3",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": []
+    },
+    {
+      "c": "PE",
+      "text": "白色边线+白色中间，白色边线+黄色中间",
+      "src": {
+        "slug": "confused_4",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": []
+    },
+    {
+      "c": "PH",
+      "text": "白色边线+白色中间，白色边线+黄色中间，白色边线+白色和黄色中间",
+      "src": {
+        "slug": "confused_2",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": []
+    },
+    {
+      "c": "SN",
+      "text": "白色边线+白色中间",
+      "src": {
+        "slug": "confused_3",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": []
+    },
+    {
+      "c": "TH",
+      "text": "白色边线+黄色中间。白色边线+白色中间",
+      "src": {
+        "slug": "confused_2",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": []
+    },
+    {
+      "c": "TR",
+      "text": "白色边线+白色中线，黄色边线+黄色中间，白色边线+白色和黄色中间，白色边线+黄色中间",
+      "src": {
+        "slug": "confused_1",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": []
+    },
+    {
+      "c": "US",
+      "text": "美国使用黄色中线和白色外线。双黄中线是最常见的",
+      "src": {
+        "slug": "united-states",
+        "anchor": "1-1-美国独有特征",
+        "heading": "1.1 - 美国独有特征"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/36002122/1697205509456-7e974510-d6ec-4495-ba58-4d23704dc5de.png"
+      ]
+    }
+  ]
+}

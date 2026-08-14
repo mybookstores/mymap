@@ -1,0 +1,36 @@
+{
+  "_doc": [
+    "scripts/mine-compare.mjs 的产物（A2 段），**别手改**：每次重跑整体覆盖。",
+    "来源是「拿两个国家对着讲」的段落：四篇易混国家专题的对比表 + 国别攻略里的",
+    "「独有 / 共有 / 与X不同 / 相似之处」小节。共有节的图同时挂在两国名下，",
+    "于是 build-features 的「多国共用图不出题」那条规则会把它从题库排除——这是故意的。"
+  ],
+  "dim": "roof",
+  "source": "auto:compare",
+  "claims": [
+    {
+      "c": "SK",
+      "text": "许多斯洛伐克房屋的短边朝向马路，庑殿顶",
+      "src": {
+        "slug": "slovakia",
+        "anchor": "第1-2部分-与捷克不同",
+        "heading": "第1.2部分 - 与捷克不同"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/35798360/1684333846486-ea491f4e-fa8f-4a11-988f-5c40c3fb5ac3.png#averageHue=%2376794d&clientId=u0a20a65f-81a5-4&from=paste&height=480&id=u030ff961&originHeight=464&originWidth=823&originalType=binary&ratio=1.7144999504089355&rotation=0&showTitle=false&size=668629&status=done&style=none&taskId=uace085b6-c3c8-4dbc-ad76-7c7739181ba&title=&width=852.0233154296875"
+      ]
+    },
+    {
+      "c": "SK",
+      "text": "灰色金属屋顶非常常见，尤其是在斯洛伐克东部",
+      "src": {
+        "slug": "slovakia",
+        "anchor": "第1-2部分-与捷克不同",
+        "heading": "第1.2部分 - 与捷克不同"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/35798360/1684333984616-cc702ed4-df08-42ae-8016-2a11382b60de.png#averageHue=%2356605e&clientId=u0a20a65f-81a5-4&from=paste&height=527&id=ua6561452&originHeight=464&originWidth=824&originalType=binary&ratio=1.7144999504089355&rotation=0&showTitle=false&size=611204&status=done&style=none&taskId=uef918002-0d45-4f89-b006-408829e5a6e&title=&width=936.6065979003906"
+      ]
+    }
+  ]
+}
