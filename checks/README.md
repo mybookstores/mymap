@@ -116,3 +116,8 @@ cd out && python3 -m http.server 8899 --bind 127.0.0.1 &
     的 webp 也要 ~1s；`waitForSelector` 一过就量 `naturalWidth` 的话十题全是 0，而
     `curl` 那十个 URL 全是 200——一条会天天红的假失败。要在页面里挂 `load`/`error`
     等它真解码（`naturalWidth > 0` 时直接短路，图已在缓存里就不白等）。
+13. **静态 HTML 里就有的选择器，不代表它的内容已经补齐。** `/quiz` 起始屏是 SSG 出来的，
+    `[data-quiz="start"]` 立刻就能拿到，但「累计答过 N 题」那句要等 hydration 后的
+    effect 读完 `localStorage` 才补上去。本地 chunk 秒到、恰好赶上，线上就是这条红的
+    （312 题这版第二次对线上跑，13 个脚本只红了它）。等的是**那句话本身**出现，
+    不是等容器出现。

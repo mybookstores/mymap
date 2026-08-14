@@ -147,6 +147,13 @@ const saved = await p.evaluate(() => JSON.parse(localStorage.getItem('quiz:stats
 ok(saved?.answered === ROUND && saved?.correct === hits, `localStorage 记下 ${saved?.answered} 答 / ${saved?.correct} 对`);
 await p.reload({ waitUntil: 'domcontentloaded' });
 await p.locator('[data-quiz="start"]').waitFor();
+// 累计那句得等：起始屏是静态 HTML 的一部分（选择器立刻就有），但 localStorage 只能在挂载后读，
+// 所以这句是 hydration 之后才补上去的。本地 chunk 秒到、看不出来；线上就是这条红的
+await p
+  .waitForFunction(() => document.querySelector('[data-quiz="start"] p')?.innerText.includes('累计答过'), null, {
+    timeout: 15000,
+  })
+  .catch(() => {});
 const again = await p.locator('[data-quiz="start"] p').first().innerText();
 ok(again.includes(`${ROUND}`) && again.includes('累计答过'), `刷新后仍显示累计：${again.replace(/\s+/g, ' ').slice(0, 60)}`);
 
