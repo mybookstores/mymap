@@ -19,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: absUrl('/'), changeFrequency: 'weekly', priority: 1 },
     { url: absUrl('/guides/'), changeFrequency: 'weekly', priority: 0.8 },
+    { url: absUrl('/quiz/'), changeFrequency: 'weekly', priority: 0.8 },
     ...docs.map(({ slug, meta }) => ({
       url: absUrl(`/guide/${slug}/`),
       lastModified: meta!.updatedAt ? new Date(meta!.updatedAt) : undefined,

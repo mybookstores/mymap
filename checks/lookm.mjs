@@ -136,5 +136,59 @@ ok(g.over === 0, `文章页横向溢出 ${g.over}px`);
 ok(g.links >= 4 && g.right <= 390, `导航整块在屏内（右缘 ${g.right}）`);
 await p.screenshot({ path: 'shots/lookm-guide-nav.png' });
 
+// 8. /quiz 在 390 宽下：三个阶段都不溢出，选项和图都收得住
+// 选项是 grid-cols-1 sm:grid-cols-2，小屏单列——国名最长的「刚果民主共和国」
+// 靠 truncate 收在一行里；题图 max-w-full object-contain，横图不许把页面撑宽。
+await p.goto(B + '/quiz/', { waitUntil: 'domcontentloaded' });
+const overOf = () =>
+  p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+await p.locator('[data-quiz-start]').waitFor();
+await p.waitForFunction(() => document.querySelector('[data-quiz-start]')?.disabled === false, null, {
+  timeout: 15000,
+});
+const qStart = await overOf();
+ok(qStart === 0, `/quiz 开始页横向溢出 ${qStart}px`);
+const sb = await p.locator('[data-quiz-start]').boundingBox();
+ok(sb.height >= 44, `「开始答题」高 ${Math.round(sb.height)}px（HIG 最小热区 44）`);
+const chip = await p.locator('[data-quiz="start"] button[aria-pressed]').first().boundingBox();
+ok(chip.x >= 0 && chip.x + chip.width <= 390, '维度胶囊未溢出屏幕');
+await p.screenshot({ path: 'shots/lookm-quiz-start.png' });
+
+await p.locator('[data-quiz-start]').tap();
+await p.locator('[data-quiz="play"]').waitFor();
+// 图真的解码出来再量：还在加载时 max-h 约束不生效，量到的是 0
+await p.waitForFunction(() => document.querySelector('[data-quiz-img]')?.naturalWidth > 0, null, {
+  timeout: 20000,
+});
+const play = await p.evaluate(() => {
+  const img = document.querySelector('[data-quiz-img]').getBoundingClientRect();
+  const opts = [...document.querySelectorAll('[data-opt]')].map((b) => b.getBoundingClientRect());
+  return {
+    over: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    imgRight: Math.round(img.right),
+    imgH: Math.round(img.height),
+    optRight: Math.round(Math.max(...opts.map((r) => r.right))),
+    optH: Math.round(Math.min(...opts.map((r) => r.height))),
+  };
+});
+console.log(
+  `答题页：图 ${play.imgH}px 高、右缘 ${play.imgRight}，选项右缘 ${play.optRight}、最矮 ${play.optH}px`,
+);
+ok(play.over === 0, `/quiz 答题页横向溢出 ${play.over}px`);
+ok(play.imgRight <= 390 && play.optRight <= 390, '题图与四个选项都在屏内');
+// 48vh 是给图的上限：手机上要留得下题干和四个选项，一屏之内答得完
+ok(play.imgH <= VH * 0.48 + 1, `题图高 ${play.imgH}px（上限 ${Math.round(VH * 0.48)}）`);
+ok(play.optH >= 44, `选项高 ${play.optH}px（HIG 最小热区 44）`);
+await p.screenshot({ path: 'shots/lookm-quiz-play.png' });
+
+// 答一题：反馈区展开后（证据句 + 两个出口）仍不溢出
+await p.locator('[data-opt]').first().tap();
+await p.locator('[data-quiz-next]').waitFor();
+const qFeed = await overOf();
+ok(qFeed === 0, `/quiz 反馈展开后横向溢出 ${qFeed}px`);
+const nb = await p.locator('[data-quiz-next]').boundingBox();
+ok(nb.height >= 44, `「下一题」高 ${Math.round(nb.height)}px`);
+await p.screenshot({ path: 'shots/lookm-quiz-feedback.png' });
+
 await browser.close();
 done();

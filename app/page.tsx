@@ -295,6 +295,15 @@ export default function Home() {
                 全部攻略
               </a>
 
+              {/* 390 宽的屏上整条 pill 已经快贴到两侧了，所以这枚只给三个字。
+                  它是训练入口，跟「读攻略」是两件事，值得在首屏有个位置 */}
+              <a
+                href="/quiz/"
+                className="flex min-h-11 items-center whitespace-nowrap rounded-full px-3 py-1.5 text-xs text-muted transition-colors duration-150 hover:bg-surface-hi hover:text-bright sm:min-h-0 sm:px-3.5"
+              >
+                猜国家
+              </a>
+
               <button
                 onClick={() => setSearching(true)}
                 aria-label="搜索地区或专题"

@@ -52,6 +52,26 @@ export function Globe(p: IconProps) {
   );
 }
 
+/** 准星：看图猜国家（/quiz） */
+export function Target(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <circle cx="12" cy="12" r="8.5" />
+      <circle cx="12" cy="12" r="3.5" />
+      <path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4" />
+    </Svg>
+  );
+}
+
+/** 答对 */
+export function Check(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <path d="M20 6 9 17l-5-5" />
+    </Svg>
+  );
+}
+
 /** 2D 平面投影 */
 export function MapFlat(p: IconProps) {
   return (
