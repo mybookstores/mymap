@@ -4,13 +4,14 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node scripts/build-geo.mjs && node scripts/build-index.mjs",
+    "prebuild": "node scripts/build-geo.mjs && node scripts/build-index.mjs && node scripts/build-features.mjs",
     "build": "next build",
     "postbuild": "rm -rf out && mv .next-build out && pagefind --site out",
     "start": "next start",
     "sync": "node scripts/fetch-docs.mjs && node scripts/build-index.mjs",
     "geo": "node scripts/build-geo.mjs",
     "index": "node scripts/build-index.mjs",
+    "features": "node scripts/build-features.mjs",
     "postinstall": "node scripts/copy-maplibre-worker.mjs",
     "migrate:images": "node scripts/migrate-images.mjs",
     "check": "node checks/all.mjs"

@@ -1,0 +1,42 @@
+{
+  "_doc": [
+    "scripts/mine-sections.mjs 的产物，**别手改**：每次重跑整体覆盖。",
+    "手写标注放 data/features/claims/<dim>.json，build-features.mjs 会把两边合并。",
+    "c=ISO2 或省份 adcode；src.anchor 是 lib/headings.mjs 算的锚点，",
+    "`/guide/<slug>/#<anchor>` 一定跳得中；imgs 是 data/image-map.json 的 key（语雀原链），",
+    "取图统一走 lib/image-map.mjs 的 resolveImageMeta，不在这里派生 R2 地址。"
+  ],
+  "dim": "watertank",
+  "source": "auto:sections",
+  "claims": [
+    {
+      "c": "BR",
+      "kind": "country",
+      "text": "巴西的水箱几乎都是蓝色的，所以当你看到一个黑色的水箱，你大概率不在巴西。蓝色的水箱并不是巴西独有的，有时也出现在哥伦比亚，厄瓜多尔，甚至印度尼西亚",
+      "src": {
+        "slug": "water_tank",
+        "anchor": "2-巴西",
+        "heading": "2.巴西"
+      },
+      "region": null,
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/35193536/1692161251772-d97db7e1-1721-42de-82cb-aa262a346123.png",
+        "https://cdn.nlark.com/yuque/0/2023/png/35193536/1692161255321-b57eb857-6b9f-4676-b44f-43d41f2b933a.png"
+      ]
+    },
+    {
+      "c": "MX",
+      "kind": "country",
+      "text": "实际上，墨西哥几乎每间房子都有这些黑色水箱，它们都是由“Rotoplas”。所以当你看到Rotoplas的水箱，你很有可能在墨西哥",
+      "src": {
+        "slug": "water_tank",
+        "anchor": "1-墨西哥",
+        "heading": "1.墨西哥"
+      },
+      "region": null,
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/35193536/1692161218909-7649681c-54fd-44ee-a45d-682f441981c0.png"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "_doc": [
+    "A 段自动抽出的跨国关系（生成物，别手改）：作者把几个国家写在同一节里，",
+    "本身就是「这几个容易混」的答案。手写的关系放 data/features/links.json。"
+  ],
+  "source": "auto:sections",
+  "links": [
+    {
+      "from": "CZ",
+      "to": [
+        "SK"
+      ],
+      "dim": "pole-material",
+      "kind": "confusable",
+      "text": "作者把它们写在同一节里：捷克与斯洛伐克",
+      "src": {
+        "slug": "pvxwbo2qd8otr4ts",
+        "anchor": "捷克与斯洛伐克",
+        "heading": "捷克与斯洛伐克"
+      }
+    },
+    {
+      "from": "GB",
+      "to": [
+        "IE"
+      ],
+      "dim": "pole-material",
+      "kind": "confusable",
+      "text": "作者把它们写在同一节里：英国与爱尔兰的电线杆区分",
+      "src": {
+        "slug": "pvxwbo2qd8otr4ts",
+        "anchor": "英国与爱尔兰的电线杆区分",
+        "heading": "英国与爱尔兰的电线杆区分"
+      }
+    },
+    {
+      "from": "KZ",
+      "to": [
+        "KG"
+      ],
+      "dim": "pole-material",
+      "kind": "confusable",
+      "text": "作者把它们写在同一节里：哈萨克斯坦与吉尔吉斯斯坦",
+      "src": {
+        "slug": "ngcrbycbg90cdo1s",
+        "anchor": "哈萨克斯坦与吉尔吉斯斯坦",
+        "heading": "哈萨克斯坦与吉尔吉斯斯坦"
+      }
+    },
+    {
+      "from": "PL",
+      "to": [
+        "RO",
+        "HU"
+      ],
+      "dim": "pole-material",
+      "kind": "confusable",
+      "text": "作者把它们写在同一节里：波兰,罗马尼亚,匈牙利的电线杆区分",
+      "src": {
+        "slug": "pvxwbo2qd8otr4ts",
+        "anchor": "波兰-罗马尼亚-匈牙利的电线杆区分",
+        "heading": "波兰,罗马尼亚,匈牙利的电线杆区分"
+      }
+    },
+    {
+      "from": "UA",
+      "to": [
+        "RU"
+      ],
+      "dim": "pole-material",
+      "kind": "confusable",
+      "text": "作者把它们写在同一节里：乌克兰与俄罗斯",
+      "src": {
+        "slug": "pvxwbo2qd8otr4ts",
+        "anchor": "乌克兰与俄罗斯",
+        "heading": "乌克兰与俄罗斯"
+      }
+    }
+  ]
+}
