@@ -215,6 +215,107 @@ ok(
   `点相关地区走到它的画像（${relFirst.split('\n')[0].trim()} → ${nowCode}）`,
 );
 
+// ── 5b. 「共同点最多的地区」：算出来的那一节，数字必须能独立复算 ───────────
+// 这一节唯一的风险就是「看起来很像对的」：屏幕上写着「智利 3 个取值 · 3 维」，
+// 谁也不会去核。所以这里把 (维度,取值)→地区 从产物里重算一遍，逐行对——
+// 三条规则一起验：跳过 source='fact'（行驶方向那批常识人人都有，算它等于没算）、
+// 中国↔它自己的省份不算（省在国里面）、上一节列过的地区不再出现。
+await p.goto(B + `/meta/?c=${PROFILE}`, { waitUntil: 'domcontentloaded' });
+await p.locator(`[data-meta-region="${PROFILE}"]`).waitFor();
+await p.locator('[data-meta-rel]').waitFor({ timeout: 20000 });
+
+const pairs = new Map(); // "地区" → Map(对方 → {值, 维})
+F.dims.forEach((d, di) => {
+  const codesOf = new Map();
+  for (const c of d.claims) {
+    if (c.source === 'fact') continue;
+    for (const v of c.v ?? []) codesOf.set(v, (codesOf.get(v) ?? new Set()).add(c.c));
+  }
+  for (const codes of codesOf.values()) {
+    const list = [...codes];
+    for (let i = 0; i < list.length; i++)
+      for (let j = i + 1; j < list.length; j++) {
+        const [a, b] = [list[i], list[j]];
+        const prov = (x) => F.regions[x]?.kind === 'province';
+        if ((a === 'CN' && prov(b)) || (b === 'CN' && prov(a))) continue;
+        for (const [x, y] of [[a, b], [b, a]]) {
+          if (!pairs.has(x)) pairs.set(x, new Map());
+          const cur = pairs.get(x).get(y) ?? { n: 0, dims: new Set() };
+          cur.n++;
+          cur.dims.add(di);
+          pairs.get(x).set(y, cur);
+        }
+      }
+  }
+});
+// 复算只算「有资格上榜的全集」，不复算前六名：n 与维数并列时（美国有七八个地区
+// 都是「2 个取值 / 2 维」）排序还看第三档——谁自己标得少谁在前。把那一档也抄一遍
+// 就是把实现复制到探针里，抄错了两边一起错，等于没验。所以这里验的是：屏幕上每
+// 一行都真的在全集里、数字对得上、且按 (取值数, 维数) 降序——名次并列的那几个
+// 谁上榜不管。
+const eligible = [...(pairs.get(PROFILE) ?? new Map())].filter(
+  ([code, v]) => v.n >= 2 && F.regions[code] && !nbr.get(PROFILE)?.has(code),
+);
+const gotShared = await p.locator('[data-meta-shared] li button').evaluateAll((els) =>
+  els.map((e) => ({
+    code: e.dataset.sharedCode,
+    n: Number(e.dataset.sharedN),
+    label: e.querySelectorAll('span')[1]?.textContent?.trim() ?? '',
+  })),
+);
+console.log(
+  `\n${F.regions[PROFILE].name}「共同点最多」${gotShared.length} 条：` +
+    gotShared.map((g) => `${F.regions[g.code]?.name}/${g.label}`).join(' '),
+);
+const wantMap = new Map(eligible);
+ok(
+  gotShared.length === Math.min(6, eligible.length),
+  `列出 ${gotShared.length} 条（够上榜的共 ${eligible.length} 个，一次最多 6 个）`,
+);
+ok(
+  gotShared.every((g) => wantMap.has(g.code) && wantMap.get(g.code).n === g.n && g.n >= 2),
+  `每条的取值个数与复算一致、且都 ≥2（${gotShared.map((g) => `${g.code}:${g.n}`).join(' ')}）`,
+);
+ok(
+  gotShared.every(
+    (g) => g.label === `${wantMap.get(g.code)?.n} 个取值 · ${wantMap.get(g.code)?.dims.size} 维`,
+  ),
+  `徽标上的「N 个取值 · M 维」也对得上（实到 ${gotShared[0]?.label}）`,
+);
+ok(
+  gotShared.every((g, i) => {
+    if (i === 0) return true;
+    const a = wantMap.get(gotShared[i - 1].code);
+    const b = wantMap.get(g.code);
+    return a.n > b.n || (a.n === b.n && a.dims.size >= b.dims.size);
+  }),
+  `按 (取值数, 维数) 降序（实到 ${gotShared.map((g) => `${g.n}/${wantMap.get(g.code)?.dims.size}`).join(' ')}）`,
+);
+ok(
+  gotShared.every((g) => !nbr.get(PROFILE)?.has(g.code)),
+  '上一节（作者写下的参照）列过的地区不在这节里重复出现',
+);
+// 截掉的条数写在明面上：11 个够上榜、只列 6 个，那 5 个不能当没有过
+const moreShared = Number(
+  (await p
+    .locator('[data-meta-shared] [data-shared-more]')
+    .first()
+    .getAttribute('data-shared-more')) ?? 0,
+);
+ok(
+  moreShared === eligible.length - gotShared.length,
+  `明说「另有 ${moreShared} 个也撞上两个以上」（复算 ${eligible.length - gotShared.length}）`,
+);
+// 反过来也要成立：共同点是对称的，点进去那个地区应当把 PROFILE 列回来
+await p.locator('[data-meta-shared] li button').first().click();
+await p.locator(`[data-meta-region="${gotShared[0].code}"]`).waitFor();
+await p.locator('[data-meta-shared]').waitFor({ timeout: 20000 });
+const backRef = await p.locator(`[data-meta-shared] [data-shared-code="${PROFILE}"]`).count();
+ok(
+  backRef === 1,
+  `${F.regions[gotShared[0].code].name} 那页把${F.regions[PROFILE].name}列了回来（共同点是对称的）`,
+);
+
 // ── 6. 只被别人参照过、自己一条断言都没有的地区 ──────────────────────────
 const BARE = Object.keys(F.regions).find(
   (c) => dimsOfRegion(c).length === 0 && (nbr.get(c)?.size ?? 0) > 0 && F.regions[c].guides > 0,

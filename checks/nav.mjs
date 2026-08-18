@@ -142,6 +142,68 @@ ok(rUA.items.length === 10, `一页最多 10 个（实到 ${rUA.items.length}）
 ok(/另有 \d+ 个未列出/.test(rUA.note), `截掉的条数写在明面上（实到「${rUA.note}」）`);
 ok(rUA.items.some((i) => i.badge === '需区分'), '乌俄这种作者明说要区分的，标的是「需区分」');
 
+// ── 1c. 「共同点最多的地区」（算出来的那一节）────────────────────
+// 与上面那节的分工是这一段的全部意义：上面是作者写下的参照句，这里是把 C 段
+// 手工标注的取值两两对上算出来的。所以要守三件事——
+//   · 撞不满两个取值就整节不出现（乌克兰就是这种：被 10 个地区参照过，但自己
+//     标注薄，算不出共同点。宁可空着，也不摆一行「共 1 个取值」充数）
+//   · 上一节列过的地区不再出现（两节各说各的，这节只有三个位置）
+//   · 每一行报的是「几个取值 + 取值名」，不是一个算出来的相似度百分数
+const shared = () =>
+  p.evaluate(() => {
+    const sec = document.querySelector('article [data-guide-shared]');
+    return {
+      has: Boolean(sec),
+      note: sec?.querySelector('p')?.textContent?.trim() ?? '',
+      items: [...(sec?.querySelectorAll('li a') ?? [])].map((a) => {
+        const s = a.querySelectorAll('span');
+        return {
+          href: a.getAttribute('href'),
+          name: s[0]?.textContent?.trim() ?? '',
+          badge: s[1]?.textContent?.trim() ?? '',
+          values: s[2]?.textContent?.trim() ?? '',
+        };
+      }),
+    };
+  });
+
+const sUA = await shared(); // 还停在乌克兰那页
+ok(!sUA.has, `乌克兰撞不满两个取值，整节不出现（实到 ${sUA.items.length} 条）`);
+
+await p.goto(B + '/guide/south-africa/', { waitUntil: 'domcontentloaded' });
+const sZA = await shared();
+const nZA = sZA.items.map((i) => Number(i.badge.match(/^(\d+) 个共同取值$/)?.[1]));
+console.log(
+  `\n南非「共同点最多」${sZA.items.length} 条：${sZA.items.map((i) => `${i.name}/${i.badge}/${i.values}`).join(' ')}`,
+);
+ok(sZA.has && sZA.items.length > 0, `文章底部有「共同点最多的地区」一段（${sZA.items.length} 条）`);
+ok(
+  nZA.every((n) => n >= 2) && nZA.every((n, i) => i === 0 || n <= nZA[i - 1]),
+  `每条都报「N 个共同取值」且 N≥2、按多到少排（实到 ${nZA.join('≥')}）`,
+);
+ok(
+  sZA.items.every((i) => i.values.length > 0),
+  '撞上的取值名字写出来了（不是一个算出来的相似度）',
+);
+// 篇尾只给三个位置，南非够上榜的有十几个——截掉的照样要写出来
+ok(
+  sZA.items.length < 3 || /另有 \d+ 个也撞上两个以上/.test(sZA.note),
+  `截掉的条数写在明面上（实到「${sZA.note}」）`,
+);
+const zaNames = new Set((await rel()).items.map((i) => i.name));
+ok(
+  sZA.items.every((i) => !zaNames.has(i.name)),
+  `与上一节零重叠（上节 ${zaNames.size} 个：${[...zaNames].join('、')}）`,
+);
+// 这一节的地区多半没有攻略（南非撞上的印度、阿根廷、比利时都没有），链接形状
+// 与上一节同一条规矩：没攻略的退回地图深链，不许生成 404
+ok(
+  sZA.items.every(
+    (i) => /^\/guide\/[a-z0-9_-]+\/$/.test(i.href) || /^\/\?region=[A-Z0-9]+$/.test(i.href),
+  ),
+  `链接要么指到攻略、要么退回地图深链（${sZA.items.map((i) => i.href).join(' ')}）`,
+);
+
 // ── 2. 从文章页点过去（这条不带 ?debug，只看链接与抽屉）────────
 await p.goto(B + '/guide/south-africa/', { waitUntil: 'domcontentloaded' });
 await p.locator('article nav a:has-text("在地图上看")').click();

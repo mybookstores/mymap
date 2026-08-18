@@ -27,7 +27,13 @@
  */
 
 import { useEffect, useMemo, useState } from 'react';
-import { KIND_LABEL, relatedIndex, type Kind, type FeatureLink } from '@/lib/features-core';
+import {
+  KIND_LABEL,
+  relatedIndex,
+  sharedIndex,
+  type Kind,
+  type FeatureLink,
+} from '@/lib/features-core';
 import { ArrowRight, Globe } from '@/components/icons';
 
 /** 服务端算好的维度概览：导航栏与覆盖度公示只需要这些 */
@@ -87,6 +93,10 @@ type View = { k: 'dim'; id: string; v?: string | null } | { k: 'region'; code: s
 
 /** 取值条一次最多列几个（curb 有 14 个取值、fence 21 个，全铺出来把证据挤下去） */
 const VALUE_MAX = 12;
+
+/** 「共同点最多」一次列几个。文章页只给 3 个（那是篇尾的一行导航），
+    这页是特征本身的主场，多给几个才看得出梯度 */
+const SHARED_MAX = 6;
 
 /** 关系标签的颜色。暗色底，与文章页那套纸面色不同一支 */
 const KIND_STYLE: Record<Kind, string> = {
@@ -151,6 +161,9 @@ export default function MetaBrowser({ families, dims, regions, allDims }: Props)
   };
 
   const related = useMemo(() => (data ? relatedIndex(data) : null), [data]);
+  // 取值上撞得最多的地区。全表算一次（174 个地区两两配对也就毫秒级），
+  // 与 relatedIndex 同待遇：算法在 features-core 里，与文章页共用一份
+  const shared = useMemo(() => (data ? sharedIndex(data) : null), [data]);
   const nameOf = (code: string) => data?.regions[code]?.name ?? regionByCode.get(code)?.name ?? code;
   const fullDim = (id: string) => data?.dims.find((d) => d.id === id) ?? null;
 
@@ -364,6 +377,10 @@ export default function MetaBrowser({ families, dims, regions, allDims }: Props)
       .map((d) => ({ d, claims: d.claims.filter((c) => c.c === code) }))
       .filter((x) => x.claims.length > 0);
     const rel = related?.get(code) ?? [];
+    // 上面那节列过的排除掉，两节各说各的；只撞一个取值的不算「共同点最多」
+    const relCodes = new Set(rel.map((r) => r.code));
+    const shAll = (shared?.get(code) ?? []).filter((r) => r.n >= 2 && !relCodes.has(r.code));
+    const sh = shAll.slice(0, SHARED_MAX);
 
     return (
       <section data-meta="region" data-meta-region={code}>
@@ -445,6 +462,42 @@ export default function MetaBrowser({ families, dims, regions, allDims }: Props)
                         {r.dims.length > 3 && ` +${r.dims.length - 3}`}
                       </span>
                     )}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {sh.length > 0 && (
+          // 与上一节分开写是要紧的：那边是作者的原话，这边是我按标注算的。
+          // 所以这里报的是「撞上了哪几个取值、共几个、落在几维」——每一条都能
+          // 自己点进去核对，而不是一个「相似度 87%」那样没法验的数字
+          <section data-meta-shared className="mt-10 border-t border-hairline pt-6">
+            <h3 className="text-sm font-semibold text-bright">共同点最多的地区</h3>
+            <p className="mt-1 text-xs text-faint">
+              按手工标注的特征取值算的（不含行驶方向那批常识补录，人人都有，算它等于没算）
+              {shAll.length > sh.length && (
+                // 截断要说出来，与上一节同一条规矩
+                <span data-shared-more={shAll.length - sh.length}>
+                  ，另有 {shAll.length - sh.length} 个也撞上两个以上
+                </span>
+              )}
+            </p>
+            <ul className="mt-4 -mx-2.5 space-y-0.5">
+              {sh.map((r) => (
+                <li key={r.code}>
+                  <button
+                    data-shared-code={r.code}
+                    data-shared-n={r.n}
+                    onClick={() => go({ k: 'region', code: r.code })}
+                    className="flex w-full items-baseline gap-2 rounded-md px-2.5 py-1.5 text-left transition-colors hover:bg-surface"
+                  >
+                    <span className="shrink-0 text-sm text-body">{r.name}</span>
+                    <span className="shrink-0 rounded bg-surface-hi px-1.5 py-0.5 text-[11px] tabular-nums text-muted">
+                      {r.n} 个取值 · {r.nDims} 维
+                    </span>
+                    <span className="truncate text-xs text-faint">{r.values.join('、')}</span>
                   </button>
                 </li>
               ))}

@@ -238,6 +238,21 @@ console.log(`/meta 地区画像：相似地区 ${mReg.cols} 列，右缘 ${mReg.
 ok(mReg.over === 0, `/meta 地区画像横向溢出 ${mReg.over}px`);
 ok(mReg.cols === 1, `相似地区在 390 宽上掉成一列（实到 ${mReg.cols} 列）`);
 ok(mReg.right <= 390, `相似地区右缘 ${mReg.right}`);
+// 「共同点最多」那节是单列，但每行是「名字 + 徽标 + 一串取值名」的三段 flex：
+// 取值那段少了 truncate 就按 min-content 撑开，美国那几行有三个取值名，必露
+const mSh = await p.evaluate(() => {
+  const li = [...document.querySelectorAll('[data-meta-shared] li')].map((e) =>
+    e.getBoundingClientRect(),
+  );
+  return {
+    n: li.length,
+    over: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    right: Math.round(Math.max(...li.map((r) => r.right))),
+  };
+});
+console.log(`/meta 共同点 ${mSh.n} 行，右缘 ${mSh.right}，横向溢出 ${mSh.over}px`);
+ok(mSh.n > 0 && mSh.over === 0, `「共同点最多」在场且不溢出（${mSh.n} 行 / ${mSh.over}px）`);
+ok(mSh.right <= 390, `共同点各行右缘 ${mSh.right}`);
 await p.screenshot({ path: 'shots/lookm-meta-region.png' });
 
 await browser.close();

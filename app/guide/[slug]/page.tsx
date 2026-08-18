@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { listDocSlugs, readDoc, extractHeadings, excerpt, imageUrls } from '@/lib/content';
 import { docNav, regionGuide } from '@/lib/regions';
-import { relatedRegions } from '@/lib/features';
+import { relatedRegions, sharedRegions } from '@/lib/features';
 import { KIND_LABEL } from '@/lib/features-core';
 import { absUrl, SITE_NAME } from '@/lib/site';
 import { resolveImageMeta } from '@/lib/image-map.mjs';
@@ -94,6 +94,11 @@ export default async function GuidePage({
   const date = fmtDate(meta.updatedAt);
   // 特征关系。专题文档（电线杆 meta 大汇总这类）没有本国码，也就没有「与谁相似」
   const related = nav.region ? relatedRegions(nav.region.code) : { list: [], more: 0 };
+  // 标注取值上撞得最多的地区。上面那份已经列出的排除掉——同一个地区在两节里
+  // 各出现一次纯属占位，而这一节只有三个位置
+  const shared = nav.region
+    ? sharedRegions(nav.region.code, { exclude: related.list.map((r) => r.code) })
+    : { list: [], more: 0 };
 
   return (
     <div className="min-h-dvh bg-paper text-ink">
@@ -228,6 +233,47 @@ export default async function GuidePage({
                               {r.dims.length > 3 && ` +${r.dims.length - 3}`}
                             </span>
                           )}
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+            )}
+
+            {/* 上一节是作者的原话，这一节是算出来的：把 /meta 那 18 维手工标注
+                的取值两两对上，谁跟本国撞得最多。所以要把撞上的取值名字写出来
+                （「木栅栏、黑白条纹」），而不是折算成一个「相似度 87%」——
+                那个数字看着比作者的原话还权威，其实是我算的。
+                只算有原文证据的断言：行驶方向那批常识补录人人都有，进来就把
+                真正的共同点冲淡了（排除在 lib/features-core.ts 的 sharedIndex 里）。 */}
+            {shared.list.length > 0 && nav.region && (
+              <section className="mb-8" data-guide-shared>
+                <h2 className="mb-1 text-sm font-semibold text-ink">
+                  与{nav.region.name}共同点最多的地区
+                </h2>
+                <p className="mb-3 text-xs text-ink/45">
+                  按手工标注的特征取值算的，不是作者原话
+                  {shared.more > 0 && `，另有 ${shared.more} 个也撞上两个以上`}
+                </p>
+                <ul className="-mx-2.5 grid grid-cols-1 gap-x-6 sm:grid-cols-2">
+                  {shared.list.map((r) => {
+                    const guide = regionGuide(r.code);
+                    return (
+                      <li key={r.code}>
+                        <Link
+                          href={guide ? `/guide/${guide.slug}/` : `/?region=${r.code}`}
+                          prefetch={false}
+                          className="flex items-baseline gap-2 rounded-md px-2.5 py-1.5 transition-colors hover:bg-ink/5"
+                        >
+                          <span className="shrink-0 text-sm text-ink/75">{r.name}</span>
+                          <span className="shrink-0 rounded bg-ink/[0.06] px-1.5 py-0.5 text-[11px] text-ink/55">
+                            {r.n} 个共同取值
+                          </span>
+                          <span className="truncate text-xs text-ink/45">
+                            {r.values.slice(0, 3).join('、')}
+                            {r.values.length > 3 && ` +${r.values.length - 3}`}
+                          </span>
                         </Link>
                       </li>
                     );

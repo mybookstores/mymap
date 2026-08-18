@@ -58,6 +58,111 @@ export interface RelatedRegion {
  * 关系是无向的：`from` 与 `to` 谁写在前面取决于句子出现在哪篇文档里，
  * 所以两头都要能查到——读乌克兰那篇要看见俄罗斯，读俄罗斯那篇也要看见乌克兰。
  */
+/** sharedIndex 要读到断言本身（取值 + 来源），relatedIndex 只看 links */
+export interface SharedSource {
+  regions: Record<string, { name: string; kind?: string }>;
+  dims: {
+    id: string;
+    name: string;
+    claims: { c: string; v?: string[] | null; source?: string }[];
+  }[];
+}
+
+export interface SharedRegion {
+  code: string;
+  name: string;
+  /** 共享的取值个数（同一维度同一取值算一个，两边各标了几句无关） */
+  n: number;
+  /** 共享的取值名，按维度表顺序；页面自己截前几个 */
+  values: string[];
+  /** 落在几个维度上——撞 5 个取值但全在护栏那一维，不如分散在 3 维可信 */
+  nDims: number;
+}
+
+/**
+ * code → 取值上撞得最多的地区（已排序）。
+ *
+ * 与 relatedIndex 是**两回事**，页面上也要分开写：那边是作者亲手写下的参照句，
+ * 这边是我按标注算的共同点。所以这里只报「共享了哪几个取值、共几个」这种能自己
+ * verify 的事实，不折算成「相似度 87%」——一个算出来的百分数会让人以为它比
+ * 作者的原话更权威。
+ *
+ * 只算有原文证据的断言：`source==='fact'` 那批（129 个地区的行驶方向常识补录）
+ * 几乎人人都有，算进去等于任意两个地区都「共享一个特征」，真正的共同点全被冲淡。
+ */
+export function sharedIndex(data: SharedSource): Map<string, SharedRegion[]> {
+  // (维度, 取值) → 标了它的地区
+  const byValue: { dim: number; label: string; codes: string[] }[] = [];
+  /** 每个地区自己有多少个取值：并列时偏向「标得少却撞上同样多」的那个，
+      否则美国、印尼这些标得最多的地区会霸占所有人的榜首 */
+  const own = new Map<string, number>();
+  data.dims.forEach((d, di) => {
+    const codesOf = new Map<string, Set<string>>();
+    for (const c of d.claims) {
+      if (c.source === 'fact') continue;
+      for (const v of c.v ?? []) {
+        if (!codesOf.has(v)) codesOf.set(v, new Set());
+        if (codesOf.get(v)!.add(c.c).size) own.set(c.c, 0); // 占位，下面统一数
+      }
+    }
+    for (const [label, codes] of codesOf) {
+      for (const c of codes) own.set(c, (own.get(c) ?? 0) + 1);
+      if (codes.size > 1) byValue.push({ dim: di, label, codes: [...codes] });
+    }
+  });
+
+  const acc = new Map<string, Map<string, { values: [number, string][]; dims: Set<number> }>>();
+  const add = (a: string, b: string, dim: number, label: string) => {
+    if (!acc.has(a)) acc.set(a, new Map());
+    const m = acc.get(a)!;
+    const cur = m.get(b) ?? { values: [], dims: new Set<number>() };
+    cur.values.push([dim, label]);
+    cur.dims.add(dim);
+    m.set(b, cur);
+  };
+  /**
+   * 中国 ↔ 它自己的省份不算共同点：省在国里面，撞上是必然的（四川的西南路灯
+   * 当然「中国也有」）。这一节只有几个位置，让给真的能比的地区。
+   * 省与省之间照算——四川和云南是兄弟，撞上有信息量。
+   */
+  const contained = (a: string, b: string) =>
+    (a === 'CN' && data.regions[b]?.kind === 'province') ||
+    (b === 'CN' && data.regions[a]?.kind === 'province');
+
+  for (const { dim, label, codes } of byValue)
+    for (let i = 0; i < codes.length; i++)
+      for (let j = i + 1; j < codes.length; j++) {
+        if (contained(codes[i], codes[j])) continue;
+        add(codes[i], codes[j], dim, label);
+        add(codes[j], codes[i], dim, label);
+      }
+
+  const byCode = new Map<string, SharedRegion[]>();
+  for (const [code, m] of acc) {
+    const list: SharedRegion[] = [];
+    for (const [other, v] of m) {
+      const name = data.regions[other]?.name;
+      if (!name) continue;
+      list.push({
+        code: other,
+        name,
+        n: v.values.length,
+        nDims: v.dims.size,
+        values: v.values.sort((a, b) => a[0] - b[0]).map(([, label]) => label),
+      });
+    }
+    list.sort(
+      (a, b) =>
+        b.n - a.n ||
+        b.nDims - a.nDims ||
+        (own.get(a.code) ?? 0) - (own.get(b.code) ?? 0) ||
+        a.name.localeCompare(b.name, 'zh'),
+    );
+    byCode.set(code, list);
+  }
+  return byCode;
+}
+
 export function relatedIndex(data: RelationSource): Map<string, RelatedRegion[]> {
   const dimName = new Map<string, string>(
     Object.entries(data.dimNames ?? {}).concat(data.dims.map((d) => [d.id, d.name])),
