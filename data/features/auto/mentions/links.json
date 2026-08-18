@@ -1,0 +1,4363 @@
+{
+  "_doc": [
+    "scripts/mine-mentions.mjs 的产物（B 段），**别手改**：每次重跑整体覆盖。",
+    "来源是国别/省份攻略正文里作者手写的跨国参照句（「在意大利也有同样的…」）。",
+    "kind：same 也有 / similar 相似但有别 / confusable 需要区分。",
+    "与 A 段（同一节标题）、A2 段（对比表）重复的关系已在生成时跳过。"
+  ],
+  "source": "auto:mentions",
+  "links": [
+    {
+      "from": "AD",
+      "to": [
+        "ES"
+      ],
+      "dim": "bollard",
+      "kind": "same",
+      "text": "西班牙同样有此种路桩",
+      "src": {
+        "slug": "andorra",
+        "anchor": "第一部分-辨别安道尔",
+        "heading": "第一部分:辨别安道尔"
+      }
+    },
+    {
+      "from": "AL",
+      "to": [
+        "IT"
+      ],
+      "dim": "bollard",
+      "kind": "same",
+      "text": "意大利也使用同类型的路桩",
+      "src": {
+        "slug": "albania",
+        "anchor": "第一步-辨别阿尔巴尼亚",
+        "heading": "第一步-辨别阿尔巴尼亚"
+      }
+    },
+    {
+      "from": "AL",
+      "to": [
+        "IT",
+        "GR",
+        "ES"
+      ],
+      "dim": "bollard",
+      "kind": "same",
+      "text": "在南欧,意大利、希腊和西班牙也有使用这样的转向诱导标",
+      "src": {
+        "slug": "albania",
+        "anchor": "第一步-辨别阿尔巴尼亚",
+        "heading": "第一步-辨别阿尔巴尼亚"
+      }
+    },
+    {
+      "from": "AL",
+      "to": [
+        "ME"
+      ],
+      "dim": "bollard",
+      "kind": "confusable",
+      "text": "黑山使用的两种转向诱导标与阿尔巴尼亚的不同,为白底黑箭头和黄底红箭头",
+      "src": {
+        "slug": "albania",
+        "anchor": "第一步-辨别阿尔巴尼亚",
+        "heading": "第一步-辨别阿尔巴尼亚"
+      }
+    },
+    {
+      "from": "AL",
+      "to": [
+        "TR"
+      ],
+      "dim": "bollard",
+      "kind": "similar",
+      "text": "它们在外观上类似于较平坦的土耳其路桩",
+      "src": {
+        "slug": "albania",
+        "anchor": "第三步-辨别特定区域",
+        "heading": "第三步-辨别特定区域"
+      }
+    },
+    {
+      "from": "AT",
+      "to": [
+        "SI"
+      ],
+      "dim": "bollard",
+      "kind": "same",
+      "text": "斯洛文尼亚也使用这样的路桩,但其反光条总是红色,并不会出现黑色",
+      "src": {
+        "slug": "austria",
+        "anchor": "第一步-辨识奥地利",
+        "heading": "第一步:辨识奥地利"
+      }
+    },
+    {
+      "from": "BE",
+      "to": [
+        "NL"
+      ],
+      "dim": "bollard",
+      "kind": "same",
+      "text": "荷兰也使用这种诱导标示",
+      "src": {
+        "slug": "belgium",
+        "anchor": "step-1-identifying-belgium-鉴别比利时",
+        "heading": "Step 1 – Identifying Belgium 鉴别比利时"
+      }
+    },
+    {
+      "from": "BG",
+      "to": [
+        "HR",
+        "HU"
+      ],
+      "dim": "bollard",
+      "kind": "similar",
+      "text": "这些路桩与您在克罗地亚和匈牙利看到的非常类似",
+      "src": {
+        "slug": "bulgaria",
+        "anchor": "第一部分-识别保加利亚",
+        "heading": "第一部分:识别保加利亚"
+      }
+    },
+    {
+      "from": "CL",
+      "to": [
+        "ES"
+      ],
+      "dim": "bollard",
+      "kind": "similar",
+      "text": "你也可以在路边找到智利的路桩(长得像西班牙路桩),这是非常罕见的",
+      "src": {
+        "slug": "a_learnable_chile",
+        "anchor": "第三部分-劳卡国家公园路段",
+        "heading": "第三部分:劳卡国家公园路段"
+      }
+    },
+    {
+      "from": "CY",
+      "to": [
+        "TR"
+      ],
+      "dim": "bollard",
+      "kind": "confusable",
+      "text": "与土耳其路桩不同的是,这种路桩不是平的,而是三角形的",
+      "src": {
+        "slug": "cyprus",
+        "anchor": "第-1-步-识别塞浦路斯",
+        "heading": "第 1 步 – 识别塞浦路斯"
+      }
+    },
+    {
+      "from": "DE",
+      "to": [
+        "LU"
+      ],
+      "dim": "bollard",
+      "kind": "confusable",
+      "text": "卢森堡使用几乎相同的路桩,但它们在反光板上的螺栓有3个而不是2个",
+      "src": {
+        "slug": "germany",
+        "anchor": "第一部分-辨别德国",
+        "heading": "第一部分:辨别德国"
+      }
+    },
+    {
+      "from": "DK",
+      "to": [
+        "BE"
+      ],
+      "dim": "bollard",
+      "kind": "similar",
+      "text": "比利时也有一种路桩看起来可能有些相似,但它不会有橙色条纹",
+      "src": {
+        "slug": "denmark",
+        "anchor": "step1-识别丹麦",
+        "heading": "Step1 - 识别丹麦"
+      }
+    },
+    {
+      "from": "EC",
+      "to": [
+        "MY"
+      ],
+      "dim": "bollard",
+      "kind": "similar",
+      "text": "类似的长方形路桩(第二种)有时可以出现在马来西亚",
+      "src": {
+        "slug": "ecuador",
+        "anchor": "第一部分-识别厄瓜多尔",
+        "heading": "第一部分 – 识别厄瓜多尔"
+      }
+    },
+    {
+      "from": "EC",
+      "to": [
+        "CO"
+      ],
+      "dim": "bollard",
+      "kind": "same",
+      "text": "哥伦比亚偶尔也会在弯曲处使用很多诱导标识",
+      "src": {
+        "slug": "ecuador",
+        "anchor": "第一部分-识别厄瓜多尔",
+        "heading": "第一部分 – 识别厄瓜多尔"
+      }
+    },
+    {
+      "from": "EE",
+      "to": [
+        "RU",
+        "UA"
+      ],
+      "dim": "bollard",
+      "kind": "same",
+      "text": "俄罗斯和乌克兰使用相同的诱导标志",
+      "src": {
+        "slug": "estonia",
+        "anchor": "第一部分-辨别爱沙尼亚",
+        "heading": "第一部分:辨别爱沙尼亚"
+      }
+    },
+    {
+      "from": "EE",
+      "to": [
+        "LV",
+        "LT"
+      ],
+      "dim": "bollard",
+      "kind": "confusable",
+      "text": "然而,拉脱维亚和立陶宛诱导标志的配色方案相反:它们是白色的底,带有红色箭头",
+      "src": {
+        "slug": "estonia",
+        "anchor": "第一部分-辨别爱沙尼亚",
+        "heading": "第一部分:辨别爱沙尼亚"
+      }
+    },
+    {
+      "from": "FI",
+      "to": [
+        "NO",
+        "SE"
+      ],
+      "dim": "bollard",
+      "kind": "similar",
+      "text": "在挪威和瑞典同样常见相似的雪杆,但它们的白圈更宽,有时也不止一个",
+      "src": {
+        "slug": "finland",
+        "anchor": "第-1-步-识别芬兰",
+        "heading": "第 1 步 – 识别芬兰"
+      }
+    },
+    {
+      "from": "FI",
+      "to": [
+        "NO",
+        "IS"
+      ],
+      "dim": "bollard",
+      "kind": "similar",
+      "text": "挪威和冰岛有类似颜色的诱导标",
+      "src": {
+        "slug": "finland",
+        "anchor": "第-1-步-识别芬兰",
+        "heading": "第 1 步 – 识别芬兰"
+      }
+    },
+    {
+      "from": "GB",
+      "to": [
+        "FR"
+      ],
+      "dim": "bollard",
+      "kind": "similar",
+      "text": "这个样式看起来与法国路桩相似",
+      "src": {
+        "slug": "united-kingdom",
+        "anchor": "第-2-步-特定于区域的线索",
+        "heading": "第 2 步 – 特定于区域的线索"
+      }
+    },
+    {
+      "from": "GR",
+      "to": [
+        "AL",
+        "IT",
+        "GB"
+      ],
+      "dim": "bollard",
+      "kind": "similar",
+      "text": "在阿尔巴尼亚、意大利和英国也有相似的诱导标",
+      "src": {
+        "slug": "greece",
+        "anchor": "第-1-步-识别希腊",
+        "heading": "第 1 步 – 识别希腊"
+      }
+    },
+    {
+      "from": "HU",
+      "to": [
+        "HR"
+      ],
+      "dim": "bollard",
+      "kind": "similar",
+      "text": "路桩和克罗地亚的非常相似",
+      "src": {
+        "slug": "hungary",
+        "anchor": "第-1-步-识别匈牙利",
+        "heading": "第 1 步 – 识别匈牙利"
+      }
+    },
+    {
+      "from": "IS",
+      "to": [
+        "NO",
+        "FI",
+        "SE"
+      ],
+      "dim": "bollard",
+      "kind": "similar",
+      "text": "挪威和芬兰有类似颜色的诱导标,而瑞典的使用独特的蓝底黄箭头",
+      "src": {
+        "slug": "iceland",
+        "anchor": "第-1-步-识别国家",
+        "heading": "第 1 步 – 识别国家"
+      }
+    },
+    {
+      "from": "KZ",
+      "to": [
+        "RU"
+      ],
+      "dim": "bollard",
+      "kind": "similar",
+      "text": "哈萨克斯坦的许多基础设施,从人行道标志、电线杆、房屋到路桩,都与您在俄罗斯看见的十分类似",
+      "src": {
+        "slug": "kazakhstan",
+        "anchor": "第一步-识别哈萨克斯坦",
+        "heading": "第一步 – 识别哈萨克斯坦"
+      }
+    },
+    {
+      "from": "KZ",
+      "to": [
+        "TR"
+      ],
+      "dim": "bollard",
+      "kind": "similar",
+      "text": "哈萨克斯坦使用各种后苏联风格的路桩,以及一种类似于土耳其样式的路桩",
+      "src": {
+        "slug": "kazakhstan",
+        "anchor": "第一步-识别哈萨克斯坦",
+        "heading": "第一步 – 识别哈萨克斯坦"
+      }
+    },
+    {
+      "from": "LA",
+      "to": [
+        "TH",
+        "ID",
+        "KH"
+      ],
+      "dim": "bollard",
+      "kind": "similar",
+      "text": "泰国、印度尼西亚和柬埔寨也使用类似的路桩,其中柬埔寨极其少见",
+      "src": {
+        "slug": "laos",
+        "anchor": "第一部分-辨别老挝",
+        "heading": "第一部分:辨别老挝"
+      }
+    },
+    {
+      "from": "LI",
+      "to": [
+        "CH"
+      ],
+      "dim": "bollard",
+      "kind": "same",
+      "text": "注:瑞士会使用几乎与其相同的路桩",
+      "src": {
+        "slug": "liechtenstein",
+        "anchor": "第一步-辨认列支敦士登",
+        "heading": "第一步 - 辨认列支敦士登"
+      }
+    },
+    {
+      "from": "LT",
+      "to": [
+        "LV",
+        "PL"
+      ],
+      "dim": "bollard",
+      "kind": "same",
+      "text": "许多其他欧洲国家,包括拉脱维亚和波兰,使用相同的诱导标志(尽管没有红色边框)",
+      "src": {
+        "slug": "lithuania",
+        "anchor": "第一部分-辨别立陶宛",
+        "heading": "第一部分:辨别立陶宛"
+      }
+    },
+    {
+      "from": "LT",
+      "to": [
+        "EE",
+        "RU",
+        "UA"
+      ],
+      "dim": "bollard",
+      "kind": "confusable",
+      "text": "然而,爱沙尼亚、俄罗斯和乌克兰使用配色方案相反的诱导标志:白色箭头红色底的诱导标志",
+      "src": {
+        "slug": "lithuania",
+        "anchor": "第一部分-辨别立陶宛",
+        "heading": "第一部分:辨别立陶宛"
+      }
+    },
+    {
+      "from": "LU",
+      "to": [
+        "BE",
+        "NL",
+        "FR"
+      ],
+      "dim": "bollard",
+      "kind": "confusable",
+      "text": "比利时、荷兰和法国的路桩与此很不一样",
+      "src": {
+        "slug": "luxembourg",
+        "anchor": "step-1-鉴别卢森堡",
+        "heading": "Step 1 – 鉴别卢森堡"
+      }
+    },
+    {
+      "from": "LV",
+      "to": [
+        "EE",
+        "RU",
+        "UA"
+      ],
+      "dim": "bollard",
+      "kind": "confusable",
+      "text": "然而,爱沙尼亚、俄罗斯和乌克兰使用配色方案相反的诱导标志:红色底和白色箭头",
+      "src": {
+        "slug": "latvia",
+        "anchor": "第一部分-辨别拉脱维亚",
+        "heading": "第一部分:辨别拉脱维亚"
+      }
+    },
+    {
+      "from": "ME",
+      "to": [
+        "SI"
+      ],
+      "dim": "bollard",
+      "kind": "same",
+      "text": "斯洛文尼亚也有这种类型的路桩",
+      "src": {
+        "slug": "montenegro",
+        "anchor": "第一步-认识黑山",
+        "heading": "第一步 – 认识黑山"
+      }
+    },
+    {
+      "from": "MK",
+      "to": [
+        "HR"
+      ],
+      "dim": "bollard",
+      "kind": "same",
+      "text": "克罗地亚使用相同的楔形路桩",
+      "src": {
+        "slug": "north-macedonia",
+        "anchor": "第-1-步-识别北马其顿",
+        "heading": "第 1 步 – 识别北马其顿"
+      }
+    },
+    {
+      "from": "MK",
+      "to": [
+        "HU"
+      ],
+      "dim": "bollard",
+      "kind": "similar",
+      "text": "匈牙利有一个类似的楔形路桩,但在黑色部分上方有更多的空白",
+      "src": {
+        "slug": "north-macedonia",
+        "anchor": "第-1-步-识别北马其顿",
+        "heading": "第 1 步 – 识别北马其顿"
+      }
+    },
+    {
+      "from": "NZ",
+      "to": [
+        "AU"
+      ],
+      "dim": "bollard",
+      "kind": "same",
+      "text": "澳大利亚的诱导标志配色相同,但没有黑边",
+      "src": {
+        "slug": "new-zealand",
+        "anchor": "第一部分-辨别新西兰",
+        "heading": "第一部分:辨别新西兰"
+      }
+    },
+    {
+      "from": "RO",
+      "to": [
+        "TR"
+      ],
+      "dim": "bollard",
+      "kind": "similar",
+      "text": "提示:土耳其有非常相似的路桩",
+      "src": {
+        "slug": "romania",
+        "anchor": "part-1-辨别罗马尼亚",
+        "heading": "Part 1. 辨别罗马尼亚"
+      }
+    },
+    {
+      "from": "SE",
+      "to": [
+        "DE"
+      ],
+      "dim": "bollard",
+      "kind": "similar",
+      "text": "与德国款式相似的楔形路桩在该国南部地区常见",
+      "src": {
+        "slug": "sweden",
+        "anchor": "基础设施",
+        "heading": "基础设施"
+      }
+    },
+    {
+      "from": "SE",
+      "to": [
+        "NO"
+      ],
+      "dim": "bollard",
+      "kind": "same",
+      "text": "在最靠近挪威边境的95号公路上,可以看到大量的黄色雪杆,所有雪杆上都有两个白色反光条",
+      "src": {
+        "slug": "sweden",
+        "anchor": "基础设施-1",
+        "heading": "基础设施"
+      }
+    },
+    {
+      "from": "TR",
+      "to": [
+        "RO",
+        "AU"
+      ],
+      "dim": "bollard",
+      "kind": "similar",
+      "text": "罗马尼亚和澳大利亚也有类似样式的路桩",
+      "src": {
+        "slug": "turkey",
+        "anchor": "第一步-辨别土耳其",
+        "heading": "第一步 - 辨别土耳其"
+      }
+    },
+    {
+      "from": "UA",
+      "to": [
+        "PL"
+      ],
+      "dim": "bollard",
+      "kind": "same",
+      "text": "它们与波兰的标准路桩形式相同,因而由此得名",
+      "src": {
+        "slug": "ukraine",
+        "anchor": "第三步-特定位置技巧",
+        "heading": "第三步 – 特定位置技巧"
+      }
+    },
+    {
+      "from": "UY",
+      "to": [
+        "AR"
+      ],
+      "dim": "bollard",
+      "kind": "confusable",
+      "text": "该点可帮助区分阿根廷,后者诱导标志为白底红箭头",
+      "src": {
+        "slug": "uruguay",
+        "anchor": "第一部分-辨别乌拉圭",
+        "heading": "第一部分:辨别乌拉圭"
+      }
+    },
+    {
+      "from": "ZA",
+      "to": [
+        "SZ",
+        "BW",
+        "LS"
+      ],
+      "dim": "bollard",
+      "kind": "same",
+      "text": "这个小的诱导标志也可以在其他位于非洲南部的国家发现,即斯威士兰、博茨瓦纳和莱索托",
+      "src": {
+        "slug": "south-africa",
+        "anchor": "诱导标志",
+        "heading": "诱导标志"
+      }
+    },
+    {
+      "from": "530000",
+      "to": [
+        "460000",
+        "350000",
+        "450000"
+      ],
+      "dim": "building",
+      "kind": "similar",
+      "text": "类似于华南民居(两广海南福建,尤其类似广西喜欢外墙刷黄色)的平顶房也比较常见",
+      "src": {
+        "slug": "yunnan",
+        "anchor": "人文景观",
+        "heading": "人文景观"
+      }
+    },
+    {
+      "from": "AR",
+      "to": [
+        "BO"
+      ],
+      "dim": "building",
+      "kind": "same",
+      "text": "在玻利维亚常见的红砖也可以在阿根廷西北部找到,尤其是在胡胡伊省西部",
+      "src": {
+        "slug": "argentina",
+        "anchor": "第-3-步-辨别特定区域",
+        "heading": "第 3 步 – 辨别特定区域"
+      }
+    },
+    {
+      "from": "AT",
+      "to": [
+        "DE"
+      ],
+      "dim": "building",
+      "kind": "similar",
+      "text": "德国南部也有类似的建筑",
+      "src": {
+        "slug": "austria",
+        "anchor": "第一步-辨识奥地利",
+        "heading": "第一步:辨识奥地利"
+      }
+    },
+    {
+      "from": "BO",
+      "to": [
+        "PE"
+      ],
+      "dim": "building",
+      "kind": "same",
+      "text": "这种建筑风格在秘鲁的部分地方也较为常见",
+      "src": {
+        "slug": "bolivia",
+        "anchor": "第一步-辨认玻利维亚",
+        "heading": "第一步 - 辨认玻利维亚"
+      }
+    },
+    {
+      "from": "CR",
+      "to": [
+        "PA"
+      ],
+      "dim": "building",
+      "kind": "confusable",
+      "text": "哥斯达黎加的建筑风格不像巴拿马那样具有殖民色彩",
+      "src": {
+        "slug": "costa_rica",
+        "anchor": "第一部分-辨别哥斯达黎加",
+        "heading": "第一部分:辨别哥斯达黎加"
+      }
+    },
+    {
+      "from": "CR",
+      "to": [
+        "TR"
+      ],
+      "dim": "building",
+      "kind": "same",
+      "text": "蓬塔利昂娜度假村(The Punta Leona Resort)位于曼塔斯海滩(Playa Mantas)景点旁,红砖铺就的人行道非常显眼,砖的形状与土耳其常见的一样",
+      "src": {
+        "slug": "costa_rica",
+        "anchor": "三代覆盖",
+        "heading": "三代覆盖"
+      }
+    },
+    {
+      "from": "DK",
+      "to": [
+        "NL",
+        "BE"
+      ],
+      "dim": "building",
+      "kind": "similar",
+      "text": "荷兰和比利时也常见类似的砖砌建筑风格",
+      "src": {
+        "slug": "denmark",
+        "anchor": "step1-识别丹麦",
+        "heading": "Step1 - 识别丹麦"
+      }
+    },
+    {
+      "from": "ES",
+      "to": [
+        "PT"
+      ],
+      "dim": "building",
+      "kind": "similar",
+      "text": "加利西亚的建筑和葡萄牙的有些相似",
+      "src": {
+        "slug": "complementary_guide_of_spain",
+        "anchor": "5-1-加利西亚",
+        "heading": "5.1 加利西亚"
+      }
+    },
+    {
+      "from": "ES",
+      "to": [
+        "AD"
+      ],
+      "dim": "building",
+      "kind": "similar",
+      "text": "安道尔和比利牛斯山脉的西班牙部分在景观和建筑方面看起来非常相似",
+      "src": {
+        "slug": "spain",
+        "anchor": "西班牙本土-景观和植被",
+        "heading": "西班牙本土 - 景观和植被"
+      }
+    },
+    {
+      "from": "FI",
+      "to": [
+        "SE",
+        "NO"
+      ],
+      "dim": "building",
+      "kind": "same",
+      "text": "像瑞典和挪威一样,一些木制建筑,特别是在乡村,被涂成独特的深红色",
+      "src": {
+        "slug": "finland",
+        "anchor": "第-1-步-识别芬兰",
+        "heading": "第 1 步 – 识别芬兰"
+      }
+    },
+    {
+      "from": "FR",
+      "to": [
+        "BE"
+      ],
+      "dim": "building",
+      "kind": "similar",
+      "text": "成排的深红色砖房,与比利时的弗拉芒建筑最为相似",
+      "src": {
+        "slug": "france",
+        "anchor": "建筑",
+        "heading": "建筑"
+      }
+    },
+    {
+      "from": "FR",
+      "to": [
+        "ES"
+      ],
+      "dim": "building",
+      "kind": "same",
+      "text": "这种建筑在西班牙北部的部分地区也很常见,不过那里的木框架通常不上漆",
+      "src": {
+        "slug": "france",
+        "anchor": "建筑",
+        "heading": "建筑"
+      }
+    },
+    {
+      "from": "GB",
+      "to": [
+        "NL",
+        "BE",
+        "DK",
+        "FR"
+      ],
+      "dim": "building",
+      "kind": "same",
+      "text": "红砖建筑在荷兰、比利时、丹麦以及法国北部的部分地区也很常见",
+      "src": {
+        "slug": "united-kingdom",
+        "anchor": "第-1-步-确定英国",
+        "heading": "第 1 步 – 确定英国"
+      }
+    },
+    {
+      "from": "HR",
+      "to": [
+        "SI",
+        "RS"
+      ],
+      "dim": "building",
+      "kind": "same",
+      "text": "这种建筑风格也可以在斯洛文尼亚和塞尔维亚找到",
+      "src": {
+        "slug": "croatia",
+        "anchor": "第一部分-辨认克罗地亚",
+        "heading": "第一部分:辨认克罗地亚"
+      }
+    },
+    {
+      "from": "HR",
+      "to": [
+        "IT"
+      ],
+      "dim": "building",
+      "kind": "similar",
+      "text": "类似的建筑风格也可以在意大利的某些地区找到",
+      "src": {
+        "slug": "croatia",
+        "anchor": "第二部分-区域和地区特定线索",
+        "heading": "第二部分:区域和地区特定线索"
+      }
+    },
+    {
+      "from": "IT",
+      "to": [
+        "ES"
+      ],
+      "dim": "building",
+      "kind": "similar",
+      "text": "西班牙东北部也有类似的建筑风格",
+      "src": {
+        "slug": "italy",
+        "anchor": "建筑",
+        "heading": "建筑"
+      }
+    },
+    {
+      "from": "JE",
+      "to": [
+        "FR"
+      ],
+      "dim": "building",
+      "kind": "same",
+      "text": "同样,当地的建筑与法国北部的建筑有许多共同的特点:淡雅柔和的墙壁色彩和深色的石板屋顶",
+      "src": {
+        "slug": "jersey",
+        "anchor": "第-1-步-识别泽西",
+        "heading": "第 1 步 – 识别泽西"
+      }
+    },
+    {
+      "from": "LU",
+      "to": [
+        "BE",
+        "FR"
+      ],
+      "dim": "building",
+      "kind": "same",
+      "text": "这种建筑也可以在比利时和法国的周边地区找到,但在卢森堡尤为突出",
+      "src": {
+        "slug": "luxembourg",
+        "anchor": "step-1-鉴别卢森堡",
+        "heading": "Step 1 – 鉴别卢森堡"
+      }
+    },
+    {
+      "from": "MC",
+      "to": [
+        "FR",
+        "IT"
+      ],
+      "dim": "building",
+      "kind": "similar",
+      "text": "其建筑风格与法国南部和意大利北部大体相似,但更为豪华",
+      "src": {
+        "slug": "monaco",
+        "anchor": "第一步-辨认摩纳哥",
+        "heading": "第一步:辨认摩纳哥"
+      }
+    },
+    {
+      "from": "MT",
+      "to": [
+        "ES",
+        "IT"
+      ],
+      "dim": "building",
+      "kind": "same",
+      "text": "译注:在地中海的一些地方,也常见石墙,如西班牙巴利阿里群岛、意大利巴里一带",
+      "src": {
+        "slug": "malta",
+        "anchor": "第-1-步-识别马耳他",
+        "heading": "第 1 步 – 识别马耳他"
+      }
+    },
+    {
+      "from": "MX",
+      "to": [
+        "ES"
+      ],
+      "dim": "building",
+      "kind": "same",
+      "text": "受西班牙殖民建筑启发的橙色瓷砖也很典型",
+      "src": {
+        "slug": "mexico",
+        "anchor": "建筑",
+        "heading": "建筑"
+      }
+    },
+    {
+      "from": "NA",
+      "to": [
+        "DE"
+      ],
+      "dim": "building",
+      "kind": "similar",
+      "text": "很多纳米比亚的老建筑也能反映出德国的风格",
+      "src": {
+        "slug": "namibia",
+        "anchor": "第一步-识别纳米比亚",
+        "heading": "第一步 – 识别纳米比亚"
+      }
+    },
+    {
+      "from": "OM",
+      "to": [
+        "AE"
+      ],
+      "dim": "building",
+      "kind": "similar",
+      "text": "阿联酋的建筑物通常非常相似",
+      "src": {
+        "slug": "oman",
+        "anchor": "第一步-辨认阿曼",
+        "heading": "第一步 - 辨认阿曼"
+      }
+    },
+    {
+      "from": "SE",
+      "to": [
+        "DK"
+      ],
+      "dim": "building",
+      "kind": "same",
+      "text": "红砖建筑在丹麦也非常普遍",
+      "src": {
+        "slug": "sweden",
+        "anchor": "建筑",
+        "heading": "建筑"
+      }
+    },
+    {
+      "from": "UA",
+      "to": [
+        "EE",
+        "LV",
+        "LT"
+      ],
+      "dim": "building",
+      "kind": "same",
+      "text": "波罗的海国家(爱沙尼亚,拉脱维亚,立陶宛)也有这种风格的建筑,不过这些建筑看起来维护得更好",
+      "src": {
+        "slug": "ukraine",
+        "anchor": "第1-2步-与俄罗斯相似的判断技巧",
+        "heading": "第1.2步 – 与俄罗斯相似的判断技巧"
+      }
+    },
+    {
+      "from": "UA",
+      "to": [
+        "HU"
+      ],
+      "dim": "building",
+      "kind": "similar",
+      "text": "此外,该地区的村庄看起来与匈牙利的建筑非常相似",
+      "src": {
+        "slug": "ukraine",
+        "anchor": "第三步-特定位置技巧",
+        "heading": "第三步 – 特定位置技巧"
+      }
+    },
+    {
+      "from": "UY",
+      "to": [
+        "AR"
+      ],
+      "dim": "building",
+      "kind": "similar",
+      "text": "阿根廷建筑通常与之类似",
+      "src": {
+        "slug": "uruguay",
+        "anchor": "第一部分-辨别乌拉圭",
+        "heading": "第一部分:辨别乌拉圭"
+      }
+    },
+    {
+      "from": "AT",
+      "to": [
+        "DE"
+      ],
+      "dim": "bus",
+      "kind": "similar",
+      "text": "这样的设计在欧洲相对独特,只有德国有类似的公交站",
+      "src": {
+        "slug": "austria",
+        "anchor": "第一步-辨识奥地利",
+        "heading": "第一步:辨识奥地利"
+      }
+    },
+    {
+      "from": "EE",
+      "to": [
+        "LT"
+      ],
+      "dim": "bus",
+      "kind": "same",
+      "text": "但请注意,立陶宛与爱沙尼亚有相同的巴士站标志",
+      "src": {
+        "slug": "estonia",
+        "anchor": "第一部分-辨别爱沙尼亚",
+        "heading": "第一部分:辨别爱沙尼亚"
+      }
+    },
+    {
+      "from": "LT",
+      "to": [
+        "LV"
+      ],
+      "dim": "bus",
+      "kind": "confusable",
+      "text": "这最有助于将其与拉脱维亚巴士站标志区分开来,后者有五个窗口",
+      "src": {
+        "slug": "lithuania",
+        "anchor": "第一部分-辨别立陶宛",
+        "heading": "第一部分:辨别立陶宛"
+      }
+    },
+    {
+      "from": "LU",
+      "to": [
+        "BE",
+        "NL"
+      ],
+      "dim": "bus",
+      "kind": "confusable",
+      "text": "比利时和荷兰的公交车站牌设计有很大不同",
+      "src": {
+        "slug": "luxembourg",
+        "anchor": "step-1-鉴别卢森堡",
+        "heading": "Step 1 – 鉴别卢森堡"
+      }
+    },
+    {
+      "from": "BG",
+      "to": [
+        "CZ",
+        "SK",
+        "HU",
+        "RO"
+      ],
+      "dim": "cam-car",
+      "kind": "same",
+      "text": "同样的天线也会出现在捷克,斯洛伐克,匈牙利和罗马尼亚",
+      "src": {
+        "slug": "bulgaria",
+        "anchor": "第一部分-识别保加利亚",
+        "heading": "第一部分:识别保加利亚"
+      }
+    },
+    {
+      "from": "BO",
+      "to": [
+        "PE",
+        "CL"
+      ],
+      "dim": "cam-car",
+      "kind": "same",
+      "text": "在拉丁美洲,无天线的白车也可在秘鲁、智利找到",
+      "src": {
+        "slug": "bolivia",
+        "anchor": "第一步-辨认玻利维亚",
+        "heading": "第一步 - 辨认玻利维亚"
+      }
+    },
+    {
+      "from": "BR",
+      "to": [
+        "EC",
+        "CO",
+        "MX"
+      ],
+      "dim": "cam-car",
+      "kind": "same",
+      "text": "您也可以在厄瓜多尔、哥伦比亚和墨西哥找到这种带有对角线圈的短粗天线",
+      "src": {
+        "slug": "brazil",
+        "anchor": "街景车技巧",
+        "heading": "街景车技巧"
+      }
+    },
+    {
+      "from": "CA",
+      "to": [
+        "US"
+      ],
+      "dim": "cam-car",
+      "kind": "same",
+      "text": "美国和加拿大的一些国家公园都有三螺纹天线车,请注意这些三螺纹天线车的后视镜打码也一样是一个凸起,加拿大的也是一样",
+      "src": {
+        "slug": "canada",
+        "anchor": "第-1-部分-辨别加拿大",
+        "heading": "第 1 部分 – 辨别加拿大"
+      }
+    },
+    {
+      "from": "CL",
+      "to": [
+        "AR"
+      ],
+      "dim": "cam-car",
+      "kind": "similar",
+      "text": "X-753的覆盖范围看起来与阿根廷圣克鲁斯的RP41非常相似——但阿根廷街景车是黑色而不是白色,而且它实际上是上山的,而X-753没有",
+      "src": {
+        "slug": "a_learnable_chile",
+        "anchor": "x-753",
+        "heading": "X-753"
+      }
+    },
+    {
+      "from": "CY",
+      "to": [
+        "GR"
+      ],
+      "dim": "cam-car",
+      "kind": "same",
+      "text": "希腊也有很多小相机覆盖,但是永远看不见天线",
+      "src": {
+        "slug": "cyprus",
+        "anchor": "第-1-步-识别塞浦路斯",
+        "heading": "第 1 步 – 识别塞浦路斯"
+      }
+    },
+    {
+      "from": "DO",
+      "to": [
+        "MN"
+      ],
+      "dim": "cam-car",
+      "kind": "confusable",
+      "text": "在蒙古的街景车上也可以找到这种条纹,但您可以通过景观轻松区分它们",
+      "src": {
+        "slug": "dominican",
+        "anchor": "第-1-步-辨别多米尼加",
+        "heading": "第 1 步 – 辨别多米尼加"
+      }
+    },
+    {
+      "from": "EC",
+      "to": [
+        "CO"
+      ],
+      "dim": "cam-car",
+      "kind": "same",
+      "text": "译者注:哥伦比亚也有白色的街景车",
+      "src": {
+        "slug": "ecuador",
+        "anchor": "第一部分-识别厄瓜多尔",
+        "heading": "第一部分 – 识别厄瓜多尔"
+      }
+    },
+    {
+      "from": "ES",
+      "to": [
+        "GI"
+      ],
+      "dim": "cam-car",
+      "kind": "similar",
+      "text": "您有时可以找到这种具有独特白色顶部的特殊三代天线,类似于直布罗陀的天线",
+      "src": {
+        "slug": "spain",
+        "anchor": "西班牙本土-其他",
+        "heading": "西班牙本土 - 其他"
+      }
+    },
+    {
+      "from": "FO",
+      "to": [
+        "IS"
+      ],
+      "dim": "cam-car",
+      "kind": "similar",
+      "text": "冰岛的皮卡车不会有类似的天线",
+      "src": {
+        "slug": "faroe-islands",
+        "anchor": "第一步-认识法罗群岛",
+        "heading": "第一步 – 认识法罗群岛"
+      }
+    },
+    {
+      "from": "GB",
+      "to": [
+        "IE",
+        "DE"
+      ],
+      "dim": "cam-car",
+      "kind": "similar",
+      "text": "在(爱尔兰首都)都柏林和德国使用了类似的街景车,所以一定要看看其他线索",
+      "src": {
+        "slug": "united-kingdom",
+        "anchor": "第-3-步-聚焦",
+        "heading": "第 3 步 – 聚焦"
+      }
+    },
+    {
+      "from": "IT",
+      "to": [
+        "CH"
+      ],
+      "dim": "cam-car",
+      "kind": "same",
+      "text": "这种天线也可以在瑞士的多个地区找到",
+      "src": {
+        "slug": "italy",
+        "anchor": "第三步-特定位置技巧",
+        "heading": "第三步 – 特定位置技巧"
+      }
+    },
+    {
+      "from": "JP",
+      "to": [
+        "CH"
+      ],
+      "dim": "cam-car",
+      "kind": "same",
+      "text": "注:唯一的另一个所有覆盖都采用低相机的国家是瑞士,但在瑞士,街景车是被完全打码的",
+      "src": {
+        "slug": "japan",
+        "anchor": "第一步-辨别日本",
+        "heading": "第一步 - 辨别日本"
+      }
+    },
+    {
+      "from": "KG",
+      "to": [
+        "GT"
+      ],
+      "dim": "cam-car",
+      "kind": "similar",
+      "text": "危地马拉的街景车与之高度相似,但危的后视镜为圆形,吉则为方形",
+      "src": {
+        "slug": "krygyzstan",
+        "anchor": "第一部分-辨别吉尔吉斯斯坦",
+        "heading": "第一部分:辨别吉尔吉斯斯坦"
+      }
+    },
+    {
+      "from": "KH",
+      "to": [
+        "MX",
+        "CO",
+        "EC",
+        "BR"
+      ],
+      "dim": "cam-car",
+      "kind": "similar",
+      "text": "墨西哥、哥伦比亚、厄瓜多尔和巴西等拉美国家也有类似短天线的汽车",
+      "src": {
+        "slug": "cambodia",
+        "anchor": "第一部分-辨别柬埔寨",
+        "heading": "第一部分:辨别柬埔寨"
+      }
+    },
+    {
+      "from": "KZ",
+      "to": [
+        "PA"
+      ],
+      "dim": "cam-car",
+      "kind": "similar",
+      "text": "确切地说,在经过下图所示小镇(Komsomol'Skoye)后,街景车变成了类似巴拿马的大范围打码样式,类似景观的大范围打码样式街景只在该小镇以东北路段发现",
+      "src": {
+        "slug": "kazakhstan_leclerccc",
+        "anchor": "m32-a22-s-乌拉尔斯克-阿克托别-科斯塔奈",
+        "heading": "M32 - A22(S)(乌拉尔斯克 - 阿克托别 - 科斯塔奈)"
+      }
+    },
+    {
+      "from": "LA",
+      "to": [
+        "GT"
+      ],
+      "dim": "cam-car",
+      "kind": "similar",
+      "text": "危地马拉也有类似街景车,所以在定位之前一定要看看其他线索",
+      "src": {
+        "slug": "laos",
+        "anchor": "第一部分-辨别老挝",
+        "heading": "第一部分:辨别老挝"
+      }
+    },
+    {
+      "from": "LK",
+      "to": [
+        "FR"
+      ],
+      "dim": "cam-car",
+      "kind": "similar",
+      "text": "在大部分第三代街景覆盖的区域,你可以看到街景车前部的模糊部分是类似于法国国旗的蓝白红相间的补丁",
+      "src": {
+        "slug": "sri-lanka",
+        "anchor": "第一步-分辨斯里兰卡",
+        "heading": "第一步 – 分辨斯里兰卡"
+      }
+    },
+    {
+      "from": "LK",
+      "to": [
+        "GH"
+      ],
+      "dim": "cam-car",
+      "kind": "similar",
+      "text": "在加纳的街景中可以看到类似的车头,但加纳的街景车还可以看到车顶的行李架",
+      "src": {
+        "slug": "sri-lanka",
+        "anchor": "第一步-分辨斯里兰卡",
+        "heading": "第一步 – 分辨斯里兰卡"
+      }
+    },
+    {
+      "from": "LS",
+      "to": [
+        "SZ",
+        "BW",
+        "ZA"
+      ],
+      "dim": "cam-car",
+      "kind": "same",
+      "text": "南部非洲的其他国家,如斯威士兰、博茨瓦纳、南非(下同)都有相同的白色街景车",
+      "src": {
+        "slug": "lesotho",
+        "anchor": "step-1-识别莱索托",
+        "heading": "Step 1 – 识别莱索托"
+      }
+    },
+    {
+      "from": "MK",
+      "to": [
+        "RS"
+      ],
+      "dim": "cam-car",
+      "kind": "same",
+      "text": "唯一一个大概率没有天线的国家是塞尔维亚,尽管有时也会有天线",
+      "src": {
+        "slug": "north-macedonia",
+        "anchor": "第-1-步-识别北马其顿",
+        "heading": "第 1 步 – 识别北马其顿"
+      }
+    },
+    {
+      "from": "MP",
+      "to": [
+        "GU"
+      ],
+      "dim": "cam-car",
+      "kind": "similar",
+      "text": "与关岛街景车的天线相比,该天线明显更接近镜头",
+      "src": {
+        "slug": "northern-mariana-islands",
+        "anchor": "第1节-鉴别北马里亚纳群岛",
+        "heading": "第1节 - 鉴别北马里亚纳群岛"
+      }
+    },
+    {
+      "from": "NA",
+      "to": [
+        "OM"
+      ],
+      "dim": "cam-car",
+      "kind": "similar",
+      "text": "与纳米比亚的街景车最相似的街景车是阿曼的,但是阿曼街景车的天线通常明显向右倾斜,而非轻微向左",
+      "src": {
+        "slug": "namibia",
+        "anchor": "第一步-识别纳米比亚",
+        "heading": "第一步 – 识别纳米比亚"
+      }
+    },
+    {
+      "from": "PH",
+      "to": [
+        "BT"
+      ],
+      "dim": "cam-car",
+      "kind": "same",
+      "text": "此外还可见到一款银灰色街景车,这款车型也出现于不丹",
+      "src": {
+        "slug": "philippines",
+        "anchor": "第一部分-识别菲律宾",
+        "heading": "第一部分:识别菲律宾"
+      }
+    },
+    {
+      "from": "PR",
+      "to": [
+        "GU",
+        "MP"
+      ],
+      "dim": "cam-car",
+      "kind": "same",
+      "text": "关岛和北马里亚纳群岛的谷歌汽车右前方也有一根天线",
+      "src": {
+        "slug": "puerto-rico",
+        "anchor": "第一步-识别波多黎各",
+        "heading": "第一步 - 识别波多黎各"
+      }
+    },
+    {
+      "from": "SN",
+      "to": [
+        "GM"
+      ],
+      "dim": "cam-car",
+      "kind": "same",
+      "text": "这辆四代白色街景车最常见于冈比亚以南地区,但也可以在东北海岸以及考拉克(Kaolack)和Saly(注:华为地图中,在姆布尔M’bour附近)之间的小区域找到",
+      "src": {
+        "slug": "senegal",
+        "anchor": "第-2-步-区域定位",
+        "heading": "第 2 步 - 区域定位"
+      }
+    },
+    {
+      "from": "TH",
+      "to": [
+        "KH"
+      ],
+      "dim": "cam-car",
+      "kind": "same",
+      "text": "在万象和部分柬埔寨的三代街景中,也看不见街景车",
+      "src": {
+        "slug": "thailand",
+        "anchor": "第一步-认识泰国",
+        "heading": "第一步 – 认识泰国"
+      }
+    },
+    {
+      "from": "UA",
+      "to": [
+        "RU"
+      ],
+      "dim": "cam-car",
+      "kind": "confusable",
+      "text": "小贴士:这个街景车的技巧用来区分乌克兰和俄罗斯非常有用:",
+      "src": {
+        "slug": "ukraine",
+        "anchor": "第1-1部分-乌克兰特征技巧",
+        "heading": "第1.1部分 – 乌克兰特征技巧"
+      }
+    },
+    {
+      "from": "UA",
+      "to": [
+        "BE"
+      ],
+      "dim": "cam-car",
+      "kind": "confusable",
+      "text": "还有一点需要注意:比利时的一些地区也可能有一辆带长天线的红色谷歌街景车,注意区分",
+      "src": {
+        "slug": "ukraine",
+        "anchor": "第1-1部分-乌克兰特征技巧",
+        "heading": "第1.1部分 – 乌克兰特征技巧"
+      }
+    },
+    {
+      "from": "US",
+      "to": [
+        "PR"
+      ],
+      "dim": "cam-car",
+      "kind": "similar",
+      "text": "图图伊拉的皮卡可能有一个类似于波多黎各侧天线的侧天线",
+      "src": {
+        "slug": "usa_mistystar_observer",
+        "anchor": "3-1图图伊拉-tutuila",
+        "heading": "3.1图图伊拉(Tutuila)"
+      }
+    },
+    {
+      "from": "US",
+      "to": [
+        "MP",
+        "GU"
+      ],
+      "dim": "cam-car",
+      "kind": "same",
+      "text": "除了在北马里亚纳群岛,你不会在车上看到行李架之外,这款谷歌街景车和关岛的汽车几乎相同",
+      "src": {
+        "slug": "usa_mistystar_observer",
+        "anchor": "5-北马里亚纳群岛-northern-mariana-islands",
+        "heading": "5.北马里亚纳群岛(Northern Mariana Islands)"
+      }
+    },
+    {
+      "from": "UY",
+      "to": [
+        "AR",
+        "PE"
+      ],
+      "dim": "cam-car",
+      "kind": "same",
+      "text": "南美洲范围内,阿根廷和秘鲁同样存在该款街景车",
+      "src": {
+        "slug": "uruguay",
+        "anchor": "第一部分-辨别乌拉圭",
+        "heading": "第一部分:辨别乌拉圭"
+      }
+    },
+    {
+      "from": "JP",
+      "to": [
+        "LI"
+      ],
+      "dim": "cam-gen",
+      "kind": "same",
+      "text": "译者注:列支敦士登所有覆盖都是四代低相机",
+      "src": {
+        "slug": "japan",
+        "anchor": "第一步-辨别日本",
+        "heading": "第一步 - 辨别日本"
+      }
+    },
+    {
+      "from": "LI",
+      "to": [
+        "JP",
+        "CH"
+      ],
+      "dim": "cam-gen",
+      "kind": "same",
+      "text": "注:日本和瑞士也存在低相机街景",
+      "src": {
+        "slug": "liechtenstein",
+        "anchor": "第一步-辨认列支敦士登",
+        "heading": "第一步 - 辨认列支敦士登"
+      }
+    },
+    {
+      "from": "LK",
+      "to": [
+        "JP",
+        "CH"
+      ],
+      "dim": "cam-gen",
+      "kind": "same",
+      "text": "日本和瑞士的所有街景覆盖都是低相机",
+      "src": {
+        "slug": "sri-lanka",
+        "anchor": "第一步-分辨斯里兰卡",
+        "heading": "第一步 – 分辨斯里兰卡"
+      }
+    },
+    {
+      "from": "SE",
+      "to": [
+        "NO"
+      ],
+      "dim": "cam-gen",
+      "kind": "same",
+      "text": "挪威也有一些四代“小相机”",
+      "src": {
+        "slug": "sweden",
+        "anchor": "第一部分-鉴别瑞典",
+        "heading": "第一部分 - 鉴别瑞典"
+      }
+    },
+    {
+      "from": "ST",
+      "to": [
+        "IN"
+      ],
+      "dim": "cam-gen",
+      "kind": "same",
+      "text": "圣多美和普林西比所有的街景都是用画质低的“印度相机”",
+      "src": {
+        "slug": "sao-tome-and-principe",
+        "anchor": "第一步-识别国家",
+        "heading": "第一步 – 识别国家"
+      }
+    },
+    {
+      "from": "US",
+      "to": [
+        "CA"
+      ],
+      "dim": "cam-gen",
+      "kind": "same",
+      "text": "美国和加拿大也有一些四代“小相机”",
+      "src": {
+        "slug": "united-states",
+        "anchor": "1-2-美加共有特征",
+        "heading": "1.2 - 美加共有特征"
+      }
+    },
+    {
+      "from": "220000",
+      "to": [
+        "130000"
+      ],
+      "dim": "climate",
+      "kind": "similar",
+      "text": "区域判断方面,吉林省西部为半干旱气候,景观与黑龙江省、辽宁省、河北省较为相似",
+      "src": {
+        "slug": "jilin",
+        "anchor": "摘要",
+        "heading": "摘要"
+      }
+    },
+    {
+      "from": "530000",
+      "to": [
+        "510000"
+      ],
+      "dim": "climate",
+      "kind": "similar",
+      "text": "昭通市北部的区县气候与四川相近,东部与贵州相近,存在喀斯特地貌特征",
+      "src": {
+        "slug": "yunnan",
+        "anchor": "昭通市",
+        "heading": "昭通市"
+      }
+    },
+    {
+      "from": "BO",
+      "to": [
+        "PE"
+      ],
+      "dim": "climate",
+      "kind": "similar",
+      "text": "路段东部过渡到更为干燥的高海拔地区,但看上去仍然与秘鲁非常相似",
+      "src": {
+        "slug": "bolivia",
+        "anchor": "第三部分-聚焦",
+        "heading": "第三部分 - 聚焦"
+      }
+    },
+    {
+      "from": "OM",
+      "to": [
+        "AE"
+      ],
+      "dim": "climate",
+      "kind": "similar",
+      "text": "阿曼北部有着干燥的山地景观,与阿联酋的东部地区相似",
+      "src": {
+        "slug": "oman",
+        "anchor": "第二部分-辨别具体区域",
+        "heading": "第二部分 - 辨别具体区域"
+      }
+    },
+    {
+      "from": "450000",
+      "to": [
+        "530000"
+      ],
+      "dim": "crop",
+      "kind": "same",
+      "text": "其他省份如广东、云南、浙江也有甘蔗,但不如广西常见",
+      "src": {
+        "slug": "guangxi",
+        "anchor": "自然地理",
+        "heading": "自然地理"
+      }
+    },
+    {
+      "from": "OM",
+      "to": [
+        "AE"
+      ],
+      "dim": "curb",
+      "kind": "similar",
+      "text": "阿联酋用着类似的路肩配色",
+      "src": {
+        "slug": "oman",
+        "anchor": "第一步-辨认阿曼",
+        "heading": "第一步 - 辨认阿曼"
+      }
+    },
+    {
+      "from": "CY",
+      "to": [
+        "MT"
+      ],
+      "dim": "drive-side",
+      "kind": "same",
+      "text": "马耳他也是左行国家",
+      "src": {
+        "slug": "cyprus",
+        "anchor": "第-1-步-识别塞浦路斯",
+        "heading": "第 1 步 – 识别塞浦路斯"
+      }
+    },
+    {
+      "from": "GI",
+      "to": [
+        "GB"
+      ],
+      "dim": "drive-side",
+      "kind": "confusable",
+      "text": "但请注意,与英国不同的是,直布罗陀靠右行驶",
+      "src": {
+        "slug": "gibraltar",
+        "anchor": "第一步-识别直布罗陀",
+        "heading": "第一步 - 识别直布罗陀"
+      }
+    },
+    {
+      "from": "ID",
+      "to": [
+        "MY",
+        "PH"
+      ],
+      "dim": "drive-side",
+      "kind": "same",
+      "text": "马来西亚同样是左行,而菲律宾是右行",
+      "src": {
+        "slug": "indonesia",
+        "anchor": "第一步-辨别印度尼西亚",
+        "heading": "第一步——辨别印度尼西亚"
+      }
+    },
+    {
+      "from": "IE",
+      "to": [
+        "GB"
+      ],
+      "dim": "drive-side",
+      "kind": "same",
+      "text": "爱尔兰和英国都是左行",
+      "src": {
+        "slug": "ireland",
+        "anchor": "1-2-爱尔兰与英国的相似之处",
+        "heading": "1.2-爱尔兰与英国的相似之处"
+      }
+    },
+    {
+      "from": "IE",
+      "to": [
+        "MT",
+        "GB"
+      ],
+      "dim": "drive-side",
+      "kind": "confusable",
+      "text": "欧洲其它左行国家只有马耳他,不过应该很容易从环境上区分马耳他与英国、爱尔兰",
+      "src": {
+        "slug": "ireland",
+        "anchor": "1-2-爱尔兰与英国的相似之处",
+        "heading": "1.2-爱尔兰与英国的相似之处"
+      }
+    },
+    {
+      "from": "JP",
+      "to": [
+        "HK"
+      ],
+      "dim": "drive-side",
+      "kind": "same",
+      "text": "注:在东亚,中国香港同样是左行",
+      "src": {
+        "slug": "japan",
+        "anchor": "第一步-辨别日本",
+        "heading": "第一步 - 辨别日本"
+      }
+    },
+    {
+      "from": "LA",
+      "to": [
+        "TH"
+      ],
+      "dim": "drive-side",
+      "kind": "confusable",
+      "text": "这点经常用来区分老挝和泰国,后者靠左行驶",
+      "src": {
+        "slug": "laos",
+        "anchor": "第一部分-辨别老挝",
+        "heading": "第一部分:辨别老挝"
+      }
+    },
+    {
+      "from": "PH",
+      "to": [
+        "KH",
+        "LA"
+      ],
+      "dim": "drive-side",
+      "kind": "same",
+      "text": "注:在东南亚范围内,柬埔寨、老挝和中国台湾也是右行",
+      "src": {
+        "slug": "philippines",
+        "anchor": "第一部分-识别菲律宾",
+        "heading": "第一部分:识别菲律宾"
+      }
+    },
+    {
+      "from": "US",
+      "to": [
+        "VI"
+      ],
+      "dim": "drive-side",
+      "kind": "same",
+      "text": "美属维尔京群岛是加勒比海上的美国领土,也是美国唯一左行的地区",
+      "src": {
+        "slug": "united-states",
+        "anchor": "海外州和海外领土",
+        "heading": "海外州和海外领土"
+      }
+    },
+    {
+      "from": "SE",
+      "to": [
+        "NO"
+      ],
+      "dim": "fence",
+      "kind": "similar",
+      "text": "类似的栅栏在其他北欧国家也能见到,尤其是在靠近瑞典边境的挪威,但明显不如瑞典常见",
+      "src": {
+        "slug": "sweden",
+        "anchor": "第一部分-鉴别瑞典",
+        "heading": "第一部分 - 鉴别瑞典"
+      }
+    },
+    {
+      "from": "CZ",
+      "to": [
+        "AT"
+      ],
+      "dim": "flag",
+      "kind": "same",
+      "text": "在维也纳和因斯布鲁克的路标上经常有像奥地利国旗一样颜色的贴纸",
+      "src": {
+        "slug": "czechia",
+        "anchor": "第1-1部分-类似于斯洛伐克",
+        "heading": "第1.1部分 - 类似于斯洛伐克"
+      }
+    },
+    {
+      "from": "530000",
+      "to": [
+        "510000"
+      ],
+      "dim": "guardrail",
+      "kind": "same",
+      "text": "该道路的辨别特征是整条路北高南低,可以看到明显的坡度,道路中间有蓝色路桩的四川式护栏",
+      "src": {
+        "slug": "yunnan",
+        "anchor": "昭通市",
+        "heading": "昭通市"
+      }
+    },
+    {
+      "from": "AL",
+      "to": [
+        "IT"
+      ],
+      "dim": "guardrail",
+      "kind": "same",
+      "text": "在意大利也有同样的护栏末端",
+      "src": {
+        "slug": "albania",
+        "anchor": "第一步-辨别阿尔巴尼亚",
+        "heading": "第一步-辨别阿尔巴尼亚"
+      }
+    },
+    {
+      "from": "BO",
+      "to": [
+        "PE"
+      ],
+      "dim": "guardrail",
+      "kind": "similar",
+      "text": "秘鲁护栏有时有类似的条纹,然而秘鲁条纹的外侧总是黑色的,与玻利维亚相反",
+      "src": {
+        "slug": "bolivia",
+        "anchor": "第一步-辨认玻利维亚",
+        "heading": "第一步 - 辨认玻利维亚"
+      }
+    },
+    {
+      "from": "CZ",
+      "to": [
+        "SK"
+      ],
+      "dim": "guardrail",
+      "kind": "same",
+      "text": "捷克和斯洛伐克都使用一种特殊的B型护栏,这种护栏比普通护栏宽",
+      "src": {
+        "slug": "czechia",
+        "anchor": "第1-1部分-类似于斯洛伐克",
+        "heading": "第1.1部分 - 类似于斯洛伐克"
+      }
+    },
+    {
+      "from": "FR",
+      "to": [
+        "CZ",
+        "SK"
+      ],
+      "dim": "guardrail",
+      "kind": "same",
+      "text": "在极少数情况下,你可以找到宽B型护栏,和捷克以及斯洛伐克的标准护栏一样",
+      "src": {
+        "slug": "france",
+        "anchor": "第一步-认识法国",
+        "heading": "第一步 – 认识法国"
+      }
+    },
+    {
+      "from": "RU",
+      "to": [
+        "CA"
+      ],
+      "dim": "guardrail",
+      "kind": "similar",
+      "text": "译注:路障类似加拿大不列颠哥伦比亚省使用的设计,并非传统护栏,而是独立的水泥块",
+      "src": {
+        "slug": "a_learnable_russia_supplementary_guide",
+        "anchor": "判断技巧-15",
+        "heading": "判断技巧"
+      }
+    },
+    {
+      "from": "UA",
+      "to": [
+        "RU"
+      ],
+      "dim": "guardrail",
+      "kind": "similar",
+      "text": "乌克兰的护栏通常会被漆成黑白相间的样子,与俄罗斯类似",
+      "src": {
+        "slug": "ukraine",
+        "anchor": "第1-2步-与俄罗斯相似的判断技巧",
+        "heading": "第1.2步 – 与俄罗斯相似的判断技巧"
+      }
+    },
+    {
+      "from": "CZ",
+      "to": [
+        "SK"
+      ],
+      "dim": "house-number",
+      "kind": "confusable",
+      "text": "相反,斯洛伐克的门牌号通常写在白色的标牌上,上面有一条细细的红色或黑色边框",
+      "src": {
+        "slug": "czechia",
+        "anchor": "第1-2部分-与斯洛伐克不同",
+        "heading": "第1.2部分 - 与斯洛伐克不同"
+      }
+    },
+    {
+      "from": "FR",
+      "to": [
+        "IT"
+      ],
+      "dim": "house-number",
+      "kind": "confusable",
+      "text": "这在区分法国与意大利时最有用,因为意大利几乎从不使用蓝色的门牌",
+      "src": {
+        "slug": "france",
+        "anchor": "第一步-认识法国",
+        "heading": "第一步 – 认识法国"
+      }
+    },
+    {
+      "from": "SI",
+      "to": [
+        "CZ"
+      ],
+      "dim": "house-number",
+      "kind": "same",
+      "text": "捷克的门牌也通常是红色的",
+      "src": {
+        "slug": "slovenia",
+        "anchor": "第一步-辨别斯洛文尼亚",
+        "heading": "第一步——辨别斯洛文尼亚"
+      }
+    },
+    {
+      "from": "CR",
+      "to": [
+        "ES"
+      ],
+      "dim": "language",
+      "kind": "same",
+      "text": "与大多数拉丁美洲国家一样,西班牙语是哥斯达黎加的官方语言",
+      "src": {
+        "slug": "costa_rica",
+        "anchor": "section",
+        "heading": ""
+      }
+    },
+    {
+      "from": "EE",
+      "to": [
+        "LV",
+        "LT"
+      ],
+      "dim": "language",
+      "kind": "confusable",
+      "text": "拉脱维亚语和立陶宛语都是印欧语系的语言,与爱沙尼亚语没有关系,因此看起来非常不同",
+      "src": {
+        "slug": "estonia",
+        "anchor": "第一部分-辨别爱沙尼亚",
+        "heading": "第一部分:辨别爱沙尼亚"
+      }
+    },
+    {
+      "from": "GI",
+      "to": [
+        "MT"
+      ],
+      "dim": "language",
+      "kind": "same",
+      "text": "请注意,英语也是马耳他的主要语言之一,马耳他也有地中海的风景和氛围",
+      "src": {
+        "slug": "gibraltar",
+        "anchor": "第一步-识别直布罗陀",
+        "heading": "第一步 - 识别直布罗陀"
+      }
+    },
+    {
+      "from": "IT",
+      "to": [
+        "AL"
+      ],
+      "dim": "language",
+      "kind": "same",
+      "text": "在北卡拉布里亚的几个城镇里,你可以发现那些说阿尔贝雷什语(一种阿尔巴尼亚语的方言)的双语社区,你也能发现阿尔巴尼亚的国家象征以及城镇名中的“Albanese”",
+      "src": {
+        "slug": "guide_to_regionguess_italy",
+        "anchor": "阿尔贝雷什语-arbëreshë-albanian",
+        "heading": "阿尔贝雷什语 ARBËRESHË (ALBANIAN)"
+      }
+    },
+    {
+      "from": "IT",
+      "to": [
+        "CH"
+      ],
+      "dim": "language",
+      "kind": "same",
+      "text": "瓦尔兹Wals-在瑞士的瓦莱州使用的一种德语方言,但在皮埃蒙特与奥斯塔的边境附近的几个山谷里也有所使用",
+      "src": {
+        "slug": "guide_to_regionguess_italy",
+        "anchor": "其它-other",
+        "heading": "其它 OTHER"
+      }
+    },
+    {
+      "from": "ZA",
+      "to": [
+        "NL"
+      ],
+      "dim": "language",
+      "kind": "similar",
+      "text": "南非荷兰语是一门类似荷兰语的日耳曼语言,通常南非荷兰语的地名会以 -fontein, -kraal, -kop, -nek 或者 -berg/-burg 结尾",
+      "src": {
+        "slug": "south-africa",
+        "anchor": "语言",
+        "heading": "语言"
+      }
+    },
+    {
+      "from": "BG",
+      "to": [
+        "RO"
+      ],
+      "dim": "line-center",
+      "kind": "confusable",
+      "text": "这是区分保加利亚于罗马尼亚的一个很可靠的线索,因为罗马尼亚的道路中心线一般更加粗",
+      "src": {
+        "slug": "bulgaria",
+        "anchor": "第一部分-识别保加利亚",
+        "heading": "第一部分:识别保加利亚"
+      }
+    },
+    {
+      "from": "DK",
+      "to": [
+        "PL",
+        "GR"
+      ],
+      "dim": "line-center",
+      "kind": "same",
+      "text": "其他一些欧洲国家,尤其是波兰和希腊,也使用双实线",
+      "src": {
+        "slug": "denmark",
+        "anchor": "step1-识别丹麦",
+        "heading": "Step1 - 识别丹麦"
+      }
+    },
+    {
+      "from": "EE",
+      "to": [
+        "LT"
+      ],
+      "dim": "line-center",
+      "kind": "same",
+      "text": "立陶宛有时也有短虚线",
+      "src": {
+        "slug": "estonia",
+        "anchor": "第一部分-辨别爱沙尼亚",
+        "heading": "第一部分:辨别爱沙尼亚"
+      }
+    },
+    {
+      "from": "ES",
+      "to": [
+        "IT",
+        "PT"
+      ],
+      "dim": "line-center",
+      "kind": "same",
+      "text": "请注意,反之则不然:像意大利和葡萄牙一样,许多西班牙道路确实会使用白色实线边线",
+      "src": {
+        "slug": "spain",
+        "anchor": "第一部分-辨别西班牙",
+        "heading": "第一部分:辨别西班牙"
+      }
+    },
+    {
+      "from": "FI",
+      "to": [
+        "SE",
+        "NO"
+      ],
+      "dim": "line-center",
+      "kind": "confusable",
+      "text": "与瑞典和挪威不同,芬兰本土不使用虚线外线",
+      "src": {
+        "slug": "finland",
+        "anchor": "第-1-步-识别芬兰",
+        "heading": "第 1 步 – 识别芬兰"
+      }
+    },
+    {
+      "from": "FR",
+      "to": [
+        "GB"
+      ],
+      "dim": "line-center",
+      "kind": "same",
+      "text": "_在英国,超长虚线也很常见",
+      "src": {
+        "slug": "france",
+        "anchor": "第一步-认识法国",
+        "heading": "第一步 – 认识法国"
+      }
+    },
+    {
+      "from": "GT",
+      "to": [
+        "MX"
+      ],
+      "dim": "line-center",
+      "kind": "similar",
+      "text": "和墨西哥类似,危地马拉的道路线通常为白色外线和单黄色中线",
+      "src": {
+        "slug": "guatemala",
+        "anchor": "第-1-步-识别危地马拉",
+        "heading": "第 1 步 – 识别危地马拉"
+      }
+    },
+    {
+      "from": "KZ",
+      "to": [
+        "RU"
+      ],
+      "dim": "line-center",
+      "kind": "confusable",
+      "text": "然而,与俄罗斯不同的是,条纹两侧通常有白色虚线",
+      "src": {
+        "slug": "kazakhstan",
+        "anchor": "第一步-识别哈萨克斯坦",
+        "heading": "第一步 – 识别哈萨克斯坦"
+      }
+    },
+    {
+      "from": "MT",
+      "to": [
+        "GB",
+        "IE"
+      ],
+      "dim": "line-center",
+      "kind": "same",
+      "text": "像英国和爱尔兰一样,马耳他使用独特的双黄色禁止停车边线",
+      "src": {
+        "slug": "malta",
+        "anchor": "第-1-步-识别马耳他",
+        "heading": "第 1 步 – 识别马耳他"
+      }
+    },
+    {
+      "from": "RO",
+      "to": [
+        "SE"
+      ],
+      "dim": "line-center",
+      "kind": "confusable",
+      "text": "译者注:理论上这种线与瑞典的有区别,瑞典为短虚线长空隙,但这有时会骗到新人",
+      "src": {
+        "slug": "romania",
+        "anchor": "part-1-辨别罗马尼亚",
+        "heading": "Part 1. 辨别罗马尼亚"
+      }
+    },
+    {
+      "from": "UY",
+      "to": [
+        "AR"
+      ],
+      "dim": "line-center",
+      "kind": "same",
+      "text": "黄色实线,白色虚线(阿根廷也有)",
+      "src": {
+        "slug": "uruguay",
+        "anchor": "第一部分-辨别乌拉圭",
+        "heading": "第一部分:辨别乌拉圭"
+      }
+    },
+    {
+      "from": "BW",
+      "to": [
+        "IL",
+        "PS",
+        "JO"
+      ],
+      "dim": "line-edge",
+      "kind": "same",
+      "text": "黄色外线也存在于其他一些同样干旱的国家,比如以色列、巴勒斯坦、约旦和阿拉伯联合酋长国,但是这些国家都右行",
+      "src": {
+        "slug": "botswana",
+        "anchor": "第一步-识别博茨瓦纳",
+        "heading": "第一步 - 识别博茨瓦纳"
+      }
+    },
+    {
+      "from": "AD",
+      "to": [
+        "ES"
+      ],
+      "dim": "milestone",
+      "kind": "similar",
+      "text": "西班牙同样有类似的里程牌",
+      "src": {
+        "slug": "andorra",
+        "anchor": "第一部分-辨别安道尔",
+        "heading": "第一部分:辨别安道尔"
+      }
+    },
+    {
+      "from": "530000",
+      "to": [
+        "510000"
+      ],
+      "dim": "plate",
+      "kind": "same",
+      "text": "因为靠近四川省,水富市街景中经常见到宜宾川Q车牌的车辆及以四川地名命名的餐馆等,玉兰灯也很常见",
+      "src": {
+        "slug": "yunnan",
+        "anchor": "昭通市",
+        "heading": "昭通市"
+      }
+    },
+    {
+      "from": "AL",
+      "to": [
+        "IT"
+      ],
+      "dim": "plate",
+      "kind": "same",
+      "text": "此外,意大利的车牌也两侧有蓝色条纹,但是意大利的前车牌明显较短",
+      "src": {
+        "slug": "albania",
+        "anchor": "第一步-辨别阿尔巴尼亚",
+        "heading": "第一步-辨别阿尔巴尼亚"
+      }
+    },
+    {
+      "from": "AR",
+      "to": [
+        "BR"
+      ],
+      "dim": "plate",
+      "kind": "same",
+      "text": "黑点只会在阿根廷车牌上找到,而蓝色条在巴西也可以找到",
+      "src": {
+        "slug": "argentina",
+        "anchor": "第-1-步-辨别阿根廷",
+        "heading": "第 1 步 – 辨别阿根廷"
+      }
+    },
+    {
+      "from": "BW",
+      "to": [
+        "GB"
+      ],
+      "dim": "plate",
+      "kind": "similar",
+      "text": "博茨瓦纳为前白后黄的车牌,与英国的类似",
+      "src": {
+        "slug": "botswana",
+        "anchor": "第一步-识别博茨瓦纳",
+        "heading": "第一步 - 识别博茨瓦纳"
+      }
+    },
+    {
+      "from": "CO",
+      "to": [
+        "EC"
+      ],
+      "dim": "plate",
+      "kind": "similar",
+      "text": "厄瓜多尔的出租车可能与之很相似,但颜色更深、通常是橙色车牌",
+      "src": {
+        "slug": "colombia",
+        "anchor": "第-1-步-辨别哥伦比亚",
+        "heading": "第 1 步 – 辨别哥伦比亚"
+      }
+    },
+    {
+      "from": "DK",
+      "to": [
+        "NL",
+        "LU",
+        "GB"
+      ],
+      "dim": "plate",
+      "kind": "same",
+      "text": "荷兰、卢森堡、英国的私家车也使用黄色车牌",
+      "src": {
+        "slug": "denmark",
+        "anchor": "step1-识别丹麦",
+        "heading": "Step1 - 识别丹麦"
+      }
+    },
+    {
+      "from": "ES",
+      "to": [
+        "PT"
+      ],
+      "dim": "plate",
+      "kind": "same",
+      "text": "葡萄牙大多数车牌右侧都有道黄色条纹",
+      "src": {
+        "slug": "spain",
+        "anchor": "第一部分-辨别西班牙",
+        "heading": "第一部分:辨别西班牙"
+      }
+    },
+    {
+      "from": "ES",
+      "to": [
+        "IT"
+      ],
+      "dim": "plate",
+      "kind": "same",
+      "text": "意大利车牌则在两侧都有蓝色条纹",
+      "src": {
+        "slug": "spain",
+        "anchor": "第一部分-辨别西班牙",
+        "heading": "第一部分:辨别西班牙"
+      }
+    },
+    {
+      "from": "FR",
+      "to": [
+        "IT"
+      ],
+      "dim": "plate",
+      "kind": "same",
+      "text": "_意大利车牌两侧有两条同样显眼的蓝色条纹",
+      "src": {
+        "slug": "france",
+        "anchor": "第一步-认识法国",
+        "heading": "第一步 – 认识法国"
+      }
+    },
+    {
+      "from": "GH",
+      "to": [
+        "NG"
+      ],
+      "dim": "plate",
+      "kind": "confusable",
+      "text": "尼日利亚也有类似的白色车牌,但在正常情况下尼日利亚的车牌有绿色的色调,这有助于区分它们",
+      "src": {
+        "slug": "ghana",
+        "anchor": "车牌",
+        "heading": "车牌"
+      }
+    },
+    {
+      "from": "ID",
+      "to": [
+        "MY"
+      ],
+      "dim": "plate",
+      "kind": "same",
+      "text": "马来西亚的车牌也是黑底白字,但通常只有两个白色分区",
+      "src": {
+        "slug": "indonesia",
+        "anchor": "第一步-辨别印度尼西亚",
+        "heading": "第一步——辨别印度尼西亚"
+      }
+    },
+    {
+      "from": "IE",
+      "to": [
+        "GB"
+      ],
+      "dim": "plate",
+      "kind": "confusable",
+      "text": "这种车牌能很好地和英国车牌区分开,后者车前的车牌为白色,车后车牌为黄色,且大多英国车辆车前车牌左边无蓝条",
+      "src": {
+        "slug": "ireland",
+        "anchor": "1-1-区分爱尔兰与英国",
+        "heading": "1.1-区分爱尔兰与英国"
+      }
+    },
+    {
+      "from": "IM",
+      "to": [
+        "GB"
+      ],
+      "dim": "plate",
+      "kind": "similar",
+      "text": "与英国相似,马恩岛采用白色前车牌、黄色后车牌,但不同的是车牌的左侧有红色条纹",
+      "src": {
+        "slug": "isle-of-man",
+        "anchor": "第1步-识别马恩岛",
+        "heading": "第1步 - 识别马恩岛"
+      }
+    },
+    {
+      "from": "IT",
+      "to": [
+        "AL",
+        "FR"
+      ],
+      "dim": "plate",
+      "kind": "same",
+      "text": "阿尔巴尼亚的车牌牌照也有两条蓝色条带,法国车牌牌照右侧有一条较小的条带",
+      "src": {
+        "slug": "italy",
+        "anchor": "第一步-认识意大利",
+        "heading": "第一步 – 认识意大利"
+      }
+    },
+    {
+      "from": "JO",
+      "to": [
+        "PS",
+        "IL"
+      ],
+      "dim": "plate",
+      "kind": "same",
+      "text": "在巴勒斯坦,白色的国内车牌和黄色的以色列车牌都很常见",
+      "src": {
+        "slug": "jordan",
+        "anchor": "第-1-步-识别约旦",
+        "heading": "第 1 步 – 识别约旦"
+      }
+    },
+    {
+      "from": "KG",
+      "to": [
+        "AL",
+        "AE"
+      ],
+      "dim": "plate",
+      "kind": "same",
+      "text": "车牌左侧红色条纹有时阿尔巴尼亚的也有,极其罕见于阿联酋",
+      "src": {
+        "slug": "krygyzstan",
+        "anchor": "第一部分-辨别吉尔吉斯斯坦",
+        "heading": "第一部分:辨别吉尔吉斯斯坦"
+      }
+    },
+    {
+      "from": "LA",
+      "to": [
+        "TH",
+        "KH"
+      ],
+      "dim": "plate",
+      "kind": "confusable",
+      "text": "老挝车牌是黄色的短牌,这点和附近的泰国和柬埔寨不同,这两个国家的非商业车辆上都使用白色牌照",
+      "src": {
+        "slug": "laos",
+        "anchor": "第一部分-辨别老挝",
+        "heading": "第一部分:辨别老挝"
+      }
+    },
+    {
+      "from": "LU",
+      "to": [
+        "NL"
+      ],
+      "dim": "plate",
+      "kind": "same",
+      "text": "荷兰前后车牌都是黄色的",
+      "src": {
+        "slug": "luxembourg",
+        "anchor": "step-1-鉴别卢森堡",
+        "heading": "Step 1 – 鉴别卢森堡"
+      }
+    },
+    {
+      "from": "MC",
+      "to": [
+        "FR"
+      ],
+      "dim": "plate",
+      "kind": "same",
+      "text": "法国的车牌也很常见,但这些车牌通常还有旧式的黄色后牌照(取决于Gen2相机的年代有多老)",
+      "src": {
+        "slug": "monaco",
+        "anchor": "第一步-辨认摩纳哥",
+        "heading": "第一步:辨认摩纳哥"
+      }
+    },
+    {
+      "from": "NL",
+      "to": [
+        "DK"
+      ],
+      "dim": "plate",
+      "kind": "same",
+      "text": "此外,在丹麦的商用车上同样能找到黄色车牌",
+      "src": {
+        "slug": "netherlands",
+        "anchor": "第1步-识别荷兰",
+        "heading": "第1步 – 识别荷兰"
+      }
+    },
+    {
+      "from": "NO",
+      "to": [
+        "HU"
+      ],
+      "dim": "plate",
+      "kind": "same",
+      "text": "绿色牌照同样出现在匈牙利的电动汽车上",
+      "src": {
+        "slug": "norway",
+        "anchor": "第一节-辨识挪威",
+        "heading": "第一节 - 辨识挪威"
+      }
+    },
+    {
+      "from": "PM",
+      "to": [
+        "FR"
+      ],
+      "dim": "plate",
+      "kind": "same",
+      "text": "不过都有一条蓝色的欧盟条带,白色车牌的右边也有一条蓝色条带,这是法国的制式",
+      "src": {
+        "slug": "saint-pierre-and-miquelon",
+        "anchor": "第-1-步-识别圣皮埃尔和密克隆群岛",
+        "heading": "第 1 步 – 识别圣皮埃尔和密克隆群岛"
+      }
+    },
+    {
+      "from": "SG",
+      "to": [
+        "MY",
+        "ID"
+      ],
+      "dim": "plate",
+      "kind": "same",
+      "text": "附近的马来西亚和印度尼西亚同样使用黑底白字的车牌",
+      "src": {
+        "slug": "singapore",
+        "anchor": "第一部分-辨别新加坡",
+        "heading": "第一部分:辨别新加坡"
+      }
+    },
+    {
+      "from": "SZ",
+      "to": [
+        "ZA"
+      ],
+      "dim": "plate",
+      "kind": "similar",
+      "text": "南非部分车牌有着相似设计",
+      "src": {
+        "slug": "eswatini",
+        "anchor": "第一部分-辨别斯威士兰",
+        "heading": "第一部分:辨别斯威士兰"
+      }
+    },
+    {
+      "from": "TH",
+      "to": [
+        "LA"
+      ],
+      "dim": "plate",
+      "kind": "confusable",
+      "text": "但是要注意和老挝区分,因为老挝的普通私家车使用黄色牌照",
+      "src": {
+        "slug": "thailand",
+        "anchor": "第一步-认识泰国",
+        "heading": "第一步 – 认识泰国"
+      }
+    },
+    {
+      "from": "UA",
+      "to": [
+        "RU"
+      ],
+      "dim": "plate",
+      "kind": "similar",
+      "text": "旧版车牌则使用与俄罗斯类似的地区数字代码",
+      "src": {
+        "slug": "ukraine",
+        "anchor": "第二步-辨别具体区域",
+        "heading": "第二步 – 辨别具体区域"
+      }
+    },
+    {
+      "from": "UY",
+      "to": [
+        "AR"
+      ],
+      "dim": "plate",
+      "kind": "same",
+      "text": "相邻的阿根廷车牌同样是白色,但文字中间会有黑色圆点,或是上部有一条蓝条",
+      "src": {
+        "slug": "uruguay",
+        "anchor": "第一部分-辨别乌拉圭",
+        "heading": "第一部分:辨别乌拉圭"
+      }
+    },
+    {
+      "from": "AE",
+      "to": [
+        "JO"
+      ],
+      "dim": "pole-material",
+      "kind": "similar",
+      "text": "约旦的电线杆杆顶可能看上去很相似,但它们通常由灰色混凝土制成,绝缘体的间距也更大",
+      "src": {
+        "slug": "united-arab-emirates",
+        "anchor": "第一部分-辨别阿联酋",
+        "heading": "第一部分:辨别阿联酋"
+      }
+    },
+    {
+      "from": "AR",
+      "to": [
+        "BR"
+      ],
+      "dim": "pole-material",
+      "kind": "same",
+      "text": "出乎意料的,在该省的奥伟拉市有着与巴西相同的电线杆,多分布于市中心附近,但总体来看还是数量较少,零星分布",
+      "src": {
+        "slug": "a_learnable_argentina",
+        "anchor": "米西奥内斯省",
+        "heading": "米西奥内斯省"
+      }
+    },
+    {
+      "from": "AU",
+      "to": [
+        "FR"
+      ],
+      "dim": "pole-material",
+      "kind": "similar",
+      "text": "在法国电线杆上也能找到类似的蓝色贴纸",
+      "src": {
+        "slug": "australia",
+        "anchor": "圆形贴纸",
+        "heading": "圆形贴纸"
+      }
+    },
+    {
+      "from": "CR",
+      "to": [
+        "PA",
+        "CO",
+        "BR"
+      ],
+      "dim": "pole-material",
+      "kind": "similar",
+      "text": "哥斯达黎加的电线杆路灯顶部会带有蓝点,这与巴拿马、哥伦比亚和巴西等其他拉美国家类似",
+      "src": {
+        "slug": "costa_rica",
+        "anchor": "section",
+        "heading": ""
+      }
+    },
+    {
+      "from": "CY",
+      "to": [
+        "GR"
+      ],
+      "dim": "pole-material",
+      "kind": "same",
+      "text": "这些特点希腊的电线杆也都有",
+      "src": {
+        "slug": "cyprus",
+        "anchor": "第-1-步-识别塞浦路斯",
+        "heading": "第 1 步 – 识别塞浦路斯"
+      }
+    },
+    {
+      "from": "EC",
+      "to": [
+        "BR"
+      ],
+      "dim": "pole-material",
+      "kind": "confusable",
+      "text": "巴西的华夫饼电线杆也有凹口,但只有几个——和厄瓜多尔具有很多凹口的电线杆不同",
+      "src": {
+        "slug": "ecuador",
+        "anchor": "第一部分-识别厄瓜多尔",
+        "heading": "第一部分 – 识别厄瓜多尔"
+      }
+    },
+    {
+      "from": "FI",
+      "to": [
+        "SE",
+        "NO",
+        "EE"
+      ],
+      "dim": "pole-material",
+      "kind": "same",
+      "text": "在北欧,木杆在瑞典、挪威和爱沙尼亚也很常见",
+      "src": {
+        "slug": "finland",
+        "anchor": "第-1-步-识别芬兰",
+        "heading": "第 1 步 – 识别芬兰"
+      }
+    },
+    {
+      "from": "HR",
+      "to": [
+        "LV"
+      ],
+      "dim": "pole-material",
+      "kind": "similar",
+      "text": "克罗地亚的的外形是圆柱形,由混凝土或木材制成,木质电线杆上常常有交替使用的的钩子(与拉脱维亚的电线杆有些相似)",
+      "src": {
+        "slug": "croatia",
+        "anchor": "第一部分-辨认克罗地亚",
+        "heading": "第一部分:辨认克罗地亚"
+      }
+    },
+    {
+      "from": "ID",
+      "to": [
+        "CL"
+      ],
+      "dim": "pole-material",
+      "kind": "similar",
+      "text": "★ 万丹省的部分电线杆具有类似于智利电线杆的半中空杆身,这种电线杆也可见于西爪哇省西部",
+      "src": {
+        "slug": "java_atlanblade_mrpotota",
+        "anchor": "爪哇西部-western-jawa",
+        "heading": "爪哇西部 _Western Jawa_"
+      }
+    },
+    {
+      "from": "IN",
+      "to": [
+        "BR"
+      ],
+      "dim": "pole-material",
+      "kind": "similar",
+      "text": "有两条凹槽的电线杆,有点类似于巴西的,这种在安得拉邦和特伦甘纳邦很常见",
+      "src": {
+        "slug": "india",
+        "anchor": "基础设施",
+        "heading": "基础设施"
+      }
+    },
+    {
+      "from": "KH",
+      "to": [
+        "TH"
+      ],
+      "dim": "pole-material",
+      "kind": "confusable",
+      "text": "你可以很容易地根据电线杆区分泰国和柬埔寨",
+      "src": {
+        "slug": "cambodia",
+        "anchor": "第一部分-辨别柬埔寨",
+        "heading": "第一部分:辨别柬埔寨"
+      }
+    },
+    {
+      "from": "LA",
+      "to": [
+        "TH",
+        "LK",
+        "KH"
+      ],
+      "dim": "pole-material",
+      "kind": "similar",
+      "text": "类似的小孔在泰国、斯里兰卡和柬埔寨的电线杆上也有,其中柬埔寨分布较少",
+      "src": {
+        "slug": "laos",
+        "anchor": "第一部分-辨别老挝",
+        "heading": "第一部分:辨别老挝"
+      }
+    },
+    {
+      "from": "MX",
+      "to": [
+        "CO"
+      ],
+      "dim": "pole-material",
+      "kind": "same",
+      "text": "八边形的电线杆在哥伦比亚也十分常见",
+      "src": {
+        "slug": "mexico",
+        "anchor": "第一部分-辨别墨西哥",
+        "heading": "第一部分 - 辨别墨西哥"
+      }
+    },
+    {
+      "from": "MY",
+      "to": [
+        "ID"
+      ],
+      "dim": "pole-material",
+      "kind": "similar",
+      "text": "印尼的电线杆可能看起来相似,但印尼的电线杆通常不是木制,并且印尼的电线杆的对角支撑更小(甚至有可能没有)",
+      "src": {
+        "slug": "malaysia",
+        "anchor": "第二部分-地区和州特定线索",
+        "heading": "第二部分 - 地区和州特定线索"
+      }
+    },
+    {
+      "from": "NG",
+      "to": [
+        "BR"
+      ],
+      "dim": "pole-material",
+      "kind": "similar",
+      "text": "大多数尼日利亚的电线杆由混凝土制成,有凹痕和一些水平支撑,与巴西使用的电线杆相类似,但其没有孔",
+      "src": {
+        "slug": "nigeria",
+        "anchor": "第一步-识别尼日利亚",
+        "heading": "第一步 – 识别尼日利亚"
+      }
+    },
+    {
+      "from": "NP",
+      "to": [
+        "IN"
+      ],
+      "dim": "pole-material",
+      "kind": "similar",
+      "text": "其他电线杆外观和印度的相似",
+      "src": {
+        "slug": "nepal",
+        "anchor": "第一步-识别尼泊尔",
+        "heading": "第一步 – 识别尼泊尔"
+      }
+    },
+    {
+      "from": "PH",
+      "to": [
+        "BD",
+        "MY"
+      ],
+      "dim": "pole-material",
+      "kind": "same",
+      "text": "注:这种式样的电线杆有时也出现在孟加拉国(如下图左),以及马来西亚的部分地区(如下图右)",
+      "src": {
+        "slug": "philippines",
+        "anchor": "第一部分-识别菲律宾",
+        "heading": "第一部分:识别菲律宾"
+      }
+    },
+    {
+      "from": "PH",
+      "to": [
+        "CL"
+      ],
+      "dim": "pole-material",
+      "kind": "similar",
+      "text": "两侧有凹槽的方形混凝土电杆,与智利的类似,主要分布于马尼拉北部,以及内格罗斯岛的Bacolod市及其周边地区",
+      "src": {
+        "slug": "philippines",
+        "anchor": "第二部分-具体区域猜测",
+        "heading": "第二部分:具体区域猜测"
+      }
+    },
+    {
+      "from": "RO",
+      "to": [
+        "BG"
+      ],
+      "dim": "pole-material",
+      "kind": "similar",
+      "text": "这些电线杆与保加利亚的非常相似",
+      "src": {
+        "slug": "romania",
+        "anchor": "part-1-辨别罗马尼亚",
+        "heading": "Part 1. 辨别罗马尼亚"
+      }
+    },
+    {
+      "from": "RO",
+      "to": [
+        "CZ",
+        "SK",
+        "AL",
+        "RS"
+      ],
+      "dim": "pole-material",
+      "kind": "same",
+      "text": "捷克、斯洛伐克、阿尔巴尼亚和塞尔维亚也有这种电线杆顶",
+      "src": {
+        "slug": "romania",
+        "anchor": "part-1-辨别罗马尼亚",
+        "heading": "Part 1. 辨别罗马尼亚"
+      }
+    },
+    {
+      "from": "SE",
+      "to": [
+        "NO",
+        "FI"
+      ],
+      "dim": "pole-material",
+      "kind": "same",
+      "text": "挪威和芬兰也主要使用木制电线杆",
+      "src": {
+        "slug": "sweden",
+        "anchor": "第一部分-鉴别瑞典",
+        "heading": "第一部分 - 鉴别瑞典"
+      }
+    },
+    {
+      "from": "SM",
+      "to": [
+        "IT"
+      ],
+      "dim": "pole-material",
+      "kind": "same",
+      "text": "和意大利一样,圣马力诺的大多数电线杆都是圆形混凝土制成,该国也有木杆",
+      "src": {
+        "slug": "san-marino",
+        "anchor": "第一部分-辨别圣马力诺",
+        "heading": "第一部分:辨别圣马力诺"
+      }
+    },
+    {
+      "from": "ST",
+      "to": [
+        "PT"
+      ],
+      "dim": "pole-material",
+      "kind": "same",
+      "text": "除了语言之外,在该地区基础设施中也能看到葡萄牙的影子,比如与葡萄牙设计相同的带孔电线杆以及斑马线标志",
+      "src": {
+        "slug": "sao-tome-and-principe",
+        "anchor": "第一步-识别国家",
+        "heading": "第一步 – 识别国家"
+      }
+    },
+    {
+      "from": "TH",
+      "to": [
+        "LK",
+        "KH"
+      ],
+      "dim": "pole-material",
+      "kind": "similar",
+      "text": "你会在斯里兰卡和柬埔寨看到类似的电线杆",
+      "src": {
+        "slug": "thailand",
+        "anchor": "第一步-认识泰国",
+        "heading": "第一步 – 认识泰国"
+      }
+    },
+    {
+      "from": "UA",
+      "to": [
+        "RU",
+        "LT"
+      ],
+      "dim": "pole-material",
+      "kind": "similar",
+      "text": "这些电线杆与俄罗斯和立陶宛等其他后苏联国家的电线杆相似",
+      "src": {
+        "slug": "ukraine",
+        "anchor": "第1-2步-与俄罗斯相似的判断技巧",
+        "heading": "第1.2步 – 与俄罗斯相似的判断技巧"
+      }
+    },
+    {
+      "from": "VN",
+      "to": [
+        "KH"
+      ],
+      "dim": "pole-material",
+      "kind": "same",
+      "text": "这种电线杆在柬埔寨也很常见",
+      "src": {
+        "slug": "vietnam",
+        "anchor": "电线杆",
+        "heading": "电线杆"
+      }
+    },
+    {
+      "from": "VN",
+      "to": [
+        "MY"
+      ],
+      "dim": "pole-material",
+      "kind": "similar",
+      "text": "北部的电线杆经常有黑色的电线杆贴纸,与马来西亚的那种相似,但设计上更简约",
+      "src": {
+        "slug": "vietnam",
+        "anchor": "电线杆-1",
+        "heading": "电线杆"
+      }
+    },
+    {
+      "from": "AL",
+      "to": [
+        "CZ",
+        "SK",
+        "RS",
+        "RO"
+      ],
+      "dim": "pole-top",
+      "kind": "similar",
+      "text": "捷克和斯洛伐克、塞尔维亚、罗马尼亚也使用类似的杆顶",
+      "src": {
+        "slug": "albania",
+        "anchor": "第一步-辨别阿尔巴尼亚",
+        "heading": "第一步-辨别阿尔巴尼亚"
+      }
+    },
+    {
+      "from": "AR",
+      "to": [
+        "BO"
+      ],
+      "dim": "pole-top",
+      "kind": "similar",
+      "text": "注意,玻利维亚偶尔也能看到类似的双杆",
+      "src": {
+        "slug": "argentina",
+        "anchor": "第-1-步-辨别阿根廷",
+        "heading": "第 1 步 – 辨别阿根廷"
+      }
+    },
+    {
+      "from": "CR",
+      "to": [
+        "PA"
+      ],
+      "dim": "pole-top",
+      "kind": "same",
+      "text": "巴拿马使用的绝缘子种类很多,其中一些也是长条银色的,此外他们还使用短银色、长黑色、UFO型以及白色蘑菇型绝缘子",
+      "src": {
+        "slug": "costa_rica",
+        "anchor": "section",
+        "heading": ""
+      }
+    },
+    {
+      "from": "CR",
+      "to": [
+        "BR"
+      ],
+      "dim": "pole-top",
+      "kind": "same",
+      "text": "另外,巴西也可能出现长条银色绝缘子",
+      "src": {
+        "slug": "costa_rica",
+        "anchor": "section",
+        "heading": ""
+      }
+    },
+    {
+      "from": "CW",
+      "to": [
+        "BR",
+        "ZA",
+        "SZ"
+      ],
+      "dim": "pole-top",
+      "kind": "same",
+      "text": "这种杆顶也可以在巴西、南非和斯威士兰找到",
+      "src": {
+        "slug": "curacao",
+        "anchor": "第-1-步-识别库拉索",
+        "heading": "第 1 步 – 识别库拉索"
+      }
+    },
+    {
+      "from": "CY",
+      "to": [
+        "GR"
+      ],
+      "dim": "pole-top",
+      "kind": "same",
+      "text": "这三种杆顶在希腊都十分常见",
+      "src": {
+        "slug": "cyprus",
+        "anchor": "第-1-步-识别塞浦路斯",
+        "heading": "第 1 步 – 识别塞浦路斯"
+      }
+    },
+    {
+      "from": "CZ",
+      "to": [
+        "DE",
+        "AL",
+        "RS",
+        "RO"
+      ],
+      "dim": "pole-top",
+      "kind": "same",
+      "text": "德国、阿尔巴尼亚、塞尔维亚和罗马尼亚也有这种杆顶",
+      "src": {
+        "slug": "czechia",
+        "anchor": "第1-1部分-类似于斯洛伐克",
+        "heading": "第1.1部分 - 类似于斯洛伐克"
+      }
+    },
+    {
+      "from": "DE",
+      "to": [
+        "CZ",
+        "SK"
+      ],
+      "dim": "pole-top",
+      "kind": "similar",
+      "text": "类似于捷克斯洛伐克的三角形杆顶在德国西部很常见",
+      "src": {
+        "slug": "germany",
+        "anchor": "第二部分-辨别区域-州的线索",
+        "heading": "第二部分:辨别区域/州的线索"
+      }
+    },
+    {
+      "from": "ES",
+      "to": [
+        "FR"
+      ],
+      "dim": "pole-top",
+      "kind": "same",
+      "text": "顾名思义,法式杆顶在法国也很常见",
+      "src": {
+        "slug": "spain",
+        "anchor": "第一部分-辨别西班牙",
+        "heading": "第一部分:辨别西班牙"
+      }
+    },
+    {
+      "from": "SK",
+      "to": [
+        "DE",
+        "AL",
+        "RS",
+        "RO"
+      ],
+      "dim": "pole-top",
+      "kind": "same",
+      "text": "德国、阿尔巴尼亚、塞尔维亚和罗马尼亚也有这种杆顶",
+      "src": {
+        "slug": "slovakia",
+        "anchor": "第1-1部分-类似于捷克",
+        "heading": "第1.1部分 - 类似于捷克"
+      }
+    },
+    {
+      "from": "CL",
+      "to": [
+        "PH"
+      ],
+      "dim": "road-surface",
+      "kind": "similar",
+      "text": "道路为混凝土路面(类似于菲律宾常见的道路),道路线为全黄线(有时会褪色)",
+      "src": {
+        "slug": "a_learnable_chile",
+        "anchor": "ruta-60公路最东段",
+        "heading": "Ruta 60公路最东段"
+      }
+    },
+    {
+      "from": "FI",
+      "to": [
+        "AX",
+        "SE"
+      ],
+      "dim": "road-surface",
+      "kind": "confusable",
+      "text": "奥兰群岛的道路有两个独特的方面将它们与芬兰其他地区区分开来:它们的路面往往带有红色调,并且它们使用类似于瑞典的外侧白虚线",
+      "src": {
+        "slug": "finland",
+        "anchor": "奥兰群岛-åland-islands",
+        "heading": "奥兰群岛 Åland Islands"
+      }
+    },
+    {
+      "from": "MN",
+      "to": [
+        "RU"
+      ],
+      "dim": "road-surface",
+      "kind": "similar",
+      "text": "布甘特(Bugant)镇周围有一大片森林,其中最引人注目的是狭窄的土路,两边的树木非常接近,看起来颇有俄罗斯风情",
+      "src": {
+        "slug": "mongolia",
+        "anchor": "偏远地区猜测技巧",
+        "heading": "偏远地区猜测技巧"
+      }
+    },
+    {
+      "from": "NG",
+      "to": [
+        "PH",
+        "TH"
+      ],
+      "dim": "road-surface",
+      "kind": "similar",
+      "text": "这种类似于菲律宾、泰国的水泥路面在埃邦伊州最为常见(95%)",
+      "src": {
+        "slug": "nigeria_teutonique",
+        "anchor": "埃努古州-贝努埃州-埃邦伊州",
+        "heading": "埃努古州、贝努埃州、埃邦伊州"
+      }
+    },
+    {
+      "from": "PH",
+      "to": [
+        "TH"
+      ],
+      "dim": "road-surface",
+      "kind": "same",
+      "text": "注:泰国也有大量水泥路",
+      "src": {
+        "slug": "philippines",
+        "anchor": "第一部分-识别菲律宾",
+        "heading": "第一部分:识别菲律宾"
+      }
+    },
+    {
+      "from": "RU",
+      "to": [
+        "TR",
+        "US"
+      ],
+      "dim": "road-surface",
+      "kind": "similar",
+      "text": "类似土耳其或者美国得克萨斯州,这种沥青相比普通沥青,有更多黑白参杂的斑点",
+      "src": {
+        "slug": "a_learnable_russia_supplementary_guide",
+        "anchor": "判断技巧-26",
+        "heading": "判断技巧"
+      }
+    },
+    {
+      "from": "UA",
+      "to": [
+        "RU"
+      ],
+      "dim": "road-surface",
+      "kind": "confusable",
+      "text": "大多数乡村道路都有很多坑洞、裂缝,且路面扭曲,而俄罗斯的道路通常要好一些",
+      "src": {
+        "slug": "ukraine",
+        "anchor": "第1-1部分-乌克兰特征技巧",
+        "heading": "第1.1部分 – 乌克兰特征技巧"
+      }
+    },
+    {
+      "from": "BD",
+      "to": [
+        "IN"
+      ],
+      "dim": "roof",
+      "kind": "same",
+      "text": "瓦片屋顶在孟加拉国并不常见,而且都是从印度的西孟加拉邦传入,因此只在Khulna的边境上发现",
+      "src": {
+        "slug": "bangladesh",
+        "anchor": "第二部分-辨别区域和行政区的线索",
+        "heading": "第二部分:辨别区域和行政区的线索"
+      }
+    },
+    {
+      "from": "CZ",
+      "to": [
+        "SK"
+      ],
+      "dim": "roof",
+      "kind": "same",
+      "text": "菱形瓦屋顶在捷克和斯洛伐克都很常见",
+      "src": {
+        "slug": "czechia",
+        "anchor": "第1-1部分-类似于斯洛伐克",
+        "heading": "第1.1部分 - 类似于斯洛伐克"
+      }
+    },
+    {
+      "from": "ES",
+      "to": [
+        "AD"
+      ],
+      "dim": "roof",
+      "kind": "same",
+      "text": "石板屋顶也可以在安道尔附近的比利牛斯山脉(下图1)和马德里东北部的山脉(下图2)中找到",
+      "src": {
+        "slug": "spain",
+        "anchor": "西班牙本土-建筑",
+        "heading": "西班牙本土 - 建筑"
+      }
+    },
+    {
+      "from": "LK",
+      "to": [
+        "ID"
+      ],
+      "dim": "roof",
+      "kind": "similar",
+      "text": "类似的屋顶在印尼部分地区也很常见",
+      "src": {
+        "slug": "sri-lanka",
+        "anchor": "第一步-分辨斯里兰卡",
+        "heading": "第一步 – 分辨斯里兰卡"
+      }
+    },
+    {
+      "from": "UA",
+      "to": [
+        "HU",
+        "CZ",
+        "SK"
+      ],
+      "dim": "roof",
+      "kind": "similar",
+      "text": "许多房子屋顶上都有橙色瓦片或菱形石板瓦,与匈牙利、捷克和斯洛伐克等中欧国家的屋顶相似",
+      "src": {
+        "slug": "ukraine",
+        "anchor": "第三步-特定位置技巧",
+        "heading": "第三步 – 特定位置技巧"
+      }
+    },
+    {
+      "from": "AU",
+      "to": [
+        "NZ",
+        "ZA"
+      ],
+      "dim": "script",
+      "kind": "confusable",
+      "text": "新西兰的让路标会用红色的文字,而不是黑色,而在南非,让路标则极为少见",
+      "src": {
+        "slug": "australia",
+        "anchor": "让路标",
+        "heading": "让路标"
+      }
+    },
+    {
+      "from": "CY",
+      "to": [
+        "GR"
+      ],
+      "dim": "script",
+      "kind": "same",
+      "text": "希腊语使用其它任何一种语言都不用的独特的字母表",
+      "src": {
+        "slug": "cyprus",
+        "anchor": "第-1-步-识别塞浦路斯",
+        "heading": "第 1 步 – 识别塞浦路斯"
+      }
+    },
+    {
+      "from": "CZ",
+      "to": [
+        "SK"
+      ],
+      "dim": "script",
+      "kind": "similar",
+      "text": "对于不会说捷克语和斯洛伐克语的人来说,捷克语和斯洛伐克语可能看起来很相似,但它们都有一些不同的字母:",
+      "src": {
+        "slug": "czechia",
+        "anchor": "第1-2部分-与斯洛伐克不同",
+        "heading": "第1.2部分 - 与斯洛伐克不同"
+      }
+    },
+    {
+      "from": "FO",
+      "to": [
+        "IS"
+      ],
+      "dim": "script",
+      "kind": "confusable",
+      "text": "不同之处在于,法罗语会使用字母Ø,而冰岛语则使用É和Þ",
+      "src": {
+        "slug": "faroe-islands",
+        "anchor": "第一步-认识法罗群岛",
+        "heading": "第一步 – 认识法罗群岛"
+      }
+    },
+    {
+      "from": "HR",
+      "to": [
+        "RS",
+        "ME"
+      ],
+      "dim": "script",
+      "kind": "similar",
+      "text": "塞尔维亚语和黑山语也非常相似,但塞尔维亚和黑山同时使用拉丁字母和西里尔字母",
+      "src": {
+        "slug": "croatia",
+        "anchor": "第一部分-辨认克罗地亚",
+        "heading": "第一部分:辨认克罗地亚"
+      }
+    },
+    {
+      "from": "KH",
+      "to": [
+        "LA"
+      ],
+      "dim": "script",
+      "kind": "similar",
+      "text": "泰语和老挝语的文字看起来很相似,但字母往往没有那么复杂",
+      "src": {
+        "slug": "cambodia",
+        "anchor": "第一部分-辨别柬埔寨",
+        "heading": "第一部分:辨别柬埔寨"
+      }
+    },
+    {
+      "from": "NO",
+      "to": [
+        "SE"
+      ],
+      "dim": "script",
+      "kind": "similar",
+      "text": "瑞典也有类似的标志,但字体明显不同:M的中间点不延伸到字母的底部",
+      "src": {
+        "slug": "norway",
+        "anchor": "第一节-辨识挪威",
+        "heading": "第一节 - 辨识挪威"
+      }
+    },
+    {
+      "from": "NZ",
+      "to": [
+        "AU"
+      ],
+      "dim": "script",
+      "kind": "same",
+      "text": "澳大利亚的让行标志样式相同,但文字为黑色",
+      "src": {
+        "slug": "new-zealand",
+        "anchor": "第一部分-辨别新西兰",
+        "heading": "第一部分:辨别新西兰"
+      }
+    },
+    {
+      "from": "PT",
+      "to": [
+        "ES"
+      ],
+      "dim": "script",
+      "kind": "confusable",
+      "text": "与西班牙语不同的是,葡萄牙语包括字母 Ç、Ã、Õ、Â 和 Ê,而不包括在西班牙语中非常常见的字母 Ñ",
+      "src": {
+        "slug": "portugal",
+        "anchor": "第一部分-辨别葡萄牙",
+        "heading": "第一部分:辨别葡萄牙"
+      }
+    },
+    {
+      "from": "RO",
+      "to": [
+        "IT"
+      ],
+      "dim": "script",
+      "kind": "similar",
+      "text": "罗马尼亚语是一种与意大利语相似的罗曼斯语,包括以下特殊字母:",
+      "src": {
+        "slug": "romania",
+        "anchor": "part-1-辨别罗马尼亚",
+        "heading": "Part 1. 辨别罗马尼亚"
+      }
+    },
+    {
+      "from": "RU",
+      "to": [
+        "FI"
+      ],
+      "dim": "script",
+      "kind": "same",
+      "text": "同时用西里尔字母和拉丁字母书写的城镇名在波罗的海边境区域和莫斯科周围很常见,在芬兰边境区域也能见到",
+      "src": {
+        "slug": "russia",
+        "anchor": "基础设施",
+        "heading": "基础设施"
+      }
+    },
+    {
+      "from": "TH",
+      "to": [
+        "LA"
+      ],
+      "dim": "script",
+      "kind": "similar",
+      "text": "而老挝文和高棉文看起来与泰文字相似",
+      "src": {
+        "slug": "thailand",
+        "anchor": "第一步-认识泰国",
+        "heading": "第一步 – 认识泰国"
+      }
+    },
+    {
+      "from": "UA",
+      "to": [
+        "BY",
+        "RS"
+      ],
+      "dim": "script",
+      "kind": "same",
+      "text": "小贴士:在欧洲,俄语、白俄罗斯语、塞尔维亚语和马其顿语这些语言同样使用西里尔字母",
+      "src": {
+        "slug": "ukraine",
+        "anchor": "第1-1部分-乌克兰特征技巧",
+        "heading": "第1.1部分 – 乌克兰特征技巧"
+      }
+    },
+    {
+      "from": "US",
+      "to": [
+        "FI"
+      ],
+      "dim": "script",
+      "kind": "confusable",
+      "text": "在密歇根州上半岛的汉考克镇,街道上的路牌既用英语也用芬兰语",
+      "src": {
+        "slug": "usa_mistystar_observer",
+        "anchor": "4-芬兰语",
+        "heading": "4.芬兰语"
+      }
+    },
+    {
+      "from": "VN",
+      "to": [
+        "RU"
+      ],
+      "dim": "script",
+      "kind": "same",
+      "text": "在藩切市(Phan Thiết)东部的沙滩度假区附近,大部分招牌的越南语旁同样写有专门针对俄罗斯游客的西里尔字母内容",
+      "src": {
+        "slug": "vietnam",
+        "anchor": "第三步-特定区域",
+        "heading": "第三步-特定区域"
+      }
+    },
+    {
+      "from": "120000",
+      "to": [
+        "130000"
+      ],
+      "dim": "shop-sign",
+      "kind": "same",
+      "text": "在河北省唐山市也有极少数店铺分布",
+      "src": {
+        "slug": "tianjin",
+        "anchor": "3-3-4-餐饮",
+        "heading": "3.3.4.餐饮"
+      }
+    },
+    {
+      "from": "US",
+      "to": [
+        "CA"
+      ],
+      "dim": "shop-sign",
+      "kind": "same",
+      "text": "是加拿大最受欢迎的连锁餐厅,但美国也有很多店铺",
+      "src": {
+        "slug": "united-states",
+        "anchor": "连锁店",
+        "heading": "连锁店"
+      }
+    },
+    {
+      "from": "EC",
+      "to": [
+        "DO",
+        "PR"
+      ],
+      "dim": "sign-arrow",
+      "kind": "similar",
+      "text": "多米尼加和波多黎各是唯二使用类似标志(字写在箭头里)的",
+      "src": {
+        "slug": "ecuador",
+        "anchor": "第一部分-识别厄瓜多尔",
+        "heading": "第一部分 – 识别厄瓜多尔"
+      }
+    },
+    {
+      "from": "ES",
+      "to": [
+        "IT",
+        "GR",
+        "AL"
+      ],
+      "dim": "sign-arrow",
+      "kind": "same",
+      "text": "南欧范围内,黑底白箭头也会出现在意大利、希腊和阿尔巴尼亚",
+      "src": {
+        "slug": "spain",
+        "anchor": "第一部分-辨别西班牙",
+        "heading": "第一部分:辨别西班牙"
+      }
+    },
+    {
+      "from": "FR",
+      "to": [
+        "ES",
+        "PT",
+        "RO"
+      ],
+      "dim": "sign-arrow",
+      "kind": "same",
+      "text": "_西班牙、葡萄牙和罗马尼亚也有这种箭头",
+      "src": {
+        "slug": "france",
+        "anchor": "第一步-认识法国",
+        "heading": "第一步 – 认识法国"
+      }
+    },
+    {
+      "from": "FR",
+      "to": [
+        "GB",
+        "IE"
+      ],
+      "dim": "sign-arrow",
+      "kind": "confusable",
+      "text": "在英国和爱尔兰也可以找到这些箭头,不过它们会指向左车道而不是右车道",
+      "src": {
+        "slug": "france",
+        "anchor": "第一步-认识法国",
+        "heading": "第一步 – 认识法国"
+      }
+    },
+    {
+      "from": "GR",
+      "to": [
+        "ES"
+      ],
+      "dim": "sign-arrow",
+      "kind": "same",
+      "text": "西班牙有相同的配色,但几乎总是有两个或四个箭头",
+      "src": {
+        "slug": "greece",
+        "anchor": "第-1-步-识别希腊",
+        "heading": "第 1 步 – 识别希腊"
+      }
+    },
+    {
+      "from": "JO",
+      "to": [
+        "IL"
+      ],
+      "dim": "sign-arrow",
+      "kind": "confusable",
+      "text": "您可以使用这个来区分约旦和以色列(黑底白箭头)",
+      "src": {
+        "slug": "jordan",
+        "anchor": "第-1-步-识别约旦",
+        "heading": "第 1 步 – 识别约旦"
+      }
+    },
+    {
+      "from": "LI",
+      "to": [
+        "CH"
+      ],
+      "dim": "sign-arrow",
+      "kind": "same",
+      "text": "与瑞士相同,列支敦士登的路标通常是白色的(小路)或蓝色的(大路),并且上面有一个用着对比色调的尖箭头",
+      "src": {
+        "slug": "liechtenstein",
+        "anchor": "第一步-辨认列支敦士登",
+        "heading": "第一步 - 辨认列支敦士登"
+      }
+    },
+    {
+      "from": "RS",
+      "to": [
+        "SI",
+        "ME",
+        "MK"
+      ],
+      "dim": "sign-arrow",
+      "kind": "same",
+      "text": "在欧洲,这种诱导转向标也可以在斯洛文尼亚、黑山和北马其顿找到",
+      "src": {
+        "slug": "serbia",
+        "anchor": "1-识别塞尔维亚",
+        "heading": "1 - 识别塞尔维亚"
+      }
+    },
+    {
+      "from": "SE",
+      "to": [
+        "LU"
+      ],
+      "dim": "sign-arrow",
+      "kind": "same",
+      "text": "黄蓝箭头也极罕见于卢森堡",
+      "src": {
+        "slug": "sweden",
+        "anchor": "第一部分-鉴别瑞典",
+        "heading": "第一部分 - 鉴别瑞典"
+      }
+    },
+    {
+      "from": "150000",
+      "to": [
+        "MN"
+      ],
+      "dim": "sign-color",
+      "kind": "same",
+      "text": "回鹘式蒙古文在内蒙古广泛使用,所有招牌、路牌基本都是双语的",
+      "src": {
+        "slug": "neimenggu",
+        "anchor": "第一部分-辨别内蒙古",
+        "heading": "第一部分:辨别内蒙古"
+      }
+    },
+    {
+      "from": "220000",
+      "to": [
+        "120000"
+      ],
+      "dim": "sign-color",
+      "kind": "similar",
+      "text": "辽源许多路牌背面画有安全警示漫画,这一点与天津类似",
+      "src": {
+        "slug": "jilin",
+        "anchor": "路牌-3",
+        "heading": "路牌"
+      }
+    },
+    {
+      "from": "420000",
+      "to": [
+        "310000"
+      ],
+      "dim": "sign-color",
+      "kind": "confusable",
+      "text": "武汉的路牌不通过背景颜色区分南北走向,外观与上海的非常相似,请注意区分",
+      "src": {
+        "slug": "hubei",
+        "anchor": "4-1-2-路牌-路灯-护栏",
+        "heading": "4.1.2 路牌/路灯/护栏"
+      }
+    },
+    {
+      "from": "AL",
+      "to": [
+        "IT"
+      ],
+      "dim": "sign-color",
+      "kind": "same",
+      "text": "意大利的停止标志和路牌也有同样的特征",
+      "src": {
+        "slug": "albania",
+        "anchor": "第一步-辨别阿尔巴尼亚",
+        "heading": "第一步-辨别阿尔巴尼亚"
+      }
+    },
+    {
+      "from": "AT",
+      "to": [
+        "DE"
+      ],
+      "dim": "sign-color",
+      "kind": "same",
+      "text": "德国有同样的路牌,但文字标识为“Einbahnstraße”",
+      "src": {
+        "slug": "austria",
+        "anchor": "第一步-辨识奥地利",
+        "heading": "第一步:辨识奥地利"
+      }
+    },
+    {
+      "from": "CH",
+      "to": [
+        "DK"
+      ],
+      "dim": "sign-color",
+      "kind": "similar",
+      "text": "在巴塞尔可以看到附在低矮的双杆中的大型蓝色路牌,它们和丹麦的方向指示牌有些相似",
+      "src": {
+        "slug": "switzerland",
+        "anchor": "step-3-spotlight-特定区域",
+        "heading": "Step 3 - Spotlight 特定区域"
+      }
+    },
+    {
+      "from": "CX",
+      "to": [
+        "AU"
+      ],
+      "dim": "sign-color",
+      "kind": "similar",
+      "text": "总的来说,圣诞岛的道路上的基础设施和澳大利亚本土较为相似,比如使用的限速标志、绿色背景的路牌等等",
+      "src": {
+        "slug": "christmas-island",
+        "anchor": "第一部分-辨别圣诞岛",
+        "heading": "第一部分:辨别圣诞岛"
+      }
+    },
+    {
+      "from": "CZ",
+      "to": [
+        "SK"
+      ],
+      "dim": "sign-color",
+      "kind": "same",
+      "text": "在捷克和斯洛伐克都可以看到涂有红白条纹的指示牌",
+      "src": {
+        "slug": "czechia",
+        "anchor": "第1-1部分-类似于斯洛伐克",
+        "heading": "第1.1部分 - 类似于斯洛伐克"
+      }
+    },
+    {
+      "from": "FI",
+      "to": [
+        "SE",
+        "IS"
+      ],
+      "dim": "sign-color",
+      "kind": "same",
+      "text": "瑞典和冰岛的标牌也有黄色底色的",
+      "src": {
+        "slug": "finland",
+        "anchor": "第-1-步-识别芬兰",
+        "heading": "第 1 步 – 识别芬兰"
+      }
+    },
+    {
+      "from": "GB",
+      "to": [
+        "IE"
+      ],
+      "dim": "sign-color",
+      "kind": "confusable",
+      "text": "爱尔兰路牌通常是双语的,爱尔兰语的地名为斜体,很容易与英国的路牌区分开来",
+      "src": {
+        "slug": "united-kingdom",
+        "anchor": "第-1-步-确定英国",
+        "heading": "第 1 步 – 确定英国"
+      }
+    },
+    {
+      "from": "LU",
+      "to": [
+        "BE"
+      ],
+      "dim": "sign-color",
+      "kind": "same",
+      "text": "比利时的路牌通常也显得很短,但可以有其他背景颜色——不仅仅是白色",
+      "src": {
+        "slug": "luxembourg",
+        "anchor": "step-1-鉴别卢森堡",
+        "heading": "Step 1 – 鉴别卢森堡"
+      }
+    },
+    {
+      "from": "LU",
+      "to": [
+        "NL"
+      ],
+      "dim": "sign-color",
+      "kind": "same",
+      "text": "此外,荷兰的路牌几乎都是蓝色背景,而且往往比高度长得多",
+      "src": {
+        "slug": "luxembourg",
+        "anchor": "step-1-鉴别卢森堡",
+        "heading": "Step 1 – 鉴别卢森堡"
+      }
+    },
+    {
+      "from": "NA",
+      "to": [
+        "ZA"
+      ],
+      "dim": "sign-color",
+      "kind": "same",
+      "text": "这种配色的路牌也被使用于南非以及其他的非洲南部国家",
+      "src": {
+        "slug": "namibia",
+        "anchor": "第一步-识别纳米比亚",
+        "heading": "第一步 – 识别纳米比亚"
+      }
+    },
+    {
+      "from": "SI",
+      "to": [
+        "HR",
+        "RS",
+        "MK",
+        "ME",
+        "AT"
+      ],
+      "dim": "sign-color",
+      "kind": "similar",
+      "text": "克罗地亚,塞尔维亚,北马其顿和黑山具有相似的指路标志,而奥地利的通常为白底,并带有蓝色边框",
+      "src": {
+        "slug": "slovenia",
+        "anchor": "第一步-辨别斯洛文尼亚",
+        "heading": "第一步——辨别斯洛文尼亚"
+      }
+    },
+    {
+      "from": "SI",
+      "to": [
+        "CZ"
+      ],
+      "dim": "sign-color",
+      "kind": "same",
+      "text": "捷克的路牌同样经常附着在墙上且为红色,但其路名中不会带有大多数斯洛文尼亚街道带有的“ulica”",
+      "src": {
+        "slug": "slovenia",
+        "anchor": "第一步-辨别斯洛文尼亚",
+        "heading": "第一步——辨别斯洛文尼亚"
+      }
+    },
+    {
+      "from": "ZA",
+      "to": [
+        "LS",
+        "SZ",
+        "BW"
+      ],
+      "dim": "sign-color",
+      "kind": "same",
+      "text": "在莱索托,斯威士兰与博茨瓦纳也可以见到同样设计的指路牌",
+      "src": {
+        "slug": "south-africa",
+        "anchor": "绿色的牌子",
+        "heading": "绿色的牌子"
+      }
+    },
+    {
+      "from": "EC",
+      "to": [
+        "AU"
+      ],
+      "dim": "sign-speed",
+      "kind": "similar",
+      "text": "译者注:类似的限速牌也会出现在澳大利亚等地",
+      "src": {
+        "slug": "ecuador",
+        "anchor": "第一部分-识别厄瓜多尔",
+        "heading": "第一部分 – 识别厄瓜多尔"
+      }
+    },
+    {
+      "from": "PR",
+      "to": [
+        "US"
+      ],
+      "dim": "sign-speed",
+      "kind": "same",
+      "text": "波多黎各的限速标志在形状和大小上与美国本土的限速标志相同",
+      "src": {
+        "slug": "puerto-rico",
+        "anchor": "第一步-识别波多黎各",
+        "heading": "第一步 - 识别波多黎各"
+      }
+    },
+    {
+      "from": "US",
+      "to": [
+        "CA"
+      ],
+      "dim": "sign-speed",
+      "kind": "confusable",
+      "text": "美国限速标志上的数字通常低于加拿大的数字,因为它们使用英里而不是公里",
+      "src": {
+        "slug": "united-states",
+        "anchor": "1-1-美国独有特征",
+        "heading": "1.1 - 美国独有特征"
+      }
+    },
+    {
+      "from": "AL",
+      "to": [
+        "GR"
+      ],
+      "dim": "soil",
+      "kind": "similar",
+      "text": "然而,希腊靠近阿尔巴尼亚边境的地区也有相当多类似的红土",
+      "src": {
+        "slug": "albania",
+        "anchor": "第一步-辨别阿尔巴尼亚",
+        "heading": "第一步-辨别阿尔巴尼亚"
+      }
+    },
+    {
+      "from": "BR",
+      "to": [
+        "AR"
+      ],
+      "dim": "soil",
+      "kind": "same",
+      "text": "阿根廷靠近巴西的米西奥内斯省(Misiones)以及世界上其他一些国家和地区也拥有深红色的土壤",
+      "src": {
+        "slug": "brazil",
+        "anchor": "第一步-识别巴西",
+        "heading": "第一步 – 识别巴西"
+      }
+    },
+    {
+      "from": "UY",
+      "to": [
+        "AR"
+      ],
+      "dim": "soil",
+      "kind": "similar",
+      "text": "这种红色的土壤在阿根廷环境相似的地区不太常见",
+      "src": {
+        "slug": "uruguay",
+        "anchor": "第一部分-辨别乌拉圭",
+        "heading": "第一部分:辨别乌拉圭"
+      }
+    },
+    {
+      "from": "SE",
+      "to": [
+        "FI"
+      ],
+      "dim": "streetlight",
+      "kind": "same",
+      "text": "在斯堪的纳维亚地区,芬兰也使用双螺栓固定,但芬兰的路灯是安装在杆顶的,而且灯杆支架要直得多",
+      "src": {
+        "slug": "sweden",
+        "anchor": "第一部分-鉴别瑞典",
+        "heading": "第一部分 - 鉴别瑞典"
+      }
+    },
+    {
+      "from": "530000",
+      "to": [
+        "500000"
+      ],
+      "dim": "taxi",
+      "kind": "confusable",
+      "text": "注意和重庆市区的黄色出租车进行区分",
+      "src": {
+        "slug": "yunnan",
+        "anchor": "昭通市",
+        "heading": "昭通市"
+      }
+    },
+    {
+      "from": "500000",
+      "to": [
+        "510000"
+      ],
+      "dim": "terrain",
+      "kind": "similar",
+      "text": "重庆市西部景观上与东部截然不同,更加平坦开阔,在街景景观上与四川更加接近",
+      "src": {
+        "slug": "a_deconstructed_chongqing",
+        "anchor": "西部",
+        "heading": "西部"
+      }
+    },
+    {
+      "from": "CZ",
+      "to": [
+        "SK"
+      ],
+      "dim": "terrain",
+      "kind": "confusable",
+      "text": "总的来说,斯洛伐克有更多的山脉,但也有更完全平坦的地区",
+      "src": {
+        "slug": "czechia",
+        "anchor": "第1-2部分-与斯洛伐克不同",
+        "heading": "第1.2部分 - 与斯洛伐克不同"
+      }
+    },
+    {
+      "from": "NA",
+      "to": [
+        "BW"
+      ],
+      "dim": "terrain",
+      "kind": "similar",
+      "text": "温得和克东部的景观与博茨瓦纳极其相似:总体上,地形平坦,气候干燥,土壤带有轻微的红色,路边分布有矮小的金色的草与灌木丛以及酸橙树",
+      "src": {
+        "slug": "namibia",
+        "anchor": "section-1",
+        "heading": ""
+      }
+    },
+    {
+      "from": "OM",
+      "to": [
+        "AE"
+      ],
+      "dim": "terrain",
+      "kind": "similar",
+      "text": "虽然中半部和南半部的大部分地区较为平坦,但北海岸有着类似阿联酋的干燥山脉",
+      "src": {
+        "slug": "oman",
+        "anchor": "第一步-辨认阿曼",
+        "heading": "第一步 - 辨认阿曼"
+      }
+    },
+    {
+      "from": "PE",
+      "to": [
+        "CO",
+        "BR"
+      ],
+      "dim": "terrain",
+      "kind": "similar",
+      "text": "亚马逊北部城市塔拉波托(Tarapoto)周围地区拥有中等高度树木覆盖的山脉,与哥伦比亚或巴西的丘陵地区看起来很相似",
+      "src": {
+        "slug": "peru",
+        "anchor": "第-2-步-区域特定技巧",
+        "heading": "第 2 步 – 区域特定技巧"
+      }
+    },
+    {
+      "from": "PE",
+      "to": [
+        "CL"
+      ],
+      "dim": "terrain",
+      "kind": "similar",
+      "text": "伊卡(Ica)、阿雷基帕(Arequipa)和塔克纳(Tacna)等城市附近的地区拥有贫瘠且大部平坦的沙漠景观,有些类似于智利北部",
+      "src": {
+        "slug": "peru",
+        "anchor": "第-2-步-区域特定技巧",
+        "heading": "第 2 步 – 区域特定技巧"
+      }
+    },
+    {
+      "from": "PE",
+      "to": [
+        "BR"
+      ],
+      "dim": "terrain",
+      "kind": "similar",
+      "text": "若地形起伏明显,则更接近巴西边境地区",
+      "src": {
+        "slug": "peru_region_guessing_guide",
+        "anchor": "马德雷德迪奥斯",
+        "heading": "马德雷德迪奥斯"
+      }
+    },
+    {
+      "from": "RE",
+      "to": [
+        "AU"
+      ],
+      "dim": "terrain",
+      "kind": "similar",
+      "text": "留尼汪岛是印度洋上的一个火山岛,纬度与澳大利亚的昆士兰州相似",
+      "src": {
+        "slug": "reunion",
+        "anchor": "step-1-鉴别留尼汪",
+        "heading": "Step 1 – 鉴别留尼汪"
+      }
+    },
+    {
+      "from": "TR",
+      "to": [
+        "SY"
+      ],
+      "dim": "terrain",
+      "kind": "confusable",
+      "text": "这里最显著的特点是完全没有树木,只有连绵起伏的金色麦田,这与毗邻叙利亚死寂一般的平坦地区截然不同",
+      "src": {
+        "slug": "guide_to_regionguess_turkey",
+        "anchor": "概述",
+        "heading": "概述"
+      }
+    },
+    {
+      "from": "450000",
+      "to": [
+        "350000",
+        "530000",
+        "510000",
+        "500000"
+      ],
+      "dim": "tree",
+      "kind": "same",
+      "text": "桉树在广东、福建、云南、四川、重庆也有",
+      "src": {
+        "slug": "guangxi",
+        "anchor": "自然地理",
+        "heading": "自然地理"
+      }
+    },
+    {
+      "from": "IN",
+      "to": [
+        "540000"
+      ],
+      "dim": "tree",
+      "kind": "similar",
+      "text": "针叶看起来与西藏长叶松很相似,但树冠整体显得更加参差、凌乱",
+      "src": {
+        "slug": "india",
+        "anchor": "景观与植被",
+        "heading": "景观与植被"
+      }
+    },
+    {
+      "from": "JE",
+      "to": [
+        "GB"
+      ],
+      "dim": "tree",
+      "kind": "same",
+      "text": "这些棕榈树也可以在英国大陆海岸线的某些部分找到",
+      "src": {
+        "slug": "jersey",
+        "anchor": "第-1-步-识别泽西",
+        "heading": "第 1 步 – 识别泽西"
+      }
+    },
+    {
+      "from": "LK",
+      "to": [
+        "PH"
+      ],
+      "dim": "tree",
+      "kind": "same",
+      "text": "棕榈树在菲律宾也很常见",
+      "src": {
+        "slug": "sri-lanka",
+        "anchor": "第一步-分辨斯里兰卡",
+        "heading": "第一步 – 分辨斯里兰卡"
+      }
+    },
+    {
+      "from": "PT",
+      "to": [
+        "ES"
+      ],
+      "dim": "tree",
+      "kind": "same",
+      "text": "注:这种松树的种植园在西班牙北部也很常见,尤其是加利西亚",
+      "src": {
+        "slug": "portugal",
+        "anchor": "第二部分-地区特点",
+        "heading": "第二部分:地区特点"
+      }
+    },
+    {
+      "from": "US",
+      "to": [
+        "MX"
+      ],
+      "dim": "tree",
+      "kind": "similar",
+      "text": "这里展示的是墨西哥扇形棕榈树,在加利福尼亚州和墨西哥湾沿岸最常见,但其它棕榈树种也有类似的分布范围",
+      "src": {
+        "slug": "united-states",
+        "anchor": "景观",
+        "heading": "景观"
+      }
+    },
+    {
+      "from": "ZA",
+      "to": [
+        "SZ"
+      ],
+      "dim": "tree",
+      "kind": "same",
+      "text": "在斯威士兰松树种植也很常见",
+      "src": {
+        "slug": "south-africa",
+        "anchor": "小松树",
+        "heading": "小松树"
+      }
+    },
+    {
+      "from": "150000",
+      "to": [
+        "650000"
+      ],
+      "dim": "vegetation",
+      "kind": "similar",
+      "text": "内蒙古西部降水较少,植被与其他西北省区相近,新疆杨、金叶榆为常见的行道树",
+      "src": {
+        "slug": "neimenggu",
+        "anchor": "第一部分-辨别内蒙古",
+        "heading": "第一部分:辨别内蒙古"
+      }
+    },
+    {
+      "from": "AR",
+      "to": [
+        "MX"
+      ],
+      "dim": "vegetation",
+      "kind": "confusable",
+      "text": "这片区域是一片典型的亚热带山地森林,有着阿根廷其他区域山区没有的茂密植被(所以其最大的难度在于在实战中与有时出现的太阳在北的墨西哥山区进行区分)",
+      "src": {
+        "slug": "a_learnable_argentina",
+        "anchor": "阿根廷西北部高原沙漠",
+        "heading": "阿根廷西北部高原沙漠"
+      }
+    },
+    {
+      "from": "PE",
+      "to": [
+        "BR"
+      ],
+      "dim": "vegetation",
+      "kind": "similar",
+      "text": "这里的特点是森林茂密,村庄很少,类似于巴西的内陆地区",
+      "src": {
+        "slug": "peru",
+        "anchor": "第-3-步-聚焦",
+        "heading": "第 3 步 – 聚焦"
+      }
+    },
+    {
+      "from": "AL",
+      "to": [
+        "TR"
+      ],
+      "dim": "watertank",
+      "kind": "similar",
+      "text": "土耳其的一些地区也有很多类似的水箱",
+      "src": {
+        "slug": "albania",
+        "anchor": "第一步-辨别阿尔巴尼亚",
+        "heading": "第一步-辨别阿尔巴尼亚"
+      }
+    }
+  ]
+}

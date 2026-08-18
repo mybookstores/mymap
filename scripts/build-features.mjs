@@ -2,7 +2,9 @@
 /**
  * 把散在 data/features/ 下的三种来源合成前端产物，并且**逐条校验**：
  *
- *   data/features/auto/<段>/<dim>.json  脚本抽的（整体覆盖）：sections=A 段、compare=A2 段
+ *   data/features/auto/<段>/<dim>.json  脚本抽的（整体覆盖）：
+ *        sections=A 段（按国家分节的汇总文档）、compare=A2 段（共有/独有/易混段落）、
+ *        mentions=B 段（正文里作者手写的跨国参照，只出 links.json，不出 claim）
  *   data/features/claims/<dim>.json  手写标注的（C 段，增量）
  *   data/features/{links,facts,taxonomy}.json  手写的关系 / 外部常识 / 受控取值
  *        ↓

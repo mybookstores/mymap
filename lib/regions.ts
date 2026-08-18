@@ -41,6 +41,8 @@ export interface DocNav {
 
 interface Nav {
   bySlug: Map<string, { region: DocRegion; all: string[] }>;
+  /** 反向：地区码 → 它的首篇攻略。文章页底部的特征关系要链到那个地区去 */
+  byCode: Map<string, DocLink>;
   order: string[];
   title: (slug: string) => string;
 }
@@ -57,6 +59,7 @@ function build(): Nav {
   const available = new Set(listDocSlugs());
 
   const bySlug = new Map<string, { region: DocRegion; all: string[] }>();
+  const byCode = new Map<string, DocLink>();
   for (const [kind, src] of [
     ['country', mapping.countries],
     ['province', mapping.provinces],
@@ -67,6 +70,7 @@ function build(): Nav {
       );
       const region: DocRegion = { kind, code, name: r.name };
       for (const s of all) bySlug.set(s, { region, all });
+      if (all.length) byCode.set(code, { slug: all[0], title: r.name });
     }
   }
 
@@ -77,9 +81,19 @@ function build(): Nav {
 
   return {
     bySlug,
+    byCode,
     order,
     title: (slug) => manifest[slug]?.title ?? tocTitle.get(slug) ?? slug,
   };
+}
+
+/**
+ * 地区码 → 首篇攻略。129 国里有 108 个国家没有攻略（特征关系照样能指向它们，
+ * 比如「与也门相同」），这时返回 null，页面退回到 `/?region=` 让地图去接。
+ */
+export function regionGuide(code: string): DocLink | null {
+  cache ??= build();
+  return cache.byCode.get(code) ?? null;
 }
 
 export function docNav(slug: string): DocNav {

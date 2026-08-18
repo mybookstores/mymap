@@ -90,7 +90,60 @@ ok(
   `导航里的攻略链接全部可达（${Object.values(codes).join('/')}）`,
 );
 
+// ── 1b. 「相似或容易混的地区」──────────────────────────────────
+// B 段抽出来的 302 条跨国参照挂在这儿。查的是三件事：这段在不在、条目指到的
+// 地方存不存在（108 个国家没有攻略，那些必须退回 /?region=，不能生成 404 链接）、
+// 以及超过 10 个时有没有如实写出「另有 N 个未列出」——截断了当没截过是数据不诚实。
+const rel = () =>
+  p.evaluate(() => {
+    const h = [...document.querySelectorAll('article nav h2')].find((x) => /相似或容易混/.test(x.textContent));
+    const sec = h?.closest('section');
+    return {
+      has: Boolean(sec),
+      note: sec?.querySelector('p')?.textContent?.trim() ?? '',
+      items: [...(sec?.querySelectorAll('li a') ?? [])].map((a) => ({
+        href: a.getAttribute('href'),
+        name: a.querySelector('span')?.textContent ?? '',
+        badge: a.querySelectorAll('span')[1]?.textContent ?? '',
+      })),
+    };
+  });
+
+const rZA = await rel();
+console.log(
+  `\n南非「相似或容易混」${rZA.items.length} 条：${rZA.items.map((i) => `${i.name}/${i.badge}→${i.href}`).join(' ')}`,
+);
+ok(rZA.has, '文章底部有「相似或容易混的地区」一段');
+ok(rZA.items.length >= 3, `列出了多个地区（实到 ${rZA.items.length} 个）`);
+ok(
+  rZA.items.every((i) => ['需区分', '相似', '也有'].includes(i.badge)),
+  '每条都标了关系强弱（需区分 / 相似 / 也有）',
+);
+ok(
+  rZA.items.every((i) => /^\/guide\/[a-z0-9_-]+\/$/.test(i.href) || /^\/\?region=[A-Z0-9]+$/.test(i.href)),
+  '链接要么指到攻略、要么退回地图深链（没攻略的国家不能生成 404 链接）',
+);
+const relCodes = await p.evaluate(async (hrefs) => {
+  const out = {};
+  for (const h of hrefs) out[h] = (await fetch(h, { method: 'HEAD' })).status;
+  return out;
+}, rZA.items.map((i) => i.href).filter((h) => h.startsWith('/guide/')));
+console.log(`目标页状态 ${JSON.stringify(relCodes)}`);
+ok(
+  Object.values(relCodes).every((c) => c === 200),
+  `指向的攻略页全部可达（${Object.values(relCodes).join('/') || '本页无攻略链接'}）`,
+);
+
+// 乌克兰被 11 个地区参照过，是唯一能验到「截断要说出来」的页面
+await p.goto(B + '/guide/ukraine/', { waitUntil: 'domcontentloaded' });
+const rUA = await rel();
+console.log(`乌克兰 ${rUA.items.length} 条 · ${rUA.note}`);
+ok(rUA.items.length === 10, `一页最多 10 个（实到 ${rUA.items.length}）`);
+ok(/另有 \d+ 个未列出/.test(rUA.note), `截掉的条数写在明面上（实到「${rUA.note}」）`);
+ok(rUA.items.some((i) => i.badge === '需区分'), '乌俄这种作者明说要区分的，标的是「需区分」');
+
 // ── 2. 从文章页点过去（这条不带 ?debug，只看链接与抽屉）────────
+await p.goto(B + '/guide/south-africa/', { waitUntil: 'domcontentloaded' });
 await p.locator('article nav a:has-text("在地图上看")').click();
 await p.waitForTimeout(13000);
 const url = p.url();

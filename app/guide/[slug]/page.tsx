@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { listDocSlugs, readDoc, extractHeadings, excerpt, imageUrls } from '@/lib/content';
-import { docNav } from '@/lib/regions';
+import { docNav, regionGuide } from '@/lib/regions';
+import { relatedRegions } from '@/lib/features';
 import { absUrl, SITE_NAME } from '@/lib/site';
 import { resolveImageMeta } from '@/lib/image-map.mjs';
 import ArticleRenderer from '@/components/ArticleRenderer';
@@ -63,6 +64,18 @@ export async function generateMetadata({
   };
 }
 
+/**
+ * 三种关系的说法要能一眼分开：「需区分」是作者明说容易混（最该点进去看），
+ * 「相似」是像但有别，「也有」是同一个特征两边都有。用词照作者的原话来，
+ * 不自己发明「相关度 87%」这种算出来的数字——这些关系是人写的，不是算的。
+ */
+const KIND_LABEL = { confusable: '需区分', similar: '相似', same: '也有' } as const;
+const KIND_STYLE = {
+  confusable: 'bg-[#c2410c]/10 text-[#c2410c]',
+  similar: 'bg-[#1f6bab]/10 text-[#1f6bab]',
+  same: 'bg-ink/5 text-ink/50',
+} as const;
+
 const fmtDate = (s: string | null | undefined) =>
   s ? new Date(s).toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' }) : null;
 
@@ -81,6 +94,8 @@ export default async function GuidePage({
     (h) => h.depth <= 2 && h.text.trim() !== '', // 纯图片标题不进目录
   );
   const date = fmtDate(meta.updatedAt);
+  // 特征关系。专题文档（电线杆 meta 大汇总这类）没有本国码，也就没有「与谁相似」
+  const related = nav.region ? relatedRegions(nav.region.code) : { list: [], more: 0 };
 
   return (
     <div className="min-h-dvh bg-paper text-ink">
@@ -176,6 +191,49 @@ export default async function GuidePage({
                       </Link>
                     </li>
                   ))}
+                </ul>
+              </section>
+            )}
+
+            {/* 「与谁像、跟谁容易混」——这是读完一篇最常想问的下一句。关系来自
+                作者在正文里写下的参照句（「在意大利也有同样的护栏末端」）与他把
+                哪几国写在同一节里，构建期由 features.json 算好，不发请求。
+                有攻略的地区链到那篇，没攻略的（108 个国家没有）退回地图。 */}
+            {related.list.length > 0 && nav.region && (
+              <section className="mb-8">
+                <h2 className="mb-1 text-sm font-semibold text-ink">
+                  与{nav.region.name}相似或容易混的地区
+                </h2>
+                <p className="mb-3 text-xs text-ink/45">
+                  来自攻略正文里作者写下的跨国参照
+                  {related.more > 0 && `，另有 ${related.more} 个未列出`}
+                </p>
+                <ul className="-mx-2.5 grid grid-cols-1 gap-x-6 sm:grid-cols-2">
+                  {related.list.map((r) => {
+                    const guide = regionGuide(r.code);
+                    return (
+                      <li key={r.code}>
+                        <Link
+                          href={guide ? `/guide/${guide.slug}/` : `/?region=${r.code}`}
+                          prefetch={false}
+                          className="flex items-baseline gap-2 rounded-md px-2.5 py-1.5 transition-colors hover:bg-ink/5"
+                        >
+                          <span className="shrink-0 text-sm text-ink/75">{r.name}</span>
+                          <span
+                            className={`shrink-0 rounded px-1.5 py-0.5 text-[11px] ${KIND_STYLE[r.kind]}`}
+                          >
+                            {KIND_LABEL[r.kind]}
+                          </span>
+                          {r.dims.length > 0 && (
+                            <span className="truncate text-xs text-ink/45">
+                              {r.dims.slice(0, 3).join('、')}
+                              {r.dims.length > 3 && ` +${r.dims.length - 3}`}
+                            </span>
+                          )}
+                        </Link>
+                      </li>
+                    );
+                  })}
                 </ul>
               </section>
             )}
