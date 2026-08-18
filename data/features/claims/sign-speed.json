@@ -1,0 +1,147 @@
+{
+  "_doc": [
+    "手工标注（C 段）：一句证据句 → 一条断言。**可以手改**，与 auto/ 下的产物不同，",
+    "这份不会被脚本覆盖。取值必须在 data/features/taxonomy.json 里声明过。",
+    "候选句由 node scripts/mine-candidates.mjs --dim=<id> 摊出来，判断是人做的：",
+    "关键词命中里混着否定句（「不是木杆」）和讲别国的句子（跨国参照走 links.json），",
+    "直接当断言等于把反例写成正例，而页面照常打开，没人会发现。"
+  ],
+  "dim": "sign-speed",
+  "source": "manual",
+  "claims": [
+    {
+      "c": "AL",
+      "v": [
+        "数字加粗"
+      ],
+      "text": "限速牌上的数字使用了粗体",
+      "src": {
+        "slug": "albania",
+        "anchor": "第一步-辨别阿尔巴尼亚",
+        "heading": "第一步-辨别阿尔巴尼亚"
+      }
+    },
+    {
+      "c": "AU",
+      "v": [
+        "红圈限速牌",
+        "白色矩形衬底"
+      ],
+      "text": "澳大利亚的限速牌为一个白色矩形，矩形内画有红圈，圈内写有黑色数字",
+      "src": {
+        "slug": "australia",
+        "anchor": "速度",
+        "heading": "速度"
+      }
+    },
+    {
+      "c": "CA",
+      "v": [
+        "写有 MAXIMUM"
+      ],
+      "text": "加拿大在限速牌上使用“maximum”",
+      "src": {
+        "slug": "canada",
+        "anchor": "第-1-部分-辨别加拿大",
+        "heading": "第 1 部分 – 辨别加拿大"
+      }
+    },
+    {
+      "c": "CA",
+      "v": [
+        "以公里计"
+      ],
+      "text": "安大略省限速标志的底部可能会有一块黑色部分，上面用白色写着“km/h”",
+      "src": {
+        "slug": "canada",
+        "anchor": "基础设施",
+        "heading": "基础设施"
+      }
+    },
+    {
+      "c": "CA",
+      "v": [
+        "双语限速牌"
+      ],
+      "text": "限速标志也是独特的双语标志",
+      "src": {
+        "slug": "canada",
+        "anchor": "偏远城镇和徒步拍摄者",
+        "heading": "偏远城镇和徒步拍摄者"
+      }
+    },
+    {
+      "c": "CH",
+      "v": [
+        "双语限速牌"
+      ],
+      "text": "限速标志上的文字因该地区的官方语言而异",
+      "src": {
+        "slug": "switzerland",
+        "anchor": "step-2-regional-and-canton-specific-clues-区域特定线索",
+        "heading": "Step 2 - Regional and canton-specific clues 区域特定线索"
+      }
+    },
+    {
+      "c": "CX",
+      "v": [
+        "红圈限速牌",
+        "白色矩形衬底"
+      ],
+      "text": "总的来说，圣诞岛的道路上的基础设施和澳大利亚本土较为相似，比如使用的限速标志、绿色背景的路牌等等",
+      "src": {
+        "slug": "christmas-island",
+        "anchor": "第一部分-辨别圣诞岛",
+        "heading": "第一部分:辨别圣诞岛"
+      }
+    },
+    {
+      "c": "KR",
+      "v": [
+        "白底圆形"
+      ],
+      "text": "请注意，圆形警告标志如限速标志为白色背景",
+      "src": {
+        "slug": "south-korea",
+        "anchor": "第一步-认识韩国",
+        "heading": "第一步 – 认识韩国"
+      }
+    },
+    {
+      "c": "MX",
+      "v": [
+        "极少设限速牌"
+      ],
+      "text": "墨西哥的道路上很少出现限速标识，但在瓦哈卡州，限速标识却比较常见",
+      "src": {
+        "slug": "mexico_deconstructed",
+        "anchor": "特殊的道路线",
+        "heading": "特殊的道路线"
+      }
+    },
+    {
+      "c": "US",
+      "v": [
+        "以英里计"
+      ],
+      "text": "美国限速标志上的数字通常低于加拿大的数字，因为它们使用英里而不是公里",
+      "src": {
+        "slug": "united-states",
+        "anchor": "1-1-美国独有特征",
+        "heading": "1.1 - 美国独有特征"
+      }
+    },
+    {
+      "c": "US",
+      "v": [
+        "写有 SPEED LIMIT"
+      ],
+      "text": "俄勒冈州的限速标志通常只标有单词 \"SPEED\"，而不是标准的 \"SPEED LIMIT\"",
+      "src": {
+        "slug": "united-states",
+        "anchor": "基础设施",
+        "heading": "基础设施"
+      }
+    }
+  ]
+}

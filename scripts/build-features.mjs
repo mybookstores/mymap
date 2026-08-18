@@ -143,12 +143,27 @@ for (const [file, source] of [
  */
 if (exists('data/features/facts.json')) {
   const f = readJson('data/features/facts.json');
+  // 有原文出处、且**说了取值**的断言优先，常识只补空缺：语料里能引到「乌干达行驶
+  // 方向为左行」，就不该再挂一条没出处的同话。反过来，只判断「这一维度有没有条目」
+  // 是不够的——A/A2 段抽出来的 auto 条目大多没有 v（整节比较、只带图），
+  // 它没说是哪边，压掉常识就等于把这个地区的行驶方向抹成空白。
+  let filled = 0;
+  let skipped = 0;
+  const stated = new Set();
+  for (const [dim, claims] of claimsByDim)
+    for (const c of claims) if (c.v?.length) stated.add(`${dim}|${c.c}`);
   for (const [dim, entries] of Object.entries(f.facts ?? {})) {
     check(dimById.has(dim), `facts.json：dims.json 里没有维度 ${dim}`);
     for (const [c, v] of Object.entries(entries)) {
+      if (stated.has(`${dim}|${c}`)) {
+        skipped++;
+        continue;
+      }
       push(dim, { c, v: Array.isArray(v) ? v : [v], source: 'fact', imgs: [] });
+      filled++;
     }
   }
+  console.log(`· 常识补录 ${filled} 条（另有 ${skipped} 条已有带取值的原文断言，让位）`);
 }
 
 // ── 逐条校验 ─────────────────────────────────────────────────────────────

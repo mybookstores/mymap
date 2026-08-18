@@ -13,3 +13,4 @@ public/vendor/
 .claude/settings.local.json
 tsconfig.tsbuildinfo
 .vercel
+data/features/candidates/

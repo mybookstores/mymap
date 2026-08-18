@@ -44,7 +44,7 @@
       "kw": ["中线", "中心线", "双黄", "虚线", "实线"] },
     { "id": "line-edge", "name": "道路边线", "family": "road", "batch": 1,
       "kw": ["边线", "路缘线", "白边线", "黄边线"] },
-    { "id": "curb", "name": "路缘石", "family": "road", "batch": 1,
+    { "id": "curb", "name": "路缘石与路肩", "family": "road", "batch": 1,
       "kw": ["路缘石", "缘石", "马路牙", "路肩"] },
     { "id": "guardrail", "name": "护栏", "family": "road", "batch": 2,
       "kw": ["护栏", "防撞", "波形梁", "钢索", "挡土"] },
