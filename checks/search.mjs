@@ -182,10 +182,18 @@ const nReg = nOf('region');
 const nTop = nOf('topic');
 console.log(`\n「国」${nReg} 地区 + ${nOf('feat')} 特征 + ${nTop} 专题，顺序 ${seq.join(',')}`);
 ok(seq.length === 8, `一共 8 行（实到 ${seq.length}）`);
-ok(nOf('feat') === 1, `特征保底（实到 ${nOf('feat')}）`);
+// 特征那段的行数会随标注长——「国」现在既命中「国旗与涂装」这一维，也命中
+// 「与邻国语言不相似」这个取值。所以量的是保底（至少露一行、最多占满 FEAT_SLOTS），
+// 不是写死几行：写死的话每标一批数据就红一次，红的还不是它要守的那件事。
+ok(nOf('feat') >= 1 && nOf('feat') <= 2, `特征保底（实到 ${nOf('feat')}）`);
 ok(nTop === 2, `专题保底两行（实到 ${nTop}）`);
 ok(
-  seq.join(',') === `${'region,'.repeat(nReg)}feat,topic,topic`,
+  seq.join(',') ===
+    [
+      ...Array(nReg).fill('region'),
+      ...Array(nOf('feat')).fill('feat'),
+      ...Array(nTop).fill('topic'),
+    ].join(','),
   '三段各自连续，顺序是 地区 → 特征 → 专题',
 );
 for (const [k, head] of [
@@ -274,11 +282,14 @@ const seqHB = await rows().evaluateAll((els) =>
   els.map((e) => `${e.dataset.feat ?? e.tagName}:${e.dataset.featV ?? ''}`),
 );
 console.log(`\n「黑白相间」${seqHB.length} 条（${seqHB.join(' ')}）`);
+// 同一个取值名会挂在好几个维度上（路缘石黑白相间、指路箭头黑白相间…），所以这里
+// 不数行数，只要求：出来的每一行都是「黑白相间」那一层、且路缘石那条在其中。
 ok(
-  seqHB.join(' ') === 'curb:黑白相间',
-  `只出路缘石那个取值一行（实到 ${seqHB.join(' ') || '无'}）`,
+  seqHB.length > 0 && seqHB.every((s) => s.endsWith(':黑白相间')) && seqHB.includes('curb:黑白相间'),
+  `每行都是黑白相间这一层、含路缘石（实到 ${seqHB.join(' ') || '无'}）`,
 );
-await p.keyboard.press('Enter');
+// 回车按的是高亮那一行，所以要点名点路缘石这条，不能赌它排第一
+await p.locator('#region-search-list [data-feat="curb"][data-feat-v="黑白相间"]').click();
 await p.waitForTimeout(1200);
 ok(
   (await p.locator('[data-feat-chip="curb"]').getAttribute('data-feat-v')) === '黑白相间',
@@ -310,22 +321,26 @@ await p.waitForTimeout(300);
 // ── 9. 专题：回车离开地图，落到文章页 ───────────────────────────
 // 放最后：这一条会真的跳走，后面的地区断言就没有 window.__map 了。
 // 「电线杆」三篇的标题里都带它、分组也叫「电线杆Meta」，一个地区都不匹配；
-// 但「电线杆材质」这一维会排在它们前面，所以要先 ↓ 一行再回车——否则回车按的是
-// 特征行，切的是地图，压根不会跳页。
+// 但特征行（电线杆材质这一维、路灯的「装于电线杆上」这个取值…）排在它们前面，
+// 所以要一路 ↓ 到第一篇专题再回车——否则回车按的是特征行，切的是地图，压根不会跳页。
+// 特征行有几行随标注长，这里数出来再走，别写死「↓ 一次」。
 await open();
 await p.locator('input[aria-label="搜索地区、特征或专题"]').fill('电线杆');
 await p.waitForTimeout(300);
 const seqDX = await rows().evaluateAll((els) =>
   els.map((e) => (e.dataset.feat ? 'feat' : e.tagName === 'A' ? 'topic' : 'region')),
 );
-await p.keyboard.press('ArrowDown');
-await p.waitForTimeout(100);
+const iTop = seqDX.indexOf('topic');
+for (let i = 0; i < iTop; i++) {
+  await p.keyboard.press('ArrowDown');
+  await p.waitForTimeout(80);
+}
 // 行文字是「标题 + 分组」两段，取第一段
-const firstTitle = (await rows().nth(1).innerText()).split('\n')[0].trim();
-console.log(`\n「电线杆」${seqDX.length} 条（${seqDX.join(',')}），第二行「${firstTitle}」`);
+const firstTitle = (await rows().nth(iTop).innerText()).split('\n')[0].trim();
+console.log(`\n「电线杆」${seqDX.length} 条（${seqDX.join(',')}），第 ${iTop + 1} 行「${firstTitle}」`);
 ok(
-  seqDX.join(',') === 'feat,topic,topic,topic',
-  `一维特征 + 三篇专题、没有地区（实到 ${seqDX.join(',')}）`,
+  iTop > 0 && !seqDX.includes('region') && seqDX.filter((t) => t === 'topic').length === 3,
+  `特征行在前、三篇专题在后、没有地区（实到 ${seqDX.join(',')}）`,
 );
 await p.keyboard.press('Enter');
 await p.waitForURL(/\/guide\/[^/]+\//, { timeout: 15000 });

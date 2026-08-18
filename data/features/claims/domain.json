@@ -1,0 +1,37 @@
+{
+  "_doc": [
+    "手工标注（C 段）：一句证据句 → 一条断言。**可以手改**，与 auto/ 下的产物不同，",
+    "这份不会被脚本覆盖。取值必须在 data/features/taxonomy.json 里声明过。",
+    "候选句由 node scripts/mine-candidates.mjs --dim=<id> 摊出来，判断是人做的：",
+    "关键词命中里混着否定句（「不是木杆」）和讲别国的句子（跨国参照走 links.json），",
+    "直接当断言等于把反例写成正例，而页面照常打开，没人会发现。"
+  ],
+  "dim": "domain",
+  "source": "manual",
+  "claims": [
+    {
+      "c": "UA",
+      "v": [
+        "州级二级域名"
+      ],
+      "text": "乌克兰偶尔会出现特定于各州的二级域名",
+      "src": {
+        "slug": "ukraine",
+        "anchor": "第二步-辨别具体区域",
+        "heading": "第二步 – 辨别具体区域"
+      }
+    },
+    {
+      "c": "UA",
+      "v": [
+        "州级二级域名"
+      ],
+      "text": "图中所示的是捷尔诺波尔州Ternopil的域名（.te.ua）",
+      "src": {
+        "slug": "ukraine",
+        "anchor": "第二步-辨别具体区域",
+        "heading": "第二步 – 辨别具体区域"
+      }
+    }
+  ]
+}

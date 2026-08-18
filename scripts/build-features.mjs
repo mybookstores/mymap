@@ -127,6 +127,34 @@ for (const [dir, source] of [...autoDirs.map((d) => [d, 'auto']), ['data/feature
   }
 }
 
+/**
+ * 同一句证据 auto 抽过、我又手工标了取值：这不是重复，是升级。auto 那条带图没有 `v`
+ * （A/A2 段整节抽，说不出取值），manual 那条有 `v` 没有图。合成一条：图留下、取值并上、
+ * 算 manual（取值是手判的）。不合的话 /meta 上同一句会并排出现两遍，校验也当重复报错——
+ * 那等于逼我为了绕开校验放弃给这句标取值。
+ */
+{
+  const keyOf = (c) => `${c.c}|${c.src?.slug ?? ''}#${c.src?.anchor ?? ''}|${c.text ?? ''}`;
+  let upgraded = 0;
+  for (const [dim, claims] of claimsByDim) {
+    const manual = new Map();
+    for (const c of claims) if (c.source === 'manual') manual.set(keyOf(c), c);
+    if (!manual.size) continue;
+    const kept = [];
+    for (const c of claims) {
+      const m = c.source === 'auto' && manual.get(keyOf(c));
+      if (!m) {
+        kept.push(c);
+        continue;
+      }
+      m.imgs = [...new Set([...(m.imgs ?? []), ...(c.imgs ?? [])])];
+      upgraded++;
+    }
+    claimsByDim.set(dim, kept);
+  }
+  if (upgraded) console.log(`· 手工取值升级 ${upgraded} 条 auto 断言（同句合成一条，图留下）`);
+}
+
 const links = [];
 for (const [file, source] of [
   ...autoDirs.map((d) => [`${d}/links.json`, 'auto']),
