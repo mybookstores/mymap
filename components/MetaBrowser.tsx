@@ -1,0 +1,469 @@
+'use client';
+
+/**
+ * 特征反查：一个特征 → 哪些地区也有；一个地区 → 它有哪些特征。
+ *
+ * 数据是 public/data/features.json（scripts/build-features.mjs 的产物，源头是
+ * data/features/ 下的标注）。两个方向共用同一份文件，所以只拉一次：
+ *   · `?d=pole-material` 维度视图：84 个地区各自的证据句、题图、出处锚点
+ *   · `?c=ZA`            地区视图：它在各维度上的断言 + 作者写下的相似/易混地区
+ *
+ * 三处刻意的取舍：
+ *
+ * 1. **导航在服务端渲染，证据在客户端拉。** 维度列表（哪些维度有多少断言）跟着
+ *    HTML 一起下来，不带 JS 也看得见这站到底标了些什么；244KB 的证据本体
+ *    （证据句 + 缩略图 URL）才走 fetch。这跟 /quiz 是同一笔账。
+ *
+ * 2. **URL 是真状态。** `?d=` / `?c=` 用 pushState 写回去，前进后退都能走，
+ *    地图上的「看证据」和文章页过来的链接落地即是那一屏。静态导出没有服务端
+ *    可读 query，所以不用 useSearchParams（那还要 Suspense 兜 CSR bailout），
+ *    直接读 window.location.search——首页的 ?region= 也是这么办的。
+ *
+ * 3. **取值级筛选还没有，就不装作有。** claims 里的 `v`（木杆 / 水泥杆这类受控
+ *    取值）目前全是 null，受控词表要等 C 段。所以这里按维度把全部证据列出来，
+ *    有 v 的条目顺手把取值标出来，而不是先造一个空的筛选器摆着。
+ */
+
+import { useEffect, useMemo, useState } from 'react';
+import { KIND_LABEL, relatedIndex, type Kind, type FeatureLink } from '@/lib/features-core';
+import { ArrowRight, Globe } from '@/components/icons';
+
+/** 服务端算好的维度概览：导航栏与覆盖度公示只需要这些 */
+export interface MetaDim {
+  id: string;
+  name: string;
+  family: string;
+  claims: number;
+  regions: number;
+  links: number;
+}
+
+/** 地区选择器用。slug 只有 66 个有攻略的地区才有 */
+export interface MetaRegion {
+  code: string;
+  name: string;
+  slug?: string;
+}
+
+interface Claim {
+  c: string;
+  v: string[] | null;
+  text: string;
+  src: { slug: string; anchor: string; heading?: string } | null;
+  source: 'auto' | 'manual' | 'fact';
+  thumb: string | null;
+  imgs: number;
+}
+
+interface FullDim {
+  id: string;
+  name: string;
+  family: string;
+  regions: string[];
+  claims: Claim[];
+}
+
+interface FeaturesData {
+  families: Record<string, string>;
+  dimNames: Record<string, string>;
+  regions: Record<string, { name: string; kind: string; group: string | null; guides: number }>;
+  dims: FullDim[];
+  links: FeatureLink[];
+}
+
+interface Props {
+  families: Record<string, string>;
+  /** dims.json 的顺序，按家族排好的 */
+  dims: MetaDim[];
+  regions: MetaRegion[];
+  /** 全 42 维里有多少维有断言——覆盖度要写在明面上 */
+  allDims: number;
+}
+
+type View = { k: 'dim'; id: string } | { k: 'region'; code: string };
+
+/** 关系标签的颜色。暗色底，与文章页那套纸面色不同一支 */
+const KIND_STYLE: Record<Kind, string> = {
+  confusable: 'bg-[#c2410c]/20 text-[#fb923c]',
+  similar: 'bg-accent/15 text-accent',
+  same: 'bg-surface-hi text-muted',
+};
+
+/** 地区选择器里一次最多列几个。174 个全铺出来会把详情挤到屏幕外 */
+const PICK_MAX = 18;
+
+export default function MetaBrowser({ families, dims, regions, allDims }: Props) {
+  const [data, setData] = useState<FeaturesData | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [q, setQ] = useState('');
+
+  const dimById = useMemo(() => new Map(dims.map((d) => [d.id, d])), [dims]);
+  const regionByCode = useMemo(() => new Map(regions.map((r) => [r.code, r])), [regions]);
+  // 落地默认给覆盖最广的那个维度（电线杆材质 84 个地区）：dims.json 顺序里的第一个
+  // 是路面材质，只有 2 条断言，开屏就是一片空白，看不出这页是干什么的
+  const defaultView = useMemo<View>(
+    () => ({ k: 'dim', id: dims.reduce((a, b) => (b.regions > a.regions ? b : a)).id }),
+    [dims],
+  );
+  const [view, setView] = useState<View>(defaultView);
+
+  useEffect(() => {
+    fetch('/data/features.json')
+      .then((r) => r.json())
+      .then(setData)
+      .catch(() => setFailed(true));
+  }, []);
+
+  // URL → 视图。挂载时读一次，前进后退再读一次（pushState 的另一半）
+  useEffect(() => {
+    const apply = () => {
+      const s = new URLSearchParams(window.location.search);
+      const c = s.get('c');
+      const d = s.get('d');
+      if (c && regionByCode.has(c)) setView({ k: 'region', code: c });
+      else if (d && dimById.has(d)) setView({ k: 'dim', id: d });
+      else setView(defaultView);
+    };
+    apply();
+    window.addEventListener('popstate', apply);
+    return () => window.removeEventListener('popstate', apply);
+  }, [dimById, regionByCode, defaultView]);
+
+  const go = (v: View) => {
+    setView(v);
+    window.history.pushState(null, '', v.k === 'dim' ? `?d=${v.id}` : `?c=${v.code}`);
+    // 详情整块换了内容，停在原来的滚动位置会让人以为点了没反应
+    window.scrollTo({ top: 0 });
+  };
+
+  const related = useMemo(() => (data ? relatedIndex(data) : null), [data]);
+  const nameOf = (code: string) => data?.regions[code]?.name ?? regionByCode.get(code)?.name ?? code;
+  const fullDim = (id: string) => data?.dims.find((d) => d.id === id) ?? null;
+
+  const hits = useMemo(() => {
+    const k = q.trim().toLowerCase();
+    if (!k) return [];
+    return regions.filter((r) => r.name.toLowerCase().includes(k) || r.code.toLowerCase() === k);
+  }, [q, regions]);
+
+  // ── 一条证据 ────────────────────────────────────────────────────────
+  const Evidence = ({ c, label }: { c: Claim; label: string }) => (
+    <div className="flex gap-3">
+      {c.thumb && (
+        // 缩略图只作旁证，不是主角：一屏几十条，每条一张 112px 的带子够了。
+        // 点「原文」进去才是那张 1600px 的图和它的上下文。
+        <img
+          src={c.thumb}
+          alt=""
+          loading="lazy"
+          className="h-16 w-24 shrink-0 rounded-md bg-surface object-cover"
+        />
+      )}
+      <div className="min-w-0 flex-1">
+        <p className="flex flex-wrap items-baseline gap-x-2">
+          <span className="text-sm text-body">{label}</span>
+          {c.v?.length ? (
+            <span className="rounded bg-accent/15 px-1.5 py-0.5 text-[11px] text-accent">
+              {c.v.join(' · ')}
+            </span>
+          ) : null}
+          {c.source === 'fact' && (
+            // 外部常识（行驶方向这类）没有证据句也没有出处，可信度不能被 UI 抹平
+            <span className="rounded bg-surface-hi px-1.5 py-0.5 text-[11px] text-faint">
+              常识补录
+            </span>
+          )}
+        </p>
+        {c.text ? (
+          <p className="mt-1 text-xs leading-relaxed text-muted">{c.text}</p>
+        ) : (
+          <p className="mt-1 text-xs text-faint">原文这一节只有配图，没有文字说明。</p>
+        )}
+        {c.src && (
+          <a
+            data-ev
+            href={`/guide/${c.src.slug}/#${c.src.anchor}`}
+            className="mt-1 inline-block text-xs text-mint transition-colors hover:text-bright"
+          >
+            原文 · {c.src.heading ?? c.src.anchor} →
+          </a>
+        )}
+      </div>
+    </div>
+  );
+
+  // ── 维度视图：这个特征还有谁也有 ────────────────────────────────────
+  const DimView = ({ d }: { d: MetaDim }) => {
+    const full = fullDim(d.id);
+    const byRegion = new Map<string, Claim[]>();
+    for (const c of full?.claims ?? []) {
+      if (!byRegion.has(c.c)) byRegion.set(c.c, []);
+      byRegion.get(c.c)!.push(c);
+    }
+    const groupOf = (code: string) => data?.regions[code]?.group ?? '';
+    const order = [...byRegion.keys()].sort(
+      (a, b) =>
+        groupOf(a).localeCompare(groupOf(b), 'zh') || nameOf(a).localeCompare(nameOf(b), 'zh'),
+    );
+
+    return (
+      <section data-meta="dim" data-meta-dim={d.id} data-regions={d.regions}>
+        <p className="text-xs text-faint">{families[d.family] ?? d.family}</p>
+        <h2 className="mt-1 text-2xl font-bold text-bright">{d.name}</h2>
+        <p className="mt-2 text-sm text-muted">
+          <span data-meta-n className="tabular-nums text-body">{d.regions}</span> 个地区 ·{' '}
+          <span className="tabular-nums">{d.claims}</span> 条断言
+          {d.links > 0 && (
+            <>
+              {' · '}
+              <span className="tabular-nums">{d.links}</span> 条作者写下的跨国参照
+            </>
+          )}
+        </p>
+
+        {/* 这一页最要紧的一个动作：把这 84 个地区同时点亮在地图上。
+            写成 <a> 而不是按钮：可以中键开新页、可以复制链接发给人 */}
+        <a
+          data-meta-map
+          href={`/?feat=${d.id}`}
+          className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-5 text-sm font-medium text-space transition-opacity duration-150 hover:opacity-90"
+        >
+          <Globe size={15} />
+          在地图上点亮这 {d.regions} 个地区
+        </a>
+
+        {!data && !failed && <p className="mt-8 text-sm text-faint">证据加载中…</p>}
+        {failed && (
+          <p className="mt-8 text-sm text-muted">
+            /data/features.json 请求失败。刷新一次；仍不行说明这次部署的产物不完整。
+          </p>
+        )}
+
+        <ul className="mt-8 space-y-6">
+          {order.map((code) => (
+            <li key={code} className="border-t border-hairline pt-5">
+              <div className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <button
+                  data-region-card
+                  data-code={code}
+                  onClick={() => go({ k: 'region', code })}
+                  className="text-sm font-semibold text-bright transition-colors hover:text-accent"
+                >
+                  {nameOf(code)}
+                </button>
+                {data?.regions[code]?.group && (
+                  <span className="text-xs text-faint">{data.regions[code].group}</span>
+                )}
+                <a
+                  href={`/?region=${code}`}
+                  className="text-xs text-muted transition-colors hover:text-bright"
+                >
+                  在地图上看
+                </a>
+              </div>
+              <div className="space-y-4">
+                {byRegion.get(code)!.map((c, i) => (
+                  <Evidence key={i} c={c} label={nameOf(code)} />
+                ))}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    );
+  };
+
+  // ── 地区视图：这个地区有哪些特征 ────────────────────────────────────
+  const RegionView = ({ code }: { code: string }) => {
+    const meta = regionByCode.get(code);
+    const mine = (data?.dims ?? [])
+      .map((d) => ({ d, claims: d.claims.filter((c) => c.c === code) }))
+      .filter((x) => x.claims.length > 0);
+    const rel = related?.get(code) ?? [];
+
+    return (
+      <section data-meta="region" data-meta-region={code}>
+        <p className="text-xs text-faint">
+          {data?.regions[code]?.kind === 'province' ? '省级行政区' : '国家或地区'} · {code}
+        </p>
+        <h2 className="mt-1 text-2xl font-bold text-bright">{nameOf(code)}</h2>
+        <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
+          <span>
+            <span data-meta-n className="tabular-nums text-body">{mine.length}</span> 个维度有断言
+          </span>
+          {meta?.slug && (
+            <a
+              href={`/guide/${meta.slug}/`}
+              className="text-mint transition-colors hover:text-bright"
+            >
+              读它的攻略 →
+            </a>
+          )}
+          <a href={`/?region=${code}`} className="transition-colors hover:text-bright">
+            在地图上看 →
+          </a>
+        </p>
+
+        {!data && !failed && <p className="mt-8 text-sm text-faint">证据加载中…</p>}
+        {data && mine.length === 0 && (
+          // 174 个地区里有一批只被别人参照过（「与也门相同」），自己一条断言都没有。
+          // 说清楚是「还没标」，不是「没有特征」
+          <p className="mt-8 text-sm text-muted">
+            这个地区还没有标注过的特征——它是被别处的攻略参照到才出现在这里的。
+          </p>
+        )}
+
+        <ul className="mt-8 space-y-6">
+          {mine.map(({ d, claims }) => (
+            <li key={d.id} className="border-t border-hairline pt-5">
+              <div className="mb-3 flex flex-wrap items-baseline gap-x-3">
+                <button
+                  data-dim-link
+                  data-code={d.id}
+                  onClick={() => go({ k: 'dim', id: d.id })}
+                  className="text-sm font-semibold text-bright transition-colors hover:text-accent"
+                >
+                  {d.name}
+                </button>
+                <span className="text-xs text-faint">
+                  另有 {Math.max(0, (dimById.get(d.id)?.regions ?? 1) - 1)} 个地区也标了这一维
+                </span>
+              </div>
+              <div className="space-y-4">
+                {claims.map((c, i) => (
+                  <Evidence key={i} c={c} label={d.name} />
+                ))}
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        {rel.length > 0 && (
+          <section data-meta-rel className="mt-10 border-t border-hairline pt-6">
+            <h3 className="text-sm font-semibold text-bright">相似或容易混的地区</h3>
+            <p className="mt-1 text-xs text-faint">
+              来自攻略正文里作者写下的跨国参照，不是算出来的相似度
+            </p>
+            <ul className="mt-4 -mx-2.5 grid grid-cols-1 gap-x-6 sm:grid-cols-2">
+              {rel.map((r) => (
+                <li key={r.code}>
+                  <button
+                    onClick={() => go({ k: 'region', code: r.code })}
+                    className="flex w-full items-baseline gap-2 rounded-md px-2.5 py-1.5 text-left transition-colors hover:bg-surface"
+                  >
+                    <span className="shrink-0 text-sm text-body">{r.name}</span>
+                    <span className={`shrink-0 rounded px-1.5 py-0.5 text-[11px] ${KIND_STYLE[r.kind]}`}>
+                      {KIND_LABEL[r.kind]}
+                    </span>
+                    {r.dims.length > 0 && (
+                      <span className="truncate text-xs text-faint">
+                        {r.dims.slice(0, 3).join('、')}
+                        {r.dims.length > 3 && ` +${r.dims.length - 3}`}
+                      </span>
+                    )}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </section>
+    );
+  };
+
+  const byFamily = Object.entries(families)
+    .map(([id, name]) => ({ id, name, list: dims.filter((d) => d.family === id) }))
+    .filter((f) => f.list.length > 0);
+
+  return (
+    <div className="lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-10">
+      {/* 导航。lg 以下就是页面顶部的一片胶囊，不做横向滚动条——390 宽上
+          横滚容器里的选中项会滚到看不见的地方，比换行更难用 */}
+      <nav className="mb-10 lg:sticky lg:top-20 lg:mb-0 lg:max-h-[calc(100dvh-6rem)] lg:self-start lg:overflow-y-auto">
+        {byFamily.map((f) => (
+          <div key={f.id} className="mb-4">
+            <p className="mb-1.5 text-[11px] text-faint">{f.name}</p>
+            <div className="flex flex-wrap gap-1.5">
+              {f.list.map((d) => {
+                const on = view.k === 'dim' && view.id === d.id;
+                return (
+                  <button
+                    key={d.id}
+                    data-dim={d.id}
+                    onClick={() => go({ k: 'dim', id: d.id })}
+                    aria-pressed={on}
+                    className={`rounded-full px-2.5 py-1.5 text-xs transition-colors duration-150 ${
+                      on ? 'bg-accent text-space' : 'bg-surface text-muted hover:bg-surface-hi hover:text-body'
+                    }`}
+                  >
+                    {d.name}
+                    <span className="ml-1 tabular-nums opacity-70">{d.regions}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+
+        <div className="mt-6 border-t border-hairline pt-4">
+          <label htmlFor="meta-pick" className="text-[11px] text-faint">
+            按地区看
+          </label>
+          <input
+            id="meta-pick"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder="如 南非 / 越南"
+            className="mt-1.5 min-h-11 w-full rounded-lg bg-surface px-3 text-xs text-bright outline-none placeholder:text-faint focus:bg-surface-hi lg:min-h-0 lg:py-2"
+          />
+          {q.trim() && (
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {hits.slice(0, PICK_MAX).map((r) => (
+                <button
+                  key={r.code}
+                  data-pick={r.code}
+                  onClick={() => go({ k: 'region', code: r.code })}
+                  className="rounded-full bg-surface px-2.5 py-1.5 text-xs text-muted transition-colors hover:bg-surface-hi hover:text-body"
+                >
+                  {r.name}
+                </button>
+              ))}
+              {hits.length === 0 && (
+                <p className="text-xs text-muted">
+                  这 {regions.length} 个有特征数据的地区里没有它
+                </p>
+              )}
+              {hits.length > PICK_MAX && (
+                <span className="self-center text-xs text-faint">
+                  还有 {hits.length - PICK_MAX} 个
+                </span>
+              )}
+            </div>
+          )}
+        </div>
+
+        <p className="mt-6 text-[11px] leading-relaxed text-faint">
+          词表里 {allDims} 个维度，其中 {dims.length} 个已有断言。没标的维度不出现在这儿，
+          不用「暂无数据」占一格。
+        </p>
+      </nav>
+
+      <div className="min-w-0">
+        {view.k === 'dim' ? (
+          <DimView d={dimById.get(view.id) ?? dims[0]} />
+        ) : (
+          <RegionView code={view.code} />
+        )}
+
+        <p className="mt-12 border-t border-hairline pt-5 text-xs leading-relaxed text-faint">
+          取值级的筛选（把「木杆」和「水泥杆」分开列）要等受控取值表建起来，
+          现在每个维度直接把全部证据按地区列出来。想继续读原文就点每条证据下面的链接，
+          锚点在构建期断言过一定跳得中。
+          <a href="/quiz/" className="ml-2 inline-flex items-center gap-1 text-mint hover:text-bright">
+            拿这些图去做题 <ArrowRight size={12} />
+          </a>
+        </p>
+      </div>
+    </div>
+  );
+}

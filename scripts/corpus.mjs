@@ -313,4 +313,6 @@ export function dimMatcher(dim) {
   };
 }
 
-export const loadDims = () => readJson('data/features/dims.json').dims;
+/** 整份维度表（含 families 中文名）。家族名也是数据，前端从产物里读 */
+export const loadDimsFile = () => readJson('data/features/dims.json');
+export const loadDims = () => loadDimsFile().dims;

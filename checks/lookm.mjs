@@ -69,9 +69,9 @@ await p.screenshot({ path: 'shots/lookm-home.png' });
 // 专题行的标题最长有 34 个全角字（「西湖十景-曲院风荷 An Integrated World 题库配比」），
 // 靠 truncate 收在 250px 宽的列表里；少了它，这一行的 min-content 就是整条标题宽，
 // 把列表连页面一起撑宽——/guides 和文章页导航都栽过同一个坑。
-await p.locator('button[aria-label="搜索地区或专题"]').tap();
+await p.locator('button[aria-label="搜索地区、特征或专题"]').tap();
 await p.waitForTimeout(300);
-await p.locator('input[aria-label="搜索地区或专题"]').fill('电线杆');
+await p.locator('input[aria-label="搜索地区、特征或专题"]').fill('电线杆');
 await p.waitForTimeout(400);
 const sl = await p.locator('#region-search-list').boundingBox();
 const slOver = await p.evaluate(
@@ -189,6 +189,56 @@ ok(qFeed === 0, `/quiz 反馈展开后横向溢出 ${qFeed}px`);
 const nb = await p.locator('[data-quiz-next]').boundingBox();
 ok(nb.height >= 44, `「下一题」高 ${Math.round(nb.height)}px`);
 await p.screenshot({ path: 'shots/lookm-quiz-feedback.png' });
+
+// 9. /meta 在 390 宽下：维度导航、证据条、地区画像都不横向溢出
+// 这一页最容易撑宽的三处：lg 以下维度胶囊要换行（不做横滚——选中项会滚到看不见的
+// 地方）；证据条是「112px 缩略图 + 一段证据句」的两列 flex，文字那列少了 min-w-0
+// 就会按 min-content 撑开；地区画像的相似地区是两列 grid，小屏必须掉成一列。
+await p.goto(B + '/meta/', { waitUntil: 'domcontentloaded' });
+await p.locator('[data-meta="dim"]').waitFor();
+const mNav = await overOf();
+ok(mNav === 0, `/meta 导航区横向溢出 ${mNav}px`);
+const mChip = await p.locator('nav button[data-dim]').first().boundingBox();
+ok(mChip.x >= 0 && mChip.x + mChip.width <= 390, '维度胶囊未溢出屏幕');
+const mCta = await p.locator('[data-meta-map]').boundingBox();
+ok(mCta.height >= 44, `「在地图上点亮」高 ${Math.round(mCta.height)}px（HIG 最小热区 44）`);
+ok(mCta.x + mCta.width <= 390, '那枚按钮整块在屏内');
+const mPick = await p.locator('#meta-pick').boundingBox();
+ok(mPick.height >= 44, `地区搜索框高 ${Math.round(mPick.height)}px`);
+// 证据本体是客户端 fetch 的，等第一条出来再量
+await p.locator('[data-region-card]').first().waitFor({ timeout: 20000 });
+await p.waitForTimeout(500);
+const mEv = await p.evaluate(() => {
+  const rows = [...document.querySelectorAll('[data-ev]')].map((a) =>
+    a.closest('div.flex-1')?.getBoundingClientRect() ?? a.getBoundingClientRect(),
+  );
+  return {
+    over: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    right: Math.round(Math.max(...rows.map((r) => r.right))),
+    n: rows.length,
+  };
+});
+console.log(`/meta 证据条 ${mEv.n} 条，右缘 ${mEv.right}，横向溢出 ${mEv.over}px`);
+ok(mEv.over === 0, `/meta 维度视图横向溢出 ${mEv.over}px`);
+ok(mEv.right <= 390, `证据条右缘 ${mEv.right}（应 ≤390）`);
+await p.screenshot({ path: 'shots/lookm-meta-dim.png' });
+
+await p.goto(B + '/meta/?c=US', { waitUntil: 'domcontentloaded' });
+await p.locator('[data-meta="region"]').waitFor();
+await p.locator('[data-meta-rel]').waitFor({ timeout: 20000 });
+const mReg = await p.evaluate(() => {
+  const li = [...document.querySelectorAll('[data-meta-rel] li')].map((e) => e.getBoundingClientRect());
+  return {
+    over: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    cols: new Set(li.map((r) => Math.round(r.x))).size,
+    right: Math.round(Math.max(...li.map((r) => r.right))),
+  };
+});
+console.log(`/meta 地区画像：相似地区 ${mReg.cols} 列，右缘 ${mReg.right}，横向溢出 ${mReg.over}px`);
+ok(mReg.over === 0, `/meta 地区画像横向溢出 ${mReg.over}px`);
+ok(mReg.cols === 1, `相似地区在 390 宽上掉成一列（实到 ${mReg.cols} 列）`);
+ok(mReg.right <= 390, `相似地区右缘 ${mReg.right}`);
+await p.screenshot({ path: 'shots/lookm-meta-region.png' });
 
 await browser.close();
 done();

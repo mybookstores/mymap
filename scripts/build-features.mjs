@@ -31,7 +31,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { extractHeadings } from '../lib/headings.mjs';
 import { resolveImageMeta, resolveImageThumb } from '../lib/image-map.mjs';
-import { ROOT, exists, loadCorpus, loadDims, read, readJson, writeJson } from './corpus.mjs';
+import { ROOT, exists, loadCorpus, loadDimsFile, read, readJson, writeJson } from './corpus.mjs';
 
 /** 同一个（维度, 地区）最多出几张题图 */
 const PER_REGION = 4;
@@ -39,7 +39,10 @@ const PER_REGION = 4;
 const VERIFY_ONLY = process.argv.includes('--verify');
 
 const C = loadCorpus();
-const dims = loadDims();
+const dimsFile = loadDimsFile();
+const dims = dimsFile.dims;
+/** 家族 id → 中文名。/meta 按它分栏，所以缺一个就是页面上一栏没标题 */
+const families = dimsFile.families ?? {};
 const dimById = new Map(dims.map((d) => [d.id, d]));
 
 /** 校验失败收集起来一次全报，别让人跑一次修一条 */
@@ -149,6 +152,10 @@ if (exists('data/features/facts.json')) {
 }
 
 // ── 逐条校验 ─────────────────────────────────────────────────────────────
+// 先校 dims.json 自己：家族名缺一个，/meta 上就多出一栏没有标题的孤儿维度
+for (const d of dims)
+  check(Boolean(families[d.family]), `dims.json：维度 ${d.id} 的家族 ${d.family} 不在 families 里`);
+
 /** (dim,img) → 出现过的地区集合。一张图落在多个国家名下就没有唯一答案 */
 const ownersOfImg = new Map();
 const seenClaim = new Set();
@@ -256,6 +263,9 @@ for (const d of dims) {
     name: d.name,
     family: d.family,
     ask: d.ask ?? null,
+    // 候选关键词也发给前端：首页搜第三段靠它，搜「木杆」「靠左」能落到维度上，
+    // 而不是只能记住「电线杆材质」这个正式名。它本来就是给人看的词表。
+    kw: d.kw,
     regions: [...new Set(claims.map((c) => c.c))].sort(),
     claims: claims.map((c) => ({
       c: c.c,
@@ -279,6 +289,8 @@ const features = {
     'source=auto 脚本抽的 / manual 手写标注 / fact 外部常识（无证据句，前端要标注出来）。',
     'regions[code].group 是作者在汇总文档里把它归在哪一节（洲或洋），干扰项按它挑。',
     'src.anchor 已由构建期断言过在文档标题里，`/guide/<slug>/#<anchor>` 一定跳得中。',
+    'dims 只收「有断言的维度」；dimNames 是全 42 维的名字表，用来给只有关系没有',
+    '断言的维度（tree、vegetation…）在页面上写出中文名，不然那里会漏出英文 id。',
   ],
   counts: {
     dims: outDims.length,
@@ -286,9 +298,36 @@ const features = {
     regions: Object.keys(regions).length,
     links: links.length,
   },
+  families,
+  dimNames: Object.fromEntries(dims.map((d) => [d.id, d.name])),
   regions,
   dims: outDims,
   links: links.map(({ source, ...l }) => ({ ...l, source })),
+};
+
+/**
+ * 首页要用的瘦身版：只有维度和命中的地区码，没有证据句、没有图。
+ *
+ * 为什么不让首页直接读 features.json：那份 246KB（gzip 55KB）里九成是证据句和
+ * 缩略图 URL，首页一样都不用——它只需要「搜索里列哪些维度」和「?feat=<dim> 该点亮
+ * 哪些地区」。一张地图站的首屏不该为了搜索框里两行结果多下 55KB。
+ */
+const featDims = {
+  _doc: [
+    'node scripts/build-features.mjs 的产物，首页（搜索第三段 + ?feat= 筛选）用。别手改。',
+    'features.json 的瘦身版：只有维度与命中的地区码，证据句、缩略图都不在这儿。',
+    'regions 里可能有地图上没有面要素的地区（RE 留尼汪这类），点亮时会少几个，',
+    '首页要把「数据里 N 个 / 地图上 M 个」的差额如实写出来。',
+  ],
+  families,
+  dims: outDims.map((d) => ({
+    id: d.id,
+    name: d.name,
+    family: d.family,
+    kw: d.kw,
+    claims: d.claims.length,
+    regions: d.regions,
+  })),
 };
 
 // ── quiz.json ───────────────────────────────────────────────────────────
@@ -407,6 +446,7 @@ if (VERIFY_ONLY) {
 } else {
   for (const [p, v] of [
     ['public/data/features.json', features],
+    ['public/data/feat-dims.json', featDims],
     ['public/data/quiz.json', quiz],
   ]) {
     writeJson(p, v, { pretty: false });

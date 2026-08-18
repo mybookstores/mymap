@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { listDocSlugs, readDoc, extractHeadings, excerpt, imageUrls } from '@/lib/content';
 import { docNav, regionGuide } from '@/lib/regions';
 import { relatedRegions } from '@/lib/features';
+import { KIND_LABEL } from '@/lib/features-core';
 import { absUrl, SITE_NAME } from '@/lib/site';
 import { resolveImageMeta } from '@/lib/image-map.mjs';
 import ArticleRenderer from '@/components/ArticleRenderer';
@@ -64,12 +65,9 @@ export async function generateMetadata({
   };
 }
 
-/**
- * 三种关系的说法要能一眼分开：「需区分」是作者明说容易混（最该点进去看），
- * 「相似」是像但有别，「也有」是同一个特征两边都有。用词照作者的原话来，
- * 不自己发明「相关度 87%」这种算出来的数字——这些关系是人写的，不是算的。
- */
-const KIND_LABEL = { confusable: '需区分', similar: '相似', same: '也有' } as const;
+/** 关系用词（需区分 / 相似 / 也有）在 lib/features-core.ts，与 /meta 共用一份，
+ *  免得同一对国家在两个页面上被说成不同的关系。这里只定颜色：文章页是纸面浅色，
+ *  /meta 在暗色地图那套里，色值本来就不一样。 */
 const KIND_STYLE = {
   confusable: 'bg-[#c2410c]/10 text-[#c2410c]',
   similar: 'bg-[#1f6bab]/10 text-[#1f6bab]',

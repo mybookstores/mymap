@@ -1,13 +1,14 @@
 import { BASE as B, isBeaconNoise, launch, reporter } from './_harness.mjs';
 
-// 搜索的七条路，每条都单独走一遍：
+// 搜索的九条路，每条都单独走一遍：
 //  普通国家 / 中国（不设单省选中态）/ 省份（要先进分省模式）/
 //  没有面要素的 7 个之一（只开抽屉、地图不动）/ 无结果 /
-//  地区与专题混排（地区在前，专题保底两行）/ 专题（跳文章页，不动地图）。
+//  三段混排（地区在前、特征居中、专题保底两行）/ 键盘 /
+//  特征（不跳页，就地把地图切进筛选态）/ 专题（跳文章页，不动地图）。
 // 外加键盘：⌘K 唤起、↑↓ 选、Esc 关。
 //
-// 地区行是 <button>，专题行是 <a href="/guide/…">——分辨两类就靠标签名，
-// 不用去猜行里那串文字。
+// 三类行的分辨方式：专题行是 <a href="/guide/…">，特征行带 data-feat（它也是
+// <button>，跟地区行的标签名一样，所以不能只看标签名），其余就是地区行。
 //
 // reducedMotion 是为了停掉自转：不然「地图不动」这条断言在 8 秒闲置后必然假失败。
 
@@ -45,7 +46,7 @@ const drawer = () =>
     };
   });
 const open = async () => {
-  await p.locator('button[aria-label="搜索地区或专题"]').click();
+  await p.locator('button[aria-label="搜索地区、特征或专题"]').click();
   await p.waitForTimeout(200);
 };
 const rows = () => p.locator('[role="option"]');
@@ -58,7 +59,7 @@ const reset = async () => {
 
 // ── 1. 普通国家：印 → 印度尼西亚 10 篇 ──────────────────────────
 await open();
-await p.locator('input[aria-label="搜索地区或专题"]').fill('印');
+await p.locator('input[aria-label="搜索地区、特征或专题"]').fill('印');
 await p.waitForTimeout(300);
 const first = await rows().first().innerText();
 console.log(`\n「印」首条：${first.replace(/\n/g, ' ')}（共 ${await rows().count()} 条）`);
@@ -83,7 +84,7 @@ await reset();
 
 // ── 2. 中国：等同点中国，飞过去但不设选中态 ────────────────────
 await open();
-await p.locator('input[aria-label="搜索地区或专题"]').fill('中国');
+await p.locator('input[aria-label="搜索地区、特征或专题"]').fill('中国');
 await p.waitForTimeout(300);
 await p.keyboard.press('Enter');
 await p.waitForTimeout(2600);
@@ -106,7 +107,7 @@ await reset();
 // ── 3. 省份：要先进分省模式 ─────────────────────────────────────
 // 用四川不用北京：北京一篇攻略都没有，本来就不该进搜索
 await open();
-await p.locator('input[aria-label="搜索地区或专题"]').fill('四川');
+await p.locator('input[aria-label="搜索地区、特征或专题"]').fill('四川');
 await p.waitForTimeout(300);
 await p.keyboard.press('Enter');
 await p.waitForTimeout(2600);
@@ -128,7 +129,7 @@ await reset();
 // ── 4. 留尼汪：有攻略但 50m 里没有面要素 → 只开抽屉，地图不动 ────
 const before = await view();
 await open();
-await p.locator('input[aria-label="搜索地区或专题"]').fill('留尼汪');
+await p.locator('input[aria-label="搜索地区、特征或专题"]').fill('留尼汪');
 await p.waitForTimeout(300);
 const nRE = await rows().count();
 await p.keyboard.press('Enter');
@@ -147,12 +148,12 @@ await reset();
 // ── 5. 无结果 ───────────────────────────────────────────────────
 await open();
 // 不用「蒙古」：它是「内蒙古自治区」的子串，照样出结果。乍得才是真的一篇没有
-await p.locator('input[aria-label="搜索地区或专题"]').fill('乍得');
+await p.locator('input[aria-label="搜索地区、特征或专题"]').fill('乍得');
 await p.waitForTimeout(300);
 ok(await rows().count() === 0, '乍得没有攻略，不出结果');
 ok(
-  await p.locator('text=没有找到相关地区或专题').isVisible(),
-  '给了「没有找到相关地区或专题」',
+  await p.locator('text=没有找到相关地区、特征或专题').isVisible(),
+  '给了「没有找到相关地区、特征或专题」',
 );
 ok(
   await p.locator('#region-search-list a[href="/guides/"]').isVisible(),
@@ -160,29 +161,39 @@ ok(
 );
 await p.keyboard.press('Escape');
 await p.waitForTimeout(300);
-ok(await p.locator('input[aria-label="搜索地区或专题"]').count() === 0, 'Esc 收回输入框');
+ok(await p.locator('input[aria-label="搜索地区、特征或专题"]').count() === 0, 'Esc 收回输入框');
 
-// ── 6. 混排：地区在前，但不能把专题挤没 ─────────────────────────
+// ── 6. 混排：地区在前，特征居中，专题不能被挤没 ─────────────────
 // 「国」是最挤的那种前缀：9 个地区（孟加拉国/中国/韩国/泰国…，加上别名更多）
-// 撞上 16 篇专题（跨国越境街景、各国电线杆 meta…）。8 行里必须留得下专题，
-// 否则「专题进搜索」这件事在最常见的输入下等于没做。
+// 撞上 16 篇专题（跨国越境街景、各国电线杆 meta…），再加一个维度（国旗与涂装）。
+// 8 行里三段都要露得出来，否则「专题/特征进搜索」这件事在最常见的输入下等于没做。
+//
+// 地区行和特征行现在都是 <button>，光看标签名分不出来了，靠 data-feat 认特征那段。
 await open();
-await p.locator('input[aria-label="搜索地区或专题"]').fill('国');
+await p.locator('input[aria-label="搜索地区、特征或专题"]').fill('国');
 await p.waitForTimeout(300);
-const nReg = await p.locator('#region-search-list button[role="option"]').count();
-const nTop = await p.locator('#region-search-list a[role="option"]').count();
-const kinds = await rows().evaluateAll((els) => els.map((e) => e.tagName));
-console.log(`\n「国」${nReg} 地区 + ${nTop} 专题，顺序 ${kinds.join(',')}`);
-ok(nReg + nTop === 8, `一共 8 行（实到 ${nReg + nTop}）`);
+const seq = await rows().evaluateAll((els) =>
+  els.map((e) => (e.dataset.feat ? 'feat' : e.tagName === 'A' ? 'topic' : 'region')),
+);
+const nOf = (k) => seq.filter((t) => t === k).length;
+const nReg = nOf('region');
+const nTop = nOf('topic');
+console.log(`\n「国」${nReg} 地区 + ${nOf('feat')} 特征 + ${nTop} 专题，顺序 ${seq.join(',')}`);
+ok(seq.length === 8, `一共 8 行（实到 ${seq.length}）`);
+ok(nOf('feat') === 1, `特征保底（实到 ${nOf('feat')}）`);
 ok(nTop === 2, `专题保底两行（实到 ${nTop}）`);
 ok(
-  kinds.slice(0, nReg).every((t) => t === 'BUTTON') && kinds.slice(nReg).every((t) => t === 'A'),
-  '地区全排在专题前面',
+  seq.join(',') === `${'region,'.repeat(nReg)}feat,topic,topic`,
+  '三段各自连续，顺序是 地区 → 特征 → 专题',
 );
-ok(
-  await p.locator('#region-search-list p[aria-hidden="true"]', { hasText: '专题攻略' }).isVisible(),
-  '专题那一段有「专题攻略」小标题',
-);
+for (const [k, head] of [
+  ['feat', '特征（在地图上点亮所有也有它的地区）'],
+  ['topic', '专题攻略'],
+])
+  ok(
+    await p.locator('#region-search-list p[aria-hidden="true"]', { hasText: head }).isVisible(),
+    `${k === 'feat' ? '特征' : '专题'}那一段有小标题「${head}」`,
+  );
 const hrefs = await p.locator('#region-search-list a[role="option"]').evaluateAll((els) =>
   els.map((e) => new URL(e.href).pathname),
 );
@@ -197,7 +208,7 @@ await p.waitForTimeout(300);
 // ── 7. 键盘：⌘K 唤起 + ↑↓ 选 ────────────────────────────────────
 await p.keyboard.press('Meta+k');
 await p.waitForTimeout(300);
-ok(await p.locator('input[aria-label="搜索地区或专题"]').count() === 1, '⌘K 唤起搜索');
+ok(await p.locator('input[aria-label="搜索地区、特征或专题"]').count() === 1, '⌘K 唤起搜索');
 await p.keyboard.type('岛');
 await p.waitForTimeout(300);
 const n = await rows().count();
@@ -210,17 +221,64 @@ console.log(`「岛」${n} 条，↓ 后第二条 aria-selected=${sel1}，↑ �
 ok(sel0 === 'true' && sel1 === 'true' && back0 === 'true', '↑↓ 在结果间移动高亮');
 ok(n <= 8, `最多 8 条（实到 ${n}）`);
 
-// ── 8. 专题：回车离开地图，落到文章页 ───────────────────────────
-// 放最后：这一条会真的跳走，后面的地区断言就没有 window.__map 了。
-// 「电线杆」三篇的标题里都带它、分组也叫「电线杆Meta」，一个地区都不匹配。
-await p.locator('input[aria-label="搜索地区或专题"]').fill('电线杆');
+// ── 8. 特征行：回车不跳页，就地把地图切进筛选态 ─────────────────
+// 「木杆」一个地区、一篇专题都不匹配，只有「电线杆材质」这一维——而「木杆」是
+// dims.json 里的候选关键词，不是维度的正式名：搜的人不该先记住四个字的学名。
+// 地图那一层（点亮几个、辉光退场、切主题不丢）在 checks/meta.mjs 里量，这里只验
+// 「搜索这条路真的能把地图切过去」。
+await p.locator('input[aria-label="搜索地区、特征或专题"]').fill('木杆');
 await p.waitForTimeout(300);
-const nDX = await rows().count();
-const kindsDX = await rows().evaluateAll((els) => els.map((e) => e.tagName));
+const seqMG = await rows().evaluateAll((els) => els.map((e) => e.dataset.feat ?? e.tagName));
+ok(seqMG.length === 1 && seqMG[0] === 'pole-material', `只出电线杆材质一行（实到 ${seqMG.join(',')}）`);
+await p.keyboard.press('Enter');
+await p.waitForTimeout(1200);
+const chip = p.locator('[data-feat-chip="pole-material"]');
+ok(await chip.isVisible(), '回车就地进筛选态，底部出现特征胶囊');
+ok(
+  (await p.locator('[data-feat-n]').innerText()).trim() === '84 个地区',
+  `胶囊报出覆盖数（实到 ${(await p.locator('[data-feat-n]').innerText()).trim()}）`,
+);
+ok(
+  (await p.locator('input[aria-label="搜索地区、特征或专题"]').count()) === 0,
+  '搜索自己收起来（结果面板和胶囊浮在同一片位置上）',
+);
+// 只求个下界：源查询只返回当前视口瓦片里的要素，球面上一次看不见 84 个地区
+// （完整的「84 个里点亮 83 个」在 checks/meta.mjs 里按要素 id 逐个数）
+const nMatch = await p.evaluate(() => {
+  const m = window.__map;
+  const seen = new Set();
+  for (const f of m.querySourceFeatures('countries')) {
+    if (f.id === undefined) continue;
+    if (m.getFeatureState({ source: 'countries', id: f.id })?.match) seen.add(f.id);
+  }
+  return seen.size;
+});
+ok(nMatch > 1, `视口里已经点亮 ${nMatch} 个要素（下界）`);
+await p.screenshot({ path: 'shots/search-feat.png' });
+await p.locator('[data-feat-clear]').click();
+await p.waitForTimeout(600);
+ok((await p.locator('[data-feat-chip]').count()) === 0, '✕ 退出筛选态');
+
+// ── 9. 专题：回车离开地图，落到文章页 ───────────────────────────
+// 放最后：这一条会真的跳走，后面的地区断言就没有 window.__map 了。
+// 「电线杆」三篇的标题里都带它、分组也叫「电线杆Meta」，一个地区都不匹配；
+// 但「电线杆材质」这一维会排在它们前面，所以要先 ↓ 一行再回车——否则回车按的是
+// 特征行，切的是地图，压根不会跳页。
+await open();
+await p.locator('input[aria-label="搜索地区、特征或专题"]').fill('电线杆');
+await p.waitForTimeout(300);
+const seqDX = await rows().evaluateAll((els) =>
+  els.map((e) => (e.dataset.feat ? 'feat' : e.tagName === 'A' ? 'topic' : 'region')),
+);
+await p.keyboard.press('ArrowDown');
+await p.waitForTimeout(100);
 // 行文字是「标题 + 分组」两段，取第一段
-const firstTitle = (await rows().first().innerText()).split('\n')[0].trim();
-console.log(`\n「电线杆」${nDX} 条（${kindsDX.join(',')}），首条「${firstTitle}」`);
-ok(nDX === 3 && kindsDX.every((t) => t === 'A'), `三篇专题、没有地区（实到 ${nDX} 条）`);
+const firstTitle = (await rows().nth(1).innerText()).split('\n')[0].trim();
+console.log(`\n「电线杆」${seqDX.length} 条（${seqDX.join(',')}），第二行「${firstTitle}」`);
+ok(
+  seqDX.join(',') === 'feat,topic,topic,topic',
+  `一维特征 + 三篇专题、没有地区（实到 ${seqDX.join(',')}）`,
+);
 await p.keyboard.press('Enter');
 await p.waitForURL(/\/guide\/[^/]+\//, { timeout: 15000 });
 const h1 = (await p.locator('h1').first().innerText()).trim();

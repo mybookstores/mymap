@@ -51,6 +51,11 @@ export interface MapViewHandle {
   exitChina: () => void;
   setProjection: (p: 'globe' | 'mercator') => void;
   focusRegion: (r: Pick<RegionPin, 'kind' | 'code' | 'lngLat'>) => void;
+  /**
+   * 特征筛选态：命中的地区点亮、其余退回基准陆地色、只报命中者的国名。
+   * 传 null 退出，一切回到攻略热力图。地区码是 ISO2 或省份 adcode。
+   */
+  highlight: (codes: string[] | null) => void;
 }
 
 interface Props {
@@ -106,6 +111,23 @@ const heatFill = (t: MapTheme, countProp = 'guideCount') =>
       7, t.ramp[3],
       10, t.ramp[4],
     ],
+  ] as unknown as string;
+
+/**
+ * 特征筛选态的填色。命中取色阶最深那一档，其余一律退回基准陆地色。
+ *
+ * 为什么不是「命中的照原样、其余压暗一点」：筛选态下要回答的问题是「谁也有这个
+ * 特征」，而热力深浅说的是「收录了几篇攻略」。两套语义叠在同一个色阶上，看到的人
+ * 会以为深浅还在说篇数。所以这里干脆二值化，选中/悬停仍然压在最上面——手指底下的
+ * 反馈优先于任何环境态。
+ */
+const matchFill = (t: MapTheme) =>
+  [
+    'case',
+    ['boolean', ['feature-state', 'selected'], false], t.selected,
+    ['boolean', ['feature-state', 'hover'], false], t.hover,
+    ['boolean', ['feature-state', 'match'], false], t.ramp[4],
+    t.land,
   ] as unknown as string;
 
 // 国界发光：hover / selected / hint 时沿边描一圈辉光，透明度由 RAF 做呼吸。
@@ -166,17 +188,75 @@ const sky = (t: MapTheme, projection: 'globe' | 'mercator') => {
 };
 
 /**
+ * 国名的常态透明度：有攻略的国家在世界视角就报出名字（0.9→1.4 淡入，默认 zoom 1.6
+ * 已经满），没攻略的要放大到 2.2 才开始浮现，且只到 0.62。这就是被删掉的「攻略密度
+ * 图例」的替代品：不再用一块色卡解释深浅代表什么，地图直接把有内容的地方念出来。
+ * 碰撞时谁赢由 symbol-sort-key（-guideCount）决定，两者配套。
+ *
+ * 写法上必须是「外层一个 zoom interpolate + 各档取值再按数据分支」，不能写成
+ * ['case', 有攻略, interpolate(zoom), interpolate(zoom)]：一个表达式里只允许出现
+ * 一个 zoom 子表达式，两个会被样式校验整体驳回，连带整张样式加载失败
+ * （错误信息是 layers[10].paint.text-opacity）。
+ */
+const LABEL_OPACITY = [
+  'interpolate',
+  ['linear'],
+  ['zoom'],
+  0.9, 0,
+  1.4, ['case', ['>', ['coalesce', ['get', 'guideCount'], 0], 0], 0.95, 0],
+  2.2, ['case', ['>', ['coalesce', ['get', 'guideCount'], 0], 0], 0.95, 0],
+  3.0, ['case', ['>', ['coalesce', ['get', 'guideCount'], 0], 0], 0.95, 0.62],
+] as unknown as number;
+
+/**
+ * 筛选态的国名透明度：不再按攻略数分档。命中「木杆」的 84 个地区里有一半没有攻略，
+ * 拿常态那支表达式去画，它们的名字会被压成 0——筛选结果里最该被念出来的恰恰是
+ * 这些还没写攻略的国家。谁出现由 setFilter 决定，这里只管淡入。
+ */
+const MATCH_LABEL_OPACITY = [
+  'interpolate', ['linear'], ['zoom'], 0.9, 0, 1.4, 0.95,
+] as unknown as number;
+
+/**
+ * 筛选态的落地处：填色二值化 + 只留命中者的国名。传 null 即恢复常态。
+ *
+ * 国名这一层不能走 feature-state：标注用的是单点源（country-pts），构建期只写了
+ * 属性、没写要素 id，setFeatureState 在那儿是空转。所以按属性 setFilter，
+ * 顺带把 opacity 换成不看 guideCount 的那支。
+ */
+function paintMatch(map: MLMap, t: MapTheme, codes: string[] | null) {
+  for (const id of ['countries-fill', 'china-fill'])
+    if (map.getLayer(id))
+      map.setPaintProperty(id, 'fill-color', codes ? matchFill(t) : heatFill(t));
+  if (!map.getLayer('country-labels')) return;
+  map.setFilter('country-labels', codes ? ['in', ['get', 'iso2'], ['literal', codes]] : null);
+  map.setPaintProperty(
+    'country-labels',
+    'text-opacity',
+    codes ? MATCH_LABEL_OPACITY : LABEL_OPACITY,
+  );
+}
+
+/**
  * 主题切换时逐个改 paint 属性，而不是 setStyle 重建——重建会丢掉 feature-state
  * （选中/悬停高亮）、丢掉已灌进 countries 源的 TopoJSON，还会闪一帧空地图。
+ *
+ * `codes` 是当前筛选态。少了它就是个真 bug：筛选着切主题，填色会被换回热力图，
+ * 命中的地区当场消失在一片同色的陆地里，而 feature-state 明明还在。
  */
-function repaint(map: MLMap, t: MapTheme, projection: 'globe' | 'mercator') {
+function repaint(
+  map: MLMap,
+  t: MapTheme,
+  projection: 'globe' | 'mercator',
+  codes: string[] | null,
+) {
   // setPaintProperty 的第二参是 keyof AllPaintProperties（各图层类型的联合），
   // 图层 id 在这儿是运行期字符串，静态对不上，只能在这一处收口断言
   const set = (layer: string, prop: string, val: string) => {
     if (map.getLayer(layer)) map.setPaintProperty(layer, prop as 'fill-color', val);
   };
   set('bg', 'background-color', t.ocean);
-  for (const id of ['countries-fill', 'china-fill']) set(id, 'fill-color', heatFill(t));
+  paintMatch(map, t, codes); // 填色（含筛选态的二值化）都在它里面
   for (const id of ['countries-line', 'china-line']) set(id, 'line-color', lineColor(t));
   for (const id of ['countries-glow', 'china-glow', 'nine-dash-glow'])
     set(id, 'line-color', t.glow);
@@ -360,24 +440,9 @@ const makeStyle = (C: MapTheme): StyleSpecification => ({
         'text-halo-color': C.labelHalo,
         'text-halo-width': 1.3,
         'text-halo-blur': 0.6,
-        // 有攻略的国家在世界视角就报出名字（0.9→1.4 淡入，默认 zoom 1.6 已经满），
-        // 没攻略的要放大到 2.2 才开始浮现，且只到 0.62。这就是被删掉的「攻略密度
-        // 图例」的替代品：不再用一块色卡解释深浅代表什么，地图直接把有内容的地方
-        // 念出来。碰撞时谁赢由上面的 symbol-sort-key（-guideCount）决定，两者配套。
-        //
-        // 写法上必须是「外层一个 zoom interpolate + 各档取值再按数据分支」，
-        // 不能写成 ['case', 有攻略, interpolate(zoom), interpolate(zoom)]：
-        // 一个表达式里只允许出现一个 zoom 子表达式，两个会被样式校验整体驳回，
-        // 连带整张样式加载失败（错误信息是 layers[10].paint.text-opacity）。
-        'text-opacity': [
-          'interpolate',
-          ['linear'],
-          ['zoom'],
-          0.9, 0,
-          1.4, ['case', ['>', ['coalesce', ['get', 'guideCount'], 0], 0], 0.95, 0],
-          2.2, ['case', ['>', ['coalesce', ['get', 'guideCount'], 0], 0], 0.95, 0],
-          3.0, ['case', ['>', ['coalesce', ['get', 'guideCount'], 0], 0], 0.95, 0.62],
-        ],
+        // 分档理由与「一个表达式只许一个 zoom」那条约束都在 LABEL_OPACITY 上面。
+        // 提成常量是因为筛选态要换掉它、退出时要换回来，两处写死迟早对不上。
+        'text-opacity': LABEL_OPACITY,
       },
     },
     {
@@ -416,6 +481,10 @@ const MapView = forwardRef<MapViewHandle, Props>(function MapView(
   // 「样式已就绪 + 国界数据已落地」的那一拍。深链（文章页的「在地图上看」）会在这
   // 之前就调 focusRegion，那时点亮所需的东西一个都还没有，见 focusRegion 里的用法。
   const readyRef = useRef<Promise<unknown> | null>(null);
+  // 当前特征筛选的地区码，null = 常态。换主题时 repaint 要看它，巡览辉光要看它
+  const matchRef = useRef<string[] | null>(null);
+  /** 已经打上 match 的要素，退出筛选时要逐个摘掉——feature-state 没有「全清」 */
+  const matchedRef = useRef<{ source: string; id: string | number }[]>([]);
   // 巡览辉光的候选。中国排除：它被 china-fill 盖着，countries-glow 画的是
   // Natural Earth 那版轮廓（无九段线、无台湾），亮出来是合规问题；
   // 何况首屏本来就居中在它上面，不需要再指一次。
@@ -685,8 +754,14 @@ const MapView = forwardRef<MapViewHandle, Props>(function MapView(
       // 退场不进节流：它只是几个布尔的与或，而挑目标要算九个球面距离——节流是为后者
       // 设的。原先两支都关在里面，于是「点一下，辉光要等最多半秒才灭」，手感上像没反应。
       // 线上更明显：RAF 被瓦片解析挤稀，实测 400ms 后还亮着（hint.mjs 那条只在线上红）。
+      // 筛选态也退场：那时全图已经在用「亮/暗」说命中与否，再插一层会呼吸的辉光，
+      // 看的人分不清哪一圈是「命中」哪一圈是「顺路指一下」——两层辉光打架。
       const retire =
-        modeRef.current !== 'world' || selRef.current || drawerRef.current || !idle;
+        modeRef.current !== 'world' ||
+        selRef.current ||
+        drawerRef.current ||
+        matchRef.current !== null ||
+        !idle;
       if (retire) {
         setHint(null);
       } else if (now - lastPick > HINT_PICK_MS) {
@@ -746,7 +821,7 @@ const MapView = forwardRef<MapViewHandle, Props>(function MapView(
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
-    const run = () => repaint(map, mapTheme, projRef.current);
+    const run = () => repaint(map, mapTheme, projRef.current, matchRef.current);
     // 就绪判定必须问「图层在不在」，不能问 isStyleLoaded()。后者要求所有源都
     // 报完成，而这张图里它在整个会话中恒为 false（跟自转那次是同一个坑：外部
     // glyphs 服务器 + 几个 geojson 源，凑不齐「视觉完整」这个条件）。于是原先
@@ -810,6 +885,32 @@ const MapView = forwardRef<MapViewHandle, Props>(function MapView(
       // 所以数据没到就挂到 readyRef 那一拍上，飞行动画照旧立即开始。
       if (isoToFidRef.current.size) light();
       else readyRef.current?.then(light);
+    },
+    highlight(codes) {
+      const map = mapRef.current;
+      if (!map) return;
+      // 先记状态：巡览辉光在 RAF 里读它，不能等下面那个 promise
+      matchRef.current = codes?.length ? codes : null;
+      const apply = () => {
+        for (const f of matchedRef.current) map.setFeatureState(f, { match: false });
+        matchedRef.current = [];
+        for (const code of matchRef.current ?? []) {
+          const fid = isoToFidRef.current.get(code);
+          if (fid !== undefined) matchedRef.current.push({ source: 'countries', id: fid });
+          // 省份 adcode（纯数字）走 china 源，它的 promoteId 就是 adcode。
+          // 眼下 28 个维度里还没有省级断言，C 段标到重庆/云南时这条就用上了
+          else if (/^\d+$/.test(code)) matchedRef.current.push({ source: 'china', id: code });
+          // 剩下的是数据里有、50m 边界里没有独立面要素的地区（RE/MQ/GI/CX）：
+          // 点不亮。调用方要把「数据里 N 个 / 地图上 M 个」的差额写在明面上
+        }
+        for (const f of matchedRef.current) map.setFeatureState(f, { match: true });
+        paintMatch(map, themeRef.current, matchRef.current);
+      };
+      // 深链 /?feat=pole-material 会在 feat-dims.json 一到手就调进来，那时
+      // ISO2→id 表可能还是空的、图层也还没建好（setPaintProperty 会抛）。
+      // 与 focusRegion 同一个坑、同一个解法。
+      if (isoToFidRef.current.size) apply();
+      else readyRef.current?.then(apply);
     },
     setProjection(p) {
       projRef.current = p;

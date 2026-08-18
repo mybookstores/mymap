@@ -35,7 +35,7 @@ node checks/hint.mjs http://localhost:3000 # 单跑一个，指定基地址
 
 **必须在仓库根目录跑**：截图往 `shots/`（已 gitignore）写，路径是相对 CWD 的。
 
-全套顺序跑，240 条断言，8～10 分钟。不并行——大半脚本在量动效时序（起转等待 1s、
+全套顺序跑，14 个脚本 299 条断言，8～10 分钟。不并行——大半脚本在量动效时序（起转等待 1s、
 辉光呼吸 60ms、主题重绘 ~1s），几个 Chrome 一起抢 CPU 这些数就飘，假失败比省下的
 时间贵。
 
@@ -61,8 +61,9 @@ cd out && python3 -m http.server 8899 --bind 127.0.0.1 &
 | `devcheck.mjs` | 页面打得开、`__map` 挂上、图层齐、无 console/page/request 错误 |
 | `hit.mjs` | 点太空不开抽屉、不点亮、不冒 tooltip；点球面照旧命中，边圈没变死区 |
 | `lbl.mjs` | 零外部字形请求；有攻略的国家世界视角显名、没攻略的放大才浮现 |
-| `search.mjs` | 搜索七条路（普通国家 / 中国 / 省份 / 无面要素的 7 个 / 无结果 / 地区专题混排 / 专题跳文章）+ ⌘K ↑↓ Esc |
+| `search.mjs` | 搜索九条路（普通国家 / 中国 / 省份 / 无面要素的 7 个 / 无结果 / 地区特征专题三段混排 / 特征行就地进筛选态 / 专题跳文章）+ ⌘K ↑↓ Esc |
 | `quiz.mjs` | `/quiz` 答满一轮：题图真解码、四选项含且仅含一个正确答案、答错给对正确答案、证据链接 href 对得上题库、localStorage 记分刷新后还在 |
+| `meta.mjs` | `/meta` 特征反查：28 维导航在静态 HTML 里、每条证据的 slug/anchor 与产物一致且锚点真跳得中、`?d=`／`?c=` 与前进后退、只被参照过的地区直说「还没标注」；首页筛选态（match 要素数、国名过滤、辉光退场、切主题不丢、差额如实写出）。判据全部现拉 `features.json` 和 geo 产物，不写死数 |
 | `nav.mjs` | 文章页底部四样导航（含「相似或容易混的地区」：关系标签、链接指到攻略或退回地图深链、截断条数如实写出）；`?region=` 深链四条路（含 maplibre chunk 迟到 3s 那条）；404 页；访问统计请求发出 |
 | `anim.mjs` | 起转等待从挂载算起 ≈1s、按住不动不转、松手与滚轮误触后 1s 恢复 |
 | `rot.mjs` | 自转三段状态机。**刻意不加 `?debug`**，拿不到 `__map`，纯比画面 sha1 |
@@ -70,7 +71,7 @@ cd out && python3 -m http.server 8899 --bind 127.0.0.1 &
 | `live.mjs` | 运行时点切换器换主题，地图 paint 属性跟着走（和 `look.mjs` 走的是两套代码） |
 | `look.mjs` | 6 套主题刷新后的静态观感、控件条对比度 ≥4.5:1、星野只在暗色出 |
 | `persist.mjs` | 主题写进 localStorage、刷新后 14 帧采样无暗帧 |
-| `lookm.mjs` | 390×844：控件条不被 home indicator 压住、热区 ≥44px、搜索列表与 `/guides`／文章页导航／`/quiz` 三阶段都不横向溢出 |
+| `lookm.mjs` | 390×844：控件条不被 home indicator 压住、热区 ≥44px、搜索列表与 `/guides`／文章页导航／`/quiz` 三阶段／`/meta` 维度视图与地区画像都不横向溢出 |
 
 ## 探针上的坑（都是真踩过的）
 
@@ -81,6 +82,12 @@ cd out && python3 -m http.server 8899 --bind 127.0.0.1 &
 2. **全视口 `queryRenderedFeatures` 会随瓦片层级漏要素**：自转过 lng≈114 时返回数
    从 68 跳到 104，菲律宾就从结果里消失了（它明明画着、feature-state 也在）。
    要枚举 feature-state 得用 `querySourceFeatures` 再按 `f.id` 去重（620 条 / 237 国）。
+   **但 `querySourceFeatures` 也只是「少漏一点」，不是「不漏」**：它只返回已加载瓦片
+   里的要素，球面 zoom 1.6 只看得见半个地球。数「84 国里点亮了几个」时它给 73，
+   刚加载完给 0，页面从头到尾都是对的。要数得准就别枚举地图，改成**脚本自己算 id
+   全集**——拉 `countries.topo.json`（241 个 geometry 都带 `id`，照 MapView 的办法
+   iso2 → 第一个 id）和 `china-provinces.geojson`（`adcode` 就是 promoteId），再逐个
+   `getFeatureState`，与视口和自转到哪儿都无关（`meta.mjs` 就这么数的）。
 3. **地球之外的像素照样 unproject 出真经纬度**，那儿查得到国家。判断「这是空处」
    不能用 `queryRenderedFeatures().length === 0`，要用 `project(unproject(pt))` 的往返
    偏移：球面上 0px，刚出边缘 10~30px，画面四角 160~537px。

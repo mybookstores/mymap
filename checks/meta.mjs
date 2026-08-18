@@ -1,0 +1,331 @@
+import { BASE as B, isBeaconNoise, launch, reporter } from './_harness.mjs';
+
+/**
+ * /meta 特征反查 + 首页的特征筛选态。
+ *
+ * 这一套的判据全部来自 `/data/features.json`，脚本自己拉一份对着数——页面上写的
+ * 「84 个地区」不能只是「看起来像个数」，它必须等于产物里那个维度的地区数。同理，
+ * 「在地图上点亮这 84 个地区」点下去，地图上真正带 match 的要素也得数得清：
+ * 84 个里有 1 个（留尼汪）在这版 50m 边界里没有面要素，所以是 83，页面必须自己
+ * 把这个差额说出来，而不是让人数着屏幕上的颜色对不上账。
+ *
+ * 五类只在运行期才暴露的错，这里各有一条断言接着：
+ *   · 维度导航是构建期渲染的，客户端 fetch 挂了也该看得见 → 直接对 HTML 源文本断言
+ *   · 证据里的「原文」链接与产物里的 slug/anchor 不一致 → 逐条比对 href 集合
+ *   · ?d= / ?c= 与前进后退（pushState + popstate）走岔
+ *   · 筛选态忘了停巡览辉光 → 两层辉光打架（hint.mjs 那 10 条会跟着红）
+ *   · 筛选着切主题，repaint 把填色换回热力图 → 命中的地区当场消失在同色陆地里
+ */
+
+const browser = await launch();
+const { ok, fails, done } = reporter();
+
+// ── 判据：产物自己 ───────────────────────────────────────────────────────
+const F = await (await fetch(B + '/data/features.json')).json();
+const labels = await (await fetch(B + '/geo/countries-labels.geojson')).json();
+const onMap = new Set(labels.features.map((f) => String(f.properties.iso2)));
+/**
+ * 要素 id 这边自己算一份。
+ *
+ * 不用 querySourceFeatures 数「谁带 match」：geojson 源只在当前视口的瓦片里有要素，
+ * 球面 zoom 1.6 只看得见一个半球——实测同一张图上它返回 73 个而不是 83 个，页面
+ * 一点问题都没有，探针自己在骗人。所以照 MapView 的办法（iso2 → 要素 id，重复的
+ * 取第一个）把 241 个 id 全列出来，再逐个 getFeatureState，与瓦片无关。
+ */
+const topo = await (await fetch(B + '/geo/countries.topo.json')).json();
+const isoId = new Map();
+for (const g of topo.objects.countries.geometries) {
+  const iso = g.properties?.iso2;
+  if (iso && g.id !== undefined && !isoId.has(String(iso))) isoId.set(String(iso), g.id);
+}
+const provinces = await (await fetch(B + '/geo/china-provinces.geojson')).json();
+/** 全部可点亮的要素（国家 + 省份），逐个问 feature-state 就能数清筛选态 */
+const ALL = [
+  ...[...isoId.values()].map((id) => ['countries', id]),
+  ...provinces.features.map((f) => ['china', String(f.properties.adcode)]),
+];
+const COUNTRY_IDS = [...isoId.values()];
+/** 一个维度理论上能点亮几个：地区码里有面要素的那些（省份 adcode 走 china 源） */
+const canLight = (d) =>
+  d.regions.filter((c) => isoId.has(c) || provinces.features.some((f) => String(f.properties.adcode) === c))
+    .length;
+const dimOf = (id) => F.dims.find((d) => d.id === id);
+/** 覆盖最广的那个维度：/meta 落地默认给它，也是筛选态那一套的样本 */
+const TOP = F.dims.reduce((a, b) => (b.regions.length > a.regions.length ? b : a));
+const TOP_ON_MAP = TOP.regions.filter((c) => onMap.has(c)).length;
+/** 21 个地区一个不缺的维度：用来验「不缺就不该多写一行差额」 */
+const FULL = F.dims.find((d) => d.regions.length > 8 && d.regions.every((c) => onMap.has(c)));
+console.log(
+  `产物：${F.counts.dims} 维 / ${F.counts.claims} 条断言 / ${F.counts.regions} 个地区 / ${F.counts.links} 条关系\n` +
+    `样本：${TOP.id} ${TOP.name} ${TOP.regions.length} 个地区（地图上 ${TOP_ON_MAP}）、` +
+    `${FULL.id} ${FULL.name} ${FULL.regions.length} 个（一个不缺）`,
+);
+
+// ── 1. 不带 JS 也看得见这站标了些什么（导航在构建期进 HTML） ─────────────
+const html = await (await fetch(B + '/meta/')).text();
+const missDim = F.dims.filter((d) => !html.includes(`data-dim="${d.id}"`)).map((d) => d.id);
+const missFam = Object.values(F.families).filter((n) => !html.includes(n));
+ok(missDim.length === 0, `28 个维度的导航都在静态 HTML 里（缺 ${missDim.join(',') || '无'}）`);
+ok(missFam.length === 0, `七个家族的中文名都在（缺 ${missFam.join(',') || '无'}）`);
+// React 在 {表达式} 和紧跟的文字之间插一个 <!-- --> 注释节点，源码里是
+// `401<!-- --> 条断言`——按字面找必然扑空，页面其实一点问题都没有
+ok(
+  new RegExp(`${F.counts.claims}(<!-- -->)?\\s*条断言`).test(html),
+  `页头的断言数与产物一致（${F.counts.claims}）`,
+);
+
+const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+const p = await ctx.newPage();
+const errs = [];
+p.on('console', (m) => m.type() === 'error' && !isBeaconNoise(m) && errs.push('console: ' + m.text()));
+p.on('pageerror', (e) => errs.push('pageerror: ' + e.message));
+
+// ── 2. 落地默认给覆盖最广的维度 ─────────────────────────────────────────
+await p.goto(B + '/meta/', { waitUntil: 'domcontentloaded' });
+const sec = p.locator('[data-meta="dim"]');
+await sec.waitFor();
+ok(
+  (await sec.getAttribute('data-meta-dim')) === TOP.id,
+  `落地是覆盖最广的 ${TOP.name}（实到 ${await sec.getAttribute('data-meta-dim')}）`,
+);
+ok(
+  (await p.locator('[data-meta-n]').innerText()).trim() === String(TOP.regions.length),
+  `写着 ${TOP.regions.length} 个地区`,
+);
+ok(
+  (await p.locator(`button[data-dim="${TOP.id}"]`).getAttribute('aria-pressed')) === 'true',
+  '导航里对应那枚胶囊是按下态',
+);
+ok(
+  (await p.locator('[data-meta-map]').getAttribute('href')) === `/?feat=${TOP.id}`,
+  `「在地图上点亮」指向 /?feat=${TOP.id}`,
+);
+
+// ── 3. ?d= 直达，证据逐条对得上产物 ─────────────────────────────────────
+const D = dimOf(FULL.id);
+await p.goto(B + `/meta/?d=${D.id}`, { waitUntil: 'domcontentloaded' });
+await p.locator(`[data-meta-dim="${D.id}"]`).waitFor();
+// 证据本体是客户端 fetch 的，等第一张地区卡片出来再数
+await p.locator('[data-region-card]').first().waitFor({ timeout: 20000 });
+const cards = await p.locator('[data-region-card]').evaluateAll((els) => els.map((e) => e.dataset.code));
+ok(
+  cards.length === D.regions.length && cards.every((c) => D.regions.includes(c)),
+  `${D.name} 列出 ${cards.length} 个地区（产物 ${D.regions.length}）`,
+);
+// hash 里是中文锚点，浏览器给的是百分号转义的，产物里是原文——要比就得先解回来
+const evs = await p
+  .locator('[data-ev]')
+  .evaluateAll((els) => els.map((e) => new URL(e.href).pathname + decodeURIComponent(e.hash)));
+const want = D.claims.filter((c) => c.src).map((c) => `/guide/${c.src.slug}/#${c.src.anchor}`);
+const evBad = evs.filter((h) => !want.includes(h));
+ok(evs.length === want.length, `${evs.length} 条证据都带「原文」链接（产物 ${want.length} 条）`);
+ok(evBad.length === 0, `每条 href 都与产物的 slug/anchor 一致（不符 ${evBad.slice(0, 2).join(' ')}）`);
+// 锚点在构建期断言过一定跳得中，这里抽一条真的跳过去看落点
+const one = evs[0];
+await p.goto(B + one, { waitUntil: 'domcontentloaded' });
+const anchorHit = await p.evaluate(() => {
+  const id = decodeURIComponent(location.hash.slice(1));
+  return Boolean(document.getElementById(id));
+});
+ok(anchorHit, `抽一条证据链接跳过去，锚点在文档里（${decodeURIComponent(one)}）`);
+
+// ── 4. 点地区卡片换视图，后退回得来（pushState + popstate） ──────────────
+await p.goto(B + `/meta/?d=${D.id}`, { waitUntil: 'domcontentloaded' });
+await p.locator('[data-region-card]').first().waitFor({ timeout: 20000 });
+const jump = cards[0];
+await p.locator(`[data-region-card][data-code="${jump}"]`).click();
+await p.locator(`[data-meta-region="${jump}"]`).waitFor();
+ok(new URL(p.url()).search === `?c=${jump}`, `点地区卡片写回 ?c=${jump}（实到 ${new URL(p.url()).search}）`);
+await p.goBack();
+await p.locator(`[data-meta-dim="${D.id}"]`).waitFor();
+ok(true, '后退回到维度视图（popstate 也读 URL）');
+
+// ── 5. 地区画像：它有哪些维度 + 作者写下的相似/易混 ──────────────────────
+// 期望值这边独立算一遍：关系是无向的（from/to 谁在前面取决于句子出现在哪篇文档里），
+// 两头都要能查到——读乌克兰那篇要看见俄罗斯，反过来也一样
+const nbr = new Map();
+for (const l of F.links)
+  for (const t of l.to)
+    for (const [a, b] of [[l.from, t], [t, l.from]]) {
+      if (a === b || !F.regions[b]) continue;
+      if (!nbr.has(a)) nbr.set(a, new Set());
+      nbr.get(a).add(b);
+    }
+const dimsOfRegion = (code) => F.dims.filter((d) => d.claims.some((c) => c.c === code));
+const PROFILE = Object.keys(F.regions).reduce((a, c) =>
+  dimsOfRegion(c).length > dimsOfRegion(a).length ? c : a,
+);
+const wantDims = dimsOfRegion(PROFILE);
+await p.goto(B + `/meta/?c=${PROFILE}`, { waitUntil: 'domcontentloaded' });
+await p.locator(`[data-meta-region="${PROFILE}"]`).waitFor();
+await p.locator('[data-dim-link]').first().waitFor({ timeout: 20000 });
+const mine = await p.locator('[data-dim-link]').evaluateAll((els) => els.map((e) => e.dataset.code));
+console.log(`\n${F.regions[PROFILE].name}：${mine.length} 个维度，${nbr.get(PROFILE)?.size ?? 0} 个相关地区`);
+ok(
+  mine.length === wantDims.length && mine.every((id) => wantDims.some((d) => d.id === id)),
+  `${F.regions[PROFILE].name} 列出 ${mine.length} 个维度（产物 ${wantDims.length}）`,
+);
+ok(
+  (await p.locator(`[data-meta-region="${PROFILE}"] [data-meta-n]`).innerText()).trim() ===
+    String(wantDims.length),
+  `「N 个维度有断言」写的是 ${wantDims.length}`,
+);
+const rel = await p.locator('[data-meta-rel] li').count();
+ok(rel === (nbr.get(PROFILE)?.size ?? 0), `相似/易混列出 ${rel} 个（脚本自己数的是 ${nbr.get(PROFILE)?.size ?? 0}）`);
+const relLabels = await p.locator('[data-meta-rel] li span:nth-child(2)').evaluateAll((els) =>
+  [...new Set(els.map((e) => e.innerText.trim()))],
+);
+ok(
+  relLabels.every((t) => ['需区分', '相似', '也有'].includes(t)),
+  `关系用词只有三种（实到 ${relLabels.join('/')}）`,
+);
+// 点其中一个相关地区，跳到它自己的画像
+const relFirst = await p.locator('[data-meta-rel] li button').first().innerText();
+await p.locator('[data-meta-rel] li button').first().click();
+await p.locator('[data-meta="region"]').waitFor();
+const nowCode = await p.locator('[data-meta="region"]').getAttribute('data-meta-region');
+ok(
+  F.regions[nowCode]?.name === relFirst.split('\n')[0].trim(),
+  `点相关地区走到它的画像（${relFirst.split('\n')[0].trim()} → ${nowCode}）`,
+);
+
+// ── 6. 只被别人参照过、自己一条断言都没有的地区 ──────────────────────────
+const BARE = Object.keys(F.regions).find(
+  (c) => dimsOfRegion(c).length === 0 && (nbr.get(c)?.size ?? 0) > 0 && F.regions[c].guides > 0,
+);
+await p.goto(B + `/meta/?c=${BARE}`, { waitUntil: 'domcontentloaded' });
+await p.locator(`[data-meta-region="${BARE}"]`).waitFor();
+await p.locator('text=这个地区还没有标注过的特征').waitFor({ timeout: 20000 });
+ok(true, `${F.regions[BARE].name} 直说「还没有标注过」，不装作没有特征`);
+ok(
+  await p.locator(`[data-meta-region="${BARE}"] a[href^="/guide/"]`).first().isVisible(),
+  '它有攻略，所以照样给「读它的攻略」的出口',
+);
+
+// ── 7. 按地区搜：搜不到也要说清这份数据里有多少个 ────────────────────────
+await p.locator('#meta-pick').fill(F.regions[PROFILE].name);
+await p.locator(`[data-pick="${PROFILE}"]`).click();
+await p.locator(`[data-meta-region="${PROFILE}"]`).waitFor();
+ok(true, `按地区搜「${F.regions[PROFILE].name}」点进去落到它的画像`);
+await p.locator('#meta-pick').fill('图寻国');
+await p.waitForTimeout(200);
+ok(
+  (await p.locator('#meta-pick ~ div p').innerText()).includes(String(F.counts.regions)),
+  `搜不到时报出「这 ${F.counts.regions} 个有特征数据的地区里没有它」`,
+);
+await p.screenshot({ path: 'shots/meta.png' });
+
+// ── 8. 「在地图上点亮」真的落到首页筛选态 ────────────────────────────────
+await p.goto(B + `/meta/?d=${TOP.id}`, { waitUntil: 'domcontentloaded' });
+await p.locator('[data-meta-map]').click();
+await p.waitForURL(new RegExp(`\\?feat=${TOP.id}$`), { timeout: 15000 });
+const chip = p.locator(`[data-feat-chip="${TOP.id}"]`);
+await chip.waitFor({ timeout: 20000 });
+ok(true, `点「在地图上点亮」落到首页并进筛选态（${new URL(p.url()).search}）`);
+ok(
+  (await p.locator('[data-feat-n]').innerText()).trim() === `${TOP.regions.length} 个地区`,
+  `胶囊写着 ${TOP.regions.length} 个地区`,
+);
+ok(
+  (await p.locator('[data-feat-onmap]').innerText()).trim() === `地图上 ${TOP_ON_MAP}`,
+  `如实交代差额：地图上 ${TOP_ON_MAP}（数据 ${TOP.regions.length}）`,
+);
+ok(
+  (await p.locator(`[data-feat-chip="${TOP.id}"] a`).getAttribute('href')) === `/meta/?d=${TOP.id}`,
+  '「看证据」回到 /meta 的同一个维度',
+);
+
+// ── 9. 地图那一层：match 的要素数、国名过滤、辉光退场 ────────────────────
+await p.goto(B + `/?feat=${TOP.id}&debug`, { waitUntil: 'domcontentloaded' });
+await p.locator(`[data-feat-chip="${TOP.id}"]`).waitFor({ timeout: 20000 });
+await p.waitForTimeout(12000); // 远超 IDLE_RESUME_MS，巡览辉光该挑好几轮了
+
+// feature-state 没有「全部列出」的 API，只能拿着 id 逐个问——id 全集是脚本从
+// countries.topo.json / china-provinces.geojson 里算的（见文件头），所以这里数出来的
+// 数与当前视口、瓦片层级、自转到哪儿全都无关。
+const mapState = () =>
+  p.evaluate(
+    ([all, countryIds]) => {
+      const m = window.__map;
+      let match = 0;
+      for (const [src, id] of all) if (m.getFeatureState({ source: src, id })?.match) match++;
+      let hint = 0;
+      for (const id of countryIds) if (m.getFeatureState({ source: 'countries', id })?.hint) hint++;
+      const fill = m.getPaintProperty('countries-fill', 'fill-color');
+      const filter = m.getFilter('country-labels');
+      return {
+        match,
+        hint,
+        // 热力表达式最后一档是 ['interpolate', …]，筛选态那支最后一档是基准陆地色
+        fill: Array.isArray(fill[fill.length - 1]) ? 'heat' : 'match',
+        filtered: Array.isArray(filter) ? filter[2]?.[1]?.length ?? -1 : null,
+        labelStops: m.getPaintProperty('country-labels', 'text-opacity').length,
+      };
+    },
+    [ALL, COUNTRY_IDS],
+  );
+/**
+ * highlight() 要等 iso2→要素 id 那张表建好才落得下去，而 mapReady 比它早（表是
+ * 异步 fetch 的）——所以给个上限轮询，别拿「还没落」当「点亮数不对」。
+ */
+const settle = async (want, ms = 10000) => {
+  const t = Date.now();
+  let s = await mapState();
+  while (s.match !== want && Date.now() - t < ms) {
+    await p.waitForTimeout(200);
+    s = await mapState();
+  }
+  return s;
+};
+const s1 = await settle(TOP_ON_MAP);
+console.log(`\n筛选态：${JSON.stringify(s1)}`);
+// 顺手把「标注点是照面要素生成的」这条也钉住：两边各自数出来的应该一样多
+ok(canLight(TOP) === TOP_ON_MAP, `能点亮的面要素数与标注点一致（${canLight(TOP)} / ${TOP_ON_MAP}）`);
+ok(s1.match === TOP_ON_MAP, `地图上 ${s1.match} 个要素带 match（应 ${TOP_ON_MAP}）`);
+ok(s1.fill === 'match', '填色换成了二值表达式（不再拿热力深浅说篇数）');
+ok(s1.filtered === TOP.regions.length, `国名只留命中的那批（filter 里 ${s1.filtered} 个码）`);
+ok(s1.labelStops === 7, `国名透明度换成不看 guideCount 的那支（${s1.labelStops} 档）`);
+ok(s1.hint === 0, `筛选态下巡览辉光退场（实到 ${s1.hint} 个）`);
+
+// 筛选着切主题：repaint 必须知道自己正在筛选态，否则填色被换回热力图，
+// 命中的地区当场消失在一片同色的陆地里，而 feature-state 明明还在
+await p.locator('button[aria-label^="切换配色"]').click();
+await p.waitForTimeout(250);
+await p.locator('button[role="option"]', { hasText: '深松' }).click();
+await p.waitForTimeout(2500);
+const s2 = await mapState();
+ok(s2.fill === 'match' && s2.match === TOP_ON_MAP, `切主题后筛选态还在（${s2.fill} / ${s2.match} 个）`);
+await p.screenshot({ path: 'shots/meta-filter.png' });
+
+// ── 10. 清除：回常态，辉光回来 ───────────────────────────────────────────
+await p.locator('[data-feat-clear]').click();
+await p.waitForTimeout(1500);
+const s3 = await settle(0, 4000);
+ok((await p.locator('[data-feat-chip]').count()) === 0, '胶囊收走了');
+ok(s3.match === 0 && s3.fill === 'heat', `match 全摘掉、填色回热力图（${s3.match} / ${s3.fill}）`);
+ok(s3.filtered === null && s3.labelStops === 11, '国名过滤撤掉、透明度回常态那支');
+const t0 = Date.now();
+let back = s3.hint;
+while (!back && Date.now() - t0 < 4000) {
+  await p.waitForTimeout(200);
+  back = (await mapState()).hint;
+}
+ok(back === 1, `退出筛选 ${Date.now() - t0}ms 后巡览辉光回来（实到 ${back} 个）`);
+
+// ── 11. 一个不缺的维度：不该多写那行差额 ─────────────────────────────────
+await p.goto(B + `/?feat=${FULL.id}&debug`, { waitUntil: 'domcontentloaded' });
+await p.locator(`[data-feat-chip="${FULL.id}"]`).waitFor({ timeout: 20000 });
+const s4 = await settle(canLight(FULL));
+ok(s4.match === FULL.regions.length, `${FULL.name} ${s4.match} 个全点亮（应 ${FULL.regions.length}）`);
+ok((await p.locator('[data-feat-onmap]').count()) === 0, '一个不缺时不写「地图上 N」这行');
+
+// ── 12. 认不出的维度当没写这个参数 ───────────────────────────────────────
+await p.goto(B + '/?feat=no-such-dim&debug', { waitUntil: 'domcontentloaded' });
+await p.waitForTimeout(4000);
+ok((await p.locator('[data-feat-chip]').count()) === 0, '?feat= 给个认不出的 id，不进筛选态也不报错');
+ok((await mapState()).fill === 'heat', '地图仍是常态热力图');
+
+console.log(errs.length ? '\n页面错误：\n' + errs.join('\n') : '\n无 console/page 错误');
+if (errs.length) fails.push('有 console/page 错误');
+await browser.close();
+done();

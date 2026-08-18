@@ -4,11 +4,11 @@ import { useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import type { MapViewHandle, RegionPin, RegionSel } from '@/components/MapView';
 import GuideDrawer, { RegionGuide } from '@/components/GuideDrawer';
-import RegionSearch, { TopicPin } from '@/components/RegionSearch';
+import RegionSearch, { FeatPin, TopicPin } from '@/components/RegionSearch';
 import Starfield from '@/components/Starfield';
 import ThemeSwitcher from '@/components/ThemeSwitcher';
 import { useTheme } from '@/components/ThemeProvider';
-import { ArrowLeft, Globe, MapFlat, Search } from '@/components/icons';
+import { ArrowLeft, Close, Globe, MapFlat, Search } from '@/components/icons';
 
 const MapView = dynamic(() => import('@/components/MapView'), { ssr: false });
 
@@ -85,6 +85,12 @@ export default function Home() {
   const [mapReady, setMapReady] = useState(false);
   const [index, setIndex] = useState<GuidesIndex | null>(null);
   const [pins, setPins] = useState<RegionPin[]>([]);
+  /** 28 个有断言的特征维度（public/data/feat-dims.json，6KB）。搜索第三段与筛选都用它 */
+  const [feats, setFeats] = useState<FeatPin[]>([]);
+  /** 当前的特征筛选，null = 常态热力图 */
+  const [feat, setFeat] = useState<FeatPin | null>(null);
+  /** 地图上真有面要素的地区码。筛选态要如实交代「数据 84 个 / 地图 83 个」的差额 */
+  const [geoCodes, setGeoCodes] = useState<Set<string> | null>(null);
   const [selected, setSelected] = useState<RegionSel | null>(null);
   const [mode, setMode] = useState<'world' | 'cn'>('world');
   const [projection, setProjection] = useState<'globe' | 'mercator'>('globe');
@@ -106,8 +112,26 @@ export default function Home() {
       .then(([idx, cl, pl]: [GuidesIndex, LabelFC | null, LabelFC | null]) => {
         setIndex(idx);
         setPins(buildPins(idx, cl, pl));
+        // 标注点是按面要素生成的，所以「在标注里」等于「地图上点得亮」。
+        // 拿不到就不显示差额——宁可少说一句，也不能报一个猜的数
+        if (cl)
+          setGeoCodes(
+            new Set([
+              ...cl.features.map((f) => String(f.properties?.iso2 ?? '')),
+              ...(pl?.features ?? []).map((f) => String(f.properties?.adcode ?? '')),
+            ]),
+          );
       })
       .catch((e) => console.error('load guides-index failed', e));
+  }, []);
+
+  // 特征维度表单独拉：6KB，而且它挂了只该让搜索少一段、地图筛选进不去，
+  // 不该把 146 个地区的索引一起拖下水
+  useEffect(() => {
+    fetch('/data/feat-dims.json')
+      .then((r) => r.json())
+      .then((f: { dims: FeatPin[] }) => setFeats(f.dims))
+      .catch((e) => console.error('load feat-dims failed', e));
   }, []);
 
   /**
@@ -136,6 +160,22 @@ export default function Home() {
     deepLinked.current = true;
     pickRegion(pin);
   }, [pins, mapReady]);
+
+  /**
+   * /meta 上那枚「在地图上点亮这 84 个地区」落到这里：/?feat=pole-material。
+   * 等 mapReady 的理由与 ?region= 完全相同（上面那段回归注释），另外还要等 feats
+   * 到手——URL 上只有维度 id，地区码在 feat-dims.json 里。
+   */
+  const featLinked = useRef(false);
+  useEffect(() => {
+    if (featLinked.current || feats.length === 0 || !mapReady) return;
+    const id = new URLSearchParams(window.location.search).get('feat');
+    if (!id) return;
+    const d = feats.find((f) => f.id === id);
+    if (!d) return; // 认不出的维度就当没写这个参数
+    featLinked.current = true;
+    applyFeat(d);
+  }, [feats, mapReady]);
 
   // `/` 和 ⌘K 唤起搜索。`/` 要避开输入态，否则在搜索框里打斜杠会自己跟自己抢
   useEffect(() => {
@@ -204,6 +244,26 @@ export default function Home() {
     mapRef.current?.focusRegion({ kind: p.kind, code: p.code, lngLat: p.lngLat });
   };
 
+  /**
+   * 进/出特征筛选态。传 null 退出，地图回到攻略热力图。
+   *
+   * 进筛选前先收摊：抽屉开着的话，刚点亮的那批地区有一半被它盖住，底部的筛选胶囊
+   * 也会被压掉；分省模式同理——筛选亮的是国家，俯视中国时一个都看不见。
+   */
+  const applyFeat = (d: FeatPin | null) => {
+    setFeat(d);
+    setSearching(false);
+    if (d) {
+      setSelected(null);
+      mapRef.current?.clearSelection();
+      if (mode === 'cn') {
+        setMode('world');
+        mapRef.current?.exitChina();
+      }
+    }
+    mapRef.current?.highlight(d ? d.regions : null);
+  };
+
   const pickProjection = (next: 'globe' | 'mercator') => {
     if (next === projection) return;
     setProjection(next);
@@ -235,8 +295,47 @@ export default function Home() {
           现在整个视口只剩地球，操作沉到底部一条 pill 里：读图时它在余光外，
           要用时手指够得着（拇指热区）。 */}
       <div
-        className={`pointer-events-none fixed ${SAFE_BOTTOM} left-1/2 z-20 -translate-x-1/2`}
+        className={`pointer-events-none fixed ${SAFE_BOTTOM} left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-2`}
       >
+        {/* 筛选态的说明就一行，贴在控件条上方。搜索展开时收起：结果面板浮在同一片
+            位置上，两个都在会叠住。容器是 bottom 锚定的，多这一行不会把控件条顶走。 */}
+        {feat && !searching && (
+          <div
+            data-feat-chip={feat.id}
+            className="pointer-events-auto flex max-w-[calc(100vw-2rem)] items-center gap-2 rounded-full bg-surface px-3 py-1.5 text-xs shadow-[var(--shadow-lift)]"
+          >
+            <span className="truncate text-bright">{feat.name}</span>
+            <span data-feat-n className="shrink-0 tabular-nums text-muted">
+              {feat.regions.length} 个地区
+            </span>
+            {/* 数据里有、这版边界里没有独立面要素的（留尼汪、马提尼克、直布罗陀、
+                圣诞岛）点不亮。少亮几个就说少亮几个，不能让人数着屏幕上的颜色对不上账 */}
+            {geoCodes && feat.regions.filter((c) => geoCodes.has(c)).length < feat.regions.length && (
+              <span
+                data-feat-onmap
+                title="其余几个在这版 50m 边界里没有独立面要素（留尼汪、马提尼克这类），地图上画不出来"
+                className="shrink-0 tabular-nums text-faint"
+              >
+                地图上 {feat.regions.filter((c) => geoCodes.has(c)).length}
+              </span>
+            )}
+            <a
+              href={`/meta/?d=${feat.id}`}
+              className="shrink-0 text-mint transition-colors hover:text-bright"
+            >
+              看证据
+            </a>
+            <button
+              data-feat-clear
+              onClick={() => applyFeat(null)}
+              aria-label="退出特征筛选"
+              className="-mr-1 flex shrink-0 items-center rounded-full px-1.5 py-1 text-muted transition-colors hover:text-bright"
+            >
+              <Close size={12} />
+            </button>
+          </div>
+        )}
+
         <div className="pointer-events-auto flex items-center gap-1 rounded-full bg-surface p-1 shadow-[var(--shadow-lift)]">
           {searching ? (
             // 就地展开：整条 pill 变成输入框，结果浮在它正上方。
@@ -244,7 +343,9 @@ export default function Home() {
             <RegionSearch
               pins={pins}
               topics={index?.topics ?? []}
+              feats={feats}
               onPick={pickRegion}
+              onPickFeat={applyFeat}
               onClose={() => setSearching(false)}
             />
           ) : (
@@ -295,6 +396,16 @@ export default function Home() {
                 全部攻略
               </a>
 
+              {/* 特征反查在 390 宽上放不下（那时整条 pill 已经 375px），所以只在
+                  sm 以上露出来。小屏不是没入口：搜「木杆」就地进筛选态，
+                  文章页底部也通到那儿去 */}
+              <a
+                href="/meta/"
+                className="hidden min-h-11 items-center whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs text-muted transition-colors duration-150 hover:bg-surface-hi hover:text-bright sm:flex sm:min-h-0"
+              >
+                特征反查
+              </a>
+
               {/* 390 宽的屏上整条 pill 已经快贴到两侧了，所以这枚只给三个字。
                   它是训练入口，跟「读攻略」是两件事，值得在首屏有个位置 */}
               <a
@@ -306,7 +417,7 @@ export default function Home() {
 
               <button
                 onClick={() => setSearching(true)}
-                aria-label="搜索地区或专题"
+                aria-label="搜索地区、特征或专题"
                 className="flex min-h-11 items-center rounded-full px-3 text-muted transition-colors duration-150 hover:bg-surface-hi hover:text-bright sm:min-h-0 sm:py-2.5"
               >
                 <Search size={14} />

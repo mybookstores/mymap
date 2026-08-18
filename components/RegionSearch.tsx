@@ -7,7 +7,7 @@ import type { RegionPin } from './MapView';
 import { Close, Search } from './icons';
 
 /**
- * 底部控件条里的搜索：146 个有攻略的地区 + 50 篇专题攻略。
+ * 底部控件条里的搜索：146 个有攻略的地区 + 28 个特征维度 + 50 篇专题攻略。
  *
  * 一开始这里刻意只搜地区，理由是「/guides 那边有 Pagefind 全文搜索，两套并列
  * 会让人猜这个框搜的是哪个」。地区部分照旧，但那 50 篇专题得进来——它们是
@@ -15,7 +15,12 @@ import { Close, Search } from './icons';
  * 也就是说**地图上没有任何一条路能走到它们**，从首页出发只能先去 /guides 再翻目录。
  * 这不是跟全文搜索抢活：这里搜的是 50 个标题，Pagefind 搜的是 266 篇正文。
  *
- * 地区永远排在专题前面（点地图是主路径），但给专题留两行地板，见 TOPIC_SLOTS。
+ * 特征那一段是第三种东西：它不跳页，回车就地把地图切进筛选态（谁也有这个特征）。
+ * 匹配的不只是维度名，还有 dims.json 里那串候选关键词——搜「木杆」「靠左」也要
+ * 落到「电线杆材质」「行驶方向」上，不该逼人先记住正式名。
+ *
+ * 三段的顺序是 地区 → 特征 → 专题：点地图仍是主路径，而特征排在专题前面，因为它
+ * 留在这一页（换的是地图的看法），专题是走人（跳文章）。都给保底行数，见下面两个常量。
  *
  * 静息态是控件条上的一枚放大镜，点开才就地展开成输入框：首页「文字一个不留」
  * 是前提，不能塞一个常驻输入框；390 宽的屏幕上也放不下。
@@ -23,10 +28,12 @@ import { Close, Search } from './icons';
 
 const MAX_ROWS = 8;
 /**
- * 专题的保底行数。没有它，「国」（9 个地区 + 16 篇专题）「新」「大」这类常见前缀
- * 光地区就能占满 8 行，专题一行都露不出来——加了等于没加。
+ * 专题与特征的保底行数。没有它，「国」（9 个地区 + 1 个特征 + 16 篇专题）「新」「大」
+ * 这类常见前缀光地区就能占满 8 行，后两段一行都露不出来——加了等于没加。
+ * 这坑在专题那次已经踩过一遍，所以特征进来时就一起配好。
  */
 const TOPIC_SLOTS = 2;
+const FEAT_SLOTS = 2;
 
 export interface TopicPin {
   slug: string;
@@ -34,16 +41,37 @@ export interface TopicPin {
   group: string;
 }
 
+/** public/data/feat-dims.json 里的一个维度（features.json 的瘦身版，只有码没有证据） */
+export interface FeatPin {
+  id: string;
+  name: string;
+  family: string;
+  /** dims.json 的候选关键词，也拿来当搜索的同义词 */
+  kw: string[];
+  claims: number;
+  regions: string[];
+}
+
 interface Props {
   pins: RegionPin[];
   topics: TopicPin[];
+  feats: FeatPin[];
   onPick: (p: RegionPin) => void;
+  onPickFeat: (d: FeatPin) => void;
   onClose: () => void;
 }
 
 type Row =
   | { k: 'region'; id: string; pin: RegionPin }
+  | { k: 'feat'; id: string; feat: FeatPin }
   | { k: 'topic'; id: string; topic: TopicPin };
+
+/** 分段小标题。地区不给标题——它是默认那一段，写出来只是多一行 */
+const HEAD: Record<Row['k'], string | null> = {
+  region: null,
+  feat: '特征（在地图上点亮所有也有它的地区）',
+  topic: '专题攻略',
+};
 
 const topicHref = (t: TopicPin) => `/guide/${t.slug}/`;
 
@@ -59,11 +87,12 @@ function hitAt(q: string, ...fields: (string | undefined)[]) {
 }
 
 /**
- * 两类各自排序再拼起来：地区按「前缀命中 → 篇数多」，专题按「前缀命中 → 名字」。
- * 地区匹配 name 和 alias（印度尼西亚 / 印尼 都能搜到），专题匹配标题和分组
+ * 三类各自排序再拼起来：地区按「前缀命中 → 篇数多」，特征按「前缀命中 → 覆盖地区多」，
+ * 专题按「前缀命中 → 名字」。地区匹配 name 和 alias（印度尼西亚 / 印尼 都能搜到），
+ * 特征匹配维度名和候选关键词（搜「木杆」出电线杆材质），专题匹配标题和分组
  * （搜「比赛」出 9 篇娱乐赛/组队赛，它们标题里没有「比赛」二字）。
  */
-function rank(pins: RegionPin[], topics: TopicPin[], query: string): Row[] {
+function rank(pins: RegionPin[], feats: FeatPin[], topics: TopicPin[], query: string): Row[] {
   const q = query.trim().toLowerCase();
   if (!q) return [];
   const rs = pins
@@ -75,6 +104,15 @@ function rank(pins: RegionPin[], topics: TopicPin[], query: string): Row[] {
         b.p.count - a.p.count ||
         a.p.name.localeCompare(b.p.name, 'zh'),
     );
+  const fs = feats
+    .map((d) => ({ d, at: hitAt(q, d.name, ...d.kw) }))
+    .filter((h) => h.at >= 0)
+    .sort(
+      (a, b) =>
+        Number(b.at === 0) - Number(a.at === 0) ||
+        b.d.regions.length - a.d.regions.length ||
+        a.d.name.localeCompare(b.d.name, 'zh'),
+    );
   const ts = topics
     .map((t) => ({ t, at: hitAt(q, t.title, t.group) }))
     .filter((h) => h.at >= 0)
@@ -82,21 +120,34 @@ function rank(pins: RegionPin[], topics: TopicPin[], query: string): Row[] {
       (a, b) =>
         Number(b.at === 0) - Number(a.at === 0) || a.t.title.localeCompare(b.t.title, 'zh'),
     );
-  const keep = Math.min(rs.length, MAX_ROWS - Math.min(ts.length, TOPIC_SLOTS));
+  // 先给后两段扣下保底额度，剩下的全归地区；两段谁不满，额度让给排在前面的
+  const nR = Math.min(
+    rs.length,
+    MAX_ROWS - Math.min(fs.length, FEAT_SLOTS) - Math.min(ts.length, TOPIC_SLOTS),
+  );
+  const nF = Math.min(fs.length, MAX_ROWS - nR - Math.min(ts.length, TOPIC_SLOTS));
   return [
-    ...rs
-      .slice(0, keep)
-      .map((h): Row => ({ k: 'region', id: `${h.p.kind}-${h.p.code}`, pin: h.p })),
-    ...ts.slice(0, MAX_ROWS - keep).map((h): Row => ({ k: 'topic', id: `topic-${h.t.slug}`, topic: h.t })),
+    ...rs.slice(0, nR).map((h): Row => ({ k: 'region', id: `${h.p.kind}-${h.p.code}`, pin: h.p })),
+    ...fs.slice(0, nF).map((h): Row => ({ k: 'feat', id: `feat-${h.d.id}`, feat: h.d })),
+    ...ts
+      .slice(0, MAX_ROWS - nR - nF)
+      .map((h): Row => ({ k: 'topic', id: `topic-${h.t.slug}`, topic: h.t })),
   ];
 }
 
-export default function RegionSearch({ pins, topics, onPick, onClose }: Props) {
+export default function RegionSearch({
+  pins,
+  topics,
+  feats,
+  onPick,
+  onPickFeat,
+  onClose,
+}: Props) {
   const [q, setQ] = useState('');
   const [active, setActive] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
-  const rows = useMemo(() => rank(pins, topics, q), [pins, topics, q]);
+  const rows = useMemo(() => rank(pins, feats, topics, q), [pins, feats, topics, q]);
 
   useEffect(() => inputRef.current?.focus(), []);
   useEffect(() => setActive(0), [q]);
@@ -105,6 +156,7 @@ export default function RegionSearch({ pins, topics, onPick, onClose }: Props) {
   // 默认行为可借，只能自己推一把——两边用同一个 topicHref，不会走岔
   const activate = (r: Row) => {
     if (r.k === 'region') onPick(r.pin);
+    else if (r.k === 'feat') onPickFeat(r.feat);
     else router.push(topicHref(r.topic));
   };
 
@@ -147,8 +199,8 @@ export default function RegionSearch({ pins, topics, onPick, onClose }: Props) {
         aria-expanded={rows.length > 0}
         aria-controls="region-search-list"
         aria-activedescendant={rows[active] ? `region-opt-${rows[active].id}` : undefined}
-        aria-label="搜索地区或专题"
-        placeholder="搜地区或专题，如 印尼 / 电线杆"
+        aria-label="搜索地区、特征或专题"
+        placeholder="搜地区、特征，如 印尼 / 木杆"
         className="min-h-11 w-48 bg-transparent py-1.5 text-xs text-bright outline-none placeholder:text-muted sm:min-h-0 sm:w-64"
       />
       <button
@@ -164,7 +216,7 @@ export default function RegionSearch({ pins, topics, onPick, onClose }: Props) {
         <div
           id="region-search-list"
           role="listbox"
-          aria-label="地区与专题搜索结果"
+          aria-label="地区、特征与专题搜索结果"
           // 比输入框那一行宽：地区名短，专题标题动辄十几二十个全角字，跟输入框
           // 同宽时三篇「各国电线杆meta大汇总（…）」会在同一个字上被 truncate 切掉，
           // 剩下的三行一模一样。上限 22rem，窄屏收成 100vw-2.5rem；居中对齐是因为
@@ -173,7 +225,7 @@ export default function RegionSearch({ pins, topics, onPick, onClose }: Props) {
         >
           {rows.length === 0 ? (
             <p className="px-3 py-2 text-xs text-muted">
-              没有找到相关地区或专题
+              没有找到相关地区、特征或专题
               <a href="/guides/" onMouseDown={hold} className="ml-2 text-mint hover:underline">
                 去全部攻略里搜正文
               </a>
@@ -181,18 +233,37 @@ export default function RegionSearch({ pins, topics, onPick, onClose }: Props) {
           ) : (
             rows.map((r, i) => {
               const on = i === active;
-              // 专题一定排在地区之后，所以「上一行不是专题」就是这一段的开头。
-              // aria-hidden：listbox 的孩子只该是 option，这行小字是给眼睛看的，
+              // 三段各自连续（rank 是按段拼的），所以「上一行不是同一类」就是这一段的
+              // 开头。aria-hidden：listbox 的孩子只该是 option，这行小字是给眼睛看的，
               // 读屏那边靠 aria-activedescendant + 行内文字定位，不缺信息
-              const head = r.k === 'topic' && (i === 0 || rows[i - 1].k !== 'topic');
+              const head = HEAD[r.k] && (i === 0 || rows[i - 1].k !== r.k);
               return (
                 <Fragment key={r.id}>
                   {head && (
                     <p aria-hidden className="px-3 pb-0.5 pt-1.5 text-[10px] text-faint">
-                      专题攻略
+                      {HEAD[r.k]}
                     </p>
                   )}
-                  {r.k === 'region' ? (
+                  {r.k === 'feat' ? (
+                    // 特征行不跳页：就地把地图切进筛选态，所以是 button 不是链接。
+                    // data-feat 给探针认段用——三段现在有两段都是 button，
+                    // 光看标签名分不出「地区」和「特征」了
+                    <button
+                      id={`region-opt-${r.id}`}
+                      data-feat={r.feat.id}
+                      role="option"
+                      aria-selected={on}
+                      onMouseDown={hold}
+                      onClick={() => onPickFeat(r.feat)}
+                      onMouseEnter={() => setActive(i)}
+                      className={rowCls(on)}
+                    >
+                      <span className="truncate">{r.feat.name}</span>
+                      <span className="shrink-0 text-[11px] text-muted">
+                        {r.feat.regions.length} 个地区
+                      </span>
+                    </button>
+                  ) : r.k === 'region' ? (
                     <button
                       id={`region-opt-${r.id}`}
                       role="option"
