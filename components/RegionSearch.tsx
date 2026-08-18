@@ -7,7 +7,7 @@ import type { RegionPin } from './MapView';
 import { Close, Search } from './icons';
 
 /**
- * 底部控件条里的搜索：146 个有攻略的地区 + 28 个特征维度 + 50 篇专题攻略。
+ * 底部控件条里的搜索：146 个有攻略的地区 + 30 个特征维度（含 101 个受控取值）+ 50 篇专题攻略。
  *
  * 一开始这里刻意只搜地区，理由是「/guides 那边有 Pagefind 全文搜索，两套并列
  * 会让人猜这个框搜的是哪个」。地区部分照旧，但那 50 篇专题得进来——它们是
@@ -16,8 +16,9 @@ import { Close, Search } from './icons';
  * 这不是跟全文搜索抢活：这里搜的是 50 个标题，Pagefind 搜的是 266 篇正文。
  *
  * 特征那一段是第三种东西：它不跳页，回车就地把地图切进筛选态（谁也有这个特征）。
- * 匹配的不只是维度名，还有 dims.json 里那串候选关键词——搜「木杆」「靠左」也要
- * 落到「电线杆材质」「行驶方向」上，不该逼人先记住正式名。
+ * 匹配的不只是维度名，还有 dims.json 里那串候选关键词和标注出来的受控取值——
+ * 搜「木杆」「靠左」要落到「电线杆材质」「行驶方向」上，搜「黑白相间」「木栅栏」
+ * 要直接落到那个取值上（只亮命中它的地区），都不该逼人先记住正式名。
  *
  * 三段的顺序是 地区 → 特征 → 专题：点地图仍是主路径，而特征排在专题前面，因为它
  * 留在这一页（换的是地图的看法），专题是走人（跳文章）。都给保底行数，见下面两个常量。
@@ -41,6 +42,12 @@ export interface TopicPin {
   group: string;
 }
 
+/** 维度下的一个受控取值 → 命中的地区码。只有 C 段标过的维度有 */
+export interface FeatValue {
+  v: string;
+  regions: string[];
+}
+
 /** public/data/feat-dims.json 里的一个维度（features.json 的瘦身版，只有码没有证据） */
 export interface FeatPin {
   id: string;
@@ -50,6 +57,7 @@ export interface FeatPin {
   kw: string[];
   claims: number;
   regions: string[];
+  values: FeatValue[];
 }
 
 interface Props {
@@ -57,13 +65,14 @@ interface Props {
   topics: TopicPin[];
   feats: FeatPin[];
   onPick: (p: RegionPin) => void;
-  onPickFeat: (d: FeatPin) => void;
+  onPickFeat: (d: FeatPin, v?: string | null) => void;
   onClose: () => void;
 }
 
 type Row =
   | { k: 'region'; id: string; pin: RegionPin }
-  | { k: 'feat'; id: string; feat: FeatPin }
+  /** v 非空 = 取值行，只点亮这个取值命中的地区；v 为 null = 整个维度 */
+  | { k: 'feat'; id: string; feat: FeatPin; v: string | null; regions: string[] }
   | { k: 'topic'; id: string; topic: TopicPin };
 
 /** 分段小标题。地区不给标题——它是默认那一段，写出来只是多一行 */
@@ -87,9 +96,9 @@ function hitAt(q: string, ...fields: (string | undefined)[]) {
 }
 
 /**
- * 三类各自排序再拼起来：地区按「前缀命中 → 篇数多」，特征按「前缀命中 → 覆盖地区多」，
+ * 三类各自排序再拼起来：地区按「前缀命中 → 篇数多」，特征按下面那段的规矩，
  * 专题按「前缀命中 → 名字」。地区匹配 name 和 alias（印度尼西亚 / 印尼 都能搜到），
- * 特征匹配维度名和候选关键词（搜「木杆」出电线杆材质），专题匹配标题和分组
+ * 特征匹配维度名、候选关键词和受控取值，专题匹配标题和分组
  * （搜「比赛」出 9 篇娱乐赛/组队赛，它们标题里没有「比赛」二字）。
  */
 function rank(pins: RegionPin[], feats: FeatPin[], topics: TopicPin[], query: string): Row[] {
@@ -104,14 +113,26 @@ function rank(pins: RegionPin[], feats: FeatPin[], topics: TopicPin[], query: st
         b.p.count - a.p.count ||
         a.p.name.localeCompare(b.p.name, 'zh'),
     );
+  /**
+   * 特征段有两种行：**取值行**（只点亮这个取值命中的地区）和**维度行**（整维全亮）。
+   * 同为前缀命中时取值行排前面——搜「靠左」要的是那 34 个左行地区，而「行驶方向」
+   * 整维 129 个把右行的 92 个也点亮了，等于没筛。反过来搜「行驶」（维度名前缀）
+   * 维度行仍在最前，两级粒度都留在名单里，不替人做主。
+   */
   const fs = feats
-    .map((d) => ({ d, at: hitAt(q, d.name, ...d.kw) }))
+    .flatMap((d) => [
+      ...d.values
+        .map((x) => ({ d, v: x.v as string | null, regions: x.regions, at: hitAt(q, x.v), tier: 0 }))
+        .filter((h) => h.at >= 0),
+      { d, v: null, regions: d.regions, at: hitAt(q, d.name, ...d.kw), tier: 1 },
+    ])
     .filter((h) => h.at >= 0)
     .sort(
       (a, b) =>
         Number(b.at === 0) - Number(a.at === 0) ||
-        b.d.regions.length - a.d.regions.length ||
-        a.d.name.localeCompare(b.d.name, 'zh'),
+        a.tier - b.tier ||
+        b.regions.length - a.regions.length ||
+        (a.v ?? a.d.name).localeCompare(b.v ?? b.d.name, 'zh'),
     );
   const ts = topics
     .map((t) => ({ t, at: hitAt(q, t.title, t.group) }))
@@ -128,7 +149,15 @@ function rank(pins: RegionPin[], feats: FeatPin[], topics: TopicPin[], query: st
   const nF = Math.min(fs.length, MAX_ROWS - nR - Math.min(ts.length, TOPIC_SLOTS));
   return [
     ...rs.slice(0, nR).map((h): Row => ({ k: 'region', id: `${h.p.kind}-${h.p.code}`, pin: h.p })),
-    ...fs.slice(0, nF).map((h): Row => ({ k: 'feat', id: `feat-${h.d.id}`, feat: h.d })),
+    ...fs.slice(0, nF).map(
+      (h): Row => ({
+        k: 'feat',
+        id: `feat-${h.d.id}${h.v ? `-${h.v}` : ''}`,
+        feat: h.d,
+        v: h.v,
+        regions: h.regions,
+      }),
+    ),
     ...ts
       .slice(0, MAX_ROWS - nR - nF)
       .map((h): Row => ({ k: 'topic', id: `topic-${h.t.slug}`, topic: h.t })),
@@ -156,7 +185,7 @@ export default function RegionSearch({
   // 默认行为可借，只能自己推一把——两边用同一个 topicHref，不会走岔
   const activate = (r: Row) => {
     if (r.k === 'region') onPick(r.pin);
-    else if (r.k === 'feat') onPickFeat(r.feat);
+    else if (r.k === 'feat') onPickFeat(r.feat, r.v);
     else router.push(topicHref(r.topic));
   };
 
@@ -251,16 +280,22 @@ export default function RegionSearch({
                     <button
                       id={`region-opt-${r.id}`}
                       data-feat={r.feat.id}
+                      data-feat-v={r.v ?? undefined}
                       role="option"
                       aria-selected={on}
                       onMouseDown={hold}
-                      onClick={() => onPickFeat(r.feat)}
+                      onClick={() => onPickFeat(r.feat, r.v)}
                       onMouseEnter={() => setActive(i)}
                       className={rowCls(on)}
                     >
-                      <span className="truncate">{r.feat.name}</span>
+                      {/* 取值行把取值写在前面（那才是搜的那个词），维度名压成灰的跟在后面，
+                          和地区行的「印度尼西亚 · 印尼」是同一个写法 */}
+                      <span className="truncate">
+                        {r.v ?? r.feat.name}
+                        {r.v && <span className="text-muted"> · {r.feat.name}</span>}
+                      </span>
                       <span className="shrink-0 text-[11px] text-muted">
-                        {r.feat.regions.length} 个地区
+                        {r.regions.length} 个地区
                       </span>
                     </button>
                   ) : r.k === 'region' ? (

@@ -6,6 +6,7 @@
  * 数据是 public/data/features.json（scripts/build-features.mjs 的产物，源头是
  * data/features/ 下的标注）。两个方向共用同一份文件，所以只拉一次：
  *   · `?d=pole-material` 维度视图：84 个地区各自的证据句、题图、出处锚点
+ *   · `?d=fence&v=木栅栏` 收到一个取值上：只剩标了这个取值的地区
  *   · `?c=ZA`            地区视图：它在各维度上的断言 + 作者写下的相似/易混地区
  *
  * 三处刻意的取舍：
@@ -19,9 +20,10 @@
  *    可读 query，所以不用 useSearchParams（那还要 Suspense 兜 CSR bailout），
  *    直接读 window.location.search——首页的 ?region= 也是这么办的。
  *
- * 3. **取值级筛选还没有，就不装作有。** claims 里的 `v`（木杆 / 水泥杆这类受控
- *    取值）目前全是 null，受控词表要等 C 段。所以这里按维度把全部证据列出来，
- *    有 v 的条目顺手把取值标出来，而不是先造一个空的筛选器摆着。
+ * 3. **取值条只在有取值的维度上出现。** 受控取值来自 C 段的手工标注，目前 10 个
+ *    维度有（另外 20 个维度的断言是 A/A2 段整节抽的，只有证据句和图，没有取值）。
+ *    没取值的维度就不画那一条，而不是摆一个只有「全部」的空筛选器——页面上一个
+ *    点不动的控件比没有它更让人怀疑数据。
  */
 
 import { useEffect, useMemo, useState } from 'react';
@@ -80,7 +82,11 @@ interface Props {
   allDims: number;
 }
 
-type View = { k: 'dim'; id: string } | { k: 'region'; code: string };
+/** 维度视图可以再收到一个取值上；v=null 就是这一维的全部断言 */
+type View = { k: 'dim'; id: string; v?: string | null } | { k: 'region'; code: string };
+
+/** 取值条一次最多列几个（curb 有 14 个取值、fence 21 个，全铺出来把证据挤下去） */
+const VALUE_MAX = 12;
 
 /** 关系标签的颜色。暗色底，与文章页那套纸面色不同一支 */
 const KIND_STYLE: Record<Kind, string> = {
@@ -121,7 +127,9 @@ export default function MetaBrowser({ families, dims, regions, allDims }: Props)
       const c = s.get('c');
       const d = s.get('d');
       if (c && regionByCode.has(c)) setView({ k: 'region', code: c });
-      else if (d && dimById.has(d)) setView({ k: 'dim', id: d });
+      // ?v= 认不认得出要等证据到手（取值在 features.json 里），所以这儿照收，
+      // 下面 DimView 拿不到对应取值时会退回整维——URL 是别人发来的，不能白屏
+      else if (d && dimById.has(d)) setView({ k: 'dim', id: d, v: s.get('v') });
       else setView(defaultView);
     };
     apply();
@@ -131,7 +139,13 @@ export default function MetaBrowser({ families, dims, regions, allDims }: Props)
 
   const go = (v: View) => {
     setView(v);
-    window.history.pushState(null, '', v.k === 'dim' ? `?d=${v.id}` : `?c=${v.code}`);
+    window.history.pushState(
+      null,
+      '',
+      v.k === 'dim'
+        ? `?d=${v.id}${v.v ? `&v=${encodeURIComponent(v.v)}` : ''}`
+        : `?c=${v.code}`,
+    );
     // 详情整块换了内容，停在原来的滚动位置会让人以为点了没反应
     window.scrollTo({ top: 0 });
   };
@@ -147,7 +161,7 @@ export default function MetaBrowser({ families, dims, regions, allDims }: Props)
   }, [q, regions]);
 
   // ── 一条证据 ────────────────────────────────────────────────────────
-  const Evidence = ({ c, label }: { c: Claim; label: string }) => (
+  const Evidence = ({ c, label, dim }: { c: Claim; label: string; dim: string }) => (
     <div className="flex gap-3">
       {c.thumb && (
         // 缩略图只作旁证，不是主角：一屏几十条，每条一张 112px 的带子够了。
@@ -162,11 +176,17 @@ export default function MetaBrowser({ families, dims, regions, allDims }: Props)
       <div className="min-w-0 flex-1">
         <p className="flex flex-wrap items-baseline gap-x-2">
           <span className="text-sm text-body">{label}</span>
-          {c.v?.length ? (
-            <span className="rounded bg-accent/15 px-1.5 py-0.5 text-[11px] text-accent">
-              {c.v.join(' · ')}
-            </span>
-          ) : null}
+          {/* 取值本身就是入口：在地区视图里看见「木栅栏」，点一下就是「还有谁也有」 */}
+          {(c.v ?? []).map((v) => (
+            <button
+              key={v}
+              data-ev-value={v}
+              onClick={() => go({ k: 'dim', id: dim, v })}
+              className="rounded bg-accent/15 px-1.5 py-0.5 text-[11px] text-accent transition-colors hover:bg-accent/25"
+            >
+              {v}
+            </button>
+          ))}
           {c.source === 'fact' && (
             // 外部常识（行驶方向这类）没有证据句也没有出处，可信度不能被 UI 抹平
             <span className="rounded bg-surface-hi px-1.5 py-0.5 text-[11px] text-faint">
@@ -193,13 +213,30 @@ export default function MetaBrowser({ families, dims, regions, allDims }: Props)
   );
 
   // ── 维度视图：这个特征还有谁也有 ────────────────────────────────────
-  const DimView = ({ d }: { d: MetaDim }) => {
+  const DimView = ({ d, pickedV }: { d: MetaDim; pickedV?: string | null }) => {
     const full = fullDim(d.id);
+
+    // 取值 → 地区数。按覆盖广的排前面，与 feat-dims.json 里那份索引同一个口径
+    const valueCount = new Map<string, Set<string>>();
+    for (const c of full?.claims ?? [])
+      for (const v of c.v ?? []) {
+        if (!valueCount.has(v)) valueCount.set(v, new Set());
+        valueCount.get(v)!.add(c.c);
+      }
+    const values = [...valueCount]
+      .map(([v, codes]) => ({ v, n: codes.size }))
+      .sort((a, b) => b.n - a.n || a.v.localeCompare(b.v, 'zh'));
+    // 认不出的取值（改过词表的旧链接、或者证据还没到手）当没写，不让页面空着
+    const picked = pickedV && valueCount.has(pickedV) ? pickedV : null;
+
+    const shownClaims = (full?.claims ?? []).filter((c) => !picked || c.v?.includes(picked));
     const byRegion = new Map<string, Claim[]>();
-    for (const c of full?.claims ?? []) {
+    for (const c of shownClaims) {
       if (!byRegion.has(c.c)) byRegion.set(c.c, []);
       byRegion.get(c.c)!.push(c);
     }
+    // 收到取值上时数的是筛出来的地区；没收就用服务端那个数（证据还在路上也有数可显）
+    const nRegions = picked ? byRegion.size : d.regions;
     const groupOf = (code: string) => data?.regions[code]?.group ?? '';
     const order = [...byRegion.keys()].sort(
       (a, b) =>
@@ -207,13 +244,21 @@ export default function MetaBrowser({ families, dims, regions, allDims }: Props)
     );
 
     return (
-      <section data-meta="dim" data-meta-dim={d.id} data-regions={d.regions}>
+      <section
+        data-meta="dim"
+        data-meta-dim={d.id}
+        data-regions={nRegions}
+        data-meta-v={picked ?? undefined}
+      >
         <p className="text-xs text-faint">{families[d.family] ?? d.family}</p>
-        <h2 className="mt-1 text-2xl font-bold text-bright">{d.name}</h2>
+        <h2 className="mt-1 text-2xl font-bold text-bright">
+          {d.name}
+          {picked && <span className="text-muted"> · {picked}</span>}
+        </h2>
         <p className="mt-2 text-sm text-muted">
-          <span data-meta-n className="tabular-nums text-body">{d.regions}</span> 个地区 ·{' '}
-          <span className="tabular-nums">{d.claims}</span> 条断言
-          {d.links > 0 && (
+          <span data-meta-n className="tabular-nums text-body">{nRegions}</span> 个地区 ·{' '}
+          <span className="tabular-nums">{picked ? shownClaims.length : d.claims}</span> 条断言
+          {!picked && d.links > 0 && (
             <>
               {' · '}
               <span className="tabular-nums">{d.links}</span> 条作者写下的跨国参照
@@ -221,15 +266,54 @@ export default function MetaBrowser({ families, dims, regions, allDims }: Props)
           )}
         </p>
 
-        {/* 这一页最要紧的一个动作：把这 84 个地区同时点亮在地图上。
+        {/* 取值条。「一个特征 → 哪些地区也有」问到底就是这一层：整维的「围墙与栅栏」
+            23 个地区说明不了什么，收到「木栅栏」上才是 12 个国家的候选名单。 */}
+        {values.length > 0 && (
+          <div data-meta-values className="mt-4 flex flex-wrap gap-1.5">
+            <button
+              data-meta-value=""
+              onClick={() => go({ k: 'dim', id: d.id })}
+              aria-pressed={!picked}
+              className={`rounded-full px-2.5 py-1.5 text-xs transition-colors duration-150 ${
+                picked ? 'bg-surface text-muted hover:bg-surface-hi hover:text-body' : 'bg-accent text-space'
+              }`}
+            >
+              全部
+            </button>
+            {values.slice(0, VALUE_MAX).map(({ v, n }) => (
+              <button
+                key={v}
+                data-meta-value={v}
+                onClick={() => go({ k: 'dim', id: d.id, v: picked === v ? null : v })}
+                aria-pressed={picked === v}
+                className={`rounded-full px-2.5 py-1.5 text-xs transition-colors duration-150 ${
+                  picked === v
+                    ? 'bg-accent text-space'
+                    : 'bg-surface text-muted hover:bg-surface-hi hover:text-body'
+                }`}
+              >
+                {v}
+                <span className="ml-1 tabular-nums opacity-70">{n}</span>
+              </button>
+            ))}
+            {values.length > VALUE_MAX && (
+              // 截断了就说截断了几个。默默少列几个取值，看起来就像那些取值不存在
+              <span className="self-center text-xs text-faint">
+                还有 {values.length - VALUE_MAX} 个取值只在 1 个地区出现
+              </span>
+            )}
+          </div>
+        )}
+
+        {/* 这一页最要紧的一个动作：把这些地区同时点亮在地图上。
             写成 <a> 而不是按钮：可以中键开新页、可以复制链接发给人 */}
         <a
           data-meta-map
-          href={`/?feat=${d.id}`}
+          href={`/?feat=${d.id}${picked ? `:${encodeURIComponent(picked)}` : ''}`}
           className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-5 text-sm font-medium text-space transition-opacity duration-150 hover:opacity-90"
         >
           <Globe size={15} />
-          在地图上点亮这 {d.regions} 个地区
+          在地图上点亮这 {nRegions} 个地区
         </a>
 
         {!data && !failed && <p className="mt-8 text-sm text-faint">证据加载中…</p>}
@@ -263,7 +347,7 @@ export default function MetaBrowser({ families, dims, regions, allDims }: Props)
               </div>
               <div className="space-y-4">
                 {byRegion.get(code)!.map((c, i) => (
-                  <Evidence key={i} c={c} label={nameOf(code)} />
+                  <Evidence key={i} c={c} label={nameOf(code)} dim={d.id} />
                 ))}
               </div>
             </li>
@@ -331,7 +415,7 @@ export default function MetaBrowser({ families, dims, regions, allDims }: Props)
               </div>
               <div className="space-y-4">
                 {claims.map((c, i) => (
-                  <Evidence key={i} c={c} label={d.name} />
+                  <Evidence key={i} c={c} label={d.name} dim={d.id} />
                 ))}
               </div>
             </li>
@@ -450,7 +534,7 @@ export default function MetaBrowser({ families, dims, regions, allDims }: Props)
 
       <div className="min-w-0">
         {view.k === 'dim' ? (
-          <DimView d={dimById.get(view.id) ?? dims[0]} />
+          <DimView d={dimById.get(view.id) ?? dims[0]} pickedV={view.v} />
         ) : (
           <RegionView code={view.code} />
         )}

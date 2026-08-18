@@ -898,7 +898,8 @@ const MapView = forwardRef<MapViewHandle, Props>(function MapView(
           const fid = isoToFidRef.current.get(code);
           if (fid !== undefined) matchedRef.current.push({ source: 'countries', id: fid });
           // 省份 adcode（纯数字）走 china 源，它的 promoteId 就是 adcode。
-          // 眼下 28 个维度里还没有省级断言，C 段标到重庆/云南时这条就用上了
+          // C 段标完批次 1 之后这条真在用了：路缘石有天津/山西，门牌有上海/云南，
+          // 招牌有内蒙古/新疆——世界视角下省份面要素照样点得亮
           else if (/^\d+$/.test(code)) matchedRef.current.push({ source: 'china', id: code });
           // 剩下的是数据里有、50m 边界里没有独立面要素的地区（RE/MQ/GI/CX）：
           // 点不亮。调用方要把「数据里 N 个 / 地图上 M 个」的差额写在明面上

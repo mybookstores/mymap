@@ -73,6 +73,23 @@ const PROJECTIONS = [
 ] as const;
 
 /**
+ * 当前筛的是哪一层：整个维度（v 为 null，「行驶方向」129 个地区全亮），
+ * 还是维度下的一个取值（「靠左行驶」34 个）。regions 已经按这一层算好，
+ * 地图那边只管点亮，不必再知道有没有取值这回事。
+ */
+type FeatSel = { dim: FeatPin; v: string | null; regions: string[] };
+
+/**
+ * 取值认不出来就退回整维，而不是空着——URL 上的取值是中文短语本身
+ * （`?feat=curb:黑白相间`），语料重标一版就可能不在了，这种旧链接点亮整个维度
+ * 仍然说得通，什么都不亮才是坏的。
+ */
+const selOf = (dim: FeatPin, v?: string | null): FeatSel => {
+  const hit = v ? dim.values.find((x) => x.v === v) : null;
+  return { dim, v: hit?.v ?? null, regions: hit?.regions ?? dim.regions };
+};
+
+/**
  * 底部控件条与左下切换器共用：躲开 iPhone 的 home indicator。
  * 两个断点各写一遍完整字面量——Tailwind 是扫源码文本生成类的，
  * `sm:${SAFE_BOTTOM}` 这种拼出来的名字它看不见，样式不会被生成。
@@ -85,10 +102,10 @@ export default function Home() {
   const [mapReady, setMapReady] = useState(false);
   const [index, setIndex] = useState<GuidesIndex | null>(null);
   const [pins, setPins] = useState<RegionPin[]>([]);
-  /** 28 个有断言的特征维度（public/data/feat-dims.json，6KB）。搜索第三段与筛选都用它 */
+  /** 30 个有断言的特征维度（public/data/feat-dims.json，7KB）。搜索第三段与筛选都用它 */
   const [feats, setFeats] = useState<FeatPin[]>([]);
   /** 当前的特征筛选，null = 常态热力图 */
-  const [feat, setFeat] = useState<FeatPin | null>(null);
+  const [feat, setFeat] = useState<FeatSel | null>(null);
   /** 地图上真有面要素的地区码。筛选态要如实交代「数据 84 个 / 地图 83 个」的差额 */
   const [geoCodes, setGeoCodes] = useState<Set<string> | null>(null);
   const [selected, setSelected] = useState<RegionSel | null>(null);
@@ -162,19 +179,21 @@ export default function Home() {
   }, [pins, mapReady]);
 
   /**
-   * /meta 上那枚「在地图上点亮这 84 个地区」落到这里：/?feat=pole-material。
+   * /meta 上那枚「在地图上点亮这 84 个地区」落到这里：`/?feat=pole-material`，
+   * 选了取值的话是 `/?feat=curb:黑白相间`（取值里没有冒号，所以只在第一个冒号上切）。
    * 等 mapReady 的理由与 ?region= 完全相同（上面那段回归注释），另外还要等 feats
-   * 到手——URL 上只有维度 id，地区码在 feat-dims.json 里。
+   * 到手——URL 上只有维度 id 和取值，地区码在 feat-dims.json 里。
    */
   const featLinked = useRef(false);
   useEffect(() => {
     if (featLinked.current || feats.length === 0 || !mapReady) return;
-    const id = new URLSearchParams(window.location.search).get('feat');
-    if (!id) return;
-    const d = feats.find((f) => f.id === id);
+    const raw = new URLSearchParams(window.location.search).get('feat');
+    if (!raw) return;
+    const at = raw.indexOf(':');
+    const d = feats.find((f) => f.id === (at < 0 ? raw : raw.slice(0, at)));
     if (!d) return; // 认不出的维度就当没写这个参数
     featLinked.current = true;
-    applyFeat(d);
+    applyFeat(selOf(d, at < 0 ? null : raw.slice(at + 1)));
   }, [feats, mapReady]);
 
   // `/` 和 ⌘K 唤起搜索。`/` 要避开输入态，否则在搜索框里打斜杠会自己跟自己抢
@@ -250,10 +269,10 @@ export default function Home() {
    * 进筛选前先收摊：抽屉开着的话，刚点亮的那批地区有一半被它盖住，底部的筛选胶囊
    * 也会被压掉；分省模式同理——筛选亮的是国家，俯视中国时一个都看不见。
    */
-  const applyFeat = (d: FeatPin | null) => {
-    setFeat(d);
+  const applyFeat = (sel: FeatSel | null) => {
+    setFeat(sel);
     setSearching(false);
-    if (d) {
+    if (sel) {
       setSelected(null);
       mapRef.current?.clearSelection();
       if (mode === 'cn') {
@@ -261,7 +280,7 @@ export default function Home() {
         mapRef.current?.exitChina();
       }
     }
-    mapRef.current?.highlight(d ? d.regions : null);
+    mapRef.current?.highlight(sel ? sel.regions : null);
   };
 
   const pickProjection = (next: 'globe' | 'mercator') => {
@@ -301,10 +320,16 @@ export default function Home() {
             位置上，两个都在会叠住。容器是 bottom 锚定的，多这一行不会把控件条顶走。 */}
         {feat && !searching && (
           <div
-            data-feat-chip={feat.id}
+            data-feat-chip={feat.dim.id}
+            data-feat-v={feat.v ?? undefined}
             className="pointer-events-auto flex max-w-[calc(100vw-2rem)] items-center gap-2 rounded-full bg-surface px-3 py-1.5 text-xs shadow-[var(--shadow-lift)]"
           >
-            <span className="truncate text-bright">{feat.name}</span>
+            {/* 筛到取值时两级都写出来：光写「靠左行驶」看不出是哪个维度下的，
+                光写「行驶方向」又不像只亮了一半 */}
+            <span className="truncate text-bright">
+              {feat.dim.name}
+              {feat.v && ` · ${feat.v}`}
+            </span>
             <span data-feat-n className="shrink-0 tabular-nums text-muted">
               {feat.regions.length} 个地区
             </span>
@@ -320,7 +345,7 @@ export default function Home() {
               </span>
             )}
             <a
-              href={`/meta/?d=${feat.id}`}
+              href={`/meta/?d=${feat.dim.id}${feat.v ? `&v=${encodeURIComponent(feat.v)}` : ''}`}
               className="shrink-0 text-mint transition-colors hover:text-bright"
             >
               看证据
@@ -345,7 +370,7 @@ export default function Home() {
               topics={index?.topics ?? []}
               feats={feats}
               onPick={pickRegion}
-              onPickFeat={applyFeat}
+              onPickFeat={(d, v) => applyFeat(selOf(d, v))}
               onClose={() => setSearching(false)}
             />
           ) : (

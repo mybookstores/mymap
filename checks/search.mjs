@@ -1,14 +1,16 @@
 import { BASE as B, isBeaconNoise, launch, reporter } from './_harness.mjs';
 
-// 搜索的九条路，每条都单独走一遍：
+// 搜索的十条路，每条都单独走一遍：
 //  普通国家 / 中国（不设单省选中态）/ 省份（要先进分省模式）/
 //  没有面要素的 7 个之一（只开抽屉、地图不动）/ 无结果 /
 //  三段混排（地区在前、特征居中、专题保底两行）/ 键盘 /
-//  特征（不跳页，就地把地图切进筛选态）/ 专题（跳文章页，不动地图）。
+//  特征维度（不跳页，就地把地图切进筛选态）/ 特征取值（只亮这一层，且排在整维前面）/
+//  专题（跳文章页，不动地图）。
 // 外加键盘：⌘K 唤起、↑↓ 选、Esc 关。
 //
 // 三类行的分辨方式：专题行是 <a href="/guide/…">，特征行带 data-feat（它也是
 // <button>，跟地区行的标签名一样，所以不能只看标签名），其余就是地区行。
+// 特征行再分两级：带 data-feat-v 的是取值行（只点亮这个取值），不带的是整维。
 //
 // reducedMotion 是为了停掉自转：不然「地图不动」这条断言在 8 秒闲置后必然假失败。
 
@@ -258,6 +260,52 @@ await p.screenshot({ path: 'shots/search-feat.png' });
 await p.locator('[data-feat-clear]').click();
 await p.waitForTimeout(600);
 ok((await p.locator('[data-feat-chip]').count()) === 0, '✕ 退出筛选态');
+
+// ── 8b. 取值行：搜「黑白相间」直接落到那一层，不是整个维度 ────────
+// 判据现拉 feat-dims.json，不写死数——取值是标注出来的，标一批就变一次。
+const FD = await (await fetch(B + '/data/feat-dims.json')).json();
+const dimOf = (id) => FD.dims.find((d) => d.id === id);
+const vOf = (id, v) => dimOf(id).values.find((x) => x.v === v);
+const CURB = vOf('curb', '黑白相间');
+await open(); // 上一条进筛选态时搜索自己收起来了，这里要重新点开
+await p.locator('input[aria-label="搜索地区、特征或专题"]').fill('黑白相间');
+await p.waitForTimeout(300);
+const seqHB = await rows().evaluateAll((els) =>
+  els.map((e) => `${e.dataset.feat ?? e.tagName}:${e.dataset.featV ?? ''}`),
+);
+console.log(`\n「黑白相间」${seqHB.length} 条（${seqHB.join(' ')}）`);
+ok(
+  seqHB.join(' ') === 'curb:黑白相间',
+  `只出路缘石那个取值一行（实到 ${seqHB.join(' ') || '无'}）`,
+);
+await p.keyboard.press('Enter');
+await p.waitForTimeout(1200);
+ok(
+  (await p.locator('[data-feat-chip="curb"]').getAttribute('data-feat-v')) === '黑白相间',
+  '回车进的是取值那一层的筛选态',
+);
+ok(
+  (await p.locator('[data-feat-n]').innerText()).trim() === `${CURB.regions.length} 个地区`,
+  `胶囊写着 ${CURB.regions.length} 个地区（整维是 ${dimOf('curb').regions.length}）`,
+);
+await p.locator('[data-feat-clear]').click();
+await p.waitForTimeout(600);
+
+// 同一个词既命中维度关键词又命中取值时，取值行必须在前：搜「靠左」要的是那批
+// 左行地区，「行驶方向」整维把右行的也点亮了，回车下去等于没筛
+await open();
+await p.locator('input[aria-label="搜索地区、特征或专题"]').fill('靠左');
+await p.waitForTimeout(300);
+const seqZZ = await rows().evaluateAll((els) =>
+  els.map((e) => `${e.dataset.feat}:${e.dataset.featV ?? ''}`),
+);
+console.log(`「靠左」${seqZZ.length} 条（${seqZZ.join(' ')}）`);
+ok(
+  seqZZ[0] === 'drive-side:靠左行驶' && seqZZ.includes('drive-side:'),
+  `取值行排在整维行前面，两级都在（实到 ${seqZZ.join(' ')}）`,
+);
+await p.keyboard.press('Escape');
+await p.waitForTimeout(300);
 
 // ── 9. 专题：回车离开地图，落到文章页 ───────────────────────────
 // 放最后：这一条会真的跳走，后面的地区断言就没有 window.__map 了。

@@ -9,10 +9,11 @@ import { BASE as B, isBeaconNoise, launch, reporter } from './_harness.mjs';
  * 84 个里有 1 个（留尼汪）在这版 50m 边界里没有面要素，所以是 83，页面必须自己
  * 把这个差额说出来，而不是让人数着屏幕上的颜色对不上账。
  *
- * 五类只在运行期才暴露的错，这里各有一条断言接着：
+ * 六类只在运行期才暴露的错，这里各有一条断言接着：
  *   · 维度导航是构建期渲染的，客户端 fetch 挂了也该看得见 → 直接对 HTML 源文本断言
  *   · 证据里的「原文」链接与产物里的 slug/anchor 不一致 → 逐条比对 href 集合
- *   · ?d= / ?c= 与前进后退（pushState + popstate）走岔
+ *   · ?d= / ?c= / ?v= 与前进后退（pushState + popstate）走岔
+ *   · 取值那一层没收窄：`?feat=curb:黑白相间` 亮的还是整维那批（等于取值条白点）
  *   · 筛选态忘了停巡览辉光 → 两层辉光打架（hint.mjs 那 10 条会跟着红）
  *   · 筛选着切主题，repaint 把填色换回热力图 → 命中的地区当场消失在同色陆地里
  */
@@ -45,27 +46,52 @@ const ALL = [
   ...provinces.features.map((f) => ['china', String(f.properties.adcode)]),
 ];
 const COUNTRY_IDS = [...isoId.values()];
-/** 一个维度理论上能点亮几个：地区码里有面要素的那些（省份 adcode 走 china 源） */
-const canLight = (d) =>
-  d.regions.filter((c) => isoId.has(c) || provinces.features.some((f) => String(f.properties.adcode) === c))
+/** 一批地区码里能点亮几个：有面要素的那些（省份 adcode 走 china 源） */
+const canLightCodes = (codes) =>
+  codes.filter((c) => isoId.has(c) || provinces.features.some((f) => String(f.properties.adcode) === c))
     .length;
+const canLight = (d) => canLightCodes(d.regions);
 const dimOf = (id) => F.dims.find((d) => d.id === id);
 /** 覆盖最广的那个维度：/meta 落地默认给它，也是筛选态那一套的样本 */
 const TOP = F.dims.reduce((a, b) => (b.regions.length > a.regions.length ? b : a));
 const TOP_ON_MAP = TOP.regions.filter((c) => onMap.has(c)).length;
 /** 21 个地区一个不缺的维度：用来验「不缺就不该多写一行差额」 */
 const FULL = F.dims.find((d) => d.regions.length > 8 && d.regions.every((c) => onMap.has(c)));
+/**
+ * 取值样本：受控取值里覆盖最广、但**比整维窄**的那个。窄这一条是判据的要害——
+ * 取值等于整维的话，「收到取值上」点亮的还是同一批地区，断言等于什么都没验。
+ */
+const valuesOf = (d) => {
+  const byV = new Map();
+  for (const c of d.claims)
+    for (const v of c.v ?? []) {
+      if (!byV.has(v)) byV.set(v, new Set());
+      byV.get(v).add(c.c);
+    }
+  return byV;
+};
+const VALS = F.dims.flatMap((d) =>
+  [...valuesOf(d)]
+    .filter(([, codes]) => codes.size < d.regions.length)
+    .map(([v, codes]) => ({ d, v, regions: [...codes].sort() })),
+);
+const V = VALS.reduce((a, b) => (b.regions.length > a.regions.length ? b : a));
+const V_ON_MAP = canLightCodes(V.regions);
+/** 取值最多的维度：用来验取值条截断时把「还有 N 个」如实写出来 */
+const MANYV = F.dims.reduce((a, b) => (valuesOf(b).size > valuesOf(a).size ? b : a));
 console.log(
   `产物：${F.counts.dims} 维 / ${F.counts.claims} 条断言 / ${F.counts.regions} 个地区 / ${F.counts.links} 条关系\n` +
     `样本：${TOP.id} ${TOP.name} ${TOP.regions.length} 个地区（地图上 ${TOP_ON_MAP}）、` +
-    `${FULL.id} ${FULL.name} ${FULL.regions.length} 个（一个不缺）`,
+    `${FULL.id} ${FULL.name} ${FULL.regions.length} 个（一个不缺）、` +
+    `取值 ${V.d.id}:${V.v} ${V.regions.length} 个（整维 ${V.d.regions.length}，地图上 ${V_ON_MAP}）、` +
+    `${MANYV.id} 有 ${valuesOf(MANYV).size} 个取值`,
 );
 
 // ── 1. 不带 JS 也看得见这站标了些什么（导航在构建期进 HTML） ─────────────
 const html = await (await fetch(B + '/meta/')).text();
 const missDim = F.dims.filter((d) => !html.includes(`data-dim="${d.id}"`)).map((d) => d.id);
 const missFam = Object.values(F.families).filter((n) => !html.includes(n));
-ok(missDim.length === 0, `28 个维度的导航都在静态 HTML 里（缺 ${missDim.join(',') || '无'}）`);
+ok(missDim.length === 0, `${F.counts.dims} 个维度的导航都在静态 HTML 里（缺 ${missDim.join(',') || '无'}）`);
 ok(missFam.length === 0, `七个家族的中文名都在（缺 ${missFam.join(',') || '无'}）`);
 // React 在 {表达式} 和紧跟的文字之间插一个 <!-- --> 注释节点，源码里是
 // `401<!-- --> 条断言`——按字面找必然扑空，页面其实一点问题都没有
@@ -324,6 +350,107 @@ await p.goto(B + '/?feat=no-such-dim&debug', { waitUntil: 'domcontentloaded' });
 await p.waitForTimeout(4000);
 ok((await p.locator('[data-feat-chip]').count()) === 0, '?feat= 给个认不出的 id，不进筛选态也不报错');
 ok((await mapState()).fill === 'heat', '地图仍是常态热力图');
+
+// ── 13. 收到取值上：取值条 → 只亮这个取值命中的地区 ──────────────────────
+// 「一个特征 → 哪些地区也有」问到底是这一层：整维的「围墙与栅栏」23 个地区说明
+// 不了什么，收到「木栅栏」上才是一份能用的候选名单。
+await p.goto(B + `/meta/?d=${MANYV.id}`, { waitUntil: 'domcontentloaded' });
+await p.locator('[data-meta-values]').waitFor({ timeout: 20000 });
+const allV = valuesOf(MANYV);
+const chips = await p
+  .locator('[data-meta-values] button[data-meta-value]')
+  .evaluateAll((els) => els.map((e) => e.dataset.metaValue).filter(Boolean));
+const chipBad = chips.filter((v) => !allV.has(v));
+ok(chipBad.length === 0, `取值条上每个取值都在产物里（不符 ${chipBad.join(',') || '无'}）`);
+// 截断了就得把截掉几个写出来：默默少列几个，看起来就像那些取值不存在
+const moreTxt = await p.locator('[data-meta-values] span.self-center').count()
+  ? await p.locator('[data-meta-values] span.self-center').innerText()
+  : '';
+const more = Number(moreTxt.match(/\d+/)?.[0] ?? 0);
+ok(
+  chips.length + more === allV.size,
+  `列出 ${chips.length} 个 + 明说还有 ${more} 个 = 产物的 ${allV.size} 个取值`,
+);
+
+await p.goto(B + `/meta/?d=${V.d.id}`, { waitUntil: 'domcontentloaded' });
+await p.locator(`[data-meta-values] button[data-meta-value="${V.v}"]`).click();
+await p.locator(`[data-meta="dim"][data-meta-v="${V.v}"]`).waitFor({ timeout: 20000 });
+ok(
+  new URL(p.url()).searchParams.get('v') === V.v,
+  `点取值胶囊写回 ?v=${V.v}（实到 ${new URL(p.url()).searchParams.get('v')}）`,
+);
+ok(
+  (await p.locator('[data-meta-n]').innerText()).trim() === String(V.regions.length),
+  `收到「${V.v}」上写着 ${V.regions.length} 个地区（整维是 ${V.d.regions.length}）`,
+);
+const vCards = await p.locator('[data-region-card]').evaluateAll((els) => els.map((e) => e.dataset.code));
+ok(
+  vCards.length === V.regions.length && vCards.every((c) => V.regions.includes(c)),
+  `列出的地区正好是产物里带这个取值的那批（${vCards.length} / ${V.regions.length}）`,
+);
+ok(
+  (await p.locator('[data-meta-map]').getAttribute('href')) ===
+    `/?feat=${V.d.id}:${encodeURIComponent(V.v)}`,
+  `「在地图上点亮」带上取值（/?feat=${V.d.id}:…）`,
+);
+// 取值是中文，URL 上是百分号转义的；再点一次同一枚该收回整维（胶囊是开关）
+await p.locator(`[data-meta-values] button[data-meta-value="${V.v}"]`).click();
+await p.locator('[data-meta="dim"]:not([data-meta-v])').waitFor({ timeout: 20000 });
+ok(
+  (await p.locator('[data-meta-n]').innerText()).trim() === String(V.d.regions.length),
+  `再点一次收回整维（${V.d.regions.length} 个地区）`,
+);
+
+// 从 /meta 一路点到首页筛选态，地图上只亮这个取值的那批
+await p.goto(B + `/meta/?d=${V.d.id}&v=${encodeURIComponent(V.v)}`, { waitUntil: 'domcontentloaded' });
+await p.locator(`[data-meta="dim"][data-meta-v="${V.v}"]`).waitFor({ timeout: 20000 });
+await p.locator('[data-meta-map]').click();
+await p.waitForURL(/\?feat=/, { timeout: 15000 });
+await p.locator(`[data-feat-chip="${V.d.id}"]`).waitFor({ timeout: 20000 });
+ok(
+  (await p.locator(`[data-feat-chip="${V.d.id}"]`).getAttribute('data-feat-v')) === V.v,
+  `首页胶囊认出取值（data-feat-v=${await p.locator(`[data-feat-chip="${V.d.id}"]`).getAttribute('data-feat-v')}）`,
+);
+ok(
+  (await p.locator('[data-feat-n]').innerText()).trim() === `${V.regions.length} 个地区`,
+  `胶囊写着 ${V.regions.length} 个地区（不是整维的 ${V.d.regions.length}）`,
+);
+ok(
+  (await p.locator(`[data-feat-chip="${V.d.id}"] a`).getAttribute('href')) ===
+    `/meta/?d=${V.d.id}&v=${encodeURIComponent(V.v)}`,
+  '「看证据」回到 /meta 的同一个取值',
+);
+// 地图那一层要 window.__map，它只在 ?debug 下挂出来——上面是从 /meta 点过来的，
+// URL 上没有 debug，所以带着同一个参数再进一次
+await p.goto(B + `/?feat=${V.d.id}:${encodeURIComponent(V.v)}&debug`, {
+  waitUntil: 'domcontentloaded',
+});
+await p.locator(`[data-feat-chip="${V.d.id}"][data-feat-v="${V.v}"]`).waitFor({ timeout: 20000 });
+const s5 = await settle(V_ON_MAP);
+ok(s5.match === V_ON_MAP, `地图上 ${s5.match} 个要素带 match（应 ${V_ON_MAP}）`);
+ok(s5.match < canLight(V.d), `确实比整维窄（${s5.match} < 整维 ${canLight(V.d)}）`);
+ok(s5.filtered === V.regions.length, `国名只留这个取值命中的（filter 里 ${s5.filtered} 个码）`);
+
+// 认不出的取值退回整维，而不是空着——语料重标一版，旧链接上的取值就可能不在了
+await p.goto(B + `/?feat=${V.d.id}:${encodeURIComponent('没有这个取值')}&debug`, {
+  waitUntil: 'domcontentloaded',
+});
+await p.locator(`[data-feat-chip="${V.d.id}"]`).waitFor({ timeout: 20000 });
+ok(
+  (await p.locator(`[data-feat-chip="${V.d.id}"]`).getAttribute('data-feat-v')) === null &&
+    (await p.locator('[data-feat-n]').innerText()).trim() === `${V.d.regions.length} 个地区`,
+  `?feat= 上认不出的取值退回整维 ${V.d.regions.length} 个（不是空着）`,
+);
+await p.goto(B + `/meta/?d=${V.d.id}&v=${encodeURIComponent('没有这个取值')}`, {
+  waitUntil: 'domcontentloaded',
+});
+await p.locator('[data-region-card]').first().waitFor({ timeout: 20000 });
+ok(
+  (await p.locator('[data-meta="dim"]').getAttribute('data-meta-v')) === null &&
+    (await p.locator('[data-meta-n]').innerText()).trim() === String(V.d.regions.length),
+  '/meta 上同理：认不出的 ?v= 当没写，落回整维',
+);
+await p.screenshot({ path: 'shots/meta-value.png' });
 
 console.log(errs.length ? '\n页面错误：\n' + errs.join('\n') : '\n无 console/page 错误');
 if (errs.length) fails.push('有 console/page 错误');

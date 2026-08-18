@@ -333,16 +333,31 @@ const featDims = {
     'features.json 的瘦身版：只有维度与命中的地区码，证据句、缩略图都不在这儿。',
     'regions 里可能有地图上没有面要素的地区（RE 留尼汪这类），点亮时会少几个，',
     '首页要把「数据里 N 个 / 地图上 M 个」的差额如实写出来。',
+    'values 是维度下的受控取值 → 命中地区，`?feat=<dim>:<取值>` 与搜索里的取值行用它；',
+    '只有 C 段标过的维度才有（取值是中文短语本身，URL 上要 encodeURIComponent）。',
   ],
   families,
-  dims: outDims.map((d) => ({
-    id: d.id,
-    name: d.name,
-    family: d.family,
-    kw: d.kw,
-    claims: d.claims.length,
-    regions: d.regions,
-  })),
+  dims: outDims.map((d) => {
+    // 取值 → 地区。同一地区在一个维度下可以有好几条断言（土耳其的水箱有四条），
+    // 所以先按取值聚地区码去重，再按覆盖广的排前面——搜索和取值条都照这个顺序列。
+    const byValue = new Map();
+    for (const c of d.claims)
+      for (const v of c.v ?? []) {
+        if (!byValue.has(v)) byValue.set(v, new Set());
+        byValue.get(v).add(c.c);
+      }
+    return {
+      id: d.id,
+      name: d.name,
+      family: d.family,
+      kw: d.kw,
+      claims: d.claims.length,
+      regions: d.regions,
+      values: [...byValue]
+        .map(([v, codes]) => ({ v, regions: [...codes].sort() }))
+        .sort((a, b) => b.regions.length - a.regions.length || a.v.localeCompare(b.v, 'zh')),
+    };
+  }),
 };
 
 // ── quiz.json ───────────────────────────────────────────────────────────
