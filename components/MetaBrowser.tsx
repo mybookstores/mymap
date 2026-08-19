@@ -281,6 +281,16 @@ export default function MetaBrowser({ families, dims, regions, allDims }: Props)
 
         {/* 取值条。「一个特征 → 哪些地区也有」问到底就是这一层：整维的「围墙与栅栏」
             23 个地区说明不了什么，收到「木栅栏」上才是 12 个国家的候选名单。 */}
+        {/* 没有取值条的维度不是坏了：句子和图都在，只是还没归受控取值，所以「哪些
+            地区也有」这一层暂时问不出来。说出来比让人对着一堆断言猜哪里少了东西好。
+            这行随标注推进自己消失，不用记着回来删。 */}
+        {values.length === 0 && (
+          <p data-meta-novalues className="mt-3 text-xs text-faint">
+            这一维还没归受控取值，暂时不能按取值反查——下面是{' '}
+            <span className="tabular-nums">{full?.claims.length ?? 0}</span> 条原文断言
+          </p>
+        )}
+
         {values.length > 0 && (
           <div data-meta-values className="mt-4 flex flex-wrap gap-1.5">
             <button

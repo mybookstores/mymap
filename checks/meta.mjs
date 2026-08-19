@@ -553,6 +553,36 @@ ok(
 );
 await p.screenshot({ path: 'shots/meta-value.png' });
 
+// ── 15. 还没归取值的维度：不能只是少一排按钮 ────────────────────────────
+// 这类维度句子和图都在（A/A2 段整节抽的），只是「哪些地区也有」这一层还问不出来。
+// 默默少一排取值按钮，看着像页面坏了。样本从产物里挑取值为 0、断言最多的那一维；
+// 标注推进到它身上时这段会自己失效——那时要改的是这里，不是把页面上那行提示删掉。
+const NOV = F.dims
+  .filter((d) => valuesOf(d).size === 0)
+  .sort((a, b) => b.claims.length - a.claims.length)[0];
+if (!NOV) {
+  console.log('\n· 所有维度都有取值了，第 15 段该退休了');
+} else {
+  await p.goto(B + `/meta/?d=${NOV.id}`, { waitUntil: 'domcontentloaded' });
+  await p.locator('[data-meta="dim"]').waitFor({ timeout: 20000 });
+  const nv = p.locator('[data-meta-novalues]');
+  console.log(
+    `\n没取值的维度 ${NOV.id} ${NOV.name}（${NOV.claims.length} 条断言）：「${
+      (await nv.count()) ? (await nv.innerText()).trim() : '什么都没说'
+    }」`,
+  );
+  ok((await nv.count()) === 1, `${NOV.name} 还没归取值，页面把这件事说出来`);
+  ok((await p.locator('[data-meta-values]').count()) === 0, '没取值就不摆一个只有「全部」的空取值条');
+  ok(
+    (await nv.innerText()).includes(String(NOV.claims.length)),
+    `提示里的断言数与产物一致（产物 ${NOV.claims.length}）`,
+  );
+  ok(
+    (await p.locator('[data-region-card]').count()) > 0,
+    '断言照样按地区列出来（没有取值不等于没有内容）',
+  );
+}
+
 console.log(errs.length ? '\n页面错误：\n' + errs.join('\n') : '\n无 console/page 错误');
 if (errs.length) fails.push('有 console/page 错误');
 await browser.close();
