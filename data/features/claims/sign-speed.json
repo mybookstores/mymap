@@ -142,6 +142,38 @@
         "anchor": "基础设施",
         "heading": "基础设施"
       }
+    },
+    {
+      "c": "CA",
+      "v": [
+        "写有 MAXIMUM",
+        "以公里计"
+      ],
+      "text": "美国限速标志上的数字通常低于加拿大的数字，因为它们使用英里而不是公里。此外，以 5 结尾的速度限制在美国更为常见",
+      "src": {
+        "slug": "united-states",
+        "anchor": "1-1-美国独有特征",
+        "heading": "1.1 - 美国独有特征"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/35193536/1697342938056-1f04ff14-4c4c-4cd5-8327-697bb4557b44.png"
+      ]
+    },
+    {
+      "c": "US",
+      "v": [
+        "写有 SPEED LIMIT",
+        "以英里计"
+      ],
+      "text": "美国在其速度标志上使用“SPEED LIMIT”。加拿大在他们的限速标志上使用“MAXIMUM”",
+      "src": {
+        "slug": "united-states",
+        "anchor": "1-1-美国独有特征",
+        "heading": "1.1 - 美国独有特征"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/36002122/1697201473693-96e8192b-1ae7-4e6b-8ac4-a53dcdef7e37.png"
+      ]
     }
   ]
 }

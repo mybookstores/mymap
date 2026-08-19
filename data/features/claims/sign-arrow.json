@@ -846,6 +846,125 @@
         "anchor": "红贴纸",
         "heading": "红贴纸"
       }
+    },
+    {
+      "c": "CZ",
+      "v": [
+        "蓝底白箭头",
+        "粗箭头"
+      ],
+      "text": "捷克共和国使用蓝色方向标志，用大型白色箭头。由于这个特殊的形状，从牌子的背后也能被认出来",
+      "src": {
+        "slug": "czechia",
+        "anchor": "第1-2部分-与斯洛伐克不同",
+        "heading": "第1.2部分 - 与斯洛伐克不同"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2025/png/52538357/1744808434039-9b554967-acd4-44bc-b74e-0d8ac3d0d7b9.png"
+      ]
+    },
+    {
+      "c": "CZ",
+      "v": [
+        "蓝底白箭头",
+        "粗箭头"
+      ],
+      "text": "捷克共和国有大型白色箭头代替",
+      "src": {
+        "slug": "slovakia",
+        "anchor": "第1-2部分-与捷克不同",
+        "heading": "第1.2部分 - 与捷克不同"
+      }
+    },
+    {
+      "c": "ES",
+      "v": [
+        "蓝底白箭头"
+      ],
+      "text": "西班牙使用方形蓝底白色诱导标志还有其余两种长方形诱导标志 如上图",
+      "src": {
+        "slug": "confused_1",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/33645412/1686839648986-0b21a3a2-80ac-4c05-92fd-5116068e47b1.png"
+      ]
+    },
+    {
+      "c": "GR",
+      "v": [
+        "黑底白箭头"
+      ],
+      "text": "希腊使用方形黑底白诱导标志",
+      "src": {
+        "slug": "confused_1",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/33645412/1686839703942-ea2ce771-1098-4b20-8995-1407fba3dfab.png"
+      ]
+    },
+    {
+      "c": "MX",
+      "v": [
+        "橙底黑箭头"
+      ],
+      "text": "墨西哥使用橙底黑色诱导标志（包括但不限于墨西哥",
+      "src": {
+        "slug": "confused_1",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/33645412/1686839578795-dfdae5e7-8bc0-460d-9532-6c9e07fd8419.png"
+      ]
+    },
+    {
+      "c": "SK",
+      "v": [
+        "细箭头"
+      ],
+      "text": "斯洛伐克有白色的小箭头",
+      "src": {
+        "slug": "czechia",
+        "anchor": "第1-2部分-与斯洛伐克不同",
+        "heading": "第1.2部分 - 与斯洛伐克不同"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2025/png/52538357/1744808491485-710baa66-a803-4796-a393-0b4bb2e4d06a.png"
+      ]
+    },
+    {
+      "c": "US",
+      "v": [
+        "黑底白箭头"
+      ],
+      "text": "在美国，单向标志通常是一个水平的黑色矩形，里面有一个白色箭头。这些标志上总是印有“ONE WAY”",
+      "src": {
+        "slug": "united-states",
+        "anchor": "1-1-美国独有特征",
+        "heading": "1.1 - 美国独有特征"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/36002122/1697203303355-02697624-fe1e-4cdd-b8c8-ada4a461cda2.png"
+      ]
+    },
+    {
+      "c": "US",
+      "v": [
+        "多箭头"
+      ],
+      "text": "这些带有单箭头或双箭头的矩形路口标志可以在美国找到",
+      "src": {
+        "slug": "united-states",
+        "anchor": "1-1-美国独有特征",
+        "heading": "1.1 - 美国独有特征"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/36002122/1697204509291-777f0610-514a-4071-930d-e117bc9cf4a3.png"
+      ]
     }
   ]
 }

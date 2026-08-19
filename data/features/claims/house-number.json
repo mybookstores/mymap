@@ -193,6 +193,52 @@
         "anchor": "基础设施",
         "heading": "基础设施"
       }
+    },
+    {
+      "c": "CZ",
+      "v": [
+        "蓝色门牌",
+        "红色门牌"
+      ],
+      "text": "捷克的门牌号通常写在蓝色或红色的标牌上，上面有薄薄的白色边框",
+      "src": {
+        "slug": "czechia",
+        "anchor": "第1-2部分-与斯洛伐克不同",
+        "heading": "第1.2部分 - 与斯洛伐克不同"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/35798360/1684249814635-2a0ac08c-2e8b-42bb-a249-cd46c71a8e80.png#averageHue=%23a18e83&clientId=ude9c7d8b-3942-4&from=paste&height=490&id=ufeaecdba&originHeight=463&originWidth=822&originalType=binary&ratio=1.7144999504089355&rotation=0&showTitle=false&size=162017&status=done&style=none&taskId=uf3057fa4-6004-4e3e-bb77-f7de444e5e4&title=&width=869.4400634765625"
+      ]
+    },
+    {
+      "c": "SK",
+      "v": [
+        "白色门牌"
+      ],
+      "text": "相反，斯洛伐克的门牌号通常写在白色的标牌上，上面有一条细细的红色或黑色边框",
+      "src": {
+        "slug": "czechia",
+        "anchor": "第1-2部分-与斯洛伐克不同",
+        "heading": "第1.2部分 - 与斯洛伐克不同"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/35193536/1689423369699-98bed86a-1586-4338-8ce2-fef573f2aa03.png"
+      ]
+    },
+    {
+      "c": "SK",
+      "v": [
+        "白色门牌"
+      ],
+      "text": "斯洛伐克的门门牌号码通常写在白色的标志上，有一条红色或黑色的细边",
+      "src": {
+        "slug": "slovakia",
+        "anchor": "第1-2部分-与捷克不同",
+        "heading": "第1.2部分 - 与捷克不同"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/35798360/1684332075375-07554bea-594c-4b1f-b08d-b75c9aa33dd8.png#averageHue=%237a7a75&clientId=u0a20a65f-81a5-4&from=paste&height=630&id=u4f963b90&originHeight=464&originWidth=823&originalType=binary&ratio=1.7144999504089355&rotation=0&showTitle=false&size=302317&status=done&style=none&taskId=u32bf8608-f2b5-4154-b5af-9db47b6b45f&title=&width=1118.0233154296875"
+      ]
     }
   ]
 }
