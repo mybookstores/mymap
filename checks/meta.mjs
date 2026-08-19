@@ -564,7 +564,9 @@ if (!NOV) {
   console.log('\n· 所有维度都有取值了，第 15 段该退休了');
 } else {
   await p.goto(B + `/meta/?d=${NOV.id}`, { waitUntil: 'domcontentloaded' });
-  await p.locator('[data-meta="dim"]').waitFor({ timeout: 20000 });
+  // 等地区卡，不是等 [data-meta="dim"]：完整断言按需拉，本地秒回、线上有 RTT，
+  // 骨架先到、数目和地区卡后到。之前只等骨架，线上抓到的是「0 条断言 / 0 张卡」那一帧
+  await p.locator('[data-region-card]').first().waitFor({ timeout: 20000 });
   const nv = p.locator('[data-meta-novalues]');
   console.log(
     `\n没取值的维度 ${NOV.id} ${NOV.name}（${NOV.claims.length} 条断言）：「${
@@ -582,6 +584,30 @@ if (!NOV) {
     '断言照样按地区列出来（没有取值不等于没有内容）',
   );
 }
+
+// ── 16. 断言还在路上时，不许先说一句假话 ──────────────────────────────
+// 上一段那行提示只该出现在真的没取值的维度上。但完整断言（features.json）是按需拉的：
+// 骨架先到、断言后到，中间那一帧 values 也是空的——分不清「还没标」和「还没到」，
+// 有取值的维度就会先闪一行「这一维还没归受控取值」。本地秒回看不见，线上真抓到了。
+// 所以这里把 features.json 拖慢 1.5 秒，把那一帧固定复现出来。
+await p.route('**/data/features.json*', async (r) => {
+  await new Promise((s) => setTimeout(s, 1500));
+  await r.continue();
+});
+const RICH = F.dims.filter((d) => valuesOf(d).size > 0).sort((a, b) => b.claims.length - a.claims.length)[0];
+await p.goto(B + `/meta/?d=${RICH.id}`, { waitUntil: 'domcontentloaded' });
+await p.locator('[data-meta="dim"]').waitFor({ timeout: 20000 });
+ok(
+  (await p.locator('[data-meta-novalues]').count()) === 0,
+  `${RICH.name}（${valuesOf(RICH).size} 个取值）的断言还在路上，页面不先说「还没归取值」`,
+);
+await p.locator('[data-meta-values]').waitFor({ timeout: 20000 });
+ok(
+  (await p.locator('[data-meta-novalues]').count()) === 0 &&
+    (await p.locator('[data-region-card]').count()) > 0,
+  '断言到手后取值条与地区卡正常出现（慢网只是慢，不是坏）',
+);
+await p.unroute('**/data/features.json*');
 
 console.log(errs.length ? '\n页面错误：\n' + errs.join('\n') : '\n无 console/page 错误');
 if (errs.length) fails.push('有 console/page 错误');

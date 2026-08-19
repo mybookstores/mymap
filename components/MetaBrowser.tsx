@@ -283,11 +283,16 @@ export default function MetaBrowser({ families, dims, regions, allDims }: Props)
             23 个地区说明不了什么，收到「木栅栏」上才是 12 个国家的候选名单。 */}
         {/* 没有取值条的维度不是坏了：句子和图都在，只是还没归受控取值，所以「哪些
             地区也有」这一层暂时问不出来。说出来比让人对着一堆断言猜哪里少了东西好。
-            这行随标注推进自己消失，不用记着回来删。 */}
-        {values.length === 0 && (
+            这行随标注推进自己消失，不用记着回来删。
+
+            条件里的 `full` 不是多余的：完整断言是按需拉的（线上有 RTT，本地秒回），
+            没到手时 values 也是空的——那一刻说「还没归取值」就是在说错话，有取值的
+            维度会先闪一行假话再变成取值条。数目用服务端就有的 d.claims，不等 full，
+            所以这行一出现就是准的（探针在线上抓到过「下面是 0 条」那一帧）。 */}
+        {full && values.length === 0 && (
           <p data-meta-novalues className="mt-3 text-xs text-faint">
             这一维还没归受控取值，暂时不能按取值反查——下面是{' '}
-            <span className="tabular-nums">{full?.claims.length ?? 0}</span> 条原文断言
+            <span className="tabular-nums">{d.claims}</span> 条原文断言
           </p>
         )}
 
