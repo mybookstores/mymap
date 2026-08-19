@@ -232,28 +232,42 @@ ok(sel0 === 'true' && sel1 === 'true' && back0 === 'true', '↑↓ 在结果间�
 ok(n <= 8, `最多 8 条（实到 ${n}）`);
 
 // ── 8. 特征行：回车不跳页，就地把地图切进筛选态 ─────────────────
-// 「木杆」一个地区、一篇专题都不匹配，只有「电线杆材质」这一维——而「木杆」是
-// dims.json 里的候选关键词，不是维度的正式名：搜的人不该先记住四个字的学名。
+// 「木杆」一个地区、一篇专题都不匹配，两行都是电线杆材质这一维的：取值行「木杆」
+// 在前，整维行在后（「木杆」既是受控取值，也是 dims.json 里这一维的候选关键词——
+// 搜的人不该先记住「电线杆材质」四个字的学名）。回车落在第一行，所以进的是取值
+// 那一层：搜「木杆」要的就是那些木杆国家，整维里过半是混凝土杆。
 // 地图那一层（点亮几个、辉光退场、切主题不丢）在 checks/meta.mjs 里量，这里只验
 // 「搜索这条路真的能把地图切过去」。
 await p.locator('input[aria-label="搜索地区、特征或专题"]').fill('木杆');
 await p.waitForTimeout(300);
-const seqMG = await rows().evaluateAll((els) => els.map((e) => e.dataset.feat ?? e.tagName));
-ok(seqMG.length === 1 && seqMG[0] === 'pole-material', `只出电线杆材质一行（实到 ${seqMG.join(',')}）`);
+const seqMG = await rows().evaluateAll((els) =>
+  els.map((e) => `${e.dataset.feat ?? e.tagName}${e.dataset.featV ? `:${e.dataset.featV}` : ''}`),
+);
+ok(
+  seqMG.join(',') === 'pole-material:木杆,pole-material',
+  `取值行在前、整维行在后（实到 ${seqMG.join(',')}）`,
+);
 await p.keyboard.press('Enter');
 await p.waitForTimeout(1200);
 const chip = p.locator('[data-feat-chip="pole-material"]');
 ok(await chip.isVisible(), '回车就地进筛选态，底部出现特征胶囊');
+ok((await chip.getAttribute('data-feat-v')) === '木杆', '胶囊说的是取值那一层，不是整维');
+// 期望数从产物里读，不写死：标注一变厚这个数就变，探针不该因此变红
+const wantMG = await p.evaluate(async () => {
+  const f = await (await fetch('/data/feat-dims.json')).json();
+  const d = f.dims.find((x) => x.id === 'pole-material');
+  return d.values.find((v) => v.v === '木杆').regions.length;
+});
 ok(
-  (await p.locator('[data-feat-n]').innerText()).trim() === '84 个地区',
-  `胶囊报出覆盖数（实到 ${(await p.locator('[data-feat-n]').innerText()).trim()}）`,
+  (await p.locator('[data-feat-n]').innerText()).trim() === `${wantMG} 个地区`,
+  `胶囊报出覆盖数（产物 ${wantMG} / 实到 ${(await p.locator('[data-feat-n]').innerText()).trim()}）`,
 );
 ok(
   (await p.locator('input[aria-label="搜索地区、特征或专题"]').count()) === 0,
   '搜索自己收起来（结果面板和胶囊浮在同一片位置上）',
 );
-// 只求个下界：源查询只返回当前视口瓦片里的要素，球面上一次看不见 84 个地区
-// （完整的「84 个里点亮 83 个」在 checks/meta.mjs 里按要素 id 逐个数）
+// 只求个下界：源查询只返回当前视口瓦片里的要素，球面上一次看不见这一批地区的全部
+// （完整的「N 个里点亮 N-1 个」在 checks/meta.mjs 里按要素 id 逐个数）
 const nMatch = await p.evaluate(() => {
   const m = window.__map;
   const seen = new Set();

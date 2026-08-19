@@ -1,0 +1,1229 @@
+{
+  "dim": "pole-shape",
+  "_doc": [
+    "杆身长什么样：截面（圆/方/八边形）、孔洞、梯子纹、对角支撑。与材质分开，否则「共同点最多」会把「都是水泥杆」和「都有孔」算成同一件事。",
+    "取值逐句判的：句子没说的不写（否定句「其没有孔」不算孔洞杆），图里看得出但句子没写的也不写。",
+    "text/src/imgs 是从 data/features/auto/ 里原样搬过来的——同句同 key，build 时与 auto 那条合成一条，图留下、算 manual。"
+  ],
+  "claims": [
+    {
+      "c": "AR",
+      "v": [
+        "圆形杆",
+        "梯子杆"
+      ],
+      "text": "阿根廷的电线杆的常见款式为混凝土圆杆，上有三根电线交替分布。另—种款式由两根圆杆组成，形似梯子，如图例右图",
+      "src": {
+        "slug": "lfopldqs78yvhrbc",
+        "anchor": "阿根廷",
+        "heading": "阿根廷"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833592469-fc7a2ff1-7713-4782-9869-fd324ff76801.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833592890-b1e807d2-a71b-4716-8e5b-c36fb9a5ac24.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833593654-6938dfda-b971-4c0b-9a98-64e7b85cef6e.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833594098-ac50f7d1-05ac-406f-860b-7e97b0307c7b.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833594731-567c8812-026d-4d4a-b8c1-bdf40158dd5d.png"
+      ]
+    },
+    {
+      "c": "BE",
+      "v": [
+        "方形杆",
+        "孔洞杆"
+      ],
+      "text": "大多数电线杆都是混凝土方形，上面有小孔。它们周围通常有小的金属包裹物",
+      "src": {
+        "slug": "pvxwbo2qd8otr4ts",
+        "anchor": "比利时",
+        "heading": "比利时"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773749318507-d226f91e-0217-4ec6-a30a-37752b5df7cc.gif"
+      ]
+    },
+    {
+      "c": "BG",
+      "v": [
+        "圆形杆",
+        "梯子杆"
+      ],
+      "text": "保加利亚的电线杆通常是圆柱型混凝土电线杆，偶尔会以右图这种的“梯子杆”。在杆顶位置大多数电线杆有着交错排布的钩子形绝缘子",
+      "src": {
+        "slug": "pvxwbo2qd8otr4ts",
+        "anchor": "保加利亚",
+        "heading": "保加利亚"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773746504221-f53764f7-a1ad-4094-be7b-243bbd0959c8.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773746534846-b2155d28-3a87-4d6a-86dd-4c35006e1401.gif"
+      ]
+    },
+    {
+      "c": "BO",
+      "v": [
+        "圆形杆",
+        "孔洞杆"
+      ],
+      "text": "两种电线杆在玻利维亚相当常见：圆柱形混凝土杆。顶部的位置通常有着许多小孔木质电线杆",
+      "src": {
+        "slug": "lfopldqs78yvhrbc",
+        "anchor": "玻利维亚",
+        "heading": "玻利维亚"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833595156-cc895596-6b6d-4551-8a01-46963f223798.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833595871-cff7496e-723a-4a3e-ad43-f413eaf8b6da.png"
+      ]
+    },
+    {
+      "c": "BR",
+      "v": [
+        "梯子杆",
+        "方形杆",
+        "分段杆"
+      ],
+      "text": "巴西最常见电线杆的底部与梯子很相似。底部整体呈矩形，且有很长的（3-4 段）分段",
+      "src": {
+        "slug": "lfopldqs78yvhrbc",
+        "anchor": "巴西",
+        "heading": "巴西"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833578621-322b2445-84c2-415b-9dcd-dd2c0eba3782.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833579104-56965e78-90f0-4731-8c8a-ca217cd772dd.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833579503-2f90ddac-1fb6-472b-a669-63bece52971c.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833579843-2528041d-ecb8-4960-86da-75e028cfbf75.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833580198-5f2c7870-1f8d-4960-b4ac-11bf2b9346cf.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833580557-6a9be914-3d08-46b4-9499-cf8e3d4467b0.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833581123-7945bb86-5a66-4bc2-8e23-b6ce8fc98c5d.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833581533-9ac98da4-5d84-4816-9525-b67405489b51.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833581899-f383e36a-7479-45fc-a359-9e6363f6e52f.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833582231-70910873-f6ae-4ff6-9ded-3ed937c57ace.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833582833-f5c3dfb1-c2bd-4ba0-9341-a70cd0035726.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833583192-0730ae8c-88cd-46ba-98bb-2e2d191be178.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833583788-46c69575-7a63-4786-b7f6-d6e22bdd694d.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833584178-96bfc445-8a3a-4384-a0c1-421a9447aa45.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833584550-2cd9facc-05e0-4332-8a07-e783927ef1b5.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833584955-4fbc762d-3400-47d5-99bc-a7d4a10bac1f.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833585334-ed5ee9df-8fb8-4e32-9040-ec5e9a680a50.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833585680-3f35e17a-b9ae-4886-b5e5-65c51fa4aa25.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833586251-61c568d7-678f-4940-bff0-115b96d2925f.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833586602-08ba8145-7b0a-4df6-a9a6-469dfe983e00.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833587130-ce4af732-c1bb-4c44-b178-4bba26d5beb4.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833587518-909e8a20-062e-4c56-b5b2-1400b9e2a198.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833588090-fcac5988-8bd8-4f33-b51d-39d36dcf86dd.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833588893-b7164b0c-863a-40e6-85b6-6fc8ff7e4ed7.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833589541-fb650ccd-2e9e-4330-a1d3-1adcabcbd973.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833589908-fa92d703-fa99-4191-ac59-8dce55dd4dd1.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833590642-d6dd1845-e375-4740-8b2d-714fd4994987.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833591023-b85c0a3b-bf67-44b5-a71e-395a227adf01.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833591622-bfc6b40a-d7d6-4830-a817-35fa9f32ed11.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833592030-00f0153e-23f1-4172-a5ed-a4d55c0a9c4f.png"
+      ]
+    },
+    {
+      "c": "CL",
+      "v": [
+        "方形杆",
+        "凹痕杆",
+        "梯子杆"
+      ],
+      "text": "智利使用两边都有凹痕的方形混凝土杆。它们有点类似于巴西梯子杆，但凹痕中的水平支撑较少",
+      "src": {
+        "slug": "lfopldqs78yvhrbc",
+        "anchor": "智利",
+        "heading": "智利"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833597145-99f640a7-08a3-48e7-b33d-2376b04458fb.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833597678-0c669431-62b8-4276-adf1-ca93a455b851.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833598056-4ba67e40-b710-4135-ba8f-f4278e1c891c.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833598619-31611a16-f9d9-4c4a-a06b-ec77713c9ee8.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833599002-80068485-d6aa-4567-8dbd-d2c388157292.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833599551-8bccd332-afe0-4971-b40d-aec5fdf5c2a8.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833599937-8fa94e3a-7ee1-408f-9a77-e954e190eff0.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833600324-f82751d7-d8cf-4248-9374-145f9a5fb38c.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833600763-4627c56d-a96e-4a1f-a57e-31f9d58a4043.png"
+      ]
+    },
+    {
+      "c": "CO",
+      "v": [
+        "圆形杆",
+        "八边形杆"
+      ],
+      "text": "哥伦比亚有大量的圆柱形和八边形混凝土电线杆分布，电线杆通常涂有独特的黑黄 / 黑橙条纹",
+      "src": {
+        "slug": "lfopldqs78yvhrbc",
+        "anchor": "哥伦比亚",
+        "heading": "哥伦比亚"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833570172-5f7fdf37-0d01-4a3a-a636-5efb4d786b98.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833570562-b31116f0-c711-484e-bc0d-293b1741b006.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833570972-95980893-2e3b-4770-889f-40679e531c67.png"
+      ]
+    },
+    {
+      "c": "CR",
+      "v": [
+        "圆形杆"
+      ],
+      "text": "电线杆通常是圆形的，由混凝土制成",
+      "src": {
+        "slug": "lfopldqs78yvhrbc",
+        "anchor": "哥斯达黎加",
+        "heading": "哥斯达黎加"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773917960857-bca958dd-22dd-44e6-9e56-b23d02ec1e60.gif"
+      ]
+    },
+    {
+      "c": "CY",
+      "v": [
+        "杆身特别高"
+      ],
+      "text": "木质，很高，深棕色。（极其类似希腊）",
+      "src": {
+        "slug": "pvxwbo2qd8otr4ts",
+        "anchor": "塞浦路斯",
+        "heading": "塞浦路斯"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773749362726-8212d07f-135b-4d1a-8914-f06afd0cfe36.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773749379160-f5dff02d-3d9d-4ea3-bfc7-8522a099b185.gif"
+      ]
+    },
+    {
+      "c": "CZ",
+      "v": [
+        "圆形杆",
+        "成对安装"
+      ],
+      "text": "捷克和斯洛伐克最常用的是成对安装的又宽又圆的混凝土电线杆。捷克和斯洛伐克的电线杆顶端通常有短金属棒，用来支撑绝缘体",
+      "src": {
+        "slug": "pvxwbo2qd8otr4ts",
+        "anchor": "捷克与斯洛伐克",
+        "heading": "捷克与斯洛伐克"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773746672312-168bd309-1bc1-43f6-85a9-a3e6b4620e40.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773746702960-342affd0-3514-4579-921c-8c97aaa9fc1e.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773746734439-fad86f76-4681-48b1-8f10-98001b13f230.gif"
+      ]
+    },
+    {
+      "c": "DE",
+      "v": [
+        "圆形杆"
+      ],
+      "text": "大多数木质电线杆都会贴有矩形白色贴纸。圆形混凝土杆几乎是前东德独有的",
+      "src": {
+        "slug": "pvxwbo2qd8otr4ts",
+        "anchor": "德国",
+        "heading": "德国"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773749219255-d7a7741e-900e-48b9-9698-ee81b7e44a5d.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773749236939-6ad8bc27-eeff-48de-9d6a-5be11cd6defb.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773749249334-076b3fcc-19d3-4b16-908f-2229ab5d12f9.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773749261830-3b58d819-04e5-44c7-ad81-2520c58f8ee2.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773749277161-bbd296a0-9ac9-4180-9bca-81a70372ffa4.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773749293529-bf6df3cc-bdd8-4925-8b74-d3dd74b85944.gif"
+      ]
+    },
+    {
+      "c": "DO",
+      "v": [
+        "方形杆",
+        "圆形杆",
+        "八边形杆"
+      ],
+      "text": "多米尼加大多数电线杆是方形混凝土的，顶部呈反向“L”。圆形或八角形的电线杆比较少见",
+      "src": {
+        "slug": "lfopldqs78yvhrbc",
+        "anchor": "多米尼加",
+        "heading": "多米尼加"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833568995-542e20ff-adfa-4b4d-ac4d-2def588f3ad7.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833569417-33fd6051-0020-4c9a-a272-b4e959eaae2c.png"
+      ]
+    },
+    {
+      "c": "EC",
+      "v": [
+        "圆形杆"
+      ],
+      "text": "大多数厄瓜多尔的电线杆都是圆形混凝土电线杆。这种电线杆相当普通，对识别该国家没有太大帮助",
+      "src": {
+        "slug": "lfopldqs78yvhrbc",
+        "anchor": "厄瓜多尔",
+        "heading": "厄瓜多尔"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833571354-b7c90296-d14b-4a11-a680-1bb1b78d34ab.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833572011-78e3bcb1-57eb-490d-a77a-ef11420a3811.png"
+      ]
+    },
+    {
+      "c": "EE",
+      "v": [
+        "方形杆",
+        "对角支撑"
+      ],
+      "text": "你还可以找到相当数量的方形混凝土杆，通常还带有对角支撑。这些类似的杆也可以在立陶宛找到",
+      "src": {
+        "slug": "pvxwbo2qd8otr4ts",
+        "anchor": "爱沙尼亚",
+        "heading": "爱沙尼亚"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773747053254-f90da1b5-f52c-4eb5-a038-35e4681cc888.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773747086834-44320c4b-d3f9-4111-a7a7-95f42b3502ff.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773747113987-53f453b5-d2c6-4587-a73e-4d2f27eff4a9.gif"
+      ]
+    },
+    {
+      "c": "ES",
+      "v": [
+        "梯子杆"
+      ],
+      "text": "在西班牙混凝土梯杆和木杆是最常见的。法式钻石杆顶在西班牙同样常见",
+      "src": {
+        "slug": "pvxwbo2qd8otr4ts",
+        "anchor": "西班牙",
+        "heading": "西班牙"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773749032699-f9cb633f-e7de-4cb6-9c51-f4e7ceb160fe.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773749059006-9dd5f569-696d-45ce-8413-a89f7635e81b.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773749083336-bed77037-2f28-4d20-a05e-75857b89acc8.gif"
+      ]
+    },
+    {
+      "c": "FR",
+      "v": [
+        "凹痕杆",
+        "梯子杆"
+      ],
+      "text": "带有台阶状凹痕的混凝土电线杆在法国很常见（你同样可以在曾经的法属殖民地找到这种梯子杆）",
+      "src": {
+        "slug": "pvxwbo2qd8otr4ts",
+        "anchor": "法国",
+        "heading": "法国"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773748924969-4a6d69e9-42ae-4103-b984-778bffc2f0d1.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773748978558-74d4209a-210f-4d70-87b5-294e90189b9b.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773748994325-73021111-9caa-4e6a-a5f1-950e01669bd0.gif"
+      ]
+    },
+    {
+      "c": "GR",
+      "v": [
+        "杆身特别高"
+      ],
+      "text": "希腊电线杆几乎总是木制的，并且通常具有明显的深棕色。通常会明显比其他国家的要高",
+      "src": {
+        "slug": "pvxwbo2qd8otr4ts",
+        "anchor": "希腊",
+        "heading": "希腊"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773747539672-9c2e4e46-601f-4ec0-b570-728d66da5c0a.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773747599998-c006e998-9c72-4642-8173-02f63f9876e3.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773747627865-d05b768f-f7f5-4b5a-882e-5a01b70892ba.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773747648670-b191cf8c-c91c-4d63-8663-b5f7448f5928.gif"
+      ]
+    },
+    {
+      "c": "HR",
+      "v": [
+        "圆形杆"
+      ],
+      "text": "外形是圆柱形，由混凝土或木材制成，木质电线杆上常常有交替使用的的钩子。（很像拉脱维亚杆顶）",
+      "src": {
+        "slug": "pvxwbo2qd8otr4ts",
+        "anchor": "克罗地亚",
+        "heading": "克罗地亚"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773746644455-2696376b-0908-4945-93c3-9a957db118d3.gif"
+      ]
+    },
+    {
+      "c": "HU",
+      "v": [
+        "孔洞杆",
+        "孔洞延伸到底部"
+      ],
+      "text": "共同点： 三者均使用孔洞杆。● 波兰的孔洞通常不会延伸到底部，而罗马尼亚和匈牙利的孔洞—般延伸到底部",
+      "src": {
+        "slug": "pvxwbo2qd8otr4ts",
+        "anchor": "波兰-罗马尼亚-匈牙利的电线杆区分",
+        "heading": "波兰,罗马尼亚,匈牙利的电线杆区分"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773748125306-d9f33153-aea8-4783-b946-9a272c1868a9.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773748139371-2d3a0b99-c7f5-4b3b-a42a-4aa32a1bd1fe.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773748158299-ff84e831-ea26-4575-a1b7-f8c53073daa1.gif"
+      ]
+    },
+    {
+      "c": "ID",
+      "v": [
+        "圆形杆"
+      ],
+      "text": "先附一张印尼行政区划，方便各位查找。印度尼西亚的电线杆通常是圆形的，混凝土或金属制的都有",
+      "src": {
+        "slug": "ngcrbycbg90cdo1s",
+        "anchor": "印度尼西亚",
+        "heading": "印度尼西亚"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/jpeg/52876008/1773835364126-ef9d3beb-5939-4d0a-aa5d-db6e98971787.jpeg",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835364706-26fd27a1-bd5d-4e0c-9731-cca266e7ee9c.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835365104-63e587eb-abe1-4904-8f40-1da9f73f5965.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835365491-ca207a59-bb57-4592-8941-dd289492c4f9.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835365896-5b7f2529-2289-481b-ae11-1c9c9109ca2f.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835366235-f11c3f02-129c-4fe6-99b9-4483e19fff4c.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835366553-a08bf5e3-7c4b-426e-b5e7-0ae6f735122c.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835366892-082c4023-84ec-4508-bc17-ce07cb2d64af.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835367255-570e321a-c755-4880-ad3a-d2acb9027185.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835367897-e3daa5fa-c37c-45e6-bdd6-bf2ac25b7197.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835368649-d452ee4d-f43d-4286-a99b-151d5b9a48df.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835369101-1e241a0f-87fc-4c7a-817c-68e2d096341b.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835369470-c8044494-2013-4e87-9775-bb561a59c97b.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835370075-ff93d5cc-e975-4c9a-80e6-a33dda2ebcfc.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835370722-f0162750-67a4-48bd-a70a-83c726a6755f.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835371423-499abcdc-8eac-4a04-83e0-3c4be7e570c5.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835371839-d4485392-551f-4254-b9df-9ae7a4ff2b0b.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835372883-6e96ae50-f9dd-4126-b4ab-9a2229975dcf.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835373502-b0d3395d-d1bf-4479-8e5e-9d7a613d4d5f.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835373948-299c7e01-7af7-4ab0-ae28-7e7cd71456be.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835374393-a8b49ee4-478e-43ec-b700-253aa25d2ed0.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835375033-94d83f5b-9925-49d8-9d40-71596df21f5b.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835375493-91d39210-a2b3-49f0-a119-6996624667b8.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835376024-82725ab4-8b7b-4e25-bf02-af9a8711e7f0.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835376584-0f25572f-0b9e-4235-93e9-02eec1eb1b68.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835376966-2e19e300-f62c-40d4-b65e-4f886411496e.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835377315-11e301c2-9959-4e7e-a452-d93adc62c8db.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835377666-ad55094a-f4f0-4a5d-9eec-94b571f9660d.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835378256-5b2a0828-3cc1-4039-8875-d7de7a31ad07.png"
+      ]
+    },
+    {
+      "c": "IL",
+      "v": [
+        "网状杆"
+      ],
+      "text": "网状电线杆在该地区十分常见。在电线杆上经常可见黄色警告标识",
+      "src": {
+        "slug": "ngcrbycbg90cdo1s",
+        "anchor": "巴以地区",
+        "heading": "巴以地区"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773749475137-6245ccee-fdd0-4f13-b47b-ec5882a724f1.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773749493344-dd0e98b5-a19a-4a0d-a9e6-42391fb578b2.gif"
+      ]
+    },
+    {
+      "c": "IN",
+      "v": [
+        "方形杆",
+        "孔洞杆"
+      ],
+      "text": "印度最常见的电线杆为矩形，混凝土材质，杆顶为三叉戟。混凝土多孔杆是古吉拉特邦以及达曼-迪乌、达德拉-纳加尔哈维利这两个联邦属地特有的",
+      "src": {
+        "slug": "ngcrbycbg90cdo1s",
+        "anchor": "印度",
+        "heading": "印度"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773836428823-b7a500c0-ceef-4cac-9f6f-e60d060859e2.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773836472172-8de74f1f-8b81-4f59-9484-936d68545088.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835339039-822fa4bb-01f5-4eeb-9e8f-3ddb4817da9f.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835339442-f873373e-4e19-4c56-93df-01d6a901618f.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835339825-65db9924-5d00-4165-b5ff-0eef54476878.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835340212-b3827332-41b8-4e8c-a3c0-45c195b62f34.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835340826-dd707dca-b7a8-42da-b444-38f39149381c.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835341198-c758c7f9-1844-41d4-a65e-61def3bb0ee5.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835341822-e6c2c1ef-dae0-409e-9417-7784dcd5f8dc.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835342227-aa879417-dcac-4824-9eee-be0b93c5aa31.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835342794-9cf5aad2-60e4-474d-b29f-fd0c12223d51.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835343186-b85a20ae-ab97-4a96-b187-277ecb137274.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835343553-b1340032-ed20-4fd8-a71b-5eaca99a9e5d.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835343995-12ab7794-462e-493a-aa53-dc9d90e808d9.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835344435-385a03bb-af3c-40ca-9f70-d6c843eeee1d.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835344853-e048cb41-40a4-4368-a903-50490ea08e9d.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835345479-1ef2fa9b-043f-4a2c-b5a9-7cc70d02d78e.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835345880-7ef1b4bc-1183-4012-81ef-dfd9ae51e6ae.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835346525-559545e9-8d19-4746-a69b-fef1017b26c8.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835346881-3a1c5cf4-5642-42d6-a7d3-726300522d27.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835347510-4acc58cb-4067-4778-a343-530a308ed711.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835348075-b28ddd03-e2bb-4d74-8791-fb0bdde71626.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835348404-e79a7864-dbef-4fc8-9f70-d801fc304c08.png"
+      ]
+    },
+    {
+      "c": "IT",
+      "v": [
+        "圆形杆"
+      ],
+      "text": "意大利使用很多混凝土圆柱电线杆。木制电线杆上通常会有—个白色贴纸",
+      "src": {
+        "slug": "pvxwbo2qd8otr4ts",
+        "anchor": "意大利",
+        "heading": "意大利"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773747972670-ca6b110b-c592-479a-966f-2fc10fca25eb.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773748025817-c056c1c6-e654-43c1-aa34-79564d8378a9.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773748047416-6548051b-e1a9-416d-88a3-40e1b8033a3c.gif"
+      ]
+    },
+    {
+      "c": "JO",
+      "v": [
+        "圆形杆",
+        "对角支撑"
+      ],
+      "text": "三种常见的电线杆：圆形混凝土杆具有斜杠支撑、三个水平 Y 杆顶、或薄金属杆带有三个垂直线圈",
+      "src": {
+        "slug": "ngcrbycbg90cdo1s",
+        "anchor": "约旦",
+        "heading": "约旦"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773749559087-eba1e3ea-4ec4-4a40-8f79-05a98911c772.gif"
+      ]
+    },
+    {
+      "c": "JP",
+      "v": [
+        "圆形杆"
+      ],
+      "text": "日本通常使用带有螺丝状水平凸起的圆形混凝土电线杆。反光带不接触地面",
+      "src": {
+        "slug": "ngcrbycbg90cdo1s",
+        "anchor": "日本",
+        "heading": "日本"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835382794-62736184-1c12-42c0-918b-4adfd3b367dc.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835383233-aefca394-4113-496d-9e88-39f6592f8794.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835383698-5d5cdf28-1501-4c60-8953-488c090dc4dd.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835384182-f8b7376c-987f-4fe4-88d9-0125e2dc9dd6.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835384627-9c746b72-20ce-4fbe-8226-04db9af9772f.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835385052-01a526fd-2ae9-41f8-b858-65a2410d1a7e.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835385766-545d90c8-ff09-45d8-a26f-0d969e4c768e.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835386130-4edb0887-6653-4889-9f40-805a55368304.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835386763-d7cbffc5-4687-43e3-84dd-1cc4a32d1582.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835387136-1901ca06-5e4d-4412-b7a2-d88ebfad1d75.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835387873-763f10c1-f246-4f03-9f0f-bf7acac1cc34.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835388346-23704208-8229-473a-bcf5-699bcd155fbd.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835389060-86ba2414-a8f0-4cd9-9643-f73ec1f13072.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835389546-a4cf988e-bc23-45ab-b564-24901e661867.png"
+      ]
+    },
+    {
+      "c": "KG",
+      "v": [
+        "对角支撑"
+      ],
+      "text": "两国均使用俄式对角杆",
+      "src": {
+        "slug": "ngcrbycbg90cdo1s",
+        "anchor": "哈萨克斯坦与吉尔吉斯斯坦",
+        "heading": "哈萨克斯坦与吉尔吉斯斯坦"
+      }
+    },
+    {
+      "c": "KH",
+      "v": [
+        "梯子杆",
+        "孔洞杆",
+        "圆形杆"
+      ],
+      "text": "两种类型的电线杆很常见：混凝土梯形杆和有小孔的圆形混凝土杆",
+      "src": {
+        "slug": "ngcrbycbg90cdo1s",
+        "anchor": "柬埔寨",
+        "heading": "柬埔寨"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835354703-72d6631e-5d44-4e69-abd4-d96d82204559.png"
+      ]
+    },
+    {
+      "c": "KZ",
+      "v": [
+        "对角支撑"
+      ],
+      "text": "两国均使用俄式对角杆",
+      "src": {
+        "slug": "ngcrbycbg90cdo1s",
+        "anchor": "哈萨克斯坦与吉尔吉斯斯坦",
+        "heading": "哈萨克斯坦与吉尔吉斯斯坦"
+      }
+    },
+    {
+      "c": "LA",
+      "v": [
+        "方形杆",
+        "孔洞杆",
+        "孔洞延伸到底部"
+      ],
+      "text": "使用方形混凝土电杆，侧面有—列贯通上下的小孔",
+      "src": {
+        "slug": "ngcrbycbg90cdo1s",
+        "anchor": "老挝",
+        "heading": "老挝"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835355111-d98f815d-898e-443c-ab5e-e19451dc2a55.png"
+      ]
+    },
+    {
+      "c": "LB",
+      "v": [
+        "网状杆"
+      ],
+      "text": "黄色网状金属杆",
+      "src": {
+        "slug": "ngcrbycbg90cdo1s",
+        "anchor": "黎巴嫩",
+        "heading": "黎巴嫩"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773749445078-d76114f9-0b8e-4f4d-b340-1716846ffb38.gif"
+      ]
+    },
+    {
+      "c": "LK",
+      "v": [
+        "方形杆",
+        "孔洞杆"
+      ],
+      "text": "斯里兰卡通常使用混凝土电线杆，有两种电线杆是斯里兰卡常用的：。1.侧面有小型针孔的方形杆",
+      "src": {
+        "slug": "ngcrbycbg90cdo1s",
+        "anchor": "斯里兰卡",
+        "heading": "斯里兰卡"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835348771-88bc91a9-c1bd-4280-989e-40dd0426ea91.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835349260-4850c53f-0eb3-405b-87ce-8e1be32eb03a.png"
+      ]
+    },
+    {
+      "c": "LT",
+      "v": [
+        "方形杆",
+        "对角支撑"
+      ],
+      "text": "立陶宛的电线杆通常为方形和混凝土的，且带有对角支撑梁。经典立陶宛杆顶，它们通常有小的水平杆，绝缘体放在上面",
+      "src": {
+        "slug": "pvxwbo2qd8otr4ts",
+        "anchor": "立陶宛",
+        "heading": "立陶宛"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773747394244-a938919f-67f5-4119-9489-dead404b3ec4.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773747409510-fca9fa55-6c48-4102-99f9-e7e0ee28f21d.gif"
+      ]
+    },
+    {
+      "c": "ME",
+      "v": [
+        "圆形杆"
+      ],
+      "text": "黑山的电线杆—般是朴素的圆形混凝土电线杆或木制电线杆，这—点难以与其他国家进行区分，建议使用其他 meta 来辨认",
+      "src": {
+        "slug": "pvxwbo2qd8otr4ts",
+        "anchor": "section",
+        "heading": "黑山"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773746338739-28f2ddb9-6843-421f-8c89-57fa79823a28.gif"
+      ]
+    },
+    {
+      "c": "MX",
+      "v": [
+        "八边形杆"
+      ],
+      "text": "墨西哥的大多数电线杆呈八边形，并由混凝土制成。形状像橡子的白色绝缘体可以在墨西哥沿海各州看到，不过目前在米却肯州、科利马州和韦拉克鲁斯州最为常见",
+      "src": {
+        "slug": "lfopldqs78yvhrbc",
+        "anchor": "墨西哥",
+        "heading": "墨西哥"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833560731-0259ff23-8a1a-4890-9233-13de29226497.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833561613-6f9ba056-42aa-4f94-9ac8-a27e512a85a3.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833561988-8bd42645-ad5e-42e9-8ff0-7547e6a3b2e5.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833562614-670bacbe-af5c-4d1d-949d-f3b865d79950.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833563028-cf20266c-4220-49f4-b9d0-f14635e23086.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833563681-77c51901-5a18-4270-8103-24151d6e5e3d.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833564160-7608db03-420b-41da-9823-a3dd2df32a58.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833564712-863d6685-1c7b-43e8-af79-c2130a47386c.png"
+      ]
+    },
+    {
+      "c": "NG",
+      "v": [
+        "梯子杆",
+        "凹痕杆"
+      ],
+      "text": "大多数尼日利亚的电线杆与巴西使用的梯子杆类似，由混凝土制成，有凹痕和—些水平支撑，但其没有孔",
+      "src": {
+        "slug": "ngcrbycbg90cdo1s",
+        "anchor": "尼日利亚",
+        "heading": "尼日利亚"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835394309-88a56697-2a3f-4596-957c-0f54f1ffa707.png"
+      ]
+    },
+    {
+      "c": "NP",
+      "v": [
+        "方形杆"
+      ],
+      "text": "尼泊尔平原地区常见方形混凝土电线杆，而山区常见细长的金属电线杆。杆顶经常是三叉戟形",
+      "src": {
+        "slug": "ngcrbycbg90cdo1s",
+        "anchor": "尼泊尔",
+        "heading": "尼泊尔"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835350272-100d587c-c28d-43cb-9524-f914c8c97158.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835350638-a03b70e5-c6bb-4c2f-bc75-86e870a2e192.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835351368-6ba6ab35-5fa0-4f98-917c-4d362d14ad3c.png"
+      ]
+    },
+    {
+      "c": "NZ",
+      "v": [
+        "凹痕杆",
+        "圆形杆",
+        "孔洞杆"
+      ],
+      "text": "新西兰最常见的电线杆类型是混凝土材质的，并且有—个长凹槽，延伸到电杆上方很高处。大多数混凝土电杆都有银色的小型防负鼠装置，也有圆形的木质电线杆和混凝土材质的多孔电线杆",
+      "src": {
+        "slug": "ngcrbycbg90cdo1s",
+        "anchor": "新西兰",
+        "heading": "新西兰"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835401660-09a2d77f-882e-493b-949e-72506bda21ce.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835402036-5058ec7b-1bff-4851-8d87-89042dfb8059.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835402529-a7a31067-eca3-4928-a5d3-6a1855cfbb58.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835402916-8d6bd9f9-4f7a-4b71-9958-510f7c0a1060.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835403392-dc398645-e707-445e-8eca-a15a2329167a.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835403890-8c7e2bae-ae33-4847-b393-cadb3b48d35e.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835404452-1fa73e93-06ec-4377-a9a2-0bba3d48b9f3.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835404832-a896cd08-dee8-49db-9ea8-95f2ee0ec325.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835405262-62f905c3-690e-42dc-a75f-1e6c2cf909fd.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835405705-47767eff-c1ea-4fc7-8f5b-7f535e1f4206.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835406108-bfc03dc7-ab71-4a6d-94ef-6f2583d86e7f.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835406498-ec92c4b9-6be0-49c5-bb52-a4f681ef8041.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835406906-cdec8d07-feb6-43cd-91a9-4797cb204d57.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835407469-0060304b-94c4-4406-93db-1d819a7bf442.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835408067-da4a232b-90f8-4361-9c57-fc27386911d4.png"
+      ]
+    },
+    {
+      "c": "PA",
+      "v": [
+        "圆形杆"
+      ],
+      "text": "巴拿马使用的电线杆种类繁多，但最常见的还是圆形混凝土电线杆，带有数量不等的绝缘体",
+      "src": {
+        "slug": "lfopldqs78yvhrbc",
+        "anchor": "巴拿马",
+        "heading": "巴拿马"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833565103-b8aca6be-d4a3-41d2-947d-fc3599e4480f.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833565487-ec686e5e-edd5-4663-b238-7a34323353c3.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833565866-42a55ff4-3e93-4f56-82f4-9013c26a56ac.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833566440-2e6b2796-166d-432b-bb4d-7954addf5c2f.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833566781-4640c4a3-8198-4111-bcf4-478d1910a992.png"
+      ]
+    },
+    {
+      "c": "PH",
+      "v": [
+        "八边形杆"
+      ],
+      "text": "八边形金属材质电线杆在菲律宾很常见。电线杆—侧经常可以见到垂直支架支起的单个绝缘子",
+      "src": {
+        "slug": "ngcrbycbg90cdo1s",
+        "anchor": "菲律宾",
+        "heading": "菲律宾"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835379147-2c6ec2f0-8867-4d8b-8e54-2da77862b9aa.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835379484-cfc628b3-f48a-4e75-b7db-08ecc2dc16ef.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835379863-c9666afa-5f7d-44c1-85fc-ad6cf169f5c7.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835380318-a652ce5a-4942-45ff-b5f8-ae49a20dffe3.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835381185-b14e587d-590f-40b5-9292-b90bcad61a13.png"
+      ]
+    },
+    {
+      "c": "PL",
+      "v": [
+        "孔洞杆",
+        "孔洞不到底部"
+      ],
+      "text": "共同点： 三者均使用孔洞杆。● 波兰的孔洞通常不会延伸到底部，而罗马尼亚和匈牙利的孔洞—般延伸到底部",
+      "src": {
+        "slug": "pvxwbo2qd8otr4ts",
+        "anchor": "波兰-罗马尼亚-匈牙利的电线杆区分",
+        "heading": "波兰,罗马尼亚,匈牙利的电线杆区分"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773748125306-d9f33153-aea8-4783-b946-9a272c1868a9.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773748139371-2d3a0b99-c7f5-4b3b-a42a-4aa32a1bd1fe.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773748158299-ff84e831-ea26-4575-a1b7-f8c53073daa1.gif"
+      ]
+    },
+    {
+      "c": "PT",
+      "v": [
+        "梯子杆",
+        "孔洞杆"
+      ],
+      "text": "在葡萄牙，梯级间距较大的的混凝土电线杆很常见。每个梯级通常都有—个小孔",
+      "src": {
+        "slug": "pvxwbo2qd8otr4ts",
+        "anchor": "葡萄牙",
+        "heading": "葡萄牙"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773749166870-2205b7b9-91e7-4eff-96a2-f19454eac8e7.gif"
+      ]
+    },
+    {
+      "c": "QA",
+      "v": [
+        "圆形杆"
+      ],
+      "text": "卡塔尔使用圆杆，杆顶上有3个绝缘体，其中中间的稍高。横杆下有两个斜向支架",
+      "src": {
+        "slug": "ngcrbycbg90cdo1s",
+        "anchor": "卡塔尔",
+        "heading": "卡塔尔"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773763160670-a0553a5f-c83e-4f38-9722-11b58318f79c.png"
+      ]
+    },
+    {
+      "c": "RE",
+      "v": [
+        "梯子杆"
+      ],
+      "text": "作为法国的海外属地，留尼旺同样使用法式梯子杆",
+      "src": {
+        "slug": "ngcrbycbg90cdo1s",
+        "anchor": "留尼旺",
+        "heading": "留尼旺"
+      }
+    },
+    {
+      "c": "RO",
+      "v": [
+        "孔洞杆",
+        "孔洞延伸到底部"
+      ],
+      "text": "共同点： 三者均使用孔洞杆。● 波兰的孔洞通常不会延伸到底部，而罗马尼亚和匈牙利的孔洞—般延伸到底部",
+      "src": {
+        "slug": "pvxwbo2qd8otr4ts",
+        "anchor": "波兰-罗马尼亚-匈牙利的电线杆区分",
+        "heading": "波兰,罗马尼亚,匈牙利的电线杆区分"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773748125306-d9f33153-aea8-4783-b946-9a272c1868a9.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773748139371-2d3a0b99-c7f5-4b3b-a42a-4aa32a1bd1fe.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773748158299-ff84e831-ea26-4575-a1b7-f8c53073daa1.gif"
+      ]
+    },
+    {
+      "c": "RU",
+      "v": [
+        "方形杆"
+      ],
+      "text": "主要使用方形混凝土电杆。杆顶种类多样，底部有时会有白色油漆",
+      "src": {
+        "slug": "pvxwbo2qd8otr4ts",
+        "anchor": "乌克兰与俄罗斯",
+        "heading": "乌克兰与俄罗斯"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773747443397-8f23ed22-ce10-4325-9622-c9b56d2b291f.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773747483866-dcea36fb-4e16-437e-b190-782e5d2273a2.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773747517441-e7e9c657-cc64-48ec-9b4f-b7be437bd95b.gif"
+      ]
+    },
+    {
+      "c": "SK",
+      "v": [
+        "圆形杆",
+        "成对安装"
+      ],
+      "text": "捷克和斯洛伐克最常用的是成对安装的又宽又圆的混凝土电线杆。捷克和斯洛伐克的电线杆顶端通常有短金属棒，用来支撑绝缘体",
+      "src": {
+        "slug": "pvxwbo2qd8otr4ts",
+        "anchor": "捷克与斯洛伐克",
+        "heading": "捷克与斯洛伐克"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773746672312-168bd309-1bc1-43f6-85a9-a3e6b4620e40.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773746702960-342affd0-3514-4579-921c-8c97aaa9fc1e.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773746734439-fad86f76-4681-48b1-8f10-98001b13f230.gif"
+      ]
+    },
+    {
+      "c": "SN",
+      "v": [
+        "梯子杆"
+      ],
+      "text": "因为曾为法国殖民地的缘故，塞内加尔使用法式梯子杆",
+      "src": {
+        "slug": "ngcrbycbg90cdo1s",
+        "anchor": "塞内加尔",
+        "heading": "塞内加尔"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835394880-16940ff6-8bfc-4a7a-925e-05be3efac918.png"
+      ]
+    },
+    {
+      "c": "ST",
+      "v": [
+        "梯子杆"
+      ],
+      "text": "圣多美和普林西比同样使用与巴西极其相似的梯子杆",
+      "src": {
+        "slug": "ngcrbycbg90cdo1s",
+        "anchor": "圣多美和普林西比",
+        "heading": "圣多美和普林西比"
+      }
+    },
+    {
+      "c": "TH",
+      "v": [
+        "方形杆",
+        "孔洞杆",
+        "凹痕杆"
+      ],
+      "text": "泰国的电线杆是方形的，电线杆上有垂直方向延伸的小孔。曼谷附近能看到有凹痕的“智利电线杆”",
+      "src": {
+        "slug": "ngcrbycbg90cdo1s",
+        "anchor": "泰国",
+        "heading": "泰国"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835351759-e9fcbc4d-7139-49b2-9632-68feb86d73e7.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835352482-9e5436fe-3945-447f-9c8c-b371bbaf0400.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835352902-971c94af-d7dc-4bb2-8986-917690366012.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835353880-fa709a03-5ecf-4d32-a188-8ae6843293f6.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835354309-69eb3b28-3152-435b-a8f3-7ea9ef2a725d.png"
+      ]
+    },
+    {
+      "c": "TN",
+      "v": [
+        "网状杆"
+      ],
+      "text": "金属网状杆在突尼斯非常常见",
+      "src": {
+        "slug": "ngcrbycbg90cdo1s",
+        "anchor": "突尼斯",
+        "heading": "突尼斯"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835395590-d02f966c-ce9f-4f0b-8324-9bc386b9bb0b.png"
+      ]
+    },
+    {
+      "c": "TR",
+      "v": [
+        "孔洞杆",
+        "网状杆"
+      ],
+      "text": "金属孔洞杆与网状杆在土耳其都非常常见",
+      "src": {
+        "slug": "ngcrbycbg90cdo1s",
+        "anchor": "土耳其",
+        "heading": "土耳其"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773917448603-a8cc7341-194f-41b2-8af4-25684fb5abe4.png"
+      ]
+    },
+    {
+      "c": "UA",
+      "v": [
+        "方形杆"
+      ],
+      "text": "主要使用方形混凝土电杆。杆顶种类多样，底部有时会有白色油漆",
+      "src": {
+        "slug": "pvxwbo2qd8otr4ts",
+        "anchor": "乌克兰与俄罗斯",
+        "heading": "乌克兰与俄罗斯"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773747443397-8f23ed22-ce10-4325-9622-c9b56d2b291f.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773747483866-dcea36fb-4e16-437e-b190-782e5d2273a2.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773747517441-e7e9c657-cc64-48ec-9b4f-b7be437bd95b.gif"
+      ]
+    },
+    {
+      "c": "VN",
+      "v": [
+        "孔洞杆",
+        "圆形杆"
+      ],
+      "text": "带洞的电线杆在越南很常见，杆上的洞要么在杆身的下半部分，要么分布于整个杆身。越南有很多圆柱形电杆，其顶部附近有锯齿形缺口和小孔",
+      "src": {
+        "slug": "ngcrbycbg90cdo1s",
+        "anchor": "越南",
+        "heading": "越南"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835355897-92816709-86eb-4126-a0da-5c17e5493f6a.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835356279-a3ead449-fdaa-4456-83d9-ee9266766d0e.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835356718-7599a521-cadc-4745-a341-90e41eab66ef.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835357420-2f2a1f45-d22e-40ed-a5a0-1084d7f68c67.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835358176-2b678c10-e519-4a7e-bdaa-270c5307884d.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835358543-12c85dc8-f149-48f5-a572-51091c07871e.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835358877-796e98f4-4532-41c8-9aac-aea08bb953f6.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835359242-75ab9ed4-1f25-4f00-94b1-a0c4072a9433.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835359616-60923eba-a735-45fd-92a4-b2d6de0edd19.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835360058-fff90a38-7ec9-4adf-9bbb-bc8c382caa2c.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835360397-15aa0e52-131e-42c6-8896-3b7efd5d4959.png"
+      ]
+    },
+    {
+      "c": "CA",
+      "v": [
+        "孔洞杆"
+      ],
+      "text": "〔作者列在「1.2 - 美加共有特征」一节〕薄金属杆子比较常见。它们一般有非常小的孔，或者被折成U形",
+      "src": {
+        "slug": "united-states",
+        "anchor": "1-2-美加共有特征",
+        "heading": "1.2 - 美加共有特征"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2025/png/52538357/1743259946401-d97e925c-48e0-4a97-8e1d-1cd5fb7a77f3.png"
+      ]
+    },
+    {
+      "c": "ES",
+      "v": [
+        "分段杆"
+      ],
+      "text": "西班牙特色 分段式电线杆（注意不要将其与法国智利巴西等地电线杆弄混。具体情况具体分析不再过多赘述）",
+      "src": {
+        "slug": "confused_1",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1686840550216-ff33fc9a-7ab9-4ec5-b196-80e51d3da80e.jpeg"
+      ]
+    },
+    {
+      "c": "LK",
+      "v": [
+        "多边形杆"
+      ],
+      "text": "除此之外斯里兰卡还具无孔多边形电线杆目前没有找到图片有图者可联系我",
+      "src": {
+        "slug": "confused_2",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1687045204232-867d10da-c63f-4f83-9d3c-1ea4b1a3f5e1.jpeg"
+      ]
+    },
+    {
+      "c": "RU",
+      "v": [
+        "方形杆"
+      ],
+      "text": "〔作者列在「第1.2步 – 与俄罗斯相似的判断技巧」一节〕乌克兰主要使用方形混凝土电杆。杆顶种类多样，底部有时会有白色油漆",
+      "src": {
+        "slug": "ukraine",
+        "anchor": "第1-2步-与俄罗斯相似的判断技巧",
+        "heading": "第1.2步 – 与俄罗斯相似的判断技巧"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/35193536/1689515684545-c13b73b6-e2ff-4d92-badd-265db70a3ea7.png"
+      ]
+    },
+    {
+      "c": "RU",
+      "v": [
+        "对角支撑"
+      ],
+      "text": "〔作者列在「第1.2步 – 与俄罗斯相似的判断技巧」一节〕乌克兰的电线杆通常有对角支撑梁",
+      "src": {
+        "slug": "ukraine",
+        "anchor": "第1-2步-与俄罗斯相似的判断技巧",
+        "heading": "第1.2步 – 与俄罗斯相似的判断技巧"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/35193536/1689515685282-1aff4331-d853-4072-9025-ab4c96091f34.png"
+      ]
+    },
+    {
+      "c": "RU",
+      "v": [
+        "混凝土底座"
+      ],
+      "text": "〔作者列在「第1.2步 – 与俄罗斯相似的判断技巧」一节〕你也可以找到木头电线杆，这些电线杆的底部有时有混凝土支撑块",
+      "src": {
+        "slug": "ukraine",
+        "anchor": "第1-2步-与俄罗斯相似的判断技巧",
+        "heading": "第1.2步 – 与俄罗斯相似的判断技巧"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/35193536/1689515686147-bcb0a403-8552-4fcc-bfdf-e5a9c36079e3.png"
+      ]
+    },
+    {
+      "c": "SK",
+      "v": [
+        "混凝土底座"
+      ],
+      "text": "在斯洛伐克比在捷克更常见的是木杆，以及白色的混凝土支撑。请注意，由于变化较多，有时上述区别可能互相矛盾",
+      "src": {
+        "slug": "slovakia",
+        "anchor": "第1-2部分-与捷克不同",
+        "heading": "第1.2部分 - 与捷克不同"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/35798360/1684334309626-3c7cd184-1968-4bce-b04a-f33ed721a3e4.png#averageHue=%23414d37&clientId=u0a20a65f-81a5-4&from=paste&height=537&id=u3bdded3d&originHeight=462&originWidth=824&originalType=binary&ratio=1.7144999504089355&rotation=0&showTitle=false&size=715755&status=done&style=none&taskId=u444e4743-7f5f-46bf-81dc-c2e149cac68&title=&width=958.6065979003906"
+      ]
+    },
+    {
+      "c": "SN",
+      "v": [
+        "分段杆"
+      ],
+      "text": "分段式电线杆如图二",
+      "src": {
+        "slug": "confused_3",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1687218716194-911ac649-faf1-4b3c-994b-2fefe4003f43.jpeg",
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1687218731644-7f67a87b-5f0c-4058-9c13-693c9f07a15d.jpeg"
+      ]
+    },
+    {
+      "c": "TH",
+      "v": [
+        "方形杆"
+      ],
+      "text": "四边形电线杆注意与斯里兰卡多边形进行区分",
+      "src": {
+        "slug": "confused_2",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1686927993212-909e83e3-a96a-49bb-90bb-564050d0c471.jpeg"
+      ]
+    },
+    {
+      "c": "TR",
+      "v": [
+        "梯子杆"
+      ],
+      "text": "土耳其梯子形电线杆最为常见（图二图三）",
+      "src": {
+        "slug": "confused_1",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1686840411100-cf3b0fc5-6015-493e-8674-effc9968f12a.jpeg",
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1686840412226-adc0f4ef-478b-4978-9b44-5d65ecafc155.jpeg",
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1686840413102-4da21ee6-2dc2-4add-aacc-2befc8004d80.jpeg"
+      ]
+    },
+    {
+      "c": "UA",
+      "v": [
+        "方形杆"
+      ],
+      "text": "乌克兰主要使用方形混凝土电杆。杆顶种类多样，底部有时会有白色油漆",
+      "src": {
+        "slug": "ukraine",
+        "anchor": "第1-2步-与俄罗斯相似的判断技巧",
+        "heading": "第1.2步 – 与俄罗斯相似的判断技巧"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/35193536/1689515684545-c13b73b6-e2ff-4d92-badd-265db70a3ea7.png"
+      ]
+    },
+    {
+      "c": "UA",
+      "v": [
+        "对角支撑"
+      ],
+      "text": "乌克兰的电线杆通常有对角支撑梁",
+      "src": {
+        "slug": "ukraine",
+        "anchor": "第1-2步-与俄罗斯相似的判断技巧",
+        "heading": "第1.2步 – 与俄罗斯相似的判断技巧"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/35193536/1689515685282-1aff4331-d853-4072-9025-ab4c96091f34.png"
+      ]
+    },
+    {
+      "c": "UA",
+      "v": [
+        "混凝土底座"
+      ],
+      "text": "你也可以找到木头电线杆，这些电线杆的底部有时有混凝土支撑块",
+      "src": {
+        "slug": "ukraine",
+        "anchor": "第1-2步-与俄罗斯相似的判断技巧",
+        "heading": "第1.2步 – 与俄罗斯相似的判断技巧"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/35193536/1689515686147-bcb0a403-8552-4fcc-bfdf-e5a9c36079e3.png"
+      ]
+    },
+    {
+      "c": "US",
+      "v": [
+        "孔洞杆"
+      ],
+      "text": "薄金属杆子比较常见。它们一般有非常小的孔，或者被折成U形",
+      "src": {
+        "slug": "united-states",
+        "anchor": "1-2-美加共有特征",
+        "heading": "1.2 - 美加共有特征"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2025/png/52538357/1743259946401-d97e925c-48e0-4a97-8e1d-1cd5fb7a77f3.png"
+      ]
+    }
+  ]
+}

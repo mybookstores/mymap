@@ -1,0 +1,663 @@
+{
+  "dim": "pole-top",
+  "_doc": [
+    "杆顶那一截：横担、绝缘子排布、三叉戟/A 型/钻石这些形状。",
+    "取值逐句判的：句子没说的不写（否定句「其没有孔」不算孔洞杆），图里看得出但句子没写的也不写。",
+    "text/src/imgs 是从 data/features/auto/ 里原样搬过来的——同句同 key，build 时与 auto 那条合成一条，图留下、算 manual。"
+  ],
+  "claims": [
+    {
+      "c": "AE",
+      "v": [
+        "水平横担",
+        "三绝缘体"
+      ],
+      "text": "深棕色电线杆，杆顶由三个绝缘体组成，对称地连接在水平金属棒上",
+      "src": {
+        "slug": "ngcrbycbg90cdo1s",
+        "anchor": "阿联酋",
+        "heading": "阿联酋"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773763036051-9ba708fe-7ac1-4812-936f-3dc8665bcc1e.png"
+      ]
+    },
+    {
+      "c": "AL",
+      "v": [
+        "倒三角杆顶"
+      ],
+      "text": "阿尔巴尼亚的杆顶极有特点，是个倒三角形（这种杆顶也可以在捷克与斯洛伐克，以及罗马尼亚和塞尔维亚找到）",
+      "src": {
+        "slug": "pvxwbo2qd8otr4ts",
+        "anchor": "阿尔巴尼亚",
+        "heading": "阿尔巴尼亚"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773746056433-9d1048b8-f6ca-4e12-ba15-35d7e0f97d60.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773746257458-f4f63a2f-950e-41c4-bb19-45dce5730e62.gif"
+      ]
+    },
+    {
+      "c": "AT",
+      "v": [
+        "A 型杆顶"
+      ],
+      "text": "奥地利以木质电线杆为主，你经常会看见像图—的 A 型横杠杆和图二的单个木质杆",
+      "src": {
+        "slug": "pvxwbo2qd8otr4ts",
+        "anchor": "奥地利",
+        "heading": "奥地利"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773746389571-2ce502f1-3888-45cc-af1d-0b973a393ead.gif"
+      ]
+    },
+    {
+      "c": "AU",
+      "v": [
+        "三叉戟杆顶"
+      ],
+      "text": "南澳电线杆由钢筋和混凝土支撑，这种电线杆顶是三叉戟或者—个旋转的“E”。（这种电线杆同样可以在其他州发现）",
+      "src": {
+        "slug": "ngcrbycbg90cdo1s",
+        "anchor": "澳大利亚",
+        "heading": "澳大利亚"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835395960-028e0852-0b0f-4d3f-87de-2fc3beb56c8d.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835396331-9bc78048-229a-4c88-9e5c-35cb552234e1.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835396730-aee1de85-cc8e-4ee7-b325-c0f48f0c3c60.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835397279-570532c8-a122-47f0-a47a-daa6db2685b7.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835397624-518a37b1-fa0f-46b1-b7d5-6aa49280ecb3.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835398002-9edf8994-8620-412e-9f6f-bc8dc2f2edf2.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835398472-c2a50f3b-38ab-4202-89e9-989cfde248ce.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835399065-8d9829f7-ac20-4111-8f48-ee382bb2acab.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835399425-98c64804-7161-47ee-ba48-1ab98fbba65f.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835399904-0296c8cd-64d3-4084-b967-1b8709cd7d55.png",
+        "https://cdn.nlark.com/yuque/0/2026/jpeg/52876008/1773835400145-2e8d24a8-36b8-4af6-85dc-2f528e9186b6.jpeg",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835400440-4d89d021-763d-44e7-a7f3-8c59198d6694.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835400912-8a013390-021c-4323-af3a-d872e92c82af.png"
+      ]
+    },
+    {
+      "c": "BG",
+      "v": [
+        "钩形绝缘体交替排列"
+      ],
+      "text": "保加利亚的电线杆通常是圆柱型混凝土电线杆，偶尔会以右图这种的“梯子杆”。在杆顶位置大多数电线杆有着交错排布的钩子形绝缘子",
+      "src": {
+        "slug": "pvxwbo2qd8otr4ts",
+        "anchor": "保加利亚",
+        "heading": "保加利亚"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773746504221-f53764f7-a1ad-4094-be7b-243bbd0959c8.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773746534846-b2155d28-3a87-4d6a-86dd-4c35006e1401.gif"
+      ]
+    },
+    {
+      "c": "CA",
+      "v": [
+        "绝缘子凸出杆顶"
+      ],
+      "text": "北美主要使用木制电线杆。这种绝缘子在电线杆顶部略微凸出—部分，对美国和加拿大来说是—个很好的线索",
+      "src": {
+        "slug": "lfopldqs78yvhrbc",
+        "anchor": "加拿大",
+        "heading": "加拿大"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833553300-2222d99c-bca0-4044-bde6-f7bbbd151002.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833553726-c5a9bcb6-254e-4a76-a801-ce493d0f66c5.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833554317-4a952ece-3b1c-4d9f-a927-dcb108744845.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833554727-8feca5d0-fc3b-482c-b3e6-3f85edb7352a.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833555086-ae98dc92-4020-4279-b686-43602ab480ea.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833555491-dafbfb36-875b-4ac8-b612-d82915bb4637.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833556021-119e8f74-9567-4b6e-b2ab-c67ea52086a6.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833556380-b82c67b5-845c-470b-a919-ecac6b3a733c.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833556751-74cab1a3-9ec1-42ec-96c3-564f37b70f8f.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833557110-8b22c275-299d-4e96-852a-97d579228c22.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833557496-43d2af6e-3610-4d9b-95a3-0967bfe19a01.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833557912-ed84897c-42a9-4bbe-a6d1-9155eff0abaa.png"
+      ]
+    },
+    {
+      "c": "CZ",
+      "v": [
+        "短金属棒托绝缘体"
+      ],
+      "text": "捷克和斯洛伐克最常用的是成对安装的又宽又圆的混凝土电线杆。捷克和斯洛伐克的电线杆顶端通常有短金属棒，用来支撑绝缘体",
+      "src": {
+        "slug": "pvxwbo2qd8otr4ts",
+        "anchor": "捷克与斯洛伐克",
+        "heading": "捷克与斯洛伐克"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773746672312-168bd309-1bc1-43f6-85a9-a3e6b4620e40.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773746702960-342affd0-3514-4579-921c-8c97aaa9fc1e.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773746734439-fad86f76-4681-48b1-8f10-98001b13f230.gif"
+      ]
+    },
+    {
+      "c": "DO",
+      "v": [
+        "反向 L 杆顶"
+      ],
+      "text": "多米尼加大多数电线杆是方形混凝土的，顶部呈反向“L”。圆形或八角形的电线杆比较少见",
+      "src": {
+        "slug": "lfopldqs78yvhrbc",
+        "anchor": "多米尼加",
+        "heading": "多米尼加"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833568995-542e20ff-adfa-4b4d-ac4d-2def588f3ad7.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833569417-33fd6051-0020-4c9a-a272-b4e959eaae2c.png"
+      ]
+    },
+    {
+      "c": "ES",
+      "v": [
+        "法式钻石杆顶"
+      ],
+      "text": "在西班牙混凝土梯杆和木杆是最常见的。法式钻石杆顶在西班牙同样常见",
+      "src": {
+        "slug": "pvxwbo2qd8otr4ts",
+        "anchor": "西班牙",
+        "heading": "西班牙"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773749032699-f9cb633f-e7de-4cb6-9c51-f4e7ceb160fe.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773749059006-9dd5f569-696d-45ce-8413-a89f7635e81b.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773749083336-bed77037-2f28-4d20-a05e-75857b89acc8.gif"
+      ]
+    },
+    {
+      "c": "FI",
+      "v": [
+        "杆顶金属盖"
+      ],
+      "text": "芬兰主要使用木制电线杆。它们中的大多数往往设计简单，但它们可以具有各种杆顶，通常在杆顶有—个小型的黑色金属盖",
+      "src": {
+        "slug": "pvxwbo2qd8otr4ts",
+        "anchor": "芬兰",
+        "heading": "芬兰"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773748272438-ace06290-2c21-4dd5-b254-48b611dcb027.gif"
+      ]
+    },
+    {
+      "c": "GH",
+      "v": [
+        "水平横担",
+        "三绝缘体"
+      ],
+      "text": "通常使用木制电线杆，金属横杆上有 3 个绝缘子",
+      "src": {
+        "slug": "ngcrbycbg90cdo1s",
+        "anchor": "加纳",
+        "heading": "加纳"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835395230-6ee41a3d-ec6b-46c8-a3f7-214c123175d2.png"
+      ]
+    },
+    {
+      "c": "HR",
+      "v": [
+        "钩形绝缘体交替排列"
+      ],
+      "text": "外形是圆柱形，由混凝土或木材制成，木质电线杆上常常有交替使用的的钩子。（很像拉脱维亚杆顶）",
+      "src": {
+        "slug": "pvxwbo2qd8otr4ts",
+        "anchor": "克罗地亚",
+        "heading": "克罗地亚"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773746644455-2696376b-0908-4945-93c3-9a957db118d3.gif"
+      ]
+    },
+    {
+      "c": "IN",
+      "v": [
+        "三叉戟杆顶"
+      ],
+      "text": "印度最常见的电线杆为矩形，混凝土材质，杆顶为三叉戟。混凝土多孔杆是古吉拉特邦以及达曼-迪乌、达德拉-纳加尔哈维利这两个联邦属地特有的",
+      "src": {
+        "slug": "ngcrbycbg90cdo1s",
+        "anchor": "印度",
+        "heading": "印度"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773836428823-b7a500c0-ceef-4cac-9f6f-e60d060859e2.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773836472172-8de74f1f-8b81-4f59-9484-936d68545088.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835339039-822fa4bb-01f5-4eeb-9e8f-3ddb4817da9f.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835339442-f873373e-4e19-4c56-93df-01d6a901618f.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835339825-65db9924-5d00-4165-b5ff-0eef54476878.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835340212-b3827332-41b8-4e8c-a3c0-45c195b62f34.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835340826-dd707dca-b7a8-42da-b444-38f39149381c.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835341198-c758c7f9-1844-41d4-a65e-61def3bb0ee5.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835341822-e6c2c1ef-dae0-409e-9417-7784dcd5f8dc.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835342227-aa879417-dcac-4824-9eee-be0b93c5aa31.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835342794-9cf5aad2-60e4-474d-b29f-fd0c12223d51.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835343186-b85a20ae-ab97-4a96-b187-277ecb137274.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835343553-b1340032-ed20-4fd8-a71b-5eaca99a9e5d.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835343995-12ab7794-462e-493a-aa53-dc9d90e808d9.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835344435-385a03bb-af3c-40ca-9f70-d6c843eeee1d.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835344853-e048cb41-40a4-4368-a903-50490ea08e9d.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835345479-1ef2fa9b-043f-4a2c-b5a9-7cc70d02d78e.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835345880-7ef1b4bc-1183-4012-81ef-dfd9ae51e6ae.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835346525-559545e9-8d19-4746-a69b-fef1017b26c8.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835346881-3a1c5cf4-5642-42d6-a7d3-726300522d27.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835347510-4acc58cb-4067-4778-a343-530a308ed711.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835348075-b28ddd03-e2bb-4d74-8791-fb0bdde71626.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835348404-e79a7864-dbef-4fc8-9f70-d801fc304c08.png"
+      ]
+    },
+    {
+      "c": "JO",
+      "v": [
+        "Y 形杆顶"
+      ],
+      "text": "三种常见的电线杆：圆形混凝土杆具有斜杠支撑、三个水平 Y 杆顶、或薄金属杆带有三个垂直线圈",
+      "src": {
+        "slug": "ngcrbycbg90cdo1s",
+        "anchor": "约旦",
+        "heading": "约旦"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773749559087-eba1e3ea-4ec4-4a40-8f79-05a98911c772.gif"
+      ]
+    },
+    {
+      "c": "LT",
+      "v": [
+        "短金属棒托绝缘体"
+      ],
+      "text": "立陶宛的电线杆通常为方形和混凝土的，且带有对角支撑梁。经典立陶宛杆顶，它们通常有小的水平杆，绝缘体放在上面",
+      "src": {
+        "slug": "pvxwbo2qd8otr4ts",
+        "anchor": "立陶宛",
+        "heading": "立陶宛"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773747394244-a938919f-67f5-4119-9489-dead404b3ec4.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773747409510-fca9fa55-6c48-4102-99f9-e7e0ee28f21d.gif"
+      ]
+    },
+    {
+      "c": "LU",
+      "v": [
+        "法式钻石杆顶"
+      ],
+      "text": "法式钻石杆顶同样可以在卢森堡找到",
+      "src": {
+        "slug": "pvxwbo2qd8otr4ts",
+        "anchor": "卢森堡",
+        "heading": "卢森堡"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773749127233-edf988d4-7757-4717-b443-9099ed6457ad.gif"
+      ]
+    },
+    {
+      "c": "LV",
+      "v": [
+        "钩形绝缘体交替排列"
+      ],
+      "text": "拉脱维亚式杆顶：带有钩形绝缘体，以交替方式排列",
+      "src": {
+        "slug": "pvxwbo2qd8otr4ts",
+        "anchor": "拉脱维亚",
+        "heading": "拉脱维亚"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773747153167-a2aa496a-bde6-44a5-840b-882899ca0e16.gif"
+      ]
+    },
+    {
+      "c": "MP",
+      "v": [
+        "水平横担"
+      ],
+      "text": "北马里亚纳群岛通常是木质电线杆，通常有顶部的横杆",
+      "src": {
+        "slug": "ngcrbycbg90cdo1s",
+        "anchor": "北马里亚纳群岛",
+        "heading": "北马里亚纳群岛"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833552880-b437609b-cc56-403e-a5dd-64a2ef37cb18.png"
+      ]
+    },
+    {
+      "c": "MX",
+      "v": [
+        "橡子形白色绝缘体"
+      ],
+      "text": "墨西哥的大多数电线杆呈八边形，并由混凝土制成。形状像橡子的白色绝缘体可以在墨西哥沿海各州看到，不过目前在米却肯州、科利马州和韦拉克鲁斯州最为常见",
+      "src": {
+        "slug": "lfopldqs78yvhrbc",
+        "anchor": "墨西哥",
+        "heading": "墨西哥"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833560731-0259ff23-8a1a-4890-9233-13de29226497.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833561613-6f9ba056-42aa-4f94-9ac8-a27e512a85a3.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833561988-8bd42645-ad5e-42e9-8ff0-7547e6a3b2e5.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833562614-670bacbe-af5c-4d1d-949d-f3b865d79950.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833563028-cf20266c-4220-49f4-b9d0-f14635e23086.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833563681-77c51901-5a18-4270-8103-24151d6e5e3d.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833564160-7608db03-420b-41da-9823-a3dd2df32a58.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833564712-863d6685-1c7b-43e8-af79-c2130a47386c.png"
+      ]
+    },
+    {
+      "c": "NA",
+      "v": [
+        "A 型杆顶"
+      ],
+      "text": "南非西开普敦的 A 型杆在纳米比亚同样常见",
+      "src": {
+        "slug": "ngcrbycbg90cdo1s",
+        "anchor": "纳米比亚",
+        "heading": "纳米比亚"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835394023-96d9def2-9e82-400b-93e0-fc5eeb1410f7.png"
+      ]
+    },
+    {
+      "c": "NO",
+      "v": [
+        "杆顶金属盖"
+      ],
+      "text": "电线杆通常是木质，杆顶处有一个小型的金属盖",
+      "src": {
+        "slug": "pvxwbo2qd8otr4ts",
+        "anchor": "挪威",
+        "heading": "挪威"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773748558748-91b0ae26-4fb0-4446-badd-adc95e9f025e.gif"
+      ]
+    },
+    {
+      "c": "NP",
+      "v": [
+        "三叉戟杆顶"
+      ],
+      "text": "尼泊尔平原地区常见方形混凝土电线杆，而山区常见细长的金属电线杆。杆顶经常是三叉戟形",
+      "src": {
+        "slug": "ngcrbycbg90cdo1s",
+        "anchor": "尼泊尔",
+        "heading": "尼泊尔"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835350272-100d587c-c28d-43cb-9524-f914c8c97158.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835350638-a03b70e5-c6bb-4c2f-bc75-86e870a2e192.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835351368-6ba6ab35-5fa0-4f98-917c-4d362d14ad3c.png"
+      ]
+    },
+    {
+      "c": "OM",
+      "v": [
+        "三角形金属杆顶"
+      ],
+      "text": "深棕色电线杆，但是木杆上方的金属三角形设计是阿曼独有的，这一点可以与阿联酋进行区分",
+      "src": {
+        "slug": "ngcrbycbg90cdo1s",
+        "anchor": "阿曼",
+        "heading": "阿曼"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773763080953-28b3c530-732d-49ba-97db-97a1cb1c76d9.png"
+      ]
+    },
+    {
+      "c": "PE",
+      "v": [
+        "水平横担"
+      ],
+      "text": "使用各种混凝土或木制电线杆，有时具有独特的水平横杆。秘鲁的—些电线杆底部涂漆，最常见黑色或黑黄相间的",
+      "src": {
+        "slug": "lfopldqs78yvhrbc",
+        "anchor": "秘鲁",
+        "heading": "秘鲁"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833572499-36b08df3-2071-457c-8646-ca5fd7eae362.png",
+        "https://cdn.nlark.com/yuque/0/2026/jpeg/52876008/1773833572770-6d939a82-c3ee-402c-a892-c0770682e016.jpeg",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833573086-03c8a759-0f0a-4700-ac67-8dda3de74eca.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833573656-d801d573-9698-4d6a-a21a-28c7ec7a29c8.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833574387-8be4142c-4eb2-4482-9d4d-4e6153afac0e.png",
+        "https://cdn.nlark.com/yuque/0/2026/jpeg/52876008/1773833574636-b84749f3-62a0-4a47-9388-fb83a48d9bee.jpeg",
+        "https://cdn.nlark.com/yuque/0/2026/jpeg/52876008/1773833575046-1b468d2b-b731-4dbc-9756-a54d00755b30.jpeg",
+        "https://cdn.nlark.com/yuque/0/2026/jpeg/52876008/1773833575289-59bb43ce-35f5-409d-8613-04cfd1d95894.jpeg",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833575537-4a361b9d-1141-4b62-ad33-c249484587fe.png",
+        "https://cdn.nlark.com/yuque/0/2026/jpeg/52876008/1773833576171-dbfe09da-d73d-4661-9cd4-ec49a257f2cc.jpeg",
+        "https://cdn.nlark.com/yuque/0/2026/jpeg/52876008/1773833576381-0e8ea1b2-f71f-4ff7-b28b-1cbd71c5427d.jpeg",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833576648-02896eae-5353-46df-8306-3b3bd32c673f.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833577013-a1eea34b-e955-4a85-90e3-d179b903f235.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833577416-ad1dfb60-2f31-4298-a7be-4abe4c94e534.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833577811-85fc75d2-b22f-4aec-9fe9-f174f47ca659.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833578198-edf6aa13-79d9-434c-a1bf-5303945b1551.png"
+      ]
+    },
+    {
+      "c": "PH",
+      "v": [
+        "单绝缘子垂直支架"
+      ],
+      "text": "八边形金属材质电线杆在菲律宾很常见。电线杆—侧经常可以见到垂直支架支起的单个绝缘子",
+      "src": {
+        "slug": "ngcrbycbg90cdo1s",
+        "anchor": "菲律宾",
+        "heading": "菲律宾"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835379147-2c6ec2f0-8867-4d8b-8e54-2da77862b9aa.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835379484-cfc628b3-f48a-4e75-b7db-08ecc2dc16ef.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835379863-c9666afa-5f7d-44c1-85fc-ad6cf169f5c7.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835380318-a652ce5a-4942-45ff-b5f8-ae49a20dffe3.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835381185-b14e587d-590f-40b5-9292-b90bcad61a13.png"
+      ]
+    },
+    {
+      "c": "QA",
+      "v": [
+        "水平横担",
+        "三绝缘体"
+      ],
+      "text": "卡塔尔使用圆杆，杆顶上有3个绝缘体，其中中间的稍高。横杆下有两个斜向支架",
+      "src": {
+        "slug": "ngcrbycbg90cdo1s",
+        "anchor": "卡塔尔",
+        "heading": "卡塔尔"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773763160670-a0553a5f-c83e-4f38-9722-11b58318f79c.png"
+      ]
+    },
+    {
+      "c": "RS",
+      "v": [
+        "网状杆顶"
+      ],
+      "text": "有时会看见网状杆顶，杆子上挂有希腊式小灯",
+      "src": {
+        "slug": "pvxwbo2qd8otr4ts",
+        "anchor": "塞尔维亚",
+        "heading": "塞尔维亚"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773746766727-d4c796d4-d449-45d3-a010-e26132524619.gif"
+      ]
+    },
+    {
+      "c": "SE",
+      "v": [
+        "杆顶金属盖"
+      ],
+      "text": "瑞典的电线杆通常是木质的，有很多种杆顶。通常在杆顶有—个小型的黑色金属盖",
+      "src": {
+        "slug": "pvxwbo2qd8otr4ts",
+        "anchor": "瑞典",
+        "heading": "瑞典"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773748490744-8443f630-3c11-460a-9030-92ae3b88cb8c.gif"
+      ]
+    },
+    {
+      "c": "SK",
+      "v": [
+        "短金属棒托绝缘体"
+      ],
+      "text": "捷克和斯洛伐克最常用的是成对安装的又宽又圆的混凝土电线杆。捷克和斯洛伐克的电线杆顶端通常有短金属棒，用来支撑绝缘体",
+      "src": {
+        "slug": "pvxwbo2qd8otr4ts",
+        "anchor": "捷克与斯洛伐克",
+        "heading": "捷克与斯洛伐克"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773746672312-168bd309-1bc1-43f6-85a9-a3e6b4620e40.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773746702960-342affd0-3514-4579-921c-8c97aaa9fc1e.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773746734439-fad86f76-4681-48b1-8f10-98001b13f230.gif"
+      ]
+    },
+    {
+      "c": "SZ",
+      "v": [
+        "绝缘体在杆侧"
+      ],
+      "text": "深棕色，绝缘体通常位于电线杆侧面",
+      "src": {
+        "slug": "ngcrbycbg90cdo1s",
+        "anchor": "斯威士兰",
+        "heading": "斯威士兰"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835393510-490bd6c8-7069-48c9-a612-ed5c03eb51b2.png"
+      ]
+    },
+    {
+      "c": "US",
+      "v": [
+        "绝缘子凸出杆顶"
+      ],
+      "text": "北美主要使用木制电线杆。这种绝缘子在电线杆顶部略微凸出—部分，对美国和加拿大来说是—个很好的线索",
+      "src": {
+        "slug": "lfopldqs78yvhrbc",
+        "anchor": "美国",
+        "heading": "美国"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833558311-cb9c14dd-3b48-43c4-ba23-cbb36821881b.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833558776-70e94da0-5ba0-432c-a17a-565ac565b84a.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833559160-4f23e97c-fa89-422f-9d6c-84722272f748.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833559540-3850acaf-bfd5-40ba-8b04-f284a2d7cfdc.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833560255-2d8a0bd6-96e8-4ad8-bba9-407eb610684d.png"
+      ]
+    },
+    {
+      "c": "UY",
+      "v": [
+        "三叉戟杆顶"
+      ],
+      "text": "乌拉圭使用了几种不同的电线杆。其中—种为所谓的“三叉杆”",
+      "src": {
+        "slug": "lfopldqs78yvhrbc",
+        "anchor": "乌拉圭",
+        "heading": "乌拉圭"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833596295-08f1ca9b-e3b3-443b-a16b-09d5f36815ac.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833596733-e6b51def-8a5d-4f55-b957-fd10ae9b578d.png"
+      ]
+    },
+    {
+      "c": "ZA",
+      "v": [
+        "水平横担",
+        "A 型杆顶"
+      ],
+      "text": "这种有着 1-5 个平行于地面、有着绝缘装置的长杆的电线杆在南非十分常见。这种有三个杆子形成—个字母 A 的杆顶几乎只会在西开普省出现",
+      "src": {
+        "slug": "ngcrbycbg90cdo1s",
+        "anchor": "南非",
+        "heading": "南非"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835390158-bf1cefc9-c4aa-43e4-aad5-4ef5f2ff8caa.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835390544-833815ba-43e3-4126-8e53-928a3f3860a1.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835391141-dad05826-bd55-4604-bfc1-6c66d5277e32.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835391562-787628c9-9306-4d70-90b9-ba9e8062c593.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835392222-020e3d2b-9830-417f-879a-9707d8a87e14.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835392563-d965e54b-28be-4f08-ab59-499ab552f19c.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835393090-d76e8e5e-5017-4143-ba04-f71efac71833.png"
+      ]
+    },
+    {
+      "c": "GB",
+      "v": [
+        "绝缘体在杆侧"
+      ],
+      "text": "〔作者列在「1.2-爱尔兰与英国的相似之处」一节〕爱尔兰和英国都使用木质电线杆。线栓常常出现在杆的侧面，它们的形状像水平放置的细金属棒",
+      "src": {
+        "slug": "ireland",
+        "anchor": "1-2-爱尔兰与英国的相似之处",
+        "heading": "1.2-爱尔兰与英国的相似之处"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/38432828/1690943594410-fdd47e97-a8e0-4f60-9445-45cf7b3edaff.png"
+      ]
+    },
+    {
+      "c": "IE",
+      "v": [
+        "绝缘体在杆侧"
+      ],
+      "text": "爱尔兰和英国都使用木质电线杆。线栓常常出现在杆的侧面，它们的形状像水平放置的细金属棒",
+      "src": {
+        "slug": "ireland",
+        "anchor": "1-2-爱尔兰与英国的相似之处",
+        "heading": "1.2-爱尔兰与英国的相似之处"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/38432828/1690943594410-fdd47e97-a8e0-4f60-9445-45cf7b3edaff.png"
+      ]
+    },
+    {
+      "c": "CA",
+      "v": [
+        "绝缘子凸出杆顶"
+      ],
+      "text": "〔作者列在「1.2 - 美加共有特征」一节〕这种绝缘子在电线杆顶部略微凸出一部分，对美国和加拿大来说可能是一个很好的线索。这种绝缘子通常不会在欧洲出现",
+      "src": {
+        "slug": "united-states",
+        "anchor": "1-2-美加共有特征",
+        "heading": "1.2 - 美加共有特征"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/36002122/1697216696856-f80f43d9-66f4-4e38-b53d-daa07fc10868.png"
+      ]
+    },
+    {
+      "c": "US",
+      "v": [
+        "绝缘子凸出杆顶"
+      ],
+      "text": "这种绝缘子在电线杆顶部略微凸出一部分，对美国和加拿大来说可能是一个很好的线索。这种绝缘子通常不会在欧洲出现",
+      "src": {
+        "slug": "united-states",
+        "anchor": "1-2-美加共有特征",
+        "heading": "1.2 - 美加共有特征"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/36002122/1697216696856-f80f43d9-66f4-4e38-b53d-daa07fc10868.png"
+      ]
+    }
+  ]
+}

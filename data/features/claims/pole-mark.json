@@ -1,0 +1,421 @@
+{
+  "dim": "pole-mark",
+  "_doc": [
+    "杆上后加的东西：条纹、贴纸、底部涂漆、反光带。跟杆本身长什么样是两回事。",
+    "取值逐句判的：句子没说的不写（否定句「其没有孔」不算孔洞杆），图里看得出但句子没写的也不写。",
+    "text/src/imgs 是从 data/features/auto/ 里原样搬过来的——同句同 key，build 时与 auto 那条合成一条，图留下、算 manual。"
+  ],
+  "claims": [
+    {
+      "c": "AE",
+      "v": [
+        "深棕色杆身"
+      ],
+      "text": "深棕色电线杆，杆顶由三个绝缘体组成，对称地连接在水平金属棒上",
+      "src": {
+        "slug": "ngcrbycbg90cdo1s",
+        "anchor": "阿联酋",
+        "heading": "阿联酋"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773763036051-9ba708fe-7ac1-4812-936f-3dc8665bcc1e.png"
+      ]
+    },
+    {
+      "c": "BT",
+      "v": [
+        "底部涂漆",
+        "黑色底漆"
+      ],
+      "text": "细金属电线杆，底部通常漆成黑色。（个人认为：不丹最好的识别方法还是看车）",
+      "src": {
+        "slug": "ngcrbycbg90cdo1s",
+        "anchor": "不丹",
+        "heading": "不丹"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835349614-63226c07-16f0-4dc1-b356-1f2bb91659e7.png"
+      ]
+    },
+    {
+      "c": "CN",
+      "v": [
+        "黑黄条纹",
+        "条纹延伸至底部"
+      ],
+      "text": "台湾的电线杆十分有特征，这些黑黄相间的斜对角条纹图样延伸到电线杆底部",
+      "src": {
+        "slug": "ngcrbycbg90cdo1s",
+        "anchor": "中华人民共和国",
+        "heading": "中华人民共和国"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835381631-57c49cfd-af74-425e-8de8-04273d0c1838.png"
+      ]
+    },
+    {
+      "c": "CO",
+      "v": [
+        "黑黄条纹"
+      ],
+      "text": "哥伦比亚有大量的圆柱形和八边形混凝土电线杆分布，电线杆通常涂有独特的黑黄 / 黑橙条纹",
+      "src": {
+        "slug": "lfopldqs78yvhrbc",
+        "anchor": "哥伦比亚",
+        "heading": "哥伦比亚"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833570172-5f7fdf37-0d01-4a3a-a636-5efb4d786b98.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833570562-b31116f0-c711-484e-bc0d-293b1741b006.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833570972-95980893-2e3b-4770-889f-40679e531c67.png"
+      ]
+    },
+    {
+      "c": "CY",
+      "v": [
+        "深棕色杆身"
+      ],
+      "text": "木质，很高，深棕色。（极其类似希腊）",
+      "src": {
+        "slug": "pvxwbo2qd8otr4ts",
+        "anchor": "塞浦路斯",
+        "heading": "塞浦路斯"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773749362726-8212d07f-135b-4d1a-8914-f06afd0cfe36.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773749379160-f5dff02d-3d9d-4ea3-bfc7-8522a099b185.gif"
+      ]
+    },
+    {
+      "c": "DE",
+      "v": [
+        "白色贴纸"
+      ],
+      "text": "大多数木质电线杆都会贴有矩形白色贴纸。圆形混凝土杆几乎是前东德独有的",
+      "src": {
+        "slug": "pvxwbo2qd8otr4ts",
+        "anchor": "德国",
+        "heading": "德国"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773749219255-d7a7741e-900e-48b9-9698-ee81b7e44a5d.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773749236939-6ad8bc27-eeff-48de-9d6a-5be11cd6defb.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773749249334-076b3fcc-19d3-4b16-908f-2229ab5d12f9.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773749261830-3b58d819-04e5-44c7-ad81-2520c58f8ee2.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773749277161-bbd296a0-9ac9-4180-9bca-81a70372ffa4.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773749293529-bf6df3cc-bdd8-4925-8b74-d3dd74b85944.gif"
+      ]
+    },
+    {
+      "c": "GR",
+      "v": [
+        "深棕色杆身"
+      ],
+      "text": "希腊电线杆几乎总是木制的，并且通常具有明显的深棕色。通常会明显比其他国家的要高",
+      "src": {
+        "slug": "pvxwbo2qd8otr4ts",
+        "anchor": "希腊",
+        "heading": "希腊"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773747539672-9c2e4e46-601f-4ec0-b570-728d66da5c0a.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773747599998-c006e998-9c72-4642-8173-02f63f9876e3.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773747627865-d05b768f-f7f5-4b5a-882e-5a01b70892ba.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773747648670-b191cf8c-c91c-4d63-8663-b5f7448f5928.gif"
+      ]
+    },
+    {
+      "c": "GT",
+      "v": [
+        "粉色或绿色涂装"
+      ],
+      "text": "在危地马拉，您经常会看到涂有粉红色、绿色或两者结合的电线杆。全绿的电线杆主要分布在该国东南部，但也存在于东部偏北的—条道路上，以及最东北 Melchor de Mencos 附近的—小段路上",
+      "src": {
+        "slug": "lfopldqs78yvhrbc",
+        "anchor": "危地马拉",
+        "heading": "危地马拉"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833567134-7f888629-4f9d-474e-8ec8-8c6cb1183603.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833567876-d89a8a4b-69ae-4781-91d4-7731e79b0af0.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833568592-c8ff4fc9-d339-47f7-b563-8062ade4392f.png"
+      ]
+    },
+    {
+      "c": "IL",
+      "v": [
+        "黄色警示标识"
+      ],
+      "text": "网状电线杆在该地区十分常见。在电线杆上经常可见黄色警告标识",
+      "src": {
+        "slug": "ngcrbycbg90cdo1s",
+        "anchor": "巴以地区",
+        "heading": "巴以地区"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773749475137-6245ccee-fdd0-4f13-b47b-ec5882a724f1.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773749493344-dd0e98b5-a19a-4a0d-a9e6-42391fb578b2.gif"
+      ]
+    },
+    {
+      "c": "IT",
+      "v": [
+        "白色贴纸"
+      ],
+      "text": "意大利使用很多混凝土圆柱电线杆。木制电线杆上通常会有—个白色贴纸",
+      "src": {
+        "slug": "pvxwbo2qd8otr4ts",
+        "anchor": "意大利",
+        "heading": "意大利"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773747972670-ca6b110b-c592-479a-966f-2fc10fca25eb.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773748025817-c056c1c6-e654-43c1-aa34-79564d8378a9.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773748047416-6548051b-e1a9-416d-88a3-40e1b8033a3c.gif"
+      ]
+    },
+    {
+      "c": "JP",
+      "v": [
+        "反光带"
+      ],
+      "text": "日本通常使用带有螺丝状水平凸起的圆形混凝土电线杆。反光带不接触地面",
+      "src": {
+        "slug": "ngcrbycbg90cdo1s",
+        "anchor": "日本",
+        "heading": "日本"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835382794-62736184-1c12-42c0-918b-4adfd3b367dc.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835383233-aefca394-4113-496d-9e88-39f6592f8794.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835383698-5d5cdf28-1501-4c60-8953-488c090dc4dd.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835384182-f8b7376c-987f-4fe4-88d9-0125e2dc9dd6.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835384627-9c746b72-20ce-4fbe-8226-04db9af9772f.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835385052-01a526fd-2ae9-41f8-b858-65a2410d1a7e.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835385766-545d90c8-ff09-45d8-a26f-0d969e4c768e.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835386130-4edb0887-6653-4889-9f40-805a55368304.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835386763-d7cbffc5-4687-43e3-84dd-1cc4a32d1582.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835387136-1901ca06-5e4d-4412-b7a2-d88ebfad1d75.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835387873-763f10c1-f246-4f03-9f0f-bf7acac1cc34.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835388346-23704208-8229-473a-bcf5-699bcd155fbd.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835389060-86ba2414-a8f0-4cd9-9643-f73ec1f13072.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835389546-a4cf988e-bc23-45ab-b564-24901e661867.png"
+      ]
+    },
+    {
+      "c": "KR",
+      "v": [
+        "黑黄条纹",
+        "条纹不到底部"
+      ],
+      "text": "韩国的电线杆底部附近几乎总是有这些标记，由黑色和黄色的对角条纹组成。（在韩国，条纹不会—直延伸到电线杆底部",
+      "src": {
+        "slug": "ngcrbycbg90cdo1s",
+        "anchor": "韩国",
+        "heading": "韩国"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835382071-95839c55-e28a-4a53-941b-3ad8e70d4e2f.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835382433-d76ced58-d915-4f6a-ab1f-a23c00ceeb79.png"
+      ]
+    },
+    {
+      "c": "LB",
+      "v": [
+        "黄色涂装"
+      ],
+      "text": "黄色网状金属杆",
+      "src": {
+        "slug": "ngcrbycbg90cdo1s",
+        "anchor": "黎巴嫩",
+        "heading": "黎巴嫩"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773749445078-d76114f9-0b8e-4f4d-b340-1716846ffb38.gif"
+      ]
+    },
+    {
+      "c": "MY",
+      "v": [
+        "黑色贴纸"
+      ],
+      "text": "这种黑色贴纸主要出现在马来西亚半岛的电线杆上。（东马的这种黑色帖子只能在四代街景中看到）",
+      "src": {
+        "slug": "ngcrbycbg90cdo1s",
+        "anchor": "马来西亚",
+        "heading": "马来西亚"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835360808-c1f1709e-3d48-46ef-82ff-b100a843184f.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835361449-4cf620c3-5a3d-44bf-9071-80ac869ab33c.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835361896-28204444-3c42-4a81-9c97-6b0dac88f2aa.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835362363-7a32d960-5464-4f30-a6d1-be301636145a.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835362713-59f75a81-0737-4020-aa50-b720bbd9ff6a.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835363084-0f69b0d9-6ccf-45ed-a9d0-a6757b758076.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835363450-64d2526d-b8de-47ae-8cf2-8bbb68cdb161.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835363811-91845321-356d-4df1-8857-9797e41686c1.png"
+      ]
+    },
+    {
+      "c": "OM",
+      "v": [
+        "深棕色杆身"
+      ],
+      "text": "深棕色电线杆，但是木杆上方的金属三角形设计是阿曼独有的，这一点可以与阿联酋进行区分",
+      "src": {
+        "slug": "ngcrbycbg90cdo1s",
+        "anchor": "阿曼",
+        "heading": "阿曼"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773763080953-28b3c530-732d-49ba-97db-97a1cb1c76d9.png"
+      ]
+    },
+    {
+      "c": "PE",
+      "v": [
+        "底部涂漆",
+        "黑色底漆"
+      ],
+      "text": "使用各种混凝土或木制电线杆，有时具有独特的水平横杆。秘鲁的—些电线杆底部涂漆，最常见黑色或黑黄相间的",
+      "src": {
+        "slug": "lfopldqs78yvhrbc",
+        "anchor": "秘鲁",
+        "heading": "秘鲁"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833572499-36b08df3-2071-457c-8646-ca5fd7eae362.png",
+        "https://cdn.nlark.com/yuque/0/2026/jpeg/52876008/1773833572770-6d939a82-c3ee-402c-a892-c0770682e016.jpeg",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833573086-03c8a759-0f0a-4700-ac67-8dda3de74eca.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833573656-d801d573-9698-4d6a-a21a-28c7ec7a29c8.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833574387-8be4142c-4eb2-4482-9d4d-4e6153afac0e.png",
+        "https://cdn.nlark.com/yuque/0/2026/jpeg/52876008/1773833574636-b84749f3-62a0-4a47-9388-fb83a48d9bee.jpeg",
+        "https://cdn.nlark.com/yuque/0/2026/jpeg/52876008/1773833575046-1b468d2b-b731-4dbc-9756-a54d00755b30.jpeg",
+        "https://cdn.nlark.com/yuque/0/2026/jpeg/52876008/1773833575289-59bb43ce-35f5-409d-8613-04cfd1d95894.jpeg",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833575537-4a361b9d-1141-4b62-ad33-c249484587fe.png",
+        "https://cdn.nlark.com/yuque/0/2026/jpeg/52876008/1773833576171-dbfe09da-d73d-4661-9cd4-ec49a257f2cc.jpeg",
+        "https://cdn.nlark.com/yuque/0/2026/jpeg/52876008/1773833576381-0e8ea1b2-f71f-4ff7-b28b-1cbd71c5427d.jpeg",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833576648-02896eae-5353-46df-8306-3b3bd32c673f.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833577013-a1eea34b-e955-4a85-90e3-d179b903f235.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833577416-ad1dfb60-2f31-4298-a7be-4abe4c94e534.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833577811-85fc75d2-b22f-4aec-9fe9-f174f47ca659.png",
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773833578198-edf6aa13-79d9-434c-a1bf-5303945b1551.png"
+      ]
+    },
+    {
+      "c": "RU",
+      "v": [
+        "底部涂漆",
+        "白色底漆"
+      ],
+      "text": "主要使用方形混凝土电杆。杆顶种类多样，底部有时会有白色油漆",
+      "src": {
+        "slug": "pvxwbo2qd8otr4ts",
+        "anchor": "乌克兰与俄罗斯",
+        "heading": "乌克兰与俄罗斯"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773747443397-8f23ed22-ce10-4325-9622-c9b56d2b291f.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773747483866-dcea36fb-4e16-437e-b190-782e5d2273a2.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773747517441-e7e9c657-cc64-48ec-9b4f-b7be437bd95b.gif"
+      ]
+    },
+    {
+      "c": "SZ",
+      "v": [
+        "深棕色杆身"
+      ],
+      "text": "深棕色，绝缘体通常位于电线杆侧面",
+      "src": {
+        "slug": "ngcrbycbg90cdo1s",
+        "anchor": "斯威士兰",
+        "heading": "斯威士兰"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/png/52876008/1773835393510-490bd6c8-7069-48c9-a612-ed5c03eb51b2.png"
+      ]
+    },
+    {
+      "c": "UA",
+      "v": [
+        "底部涂漆",
+        "白色底漆"
+      ],
+      "text": "主要使用方形混凝土电杆。杆顶种类多样，底部有时会有白色油漆",
+      "src": {
+        "slug": "pvxwbo2qd8otr4ts",
+        "anchor": "乌克兰与俄罗斯",
+        "heading": "乌克兰与俄罗斯"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773747443397-8f23ed22-ce10-4325-9622-c9b56d2b291f.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773747483866-dcea36fb-4e16-437e-b190-782e5d2273a2.gif",
+        "https://cdn.nlark.com/yuque/0/2026/gif/52876008/1773747517441-e7e9c657-cc64-48ec-9b4f-b7be437bd95b.gif"
+      ]
+    },
+    {
+      "c": "IE",
+      "v": [
+        "黄色警示标识"
+      ],
+      "text": "电线杆上的黄色警示贴纸也能很好地区分开爱尔兰和英国。两国贴纸最显著的区别是：英国的贴纸上会有一个被雷电击中的小人（见上图），而爱尔兰的贴纸上只有雷电没有小人（见上上左图）",
+      "src": {
+        "slug": "ireland",
+        "anchor": "1-1-区分爱尔兰与英国",
+        "heading": "1.1-区分爱尔兰与英国"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/38432828/1690936307161-8ac403d2-2391-40ca-9564-dc2b6f60aea3.png",
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/38432828/1693011027744-7d0cd4ce-c970-4ac1-9316-7d69d747a789.jpeg"
+      ]
+    },
+    {
+      "c": "MY",
+      "v": [
+        "黑色贴纸"
+      ],
+      "text": "注意马来半岛电线杆上黑色贴纸",
+      "src": {
+        "slug": "confused_2",
+        "anchor": "人文",
+        "heading": "人文"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1686928020086-f06958d6-d12b-4105-a244-ad9c207af5d3.jpeg",
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/33645412/1686928020906-68fd7166-456a-459c-900b-6d9a8f42cd85.jpeg"
+      ]
+    },
+    {
+      "c": "RU",
+      "v": [
+        "底部涂漆",
+        "白色底漆"
+      ],
+      "text": "〔作者列在「第1.2步 – 与俄罗斯相似的判断技巧」一节〕乌克兰主要使用方形混凝土电杆。杆顶种类多样，底部有时会有白色油漆",
+      "src": {
+        "slug": "ukraine",
+        "anchor": "第1-2步-与俄罗斯相似的判断技巧",
+        "heading": "第1.2步 – 与俄罗斯相似的判断技巧"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/35193536/1689515684545-c13b73b6-e2ff-4d92-badd-265db70a3ea7.png"
+      ]
+    },
+    {
+      "c": "UA",
+      "v": [
+        "底部涂漆",
+        "白色底漆"
+      ],
+      "text": "乌克兰主要使用方形混凝土电杆。杆顶种类多样，底部有时会有白色油漆",
+      "src": {
+        "slug": "ukraine",
+        "anchor": "第1-2步-与俄罗斯相似的判断技巧",
+        "heading": "第1.2步 – 与俄罗斯相似的判断技巧"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/35193536/1689515684545-c13b73b6-e2ff-4d92-badd-265db70a3ea7.png"
+      ]
+    }
+  ]
+}

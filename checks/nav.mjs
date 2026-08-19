@@ -145,8 +145,8 @@ ok(rUA.items.some((i) => i.badge === '需区分'), '乌俄这种作者明说要�
 // ── 1c. 「共同点最多的地区」（算出来的那一节）────────────────────
 // 与上面那节的分工是这一段的全部意义：上面是作者写下的参照句，这里是把 C 段
 // 手工标注的取值两两对上算出来的。所以要守三件事——
-//   · 撞不满两个取值就整节不出现（乌克兰就是这种：被 10 个地区参照过，但自己
-//     标注薄，算不出共同点。宁可空着，也不摆一行「共 1 个取值」充数）
+//   · 撞不满两个取值就整节不出现（冰岛就是这种：标注还薄，算不出共同点。
+//     宁可空着，也不摆一行「共 1 个取值」充数）
 //   · 上一节列过的地区不再出现（两节各说各的，这节只有三个位置）
 //   · 每一行报的是「几个取值 + 取值名」，不是一个算出来的相似度百分数
 const shared = () =>
@@ -167,8 +167,25 @@ const shared = () =>
     };
   });
 
-const sUA = await shared(); // 还停在乌克兰那页
-ok(!sUA.has, `乌克兰撞不满两个取值，整节不出现（实到 ${sUA.items.length} 条）`);
+// 还停在乌克兰那页。它是「两节零重叠」最容易破的一页：与它撞得最多的是俄罗斯
+// （电线杆四维标完后共 8 个取值），而俄罗斯刚在上一节以「需区分」列过。
+const sUA = await shared();
+const uaRel = new Set(rUA.items.map((i) => i.name));
+console.log(
+  `乌克兰「共同点最多」${sUA.items.length} 条：${sUA.items.map((i) => `${i.name}/${i.badge}`).join(' ')}`,
+);
+ok(sUA.has && sUA.items.length > 0, `乌克兰算得出共同点（${sUA.items.length} 条）`);
+ok(
+  !sUA.items.some((i) => uaRel.has(i.name)),
+  `撞得最多的俄罗斯已在上一节出现，这节不再重复（上节 ${uaRel.size} 个）`,
+);
+
+// 「撞不满两个取值就整节不出现」要有个真薄的地区来验。冰岛是现在最薄的那一批
+// （41 个有攻略的地区都还撞不满 2 个取值）。这个角色原来是乌克兰担的，电线杆
+// 四维标完它就厚了——标注推进到冰岛身上时，这里同样要换一个地区，不是探针坏了。
+await p.goto(B + '/guide/iceland/', { waitUntil: 'domcontentloaded' });
+const sIS = await shared();
+ok(!sIS.has, `冰岛撞不满两个取值，整节不出现（实到 ${sIS.items.length} 条）`);
 
 await p.goto(B + '/guide/south-africa/', { waitUntil: 'domcontentloaded' });
 const sZA = await shared();
