@@ -45,6 +45,12 @@ export interface RegionPin {
   lngLat?: [number, number];
 }
 
+/** 标注点位：国名一份、中国分省一份。首页拉，地图用，同一份对象 */
+export interface MapLabels {
+  country: FeatureCollection | null;
+  china: FeatureCollection | null;
+}
+
 export interface MapViewHandle {
   clearSelection: () => void;
   drillChina: () => void;
@@ -63,6 +69,12 @@ interface Props {
   onSelect: (sel: RegionSel | null) => void;
   /** 只用来挑巡览辉光的目标；搜索本身在 page.tsx 里 */
   pins?: RegionPin[];
+  /**
+   * 两个标注 geojson 的点位。首页为了搜索和飞行本来就要拉这两份，地图的标注源
+   * 就吃它同一份，不再自己请求一次（理由写在 makeStyle 里那两个空源上）。
+   * 到得比地图早或晚都行，pushLabels 两头都接得住。
+   */
+  labels?: MapLabels | null;
   /**
    * 抽屉是否开着。不能靠内部的 selRef 推断：点中国走的是
    * select('countries', undefined)——那版轮廓无九段线，不设选中态是刻意的——
@@ -323,9 +335,16 @@ const makeStyle = (C: MapTheme): StyleSpecification => ({
   sources: {
     countries: { type: 'geojson', data: EMPTY_FC },
     china: { type: 'geojson', data: '/geo/china-provinces.geojson', promoteId: 'adcode' },
-    // 标注专用单点源（构建期每要素一个锚点，避免 MultiPolygon 重复标签）
-    'country-pts': { type: 'geojson', data: '/geo/countries-labels.geojson' },
-    'china-pts': { type: 'geojson', data: '/geo/china-labels.geojson' },
+    // 标注专用单点源（构建期每要素一个锚点，避免 MultiPolygon 重复标签）。
+    // 这里同样是占位：两份点位由首页拉一次再用 labels 传进来（见 pushLabels）。
+    //
+    // 原先这两行直接写 URL，于是同一个文件有两个请求方——首页要坐标做搜索和飞行，
+    // 地图要点位画标注。本地看不出问题（同一台机器，先到的那次几毫秒就完事），
+    // 线上 maplibre 那次命中内存缓存，Chromium 会替它再起一个网络请求然后立刻掐掉，
+    // devcheck 于是稳定收到两条 net::ERR_ABORTED。标注是照样画出来了，
+    // 但让探针学会忽略这种噪声是把耳朵堵上——少发一次请求才是治它。
+    'country-pts': { type: 'geojson', data: EMPTY_FC },
+    'china-pts': { type: 'geojson', data: EMPTY_FC },
   },
   layers: [
     { id: 'bg', type: 'background', paint: { 'background-color': C.ocean } },
@@ -466,7 +485,7 @@ const makeStyle = (C: MapTheme): StyleSpecification => ({
 });
 
 const MapView = forwardRef<MapViewHandle, Props>(function MapView(
-  { mode, onSelect, pins, drawerOpen, onReady },
+  { mode, onSelect, pins, labels, drawerOpen, onReady },
   ref,
 ) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -481,6 +500,31 @@ const MapView = forwardRef<MapViewHandle, Props>(function MapView(
   // 「样式已就绪 + 国界数据已落地」的那一拍。深链（文章页的「在地图上看」）会在这
   // 之前就调 focusRegion，那时点亮所需的东西一个都还没有，见 focusRegion 里的用法。
   const readyRef = useRef<Promise<unknown> | null>(null);
+  // 「样式就绪」单独留一份。标注不该挂在 readyRef 上——那个还等着 227KB 的国界
+  // TopoJSON，国界挂了标注不该跟着一起没有。
+  const styleReadyRef = useRef<Promise<void> | null>(null);
+  const labelsRef = useRef(labels);
+  labelsRef.current = labels;
+  /**
+   * 把首页拉好的点位灌进两个标注源。数据和样式谁先到都不确定：
+   * 数据先到就等 styleReady，样式先到就由下面那个 effect 在数据到手时补一遍。
+   */
+  const pushLabels = () => {
+    const map = mapRef.current;
+    const l = labelsRef.current;
+    if (!map || !l) return;
+    void (styleReadyRef.current ?? Promise.resolve()).then(() => {
+      // 这一拍之间可能已经卸载（cleanup 里 map.remove() 后把 mapRef 置空），
+      // 往拆掉的地图里 setData 会抛
+      if (mapRef.current !== map) return;
+      if (l.country) (map.getSource('country-pts') as GeoJSONSource | undefined)?.setData(l.country);
+      if (l.china) (map.getSource('china-pts') as GeoJSONSource | undefined)?.setData(l.china);
+    });
+  };
+  useEffect(() => {
+    pushLabels();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [labels]);
   // 当前特征筛选的地区码，null = 常态。换主题时 repaint 要看它，巡览辉光要看它
   const matchRef = useRef<string[] | null>(null);
   /** 已经打上 match 的要素，退出筛选时要逐个摘掉——feature-state 没有「全清」 */
@@ -568,6 +612,10 @@ const MapView = forwardRef<MapViewHandle, Props>(function MapView(
       if (map.getLayer('bg')) resolve();
       else map.once('style.load', () => resolve());
     });
+    styleReadyRef.current = styleReady;
+    // 首页的两个 geojson 可能比地图先到手（它们比 227KB 的国界小一个量级），
+    // 那时 pushLabels 无处可灌，在这里补一次
+    pushLabels();
     readyRef.current = Promise.all([
       fetch('/geo/countries.topo.json').then((r) => {
         if (!r.ok) throw new Error(`HTTP ${r.status}`);

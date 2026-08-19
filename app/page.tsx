@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
-import type { MapViewHandle, RegionPin, RegionSel } from '@/components/MapView';
+import type { FeatureCollection } from 'geojson';
+import type { MapLabels, MapViewHandle, RegionPin, RegionSel } from '@/components/MapView';
 import GuideDrawer, { RegionGuide } from '@/components/GuideDrawer';
 import RegionSearch, { FeatPin, TopicPin } from '@/components/RegionSearch';
 import Starfield from '@/components/Starfield';
@@ -26,6 +27,12 @@ interface LabelFC {
     properties: { iso2?: string; adcode?: string | number; nameZh?: string; name?: string };
   }[];
 }
+
+/**
+ * 同一份文件的两种看法：`LabelFC` 是这里 join 要的那几个字段，`FeatureCollection`
+ * 是 maplibre 灌进标注源时要的整体形状。合起来标一次，两个用处都不用 as 转。
+ */
+type LabelSrc = LabelFC & FeatureCollection;
 
 const countOf = (g: RegionGuide) => (g.primary ? 1 : 0) + g.extra.length;
 
@@ -102,6 +109,8 @@ export default function Home() {
   const [mapReady, setMapReady] = useState(false);
   const [index, setIndex] = useState<GuidesIndex | null>(null);
   const [pins, setPins] = useState<RegionPin[]>([]);
+  /** 两个标注 geojson 的原始点位，直接递给地图当标注源（不让它再请求一次） */
+  const [labels, setLabels] = useState<MapLabels | null>(null);
   /** 30 个有断言的特征维度（public/data/feat-dims.json，7KB）。搜索第三段与筛选都用它 */
   const [feats, setFeats] = useState<FeatPin[]>([]);
   /** 当前的特征筛选，null = 常态热力图 */
@@ -115,7 +124,9 @@ export default function Home() {
   const { theme } = useTheme();
 
   useEffect(() => {
-    // 两个标注 geojson 地图自己也要请求，这里是浏览器缓存里的第二次命中，不是额外流量。
+    // 两个标注 geojson 全站只在这里请求一次：地图的标注源也吃这一份（labels 传下去），
+    // 它自己不再拉——同一个 URL 两个请求方，线上会多出一条被浏览器掐掉的幽灵请求，
+    // 理由写在 MapView 的 makeStyle 上。
     // 拿不到就退化成「搜索能搜到、但选中不飞过去」，不该连带整个索引一起失败。
     const label = (u: string) =>
       fetch(u)
@@ -126,9 +137,10 @@ export default function Home() {
       label('/geo/countries-labels.geojson'),
       label('/geo/china-labels.geojson'),
     ])
-      .then(([idx, cl, pl]: [GuidesIndex, LabelFC | null, LabelFC | null]) => {
+      .then(([idx, cl, pl]: [GuidesIndex, LabelSrc | null, LabelSrc | null]) => {
         setIndex(idx);
         setPins(buildPins(idx, cl, pl));
+        setLabels({ country: cl, china: pl });
         // 标注点是按面要素生成的，所以「在标注里」等于「地图上点得亮」。
         // 拿不到就不显示差额——宁可少说一句，也不能报一个猜的数
         if (cl)
@@ -300,6 +312,7 @@ export default function Home() {
         mode={mode}
         onSelect={handleSelect}
         pins={pins}
+        labels={labels}
         drawerOpen={Boolean(selected)}
         onReady={() => setMapReady(true)}
       />
