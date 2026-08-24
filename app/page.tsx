@@ -9,7 +9,7 @@ import RegionSearch, { FeatPin, TopicPin } from '@/components/RegionSearch';
 import Starfield from '@/components/Starfield';
 import ThemeSwitcher from '@/components/ThemeSwitcher';
 import { useTheme } from '@/components/ThemeProvider';
-import { ArrowLeft, Close, Globe, MapFlat, Search } from '@/components/icons';
+import { ArrowLeft, Book, Close, Globe, Grid, MapFlat, Search, Target } from '@/components/icons';
 
 const MapView = dynamic(() => import('@/components/MapView'), { ssr: false });
 
@@ -321,11 +321,69 @@ export default function Home() {
           但 h1 不能没有：屏幕阅读器靠它定位，搜索引擎靠它理解这一页是什么。 */}
       <h1 className="sr-only">图寻测绘台 · 全球街景识别攻略地图</h1>
 
-      {/* 底部唯一的控件条。
-          之前这些东西装在左上角一块磨砂玻璃面板里，连同站名、收录统计、
-          攻略密度图例——一张地图站，却先用三分之一的注意力讲自己。
-          现在整个视口只剩地球，操作沉到底部一条 pill 里：读图时它在余光外，
-          要用时手指够得着（拇指热区）。 */}
+      {/* 右上角导航：全部攻略 / 特征反查 / 猜国家 / 搜索，四枚图标一字排开。
+          之前这些是底部 pill 里带文字的按钮，字数一多 pill 就被挤变形；现在
+          字全去了，只留图标，390 宽的屏上 4×44=176px，余下空间足够。整条
+          pill 用 bg-surface + shadow-lift 自带「浮起来」的层次，跟底部 3D/2D
+          那一枚形成上下两件——读图时都不在视线中心，要用时手指够得着。
+
+          搜索点击后整条 pill 就地变成输入框，结果面板往下掉、右对齐——见
+          RegionSearch 的 placement='top'。输入框在顶部是少见的设计，但底部
+          pill 留给 3D/2D，不能抢。 */}
+      <div
+        className="fixed right-4 top-4 z-20 flex items-center gap-1 rounded-full bg-surface p-1 shadow-[var(--shadow-lift)]"
+      >
+        {searching ? (
+          <RegionSearch
+            placement="top"
+            pins={pins}
+            topics={index?.topics ?? []}
+            feats={feats}
+            onPick={pickRegion}
+            onPickFeat={(d, v) => applyFeat(selOf(d, v))}
+            onClose={() => setSearching(false)}
+          />
+        ) : (
+          <>
+            <a
+              href="/guides/"
+              aria-label="全部攻略"
+              className="flex min-h-11 items-center rounded-full px-3 text-muted transition-colors duration-150 hover:bg-surface-hi hover:text-bright sm:min-h-0 sm:py-2.5"
+            >
+              <Book size={14} />
+            </a>
+            <a
+              href="/meta/"
+              aria-label="特征反查"
+              className="flex min-h-11 items-center rounded-full px-3 text-muted transition-colors duration-150 hover:bg-surface-hi hover:text-bright sm:min-h-0 sm:py-2.5"
+            >
+              <Grid size={14} />
+            </a>
+            <a
+              href="/quiz/"
+              aria-label="猜国家"
+              className="flex min-h-11 items-center rounded-full px-3 text-muted transition-colors duration-150 hover:bg-surface-hi hover:text-bright sm:min-h-0 sm:py-2.5"
+            >
+              <Target size={14} />
+            </a>
+            <button
+              onClick={() => setSearching(true)}
+              aria-label="搜索地区、特征或专题"
+              className="flex min-h-11 items-center rounded-full px-3 text-muted transition-colors duration-150 hover:bg-surface-hi hover:text-bright sm:min-h-0 sm:py-2.5"
+            >
+              <Search size={14} />
+            </button>
+          </>
+        )}
+      </div>
+
+      {/* 底部唯一的控件条：只剩 3D/2D 切换，再带上筛选胶囊。
+          之前这条 pill 里塞了 3D/2D + 全部攻略 + 特征反查 + 猜国家 + 搜索，
+          字一多 pill 就过 400px；现在 3D/2D 单独占这条位置，pill 在 390 屏
+          上只有 100 多 px，居中放得开，余白也好看。
+
+          筛选胶囊贴在 3D/2D 上方：进/退筛选态就把这条消息带出来，不另占
+          一行；分省模式时切投影没意义，把 3D/2D 换成「返回世界地图」。 */}
       <div
         className={`pointer-events-none fixed ${SAFE_BOTTOM} left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-2`}
       >
@@ -374,93 +432,42 @@ export default function Home() {
           </div>
         )}
 
-        <div className="pointer-events-auto flex items-center gap-1 rounded-full bg-surface p-1 shadow-[var(--shadow-lift)]">
-          {searching ? (
-            // 就地展开：整条 pill 变成输入框，结果浮在它正上方。
-            // 不是在旁边再开一个面板——底部只该有一条东西。
-            <RegionSearch
-              pins={pins}
-              topics={index?.topics ?? []}
-              feats={feats}
-              onPick={pickRegion}
-              onPickFeat={(d, v) => applyFeat(selOf(d, v))}
-              onClose={() => setSearching(false)}
-            />
-          ) : (
-            <>
-              {mode === 'world' ? (
-                // 分段开关：滑块指出「现在在哪一档」，两个选项同时可见。
-                // 原先是一个按钮显示当前模式、点一下切换——看不出还能切到哪去。
-                <div role="group" aria-label="地图投影" className="relative flex">
-                  <span
-                    aria-hidden
-                    className={`absolute inset-y-0 left-0 w-1/2 rounded-full bg-surface-hi transition-transform duration-200 ease-out ${
-                      projection === 'mercator' ? 'translate-x-full' : ''
-                    }`}
-                  />
-                  {PROJECTIONS.map(({ id, label, Icon }) => (
-                    <button
-                      key={id}
-                      onClick={() => pickProjection(id)}
-                      aria-pressed={projection === id}
-                      // min-h-11 = 44px，Apple HIG 的最小热区。桌面上鼠标够精准，
-                      // 收回 py-1.5 的 28px，不然这条 pill 在 1440 屏上显得笨重
-                      className={`relative flex min-h-11 flex-1 basis-1/2 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs transition-colors duration-150 sm:min-h-0 ${
-                        projection === id ? 'text-bright' : 'text-muted hover:text-body'
-                      }`}
-                    >
-                      <Icon size={14} />
-                      {label}
-                    </button>
-                  ))}
-                </div>
-              ) : (
-                // 俯视中国时切投影没意义，而这是退出分省模式的唯一出口，不能藏
+        <div className="pointer-events-auto flex items-center rounded-full bg-surface p-1 shadow-[var(--shadow-lift)]">
+          {mode === 'world' ? (
+            // 分段开关：滑块指出「现在在哪一档」，两个选项同时可见。
+            // 原先是一个按钮显示当前模式、点一下切换——看不出还能切到哪去。
+            <div role="group" aria-label="地图投影" className="relative flex">
+              <span
+                aria-hidden
+                className={`absolute inset-y-0 left-0 w-1/2 rounded-full bg-surface-hi transition-transform duration-200 ease-out ${
+                  projection === 'mercator' ? 'translate-x-full' : ''
+                }`}
+              />
+              {PROJECTIONS.map(({ id, label, Icon }) => (
                 <button
-                  onClick={exitChina}
-                  className="flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs text-mint transition-colors duration-150 hover:bg-surface-hi sm:min-h-0"
+                  key={id}
+                  onClick={() => pickProjection(id)}
+                  aria-pressed={projection === id}
+                  // min-h-11 = 44px，Apple HIG 的最小热区。桌面上鼠标够精准，
+                  // 收回 py-1.5 的 28px，不然这条 pill 在 1440 屏上显得笨重
+                  className={`relative flex min-h-11 flex-1 basis-1/2 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs transition-colors duration-150 sm:min-h-0 ${
+                    projection === id ? 'text-bright' : 'text-muted hover:text-body'
+                  }`}
                 >
-                  <ArrowLeft size={14} />
-                  返回世界地图
+                  <Icon size={14} />
+                  {label}
                 </button>
-              )}
-
-              <span aria-hidden className="h-4 w-px shrink-0 bg-hairline" />
-
-              <a
-                href="/guides/"
-                className="flex min-h-11 items-center whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs text-muted transition-colors duration-150 hover:bg-surface-hi hover:text-bright sm:min-h-0"
-              >
-                全部攻略
-              </a>
-
-              {/* 特征反查在 390 宽上放不下（那时整条 pill 已经 375px），所以只在
-                  sm 以上露出来。小屏不是没入口：搜「木杆」就地进筛选态，
-                  文章页底部也通到那儿去 */}
-              <a
-                href="/meta/"
-                className="hidden min-h-11 items-center whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs text-muted transition-colors duration-150 hover:bg-surface-hi hover:text-bright sm:flex sm:min-h-0"
-              >
-                特征反查
-              </a>
-
-              {/* 390 宽的屏上整条 pill 已经快贴到两侧了，所以这枚只给三个字。
-                  它是训练入口，跟「读攻略」是两件事，值得在首屏有个位置 */}
-              <a
-                href="/quiz/"
-                className="flex min-h-11 items-center whitespace-nowrap rounded-full px-3 py-1.5 text-xs text-muted transition-colors duration-150 hover:bg-surface-hi hover:text-bright sm:min-h-0 sm:px-3.5"
-              >
-                猜国家
-              </a>
-
-              <button
-                onClick={() => setSearching(true)}
-                aria-label="搜索地区、特征或专题"
-                className="flex min-h-11 items-center rounded-full px-3 text-muted transition-colors duration-150 hover:bg-surface-hi hover:text-bright sm:min-h-0 sm:py-2.5"
-              >
-                <Search size={14} />
-              </button>
-            </>
+              ))}
+            </div>
+          ) : (
+            // 俯视中国时切投影没意义，而这是退出分省模式的唯一出口，不能藏
+            <button
+              onClick={exitChina}
+              className="flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs text-mint transition-colors duration-150 hover:bg-surface-hi sm:min-h-0"
+            >
+              <ArrowLeft size={14} />
+              返回世界地图
+            </button>
           )}
         </div>
       </div>

@@ -67,6 +67,13 @@ interface Props {
   onPick: (p: RegionPin) => void;
   onPickFeat: (d: FeatPin, v?: string | null) => void;
   onClose: () => void;
+  /**
+   * 搜索面板的展开方向与对齐：
+   *   bottom  底部控件条用——面板往上冒，水平居中对齐
+   *   top     右上角用——面板往下掉，右对齐
+   * 默认 bottom（首页原本只在底部控件条里展开，新增的「右上也展开」要走 top）
+   */
+  placement?: 'bottom' | 'top';
 }
 
 type Row =
@@ -171,6 +178,7 @@ export default function RegionSearch({
   onPick,
   onPickFeat,
   onClose,
+  placement = 'bottom',
 }: Props) {
   const [q, setQ] = useState('');
   const [active, setActive] = useState(0);
@@ -246,11 +254,15 @@ export default function RegionSearch({
           id="region-search-list"
           role="listbox"
           aria-label="地区、特征与专题搜索结果"
-          // 比输入框那一行宽：地区名短，专题标题动辄十几二十个全角字，跟输入框
-          // 同宽时三篇「各国电线杆meta大汇总（…）」会在同一个字上被 truncate 切掉，
-          // 剩下的三行一模一样。上限 22rem，窄屏收成 100vw-2.5rem；居中对齐是因为
-          // 整条 pill 本来就居中，面板跟着中线走两边都不会出屏。
-          className="absolute bottom-full left-1/2 mb-2 w-[min(22rem,calc(100vw-2.5rem))] -translate-x-1/2 overflow-hidden rounded-2xl bg-surface p-1 shadow-[var(--shadow-lift)]"
+          // bottom（默认）：面板向上冒，水平居中对齐输入框——底部控件条就这一条，
+          // 居中是为了左不贴搜索按钮、右不贴「猜国家」，两边都不会出屏。
+          // top（右上角用）：面板向下掉，右对齐到输入框右沿——避免越出视口右缘。
+          // 两种都按 w-[min(22rem,calc(100vw-2.5rem))] 卡死宽度，窄屏收成全屏留 1.25rem。
+          className={`absolute z-30 w-[min(22rem,calc(100vw-2.5rem))] overflow-hidden rounded-2xl bg-surface p-1 shadow-[var(--shadow-lift)] ${
+            placement === 'top'
+              ? 'top-full right-0 mt-2'
+              : 'bottom-full left-1/2 mb-2 -translate-x-1/2'
+          }`}
         >
           {rows.length === 0 ? (
             <p className="px-3 py-2 text-xs text-muted">

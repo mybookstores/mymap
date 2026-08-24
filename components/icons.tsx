@@ -139,3 +139,26 @@ export function MapPinOff(p: IconProps) {
     </Svg>
   );
 }
+
+/** 全部攻略（/guides）——打开的书 */
+export function Book(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 1 4 17.5Z" />
+      <path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 0 1.5-1.5Z" />
+      <path d="M11 4v15" />
+    </Svg>
+  );
+}
+
+/** 特征反查（/meta）——堆叠的方块表示一张表 */
+export function Grid(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1" />
+      <rect x="13" y="3.5" width="7.5" height="7.5" rx="1" />
+      <rect x="3.5" y="13" width="7.5" height="7.5" rx="1" />
+      <rect x="13" y="13" width="7.5" height="7.5" rx="1" />
+    </Svg>
+  );
+}
