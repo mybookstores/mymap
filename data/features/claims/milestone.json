@@ -162,6 +162,20 @@
       "imgs": [
         "https://cdn.nlark.com/yuque/0/2023/png/35798360/1684333704152-3cbcc16b-f55d-47f2-ba74-60e3b7010e9c.png#averageHue=%23908549&clientId=u0a20a65f-81a5-4&from=paste&height=553&id=u3764c5f7&originHeight=462&originWidth=824&originalType=binary&ratio=1.7144999504089355&rotation=0&showTitle=false&size=626808&status=done&style=none&taskId=uddcbe745-b740-4ffc-987d-8c87f58af65&title=&width=985.6065979003906"
       ]
+    },
+    {
+      "c": "SI",
+      "v": [
+        "顶部黄色道路编号框",
+        "写有道路编号",
+        "黑色水平中线"
+      ],
+      "text": "斯洛文尼亚的里程碑设计十分独特。左上角黄色方框内为道路编号，第二数字在其右侧。一条横置的黑线区分上下两部分，公里数展示在下部",
+      "src": {
+        "slug": "slovenia",
+        "anchor": "第一步-辨别斯洛文尼亚",
+        "heading": "第一步 - 辨别斯洛文尼亚"
+      }
     }
   ]
 }
