@@ -981,6 +981,126 @@
       "imgs": [
         "https://cdn.nlark.com/yuque/0/2023/png/35193536/1689515686719-5a9f92fe-d40f-47e1-bda7-46afc6878837.png"
       ]
+    },
+    {
+      "c": "AR",
+      "v": [
+        "黄底黑箭头"
+      ],
+      "text": "在拉潘帕省的丁字路口，有时会有这种黄色背景的长方形标志牌：上部写有道路编号，两边各带一个箭头",
+      "src": {
+        "slug": "argentina",
+        "anchor": "第-2-步-辨别区域和省",
+        "heading": "第 2 步 辨别区域和省"
+      }
+    },
+    {
+      "c": "AU",
+      "v": [
+        "绿底白箭头"
+      ],
+      "text": "在交叉路口路的一侧可以看到绿底白箭头的路牌，来指示距离此地比较近的城市",
+      "src": {
+        "slug": "australia",
+        "anchor": "路牌",
+        "heading": "路牌"
+      }
+    },
+    {
+      "c": "CA",
+      "v": [
+        "红底白箭头"
+      ],
+      "text": "这里的车无前拍照，路边上用的是红底白箭头而不是加拿大其它地区的黄底黑箭头",
+      "src": {
+        "slug": "canada_quebec",
+        "anchor": "辨别魁北克的meta",
+        "heading": "辨别魁北克的 meta"
+      }
+    },
+    {
+      "c": "CN",
+      "v": [
+        "细箭头"
+      ],
+      "text": "其中一个易于观察的特征是道路导向箭头更加细长，指示方向的箭头部分更短",
+      "src": {
+        "slug": "china_match_beginner",
+        "anchor": "东北地区",
+        "heading": "东北地区"
+      }
+    },
+    {
+      "c": "ES",
+      "v": [
+        "箭头形指路牌"
+      ],
+      "text": "巴利阿里省和巴伦西亚省的箭头形路标，上面的地名字体较大",
+      "src": {
+        "slug": "complementary_guide_of_spain",
+        "anchor": "3-1-2-巴利阿里和巴伦西亚",
+        "heading": "3.1.2 巴利阿里和巴伦西亚"
+      }
+    },
+    {
+      "c": "JP",
+      "v": [
+        "橙底黑箭头"
+      ],
+      "text": "中国地方橙色箭头",
+      "src": {
+        "slug": "ngcrbycbg90cdo1s",
+        "anchor": "日本",
+        "heading": "日本"
+      }
+    },
+    {
+      "c": "TR",
+      "v": [
+        "黄底黑箭头"
+      ],
+      "text": "锡诺普省的 D785 公路某一路段，可发现极为罕见的黄底黑纹 V 形转向标识",
+      "src": {
+        "slug": "guide_to_regionguess_turkey",
+        "anchor": "v-形转向标识",
+        "heading": "V 形转向标识"
+      }
+    },
+    {
+      "c": "TR",
+      "v": [
+        "黄底黑箭头"
+      ],
+      "text": "带黄色边缘的 V 形转向标识主要分布于伊斯坦布尔、萨卡里亚、布尔萨和阿达纳四省",
+      "src": {
+        "slug": "guide_to_regionguess_turkey",
+        "anchor": "v-形转向标识",
+        "heading": "V 形转向标识"
+      }
+    },
+    {
+      "c": "TR",
+      "v": [
+        "黑底黄箭头"
+      ],
+      "text": "单板式黑底黄纹 V 形转向标识几乎仅在巴勒克埃西尔省出现",
+      "src": {
+        "slug": "guide_to_regionguess_turkey",
+        "anchor": "v-形转向标识",
+        "heading": "V 形转向标识"
+      }
+    },
+    {
+      "c": "TR",
+      "v": [
+        "黑底黄箭头"
+      ],
+      "text": "双板式黑底黄纹 V 形转向标识几乎仅见于布尔萨省",
+      "src": {
+        "slug": "guide_to_regionguess_turkey",
+        "anchor": "v-形转向标识",
+        "heading": "V 形转向标识"
+      }
     }
   ]
 }
