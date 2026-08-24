@@ -1,0 +1,133 @@
+{
+  "_doc": [
+    "road-surface 受控取值集合。",
+    "管：路面材质（沥青/水泥/混凝土）+ 铺装状态（铺装/未铺装）+ 特殊景观（沙漠/红土/砂石/砾石）。",
+    "road-surface 与 soil 边界：road-surface 管路面上，soil 管路旁土壤/红土景观。",
+    "路旁红土 → soil；路面是红土路 → road-surface（未铺装土路）。",
+    "建维看 build-features.mjs --verify。"
+  ],
+  "dim": "road-surface",
+  "source": "manual",
+  "claims": [
+    {
+      "c": "NA",
+      "v": ["未铺装土路"],
+      "text": "戈巴比斯位于沙漠中，城中道路呈南-北走向的网格状分布，红色的土壤散布于周围的景观与街道，街道通常未铺装",
+      "src": { "slug": "namibia", "anchor": "第三步-聚焦", "heading": "第三步 – 聚焦" }
+    },
+    {
+      "c": "NA",
+      "v": ["沥青路"],
+      "text": "位于该国南部边境附近城镇Noordoewer与Aussenkehr之间的铺装过的主干道上的街景车没有被模糊处理",
+      "src": { "slug": "namibia", "anchor": "section-1", "heading": "" }
+    },
+    {
+      "c": "NA",
+      "v": ["沥青路"],
+      "text": "其他位于首都温得和克南部且值得注意的铺装过的道路有C20，C22（戈巴比斯Gobabis的南边部分）以及C23",
+      "src": { "slug": "namibia", "anchor": "section-1", "heading": "" }
+    },
+    {
+      "c": "NA",
+      "v": ["沥青路"],
+      "text": "Grunau（位于Karasburg北边）南边的一段B1是一条看起来非常荒凉的铺装的路",
+      "src": { "slug": "namibia", "anchor": "第三步-聚焦", "heading": "第三步 – 聚焦" }
+    },
+    {
+      "c": "NA",
+      "v": ["沥青路"],
+      "text": "Mariental和Rehoboth之间的这一部分B1可以通型干旱草原景观，铺装的路面和东南-西北的道路角度来认出",
+      "src": { "slug": "namibia", "anchor": "第三步-聚焦", "heading": "第三步 – 聚焦" }
+    },
+    {
+      "c": "NG",
+      "v": ["沥青路"],
+      "text": "路均为沥青路，周边全是荒地(没有任何人造建筑物在路旁)，可以在西北看到连绵的小山",
+      "src": { "slug": "nigeria_teutonique", "anchor": "联邦首都区-核心-fct", "heading": "联邦首都区 核心 (FCT)" }
+    },
+    {
+      "c": "NG",
+      "v": ["未铺装土路"],
+      "text": "比起Kubwa会更加乡下化，杂草丛生，路面基本无铺装",
+      "src": { "slug": "nigeria_teutonique", "anchor": "联邦首都区-核心-fct", "heading": "联邦首都区 核心 (FCT)" }
+    },
+    {
+      "c": "NG",
+      "v": ["沥青路"],
+      "text": "沥青路面，但有时会有许多泛白的条纹，常常可以看见裂纹",
+      "src": { "slug": "nigeria_teutonique", "anchor": "卡杜纳州", "heading": "卡杜纳州" }
+    },
+    {
+      "c": "NG",
+      "v": ["水泥路"],
+      "text": "这种类似于菲律宾、泰国的水泥路面在埃邦伊州最为常见(95%)",
+      "src": { "slug": "nigeria_teutonique", "anchor": "埃努古州-贝努埃州-埃邦伊州", "heading": "埃努古州 · 贝努埃州 · 埃邦伊州" }
+    },
+    {
+      "c": "NG",
+      "v": ["沥青路", "未铺装土路"],
+      "text": "较南的道路铺装，也有部分路段为土路",
+      "src": { "slug": "nigeria_teutonique", "anchor": "埃努古州-贝努埃州-埃邦伊州", "heading": "埃努古州 · 贝努埃州 · 埃邦伊州" }
+    },
+    {
+      "c": "PE",
+      "v": ["沙漠土路"],
+      "text": "塔克纳大区有一些沙漠土路，但是这样的土路在伊卡大区更加常见",
+      "src": { "slug": "peru_region_guessing_guide", "anchor": "塔克纳", "heading": "塔克纳" }
+    },
+    {
+      "c": "PE",
+      "v": ["沥青路"],
+      "text": "沥青道路在伊卡最常见",
+      "src": { "slug": "peru_region_guessing_guide", "anchor": "伊卡", "heading": "伊卡" }
+    },
+    {
+      "c": "PE",
+      "v": ["沥青路"],
+      "text": "通往伊基托斯的道路几乎全程都是深色沥青路面，城市部分路段亦如此，这是识别该地区最简单的标志",
+      "src": { "slug": "peru_region_guessing_guide", "anchor": "洛雷托", "heading": "洛雷托" }
+    },
+    {
+      "c": "PE",
+      "v": ["未铺装土路"],
+      "text": "24A公路是一条未铺装的道路，从安第斯山一路往下通到雨林",
+      "src": { "slug": "peru_region_guessing_guide", "anchor": "胡宁", "heading": "胡宁" }
+    },
+    {
+      "c": "ZA",
+      "v": ["沥青泛红"],
+      "text": "红沥青路 _Red tinted asphalt_、、、在阿平顿Upington附近的道路通常呈现红色",
+      "src": { "slug": "metas_and_tips_for_south_africa", "anchor": "其他meta", "heading": "其他 meta" }
+    },
+    {
+      "c": "ZA",
+      "v": ["沥青泛红"],
+      "text": "这段位于 Bokspits 以北，靠近博茨瓦纳边境的公路，有着可以简单辨认的泛红的沥青路，地貌干旱，有干枯的灰色树木、灌木和长长的金色草地",
+      "src": { "slug": "south-africa", "anchor": "r360-公路", "heading": "R360 公路" }
+    },
+    {
+      "c": "ZA",
+      "v": ["未铺装土路"],
+      "text": "北开普敦土路 _NC dirt roads_、、在NC省仅有极少数土路街景",
+      "src": { "slug": "metas_and_tips_for_south_africa", "anchor": "街景覆盖技巧", "heading": "街景覆盖技巧" }
+    },
+    {
+      "c": "RU",
+      "v": ["水泥路"],
+      "text": "路面为由水泥板拼接组成的\"板状路\"",
+      "src": { "slug": "a_learnable_russia_supplementary_guide", "anchor": "判断技巧-29", "heading": "判断技巧" }
+    },
+    {
+      "c": "RU",
+      "v": ["水泥路"],
+      "text": "M56是萨哈共和国境内道路等级最高的一条道路，几乎全段都是铺好的双车道水泥路",
+      "src": { "slug": "sakha", "anchor": "1-m56", "heading": "1. M56" }
+    },
+    {
+      "c": "RU",
+      "v": ["水泥路"],
+      "text": "P501沿勒拿河西岸，除了p5的最北段尚未铺设外，其余路段均为双车道水泥路",
+      "src": { "slug": "sakha", "anchor": "2-p501", "heading": "2. P501" }
+    }
+  ]
+}
