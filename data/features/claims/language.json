@@ -1109,6 +1109,30 @@
       "imgs": [
         "https://cdn.nlark.com/yuque/0/2023/png/36002122/1697196986837-f71da267-f827-40a2-a98a-b226689d690a.png"
       ]
+    },
+    {
+      "c": "IT",
+      "v": [
+        "法语"
+      ],
+      "text": "法语在瓦莱达奥斯塔大区也是官方语言",
+      "src": {
+        "slug": "guide_to_regionguess_italy",
+        "anchor": "法兰克-普罗旺斯语-francoprovençal",
+        "heading": "法兰克-普罗旺斯语 (Francoprovençal)"
+      }
+    },
+    {
+      "c": "IT",
+      "v": [
+        "斯洛文尼亚语"
+      ],
+      "text": "位于边境上的卡宁山西边有一个山谷，你可以发现斯洛文尼亚语的一种方言",
+      "src": {
+        "slug": "guide_to_regionguess_italy",
+        "anchor": "雷西亚语-resian",
+        "heading": "雷西亚语 (Resian)"
+      }
     }
   ]
 }
