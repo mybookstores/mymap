@@ -96,17 +96,25 @@ ok(
 // 以及超过 10 个时有没有如实写出「另有 N 个未列出」——截断了当没截过是数据不诚实。
 const rel = () =>
   p.evaluate(() => {
+    const KIND_LABEL = { confusable: '需区分', similar: '相似', same: '也有' };
     const h = [...document.querySelectorAll('article nav h2')].find((x) => /相似或容易混/.test(x.textContent));
     const sec = h?.closest('section');
-    return {
-      has: Boolean(sec),
-      note: sec?.querySelector('p')?.textContent?.trim() ?? '',
-      items: [...(sec?.querySelectorAll('li a') ?? [])].map((a) => ({
-        href: a.getAttribute('href'),
-        name: a.querySelector('span')?.textContent ?? '',
-        badge: a.querySelectorAll('span')[1]?.textContent ?? '',
-      })),
-    };
+    if (!sec) return { has: false, note: '', items: [] };
+    const items = [];
+    sec.querySelectorAll('[data-guide-rel-group]').forEach((g) => {
+      const kind = g.getAttribute('data-guide-rel-group');
+      const badge = KIND_LABEL[kind] ?? '';
+      g.querySelectorAll('li').forEach((li) => {
+        const a = li.querySelector('a');
+        if (!a) return;
+        items.push({
+          href: a.getAttribute('href'),
+          name: a.querySelector('span')?.textContent?.trim() ?? '',
+          badge,
+        });
+      });
+    });
+    return { has: Boolean(sec), note: sec.querySelector('p')?.textContent?.trim() ?? '', items };
   });
 
 const rZA = await rel();
@@ -152,19 +160,21 @@ ok(rUA.items.some((i) => i.badge === '需区分'), '乌俄这种作者明说要�
 const shared = () =>
   p.evaluate(() => {
     const sec = document.querySelector('article [data-guide-shared]');
-    return {
-      has: Boolean(sec),
-      note: sec?.querySelector('p')?.textContent?.trim() ?? '',
-      items: [...(sec?.querySelectorAll('li a') ?? [])].map((a) => {
-        const s = a.querySelectorAll('span');
-        return {
-          href: a.getAttribute('href'),
-          name: s[0]?.textContent?.trim() ?? '',
-          badge: s[1]?.textContent?.trim() ?? '',
-          values: s[2]?.textContent?.trim() ?? '',
-        };
-      }),
-    };
+    if (!sec) return { has: false, note: '', items: [] };
+    const items = [];
+    sec.querySelectorAll('li').forEach((li) => {
+      const a = li.querySelector('a');
+      if (!a) return;
+      const spans = a.querySelectorAll('span');
+      const p = li.querySelector('p');
+      items.push({
+        href: a.getAttribute('href'),
+        name: spans[0]?.textContent?.trim() ?? '',
+        badge: spans[1]?.textContent?.trim() ?? '',
+        values: p?.textContent?.trim() ?? '',
+      });
+    });
+    return { has: Boolean(sec), note: sec.querySelector('p')?.textContent?.trim() ?? '', items };
   });
 
 // 还停在乌克兰那页。它是「两节零重叠」最容易破的一页：与它撞得最多的是俄罗斯
@@ -189,7 +199,7 @@ ok(!sIS.has, `冰岛撞不满两个取值，整节不出现（实到 ${sIS.items
 
 await p.goto(B + '/guide/south-africa/', { waitUntil: 'domcontentloaded' });
 const sZA = await shared();
-const nZA = sZA.items.map((i) => Number(i.badge.match(/^(\d+) 个共同取值$/)?.[1]));
+const nZA = sZA.items.map((i) => Number(i.badge.match(/^(\d+) 个取值 · \d+ 维$/)?.[1]));
 console.log(
   `\n南非「共同点最多」${sZA.items.length} 条：${sZA.items.map((i) => `${i.name}/${i.badge}/${i.values}`).join(' ')}`,
 );

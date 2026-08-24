@@ -206,6 +206,7 @@ export default async function GuidePage({
               <RelatedSection
                 list={related.list}
                 regionName={nav.region.name}
+                more={related.more}
                 hrefOf={hrefOf}
                 theme="paper"
                 className="mb-8"

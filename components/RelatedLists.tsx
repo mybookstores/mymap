@@ -134,6 +134,8 @@ interface RelatedProps {
   list: RelatedRegion[];
   /** 当前地区用于渲染空态文案 */
   regionName: string;
+  /** 被同类节截掉的条数，写在明面上——截断了当没截过是数据不诚实 */
+  more?: number;
   /** 用户在文章页只有一个出口，MetaBrowser 给一个回调实现原地跳转 */
   onPick?: (code: string) => void;
   /** 文章页就是 Link 跳到那篇攻略，没攻略的退回地图 */
@@ -154,6 +156,7 @@ interface RelatedProps {
 export function RelatedSection({
   list,
   regionName,
+  more,
   onPick,
   hrefOf,
   theme = 'dark',
@@ -175,7 +178,12 @@ export function RelatedSection({
       <h2 className={`mb-1 text-sm font-semibold ${p.heading}`}>
         与{regionName}相似或容易混的地区
       </h2>
-      <p className={`mb-3 text-xs ${p.caption}`}>来自攻略正文里作者写下的跨国参照</p>
+      <p className={`mb-3 text-xs ${p.caption}`}>
+        来自攻略正文里作者写下的跨国参照
+        {more && more > 0 ? (
+          <span data-guide-rel-more={more}>，另有 {more} 个未列出</span>
+        ) : null}
+      </p>
       {groups.map((g) => (
         <div
           key={g.kind}
