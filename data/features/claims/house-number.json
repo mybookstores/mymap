@@ -239,6 +239,19 @@
       "imgs": [
         "https://cdn.nlark.com/yuque/0/2023/png/35798360/1684332075375-07554bea-594c-4b1f-b08d-b75c9aa33dd8.png#averageHue=%237a7a75&clientId=u0a20a65f-81a5-4&from=paste&height=630&id=u4f963b90&originHeight=464&originWidth=823&originalType=binary&ratio=1.7144999504089355&rotation=0&showTitle=false&size=302317&status=done&style=none&taskId=u32bf8608-f2b5-4154-b5af-9db47b6b45f&title=&width=1118.0233154296875"
       ]
+    },
+    {
+      "c": "500000",
+      "v": [
+        "蓝色门牌",
+        "绿底白字"
+      ],
+      "text": "两家药房门牌的配色统一：桐君阁大药房为蓝底黄字，和平药房为绿底白字",
+      "src": {
+        "slug": "chongqing",
+        "anchor": "药店",
+        "heading": "药店"
+      }
     }
   ]
 }
