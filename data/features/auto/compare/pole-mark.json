@@ -1,0 +1,129 @@
+{
+  "_doc": [
+    "scripts/mine-compare.mjs 的产物（A2 段），**别手改**：每次重跑整体覆盖。",
+    "来源是「拿两个国家对着讲」的段落：四篇易混国家专题的对比表 + 国别攻略里的",
+    "「独有 / 共有 / 与X不同 / 相似之处」小节。共有节的图同时挂在两国名下，",
+    "于是 build-features 的「多国共用图不出题」那条规则会把它从题库排除——这是故意的。"
+  ],
+  "dim": "pole-mark",
+  "source": "auto:compare",
+  "claims": [
+    {
+      "c": "CZ",
+      "text": "捷克道路标志的边界与边缘几乎总是由一条与标志背景颜色相同的条纹隔开",
+      "src": {
+        "slug": "czechia",
+        "anchor": "第1-2部分-与斯洛伐克不同",
+        "heading": "第1.2部分 - 与斯洛伐克不同"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/35798360/1684248623878-36474a6e-414c-4712-9c16-b927cd8e2bca.png#averageHue=%236f7976&clientId=ude9c7d8b-3942-4&from=paste&height=584&id=u1d994a99&originHeight=463&originWidth=825&originalType=binary&ratio=1.7144999504089355&rotation=0&showTitle=false&size=549770&status=done&style=none&taskId=u0a4e0576-286c-49d9-8f23-c19ff80f04a&title=&width=1040.1898498535156"
+      ]
+    },
+    {
+      "c": "CZ",
+      "text": "捷克行人标志有五条条纹",
+      "src": {
+        "slug": "czechia",
+        "anchor": "第1-2部分-与斯洛伐克不同",
+        "heading": "第1.2部分 - 与斯洛伐克不同"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/35798360/1684250694623-c200497f-be11-4474-bafb-1ee82c7955e1.png#averageHue=%235e615e&clientId=ude9c7d8b-3942-4&from=paste&height=601&id=ub3459f85&originHeight=463&originWidth=823&originalType=binary&ratio=1.7144999504089355&rotation=0&showTitle=false&size=395960&status=done&style=none&taskId=u0d15264f-bf9b-4b8c-a834-ae13c7ce3a8&title=&width=1069.0233154296875"
+      ]
+    },
+    {
+      "c": "CZ",
+      "text": "捷克道路标志的边界与边缘几乎总是由一条与标志背景颜色相同的条纹隔开",
+      "src": {
+        "slug": "slovakia",
+        "anchor": "第1-2部分-与捷克不同",
+        "heading": "第1.2部分 - 与捷克不同"
+      },
+      "imgs": []
+    },
+    {
+      "c": "CZ",
+      "text": "带有腰带的样式也能在德国看到。类似的样式可以在匈牙利找到，但是匈牙利的样式腰带要低一些",
+      "src": {
+        "slug": "slovakia",
+        "anchor": "第1-2部分-与捷克不同",
+        "heading": "第1.2部分 - 与捷克不同"
+      },
+      "imgs": []
+    },
+    {
+      "c": "IE",
+      "text": "爱尔兰是欧洲唯一一个使用菱形警示牌的国家",
+      "src": {
+        "slug": "ireland",
+        "anchor": "1-1-区分爱尔兰与英国",
+        "heading": "1.1-区分爱尔兰与英国"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/38432828/1690935424395-fee5153c-2faf-4bcf-8665-758d5fa3c307.png"
+      ]
+    },
+    {
+      "c": "IE",
+      "text": "电线杆上的黄色警示贴纸也能很好地区分开爱尔兰和英国。两国贴纸最显著的区别是：英国的贴纸上会有一个被雷电击中的小人（见上图），而爱尔兰的贴纸上只有雷电没有小人（见上上左图）",
+      "src": {
+        "slug": "ireland",
+        "anchor": "1-1-区分爱尔兰与英国",
+        "heading": "1.1-区分爱尔兰与英国"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/38432828/1690936307161-8ac403d2-2391-40ca-9564-dc2b6f60aea3.png",
+        "https://cdn.nlark.com/yuque/0/2023/jpeg/38432828/1693011027744-7d0cd4ce-c970-4ac1-9316-7d69d747a789.jpeg"
+      ]
+    },
+    {
+      "c": "RU",
+      "text": "〔作者列在「第1.2步 – 与俄罗斯相似的判断技巧」一节〕乌克兰人行道标志中的斑马线的条纹有三条。俄罗斯、爱沙尼亚和立陶宛也是",
+      "src": {
+        "slug": "ukraine",
+        "anchor": "第1-2步-与俄罗斯相似的判断技巧",
+        "heading": "第1.2步 – 与俄罗斯相似的判断技巧"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/35193536/1689515687633-f05d7175-4597-443e-b3b8-6d79c1390dff.png"
+      ]
+    },
+    {
+      "c": "SK",
+      "text": "斯洛伐克行人标志上的条纹比例较小。当比较最外面的条纹和三角形的边缘时，这是很明显的",
+      "src": {
+        "slug": "czechia",
+        "anchor": "第1-2部分-与斯洛伐克不同",
+        "heading": "第1.2部分 - 与斯洛伐克不同"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/35193536/1689423449234-e916c975-05ee-4206-8a32-349d341a9eff.png"
+      ]
+    },
+    {
+      "c": "SK",
+      "text": "斯洛伐克行人标志有五条条纹，通常非常集中在标志的中间",
+      "src": {
+        "slug": "slovakia",
+        "anchor": "第1-2部分-与捷克不同",
+        "heading": "第1.2部分 - 与捷克不同"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/35798360/1684332268117-c92d2c43-1b6b-4dc8-9da1-a7e85040329f.png#averageHue=%23799cd0&clientId=u0a20a65f-81a5-4&from=paste&height=574&id=ub7adb237&originHeight=464&originWidth=825&originalType=binary&ratio=1.7144999504089355&rotation=0&showTitle=false&size=300720&status=done&style=none&taskId=u7f5cd22e-ecf2-46be-9310-b12e7cd8bc1&title=&width=1020.1898498535156"
+      ]
+    },
+    {
+      "c": "UA",
+      "text": "乌克兰人行道标志中的斑马线的条纹有三条。俄罗斯、爱沙尼亚和立陶宛也是",
+      "src": {
+        "slug": "ukraine",
+        "anchor": "第1-2步-与俄罗斯相似的判断技巧",
+        "heading": "第1.2步 – 与俄罗斯相似的判断技巧"
+      },
+      "imgs": [
+        "https://cdn.nlark.com/yuque/0/2023/png/35193536/1689515687633-f05d7175-4597-443e-b3b8-6d79c1390dff.png"
+      ]
+    }
+  ]
+}
