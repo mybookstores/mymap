@@ -162,7 +162,19 @@ export default function MetaBrowser({ families, dims, regions, allDims }: Props)
   }, [q, regions]);
 
   // ── 一条证据 ────────────────────────────────────────────────────────
-  const Evidence = ({ c, label, dim }: { c: Claim; label: string; dim: string }) => (
+  const Evidence = ({
+    c,
+    label,
+    dim,
+    /** dim view 里每条都已经在国家分组的标题里写过国名了，再写一遍只是冗余。
+        Region view 用同一份组件，外层没有国名上下文，所以默认带上。 */
+    showLabel = true,
+  }: {
+    c: Claim;
+    label: string;
+    dim: string;
+    showLabel?: boolean;
+  }) => (
     <div className="flex gap-3">
       {c.thumb && (
         // 缩略图只作旁证，不是主角：一屏几十条，每条一张 112px 的带子够了。
@@ -176,7 +188,7 @@ export default function MetaBrowser({ families, dims, regions, allDims }: Props)
       )}
       <div className="min-w-0 flex-1">
         <p className="flex flex-wrap items-baseline gap-x-2">
-          <span className="text-sm text-body">{label}</span>
+          {showLabel && <span className="text-sm text-body">{label}</span>}
           {/* 取值本身就是入口：在地区视图里看见「木栅栏」，点一下就是「还有谁也有」 */}
           {(c.v ?? []).map((v) => (
             <button
@@ -363,7 +375,7 @@ export default function MetaBrowser({ families, dims, regions, allDims }: Props)
               </div>
               <div className="space-y-4">
                 {byRegion.get(code)!.map((c, i) => (
-                  <Evidence key={i} c={c} label={nameOf(code)} dim={d.id} />
+                  <Evidence key={i} c={c} label="" dim={d.id} showLabel={false} />
                 ))}
               </div>
             </li>
