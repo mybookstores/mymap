@@ -38,36 +38,6 @@
     {
       "from": "AL",
       "to": [
-        "IT",
-        "GR",
-        "ES"
-      ],
-      "dim": "bollard",
-      "kind": "same",
-      "text": "在南欧,意大利、希腊和西班牙也有使用这样的转向诱导标",
-      "src": {
-        "slug": "albania",
-        "anchor": "第一步-辨别阿尔巴尼亚",
-        "heading": "第一步-辨别阿尔巴尼亚"
-      }
-    },
-    {
-      "from": "AL",
-      "to": [
-        "ME"
-      ],
-      "dim": "bollard",
-      "kind": "confusable",
-      "text": "黑山使用的两种转向诱导标与阿尔巴尼亚的不同,为白底黑箭头和黄底红箭头",
-      "src": {
-        "slug": "albania",
-        "anchor": "第一步-辨别阿尔巴尼亚",
-        "heading": "第一步-辨别阿尔巴尼亚"
-      }
-    },
-    {
-      "from": "AL",
-      "to": [
         "TR"
       ],
       "dim": "bollard",
@@ -91,20 +61,6 @@
         "slug": "austria",
         "anchor": "第一步-辨识奥地利",
         "heading": "第一步:辨识奥地利"
-      }
-    },
-    {
-      "from": "BE",
-      "to": [
-        "NL"
-      ],
-      "dim": "bollard",
-      "kind": "same",
-      "text": "荷兰也使用这种诱导标示",
-      "src": {
-        "slug": "belgium",
-        "anchor": "step-1-identifying-belgium-鉴别比利时",
-        "heading": "Step 1 – Identifying Belgium 鉴别比利时"
       }
     },
     {
@@ -193,80 +149,6 @@
       }
     },
     {
-      "from": "EC",
-      "to": [
-        "CO"
-      ],
-      "dim": "bollard",
-      "kind": "same",
-      "text": "哥伦比亚偶尔也会在弯曲处使用很多诱导标识",
-      "src": {
-        "slug": "ecuador",
-        "anchor": "第一部分-识别厄瓜多尔",
-        "heading": "第一部分 – 识别厄瓜多尔"
-      }
-    },
-    {
-      "from": "EE",
-      "to": [
-        "RU",
-        "UA"
-      ],
-      "dim": "bollard",
-      "kind": "same",
-      "text": "俄罗斯和乌克兰使用相同的诱导标志",
-      "src": {
-        "slug": "estonia",
-        "anchor": "第一部分-辨别爱沙尼亚",
-        "heading": "第一部分:辨别爱沙尼亚"
-      }
-    },
-    {
-      "from": "EE",
-      "to": [
-        "LV",
-        "LT"
-      ],
-      "dim": "bollard",
-      "kind": "confusable",
-      "text": "然而,拉脱维亚和立陶宛诱导标志的配色方案相反:它们是白色的底,带有红色箭头",
-      "src": {
-        "slug": "estonia",
-        "anchor": "第一部分-辨别爱沙尼亚",
-        "heading": "第一部分:辨别爱沙尼亚"
-      }
-    },
-    {
-      "from": "FI",
-      "to": [
-        "NO",
-        "SE"
-      ],
-      "dim": "bollard",
-      "kind": "similar",
-      "text": "在挪威和瑞典同样常见相似的雪杆,但它们的白圈更宽,有时也不止一个",
-      "src": {
-        "slug": "finland",
-        "anchor": "第-1-步-识别芬兰",
-        "heading": "第 1 步 – 识别芬兰"
-      }
-    },
-    {
-      "from": "FI",
-      "to": [
-        "NO",
-        "IS"
-      ],
-      "dim": "bollard",
-      "kind": "similar",
-      "text": "挪威和冰岛有类似颜色的诱导标",
-      "src": {
-        "slug": "finland",
-        "anchor": "第-1-步-识别芬兰",
-        "heading": "第 1 步 – 识别芬兰"
-      }
-    },
-    {
       "from": "GB",
       "to": [
         "FR"
@@ -281,22 +163,6 @@
       }
     },
     {
-      "from": "GR",
-      "to": [
-        "AL",
-        "IT",
-        "GB"
-      ],
-      "dim": "bollard",
-      "kind": "similar",
-      "text": "在阿尔巴尼亚、意大利和英国也有相似的诱导标",
-      "src": {
-        "slug": "greece",
-        "anchor": "第-1-步-识别希腊",
-        "heading": "第 1 步 – 识别希腊"
-      }
-    },
-    {
       "from": "HU",
       "to": [
         "HR"
@@ -308,22 +174,6 @@
         "slug": "hungary",
         "anchor": "第-1-步-识别匈牙利",
         "heading": "第 1 步 – 识别匈牙利"
-      }
-    },
-    {
-      "from": "IS",
-      "to": [
-        "NO",
-        "FI",
-        "SE"
-      ],
-      "dim": "bollard",
-      "kind": "similar",
-      "text": "挪威和芬兰有类似颜色的诱导标,而瑞典的使用独特的蓝底黄箭头",
-      "src": {
-        "slug": "iceland",
-        "anchor": "第-1-步-识别国家",
-        "heading": "第 1 步 – 识别国家"
       }
     },
     {
@@ -385,37 +235,6 @@
       }
     },
     {
-      "from": "LT",
-      "to": [
-        "LV",
-        "PL"
-      ],
-      "dim": "bollard",
-      "kind": "same",
-      "text": "许多其他欧洲国家,包括拉脱维亚和波兰,使用相同的诱导标志(尽管没有红色边框)",
-      "src": {
-        "slug": "lithuania",
-        "anchor": "第一部分-辨别立陶宛",
-        "heading": "第一部分:辨别立陶宛"
-      }
-    },
-    {
-      "from": "LT",
-      "to": [
-        "EE",
-        "RU",
-        "UA"
-      ],
-      "dim": "bollard",
-      "kind": "confusable",
-      "text": "然而,爱沙尼亚、俄罗斯和乌克兰使用配色方案相反的诱导标志:白色箭头红色底的诱导标志",
-      "src": {
-        "slug": "lithuania",
-        "anchor": "第一部分-辨别立陶宛",
-        "heading": "第一部分:辨别立陶宛"
-      }
-    },
-    {
       "from": "LU",
       "to": [
         "BE",
@@ -429,22 +248,6 @@
         "slug": "luxembourg",
         "anchor": "step-1-鉴别卢森堡",
         "heading": "Step 1 – 鉴别卢森堡"
-      }
-    },
-    {
-      "from": "LV",
-      "to": [
-        "EE",
-        "RU",
-        "UA"
-      ],
-      "dim": "bollard",
-      "kind": "confusable",
-      "text": "然而,爱沙尼亚、俄罗斯和乌克兰使用配色方案相反的诱导标志:红色底和白色箭头",
-      "src": {
-        "slug": "latvia",
-        "anchor": "第一部分-辨别拉脱维亚",
-        "heading": "第一部分:辨别拉脱维亚"
       }
     },
     {
@@ -490,20 +293,6 @@
       }
     },
     {
-      "from": "NZ",
-      "to": [
-        "AU"
-      ],
-      "dim": "bollard",
-      "kind": "same",
-      "text": "澳大利亚的诱导标志配色相同,但没有黑边",
-      "src": {
-        "slug": "new-zealand",
-        "anchor": "第一部分-辨别新西兰",
-        "heading": "第一部分:辨别新西兰"
-      }
-    },
-    {
       "from": "RO",
       "to": [
         "TR"
@@ -528,20 +317,6 @@
       "src": {
         "slug": "sweden",
         "anchor": "基础设施",
-        "heading": "基础设施"
-      }
-    },
-    {
-      "from": "SE",
-      "to": [
-        "NO"
-      ],
-      "dim": "bollard",
-      "kind": "same",
-      "text": "在最靠近挪威边境的95号公路上,可以看到大量的黄色雪杆,所有雪杆上都有两个白色反光条",
-      "src": {
-        "slug": "sweden",
-        "anchor": "基础设施-1",
         "heading": "基础设施"
       }
     },
@@ -575,33 +350,75 @@
       }
     },
     {
-      "from": "UY",
+      "from": "CL",
       "to": [
-        "AR"
+        "ES"
       ],
-      "dim": "bollard",
-      "kind": "confusable",
-      "text": "该点可帮助区分阿根廷,后者诱导标志为白底红箭头",
+      "dim": "bollard-mark",
+      "kind": "similar",
+      "text": "智利式护柱与西班牙式护柱类似,正面为白色反光板,背面为橙黄色反光板",
       "src": {
-        "slug": "uruguay",
-        "anchor": "第一部分-辨别乌拉圭",
-        "heading": "第一部分:辨别乌拉圭"
+        "slug": "chile",
+        "anchor": "第一部分-辨别智利",
+        "heading": "第一部分:辨别智利"
       }
     },
     {
-      "from": "ZA",
+      "from": "ES",
       "to": [
-        "SZ",
-        "BW",
-        "LS"
+        "BE",
+        "AD",
+        "GI"
       ],
-      "dim": "bollard",
+      "dim": "bollard-mark",
       "kind": "same",
-      "text": "这个小的诱导标志也可以在其他位于非洲南部的国家发现,即斯威士兰、博茨瓦纳和莱索托",
+      "text": "比利时、安道尔和直布罗陀也使用黄色反光块",
       "src": {
-        "slug": "south-africa",
-        "anchor": "诱导标志",
-        "heading": "诱导标志"
+        "slug": "spain",
+        "anchor": "第一部分-辨别西班牙",
+        "heading": "第一部分:辨别西班牙"
+      }
+    },
+    {
+      "from": "IT",
+      "to": [
+        "ES"
+      ],
+      "dim": "bollard-mark",
+      "kind": "confusable",
+      "text": "这对于区分意大利和西班牙极其有用,因为西班牙使用黄色反光板",
+      "src": {
+        "slug": "italy",
+        "anchor": "第一步-认识意大利",
+        "heading": "第一步 – 认识意大利"
+      }
+    },
+    {
+      "from": "SE",
+      "to": [
+        "FI"
+      ],
+      "dim": "bollard-mark",
+      "kind": "similar",
+      "text": "芬兰的反光条通常非常细并且接近顶部",
+      "src": {
+        "slug": "sweden",
+        "anchor": "第一部分-鉴别瑞典",
+        "heading": "第一部分 - 鉴别瑞典"
+      }
+    },
+    {
+      "from": "SE",
+      "to": [
+        "NO"
+      ],
+      "dim": "bollard-mark",
+      "kind": "same",
+      "text": "在最靠近挪威边境的95号公路上,可以看到大量的黄色雪杆,所有雪杆上都有两个白色反光条",
+      "src": {
+        "slug": "sweden",
+        "anchor": "基础设施-1",
+        "heading": "基础设施"
       }
     },
     {
@@ -1140,20 +957,6 @@
         "slug": "cyprus",
         "anchor": "第-1-步-识别塞浦路斯",
         "heading": "第 1 步 – 识别塞浦路斯"
-      }
-    },
-    {
-      "from": "DO",
-      "to": [
-        "MN"
-      ],
-      "dim": "cam-car",
-      "kind": "confusable",
-      "text": "在蒙古的街景车上也可以找到这种条纹,但您可以通过景观轻松区分它们",
-      "src": {
-        "slug": "dominican",
-        "anchor": "第-1-步-辨别多米尼加",
-        "heading": "第 1 步 – 辨别多米尼加"
       }
     },
     {
@@ -1829,20 +1632,6 @@
       }
     },
     {
-      "from": "CZ",
-      "to": [
-        "AT"
-      ],
-      "dim": "flag",
-      "kind": "same",
-      "text": "在维也纳和因斯布鲁克的路标上经常有像奥地利国旗一样颜色的贴纸",
-      "src": {
-        "slug": "czechia",
-        "anchor": "第1-1部分-类似于斯洛伐克",
-        "heading": "第1.1部分 - 类似于斯洛伐克"
-      }
-    },
-    {
       "from": "530000",
       "to": [
         "510000"
@@ -2271,20 +2060,6 @@
       }
     },
     {
-      "from": "AL",
-      "to": [
-        "IT"
-      ],
-      "dim": "plate",
-      "kind": "same",
-      "text": "此外,意大利的车牌也两侧有蓝色条纹,但是意大利的前车牌明显较短",
-      "src": {
-        "slug": "albania",
-        "anchor": "第一步-辨别阿尔巴尼亚",
-        "heading": "第一步-辨别阿尔巴尼亚"
-      }
-    },
-    {
       "from": "AR",
       "to": [
         "BR"
@@ -2343,48 +2118,6 @@
       }
     },
     {
-      "from": "ES",
-      "to": [
-        "PT"
-      ],
-      "dim": "plate",
-      "kind": "same",
-      "text": "葡萄牙大多数车牌右侧都有道黄色条纹",
-      "src": {
-        "slug": "spain",
-        "anchor": "第一部分-辨别西班牙",
-        "heading": "第一部分:辨别西班牙"
-      }
-    },
-    {
-      "from": "ES",
-      "to": [
-        "IT"
-      ],
-      "dim": "plate",
-      "kind": "same",
-      "text": "意大利车牌则在两侧都有蓝色条纹",
-      "src": {
-        "slug": "spain",
-        "anchor": "第一部分-辨别西班牙",
-        "heading": "第一部分:辨别西班牙"
-      }
-    },
-    {
-      "from": "FR",
-      "to": [
-        "IT"
-      ],
-      "dim": "plate",
-      "kind": "same",
-      "text": "_意大利车牌两侧有两条同样显眼的蓝色条纹",
-      "src": {
-        "slug": "france",
-        "anchor": "第一步-认识法国",
-        "heading": "第一步 – 认识法国"
-      }
-    },
-    {
       "from": "GH",
       "to": [
         "NG"
@@ -2427,20 +2160,6 @@
       }
     },
     {
-      "from": "IM",
-      "to": [
-        "GB"
-      ],
-      "dim": "plate",
-      "kind": "similar",
-      "text": "与英国相似,马恩岛采用白色前车牌、黄色后车牌,但不同的是车牌的左侧有红色条纹",
-      "src": {
-        "slug": "isle-of-man",
-        "anchor": "第1步-识别马恩岛",
-        "heading": "第1步 - 识别马恩岛"
-      }
-    },
-    {
       "from": "IT",
       "to": [
         "AL",
@@ -2468,21 +2187,6 @@
         "slug": "jordan",
         "anchor": "第-1-步-识别约旦",
         "heading": "第 1 步 – 识别约旦"
-      }
-    },
-    {
-      "from": "KG",
-      "to": [
-        "AL",
-        "AE"
-      ],
-      "dim": "plate",
-      "kind": "same",
-      "text": "车牌左侧红色条纹有时阿尔巴尼亚的也有,极其罕见于阿联酋",
-      "src": {
-        "slug": "krygyzstan",
-        "anchor": "第一部分-辨别吉尔吉斯斯坦",
-        "heading": "第一部分:辨别吉尔吉斯斯坦"
       }
     },
     {
@@ -2639,6 +2343,335 @@
         "slug": "uruguay",
         "anchor": "第一部分-辨别乌拉圭",
         "heading": "第一部分:辨别乌拉圭"
+      }
+    },
+    {
+      "from": "AL",
+      "to": [
+        "IT"
+      ],
+      "dim": "pole-mark",
+      "kind": "same",
+      "text": "此外,意大利的车牌也两侧有蓝色条纹,但是意大利的前车牌明显较短",
+      "src": {
+        "slug": "albania",
+        "anchor": "第一步-辨别阿尔巴尼亚",
+        "heading": "第一步-辨别阿尔巴尼亚"
+      }
+    },
+    {
+      "from": "BD",
+      "to": [
+        "KH"
+      ],
+      "dim": "pole-mark",
+      "kind": "confusable",
+      "text": "另外,柬埔寨也有高度相似的条纹白车(见下图),注意区分",
+      "src": {
+        "slug": "bangladesh",
+        "anchor": "第一部分-辨别孟加拉国",
+        "heading": "第一部分:辨别孟加拉国"
+      }
+    },
+    {
+      "from": "BD",
+      "to": [
+        "LK",
+        "BT",
+        "MY"
+      ],
+      "dim": "pole-mark",
+      "kind": "same",
+      "text": "在亚洲,斯里兰卡、不丹和马来西亚也有这样的条纹杆子",
+      "src": {
+        "slug": "bangladesh",
+        "anchor": "第一部分-辨别孟加拉国",
+        "heading": "第一部分:辨别孟加拉国"
+      }
+    },
+    {
+      "from": "BE",
+      "to": [
+        "DK"
+      ],
+      "dim": "pole-mark",
+      "kind": "similar",
+      "text": "丹麦使用类似的白色护柱,但它们的顶部有一条红色条纹,并且反射器不是矩形的",
+      "src": {
+        "slug": "belgium",
+        "anchor": "step-1-identifying-belgium-鉴别比利时",
+        "heading": "Step 1 – Identifying Belgium 鉴别比利时"
+      }
+    },
+    {
+      "from": "BE",
+      "to": [
+        "NL"
+      ],
+      "dim": "pole-mark",
+      "kind": "same",
+      "text": "在荷兰也可以看到这种带有两条红色条纹的深棕色护柱",
+      "src": {
+        "slug": "belgium",
+        "anchor": "step-1-identifying-belgium-鉴别比利时",
+        "heading": "Step 1 – Identifying Belgium 鉴别比利时"
+      }
+    },
+    {
+      "from": "CZ",
+      "to": [
+        "AT"
+      ],
+      "dim": "pole-mark",
+      "kind": "same",
+      "text": "在维也纳和因斯布鲁克的路标上经常有像奥地利国旗一样颜色的贴纸",
+      "src": {
+        "slug": "czechia",
+        "anchor": "第1-1部分-类似于斯洛伐克",
+        "heading": "第1.1部分 - 类似于斯洛伐克"
+      }
+    },
+    {
+      "from": "DK",
+      "to": [
+        "NO"
+      ],
+      "dim": "pole-mark",
+      "kind": "same",
+      "text": "挪威的行人标志通常也有4条条纹,但很少可以找到有5条条纹的标志",
+      "src": {
+        "slug": "denmark",
+        "anchor": "step1-识别丹麦",
+        "heading": "Step1 - 识别丹麦"
+      }
+    },
+    {
+      "from": "DO",
+      "to": [
+        "MN"
+      ],
+      "dim": "pole-mark",
+      "kind": "confusable",
+      "text": "在蒙古的街景车上也可以找到这种条纹,但您可以通过景观轻松区分它们",
+      "src": {
+        "slug": "dominican",
+        "anchor": "第-1-步-辨别多米尼加",
+        "heading": "第 1 步 – 辨别多米尼加"
+      }
+    },
+    {
+      "from": "EE",
+      "to": [
+        "LT"
+      ],
+      "dim": "pole-mark",
+      "kind": "same",
+      "text": "立陶宛的斑马线标志也有3条条纹,但行人看起来不那么细致",
+      "src": {
+        "slug": "estonia",
+        "anchor": "第一部分-辨别爱沙尼亚",
+        "heading": "第一部分:辨别爱沙尼亚"
+      }
+    },
+    {
+      "from": "ES",
+      "to": [
+        "PT"
+      ],
+      "dim": "pole-mark",
+      "kind": "same",
+      "text": "葡萄牙大多数车牌右侧都有道黄色条纹",
+      "src": {
+        "slug": "spain",
+        "anchor": "第一部分-辨别西班牙",
+        "heading": "第一部分:辨别西班牙"
+      }
+    },
+    {
+      "from": "ES",
+      "to": [
+        "IT"
+      ],
+      "dim": "pole-mark",
+      "kind": "same",
+      "text": "意大利车牌则在两侧都有蓝色条纹",
+      "src": {
+        "slug": "spain",
+        "anchor": "第一部分-辨别西班牙",
+        "heading": "第一部分:辨别西班牙"
+      }
+    },
+    {
+      "from": "FR",
+      "to": [
+        "IT"
+      ],
+      "dim": "pole-mark",
+      "kind": "same",
+      "text": "_意大利车牌两侧有两条同样显眼的蓝色条纹",
+      "src": {
+        "slug": "france",
+        "anchor": "第一步-认识法国",
+        "heading": "第一步 – 认识法国"
+      }
+    },
+    {
+      "from": "IE",
+      "to": [
+        "GB"
+      ],
+      "dim": "pole-mark",
+      "kind": "confusable",
+      "text": "电线杆上的黄色警示贴纸也能很好地区分开爱尔兰和英国",
+      "src": {
+        "slug": "ireland",
+        "anchor": "1-1-区分爱尔兰与英国",
+        "heading": "1.1-区分爱尔兰与英国"
+      }
+    },
+    {
+      "from": "IM",
+      "to": [
+        "GB"
+      ],
+      "dim": "pole-mark",
+      "kind": "similar",
+      "text": "与英国相似,马恩岛采用白色前车牌、黄色后车牌,但不同的是车牌的左侧有红色条纹",
+      "src": {
+        "slug": "isle-of-man",
+        "anchor": "第1步-识别马恩岛",
+        "heading": "第1步 - 识别马恩岛"
+      }
+    },
+    {
+      "from": "JP",
+      "to": [
+        "KR"
+      ],
+      "dim": "pole-mark",
+      "kind": "similar",
+      "text": "注:台湾和韩国也有类似的对角条纹",
+      "src": {
+        "slug": "japan",
+        "anchor": "第一步-辨别日本",
+        "heading": "第一步 - 辨别日本"
+      }
+    },
+    {
+      "from": "KG",
+      "to": [
+        "AL",
+        "AE"
+      ],
+      "dim": "pole-mark",
+      "kind": "same",
+      "text": "车牌左侧红色条纹有时阿尔巴尼亚的也有,极其罕见于阿联酋",
+      "src": {
+        "slug": "krygyzstan",
+        "anchor": "第一部分-辨别吉尔吉斯斯坦",
+        "heading": "第一部分:辨别吉尔吉斯斯坦"
+      }
+    },
+    {
+      "from": "KZ",
+      "to": [
+        "RU"
+      ],
+      "dim": "pole-mark",
+      "kind": "same",
+      "text": "和俄罗斯一样,哈萨克斯坦的人行横道使用黄白条纹",
+      "src": {
+        "slug": "kazakhstan",
+        "anchor": "第一步-识别哈萨克斯坦",
+        "heading": "第一步 – 识别哈萨克斯坦"
+      }
+    },
+    {
+      "from": "PE",
+      "to": [
+        "BO"
+      ],
+      "dim": "pole-mark",
+      "kind": "similar",
+      "text": "玻利维亚也有类似的条纹",
+      "src": {
+        "slug": "peru",
+        "anchor": "第-1-步-识别国家",
+        "heading": "第 1 步 – 识别国家"
+      }
+    },
+    {
+      "from": "PE",
+      "to": [
+        "CO"
+      ],
+      "dim": "pole-mark",
+      "kind": "similar",
+      "text": "这种杆漆在南美独见于秘鲁,但在其他南美国家(例如哥伦比亚)也可看到类似的涂漆",
+      "src": {
+        "slug": "peru",
+        "anchor": "第-1-步-识别国家",
+        "heading": "第 1 步 – 识别国家"
+      }
+    },
+    {
+      "from": "RO",
+      "to": [
+        "BG",
+        "HU"
+      ],
+      "dim": "pole-mark",
+      "kind": "similar",
+      "text": "小一点的贴纸也比较常见,而且保加利亚和匈牙利也能找到类似的小黄色贴纸",
+      "src": {
+        "slug": "romania",
+        "anchor": "part-1-辨别罗马尼亚",
+        "heading": "Part 1. 辨别罗马尼亚"
+      }
+    },
+    {
+      "from": "SE",
+      "to": [
+        "FI",
+        "EE"
+      ],
+      "dim": "pole-mark",
+      "kind": "same",
+      "text": "蓝白条纹样式也出现在其他几个国家如芬兰和爱沙尼亚,但其他配色基本独见于瑞典",
+      "src": {
+        "slug": "sweden",
+        "anchor": "第一部分-鉴别瑞典",
+        "heading": "第一部分 - 鉴别瑞典"
+      }
+    },
+    {
+      "from": "SK",
+      "to": [
+        "CZ"
+      ],
+      "dim": "pole-mark",
+      "kind": "same",
+      "text": "捷克道路标志的边界与边缘几乎总是由一条与标志背景颜色相同的条纹隔开",
+      "src": {
+        "slug": "slovakia",
+        "anchor": "第1-2部分-与捷克不同",
+        "heading": "第1.2部分 - 与捷克不同"
+      }
+    },
+    {
+      "from": "ZA",
+      "to": [
+        "BW",
+        "SZ",
+        "LS"
+      ],
+      "dim": "pole-mark",
+      "kind": "similar",
+      "text": "在博茨瓦纳,斯威士兰和莱索托都使用类似的警示标牌",
+      "src": {
+        "slug": "south-africa",
+        "anchor": "路标",
+        "heading": "路标"
       }
     },
     {
@@ -3030,6 +3063,34 @@
         "slug": "vietnam",
         "anchor": "电线杆-1",
         "heading": "电线杆"
+      }
+    },
+    {
+      "from": "CL",
+      "to": [
+        "BR"
+      ],
+      "dim": "pole-shape",
+      "kind": "similar",
+      "text": "它们有点类似于巴西杆,但凹痕中的水平支撑较少",
+      "src": {
+        "slug": "chile",
+        "anchor": "第一部分-辨别智利",
+        "heading": "第一部分:辨别智利"
+      }
+    },
+    {
+      "from": "LK",
+      "to": [
+        "TH"
+      ],
+      "dim": "pole-shape",
+      "kind": "similar",
+      "text": "带有小型针孔的方形杆和泰国的方形杆非常相似",
+      "src": {
+        "slug": "sri-lanka",
+        "anchor": "第一步-分辨斯里兰卡",
+        "heading": "第一步 – 分辨斯里兰卡"
       }
     },
     {
@@ -3614,6 +3675,21 @@
       }
     },
     {
+      "from": "EE",
+      "to": [
+        "LV",
+        "LT"
+      ],
+      "dim": "sign-arrow",
+      "kind": "confusable",
+      "text": "然而,拉脱维亚和立陶宛诱导标志的配色方案相反:它们是白色的底,带有红色箭头",
+      "src": {
+        "slug": "estonia",
+        "anchor": "第一部分-辨别爱沙尼亚",
+        "heading": "第一部分:辨别爱沙尼亚"
+      }
+    },
+    {
       "from": "ES",
       "to": [
         "IT",
@@ -3703,6 +3779,38 @@
       }
     },
     {
+      "from": "LT",
+      "to": [
+        "EE",
+        "RU",
+        "UA"
+      ],
+      "dim": "sign-arrow",
+      "kind": "confusable",
+      "text": "然而,爱沙尼亚、俄罗斯和乌克兰使用配色方案相反的诱导标志:白色箭头红色底的诱导标志",
+      "src": {
+        "slug": "lithuania",
+        "anchor": "第一部分-辨别立陶宛",
+        "heading": "第一部分:辨别立陶宛"
+      }
+    },
+    {
+      "from": "LV",
+      "to": [
+        "EE",
+        "RU",
+        "UA"
+      ],
+      "dim": "sign-arrow",
+      "kind": "confusable",
+      "text": "然而,爱沙尼亚、俄罗斯和乌克兰使用配色方案相反的诱导标志:红色底和白色箭头",
+      "src": {
+        "slug": "latvia",
+        "anchor": "第一部分-辨别拉脱维亚",
+        "heading": "第一部分:辨别拉脱维亚"
+      }
+    },
+    {
       "from": "RS",
       "to": [
         "SI",
@@ -3772,6 +3880,20 @@
         "slug": "hubei",
         "anchor": "4-1-2-路牌-路灯-护栏",
         "heading": "4.1.2 路牌/路灯/护栏"
+      }
+    },
+    {
+      "from": "AL",
+      "to": [
+        "ME"
+      ],
+      "dim": "sign-color",
+      "kind": "confusable",
+      "text": "黑山使用的两种转向诱导标与阿尔巴尼亚的不同,为白底黑箭头和黄底红箭头",
+      "src": {
+        "slug": "albania",
+        "anchor": "第一步-辨别阿尔巴尼亚",
+        "heading": "第一步-辨别阿尔巴尼亚"
       }
     },
     {
@@ -3874,6 +3996,22 @@
       }
     },
     {
+      "from": "IS",
+      "to": [
+        "NO",
+        "FI",
+        "SE"
+      ],
+      "dim": "sign-color",
+      "kind": "similar",
+      "text": "挪威和芬兰有类似颜色的诱导标,而瑞典的使用独特的蓝底黄箭头",
+      "src": {
+        "slug": "iceland",
+        "anchor": "第-1-步-识别国家",
+        "heading": "第 1 步 – 识别国家"
+      }
+    },
+    {
       "from": "LU",
       "to": [
         "BE"
@@ -3948,6 +4086,20 @@
       }
     },
     {
+      "from": "UY",
+      "to": [
+        "AR"
+      ],
+      "dim": "sign-color",
+      "kind": "confusable",
+      "text": "该点可帮助区分阿根廷,后者诱导标志为白底红箭头",
+      "src": {
+        "slug": "uruguay",
+        "anchor": "第一部分-辨别乌拉圭",
+        "heading": "第一部分:辨别乌拉圭"
+      }
+    },
+    {
       "from": "ZA",
       "to": [
         "LS",
@@ -4003,6 +4155,21 @@
         "slug": "united-states",
         "anchor": "1-1-美国独有特征",
         "heading": "1.1 - 美国独有特征"
+      }
+    },
+    {
+      "from": "FI",
+      "to": [
+        "NO",
+        "SE"
+      ],
+      "dim": "snow-pole",
+      "kind": "similar",
+      "text": "在挪威和瑞典同样常见相似的雪杆,但它们的白圈更宽,有时也不止一个",
+      "src": {
+        "slug": "finland",
+        "anchor": "第-1-步-识别芬兰",
+        "heading": "第 1 步 – 识别芬兰"
       }
     },
     {
