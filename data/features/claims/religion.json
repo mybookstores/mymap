@@ -579,6 +579,78 @@
       "imgs": [
         "https://cdn.nlark.com/yuque/0/2023/png/36002122/1697214301563-303686eb-0eb5-42d2-9038-d2de1c941ae3.png"
       ]
+    },
+    {
+      "c": "540000",
+      "v": [
+        "藏传佛教寺庙"
+      ],
+      "text": "萨迦县有知名寺庙萨迦寺",
+      "src": {
+        "slug": "xizang",
+        "anchor": "白色",
+        "heading": "白色"
+      }
+    },
+    {
+      "c": "CL",
+      "v": [
+        "清真寺常见"
+      ],
+      "text": "穆罕默德六世文化中心清真寺，有时也可以看到",
+      "src": {
+        "slug": "a_learnable_chile",
+        "anchor": "科金博市地标",
+        "heading": "科金博市地标"
+      }
+    },
+    {
+      "c": "EG",
+      "v": [
+        "宏伟大型清真寺"
+      ],
+      "text": "在城堡内，您可以看到奥斯曼时代的穆罕默德·阿里清真寺",
+      "src": {
+        "slug": "egypt",
+        "anchor": "第2-1步-开罗-cairo",
+        "heading": "第 2-1 步 - 开罗 (Cairo)"
+      }
+    },
+    {
+      "c": "EG",
+      "v": [
+        "宏伟大型清真寺"
+      ],
+      "text": "这座清真寺表面上看起来与伊斯坦布尔的圣索菲亚大教堂清真寺相似",
+      "src": {
+        "slug": "egypt",
+        "anchor": "第2-1步-开罗-cairo",
+        "heading": "第 2-1 步 - 开罗 (Cairo)"
+      }
+    },
+    {
+      "c": "ID",
+      "v": [
+        "清真寺常见"
+      ],
+      "text": "印尼是一个穆斯林大国，即使在其他宗教盛行的地区，也不乏穆斯林和清真寺的存在",
+      "src": {
+        "slug": "nusa_tenggara_atlanblade_mrpotota",
+        "anchor": "section-1",
+        "heading": "Section 1"
+      }
+    },
+    {
+      "c": "KH",
+      "v": [
+        "佛教寺庙常见"
+      ],
+      "text": "吴哥窟是历史上高棉帝国建造的一个巨大的寺庙群",
+      "src": {
+        "slug": "cambodia",
+        "anchor": "第三部分-小技巧",
+        "heading": "第三部分 - 小技巧"
+      }
     }
   ]
 }
