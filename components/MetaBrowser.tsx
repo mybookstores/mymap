@@ -27,13 +27,8 @@
  */
 
 import { useEffect, useMemo, useState } from 'react';
-import {
-  KIND_LABEL,
-  relatedIndex,
-  sharedIndex,
-  type Kind,
-  type FeatureLink,
-} from '@/lib/features-core';
+import { relatedIndex, sharedIndex, type FeatureLink } from '@/lib/features-core';
+import { RelatedSection, SharedSection } from '@/components/RelatedLists';
 import { ArrowRight, Globe } from '@/components/icons';
 
 /** 服务端算好的维度概览：导航栏与覆盖度公示只需要这些 */
@@ -97,14 +92,6 @@ const VALUE_MAX = 12;
 /** 「共同点最多」一次列几个。文章页只给 3 个（那是篇尾的一行导航），
     这页是特征本身的主场，多给几个才看得出梯度 */
 const SHARED_MAX = 6;
-
-/** 关系标签的 aria 提示：标签单凭文字读不出权重（需区分 / 相似 / 也有
-    只是不同的等级，不上色块、不加粗——区分度留给句子的位置） */
-const KIND_HEAD: Record<Kind, string> = {
-  confusable: '需区分——作者说这两国容易混',
-  similar: '相似——作者说像但有别',
-  same: '也有——同一个特征两边都有',
-};
 
 /** 地区选择器里一次最多列几个。174 个全铺出来会把详情挤到屏幕外 */
 const PICK_MAX = 18;
@@ -456,135 +443,22 @@ export default function MetaBrowser({ families, dims, regions, allDims }: Props)
         </ul>
 
         {rel.length > 0 && (
-          // 按 kind 分三段：需区分排在最前（那是读一篇攻略最常想问的下一句），
-          // 相似其次，也有垫底。同一种关系里按命中条数再排。
-          //
-          // 以前是「国名 + 彩色徽章 + 截断的维度列表」一行按钮——读起来像 SaaS
-          // dashboard，把作者原话挤没了。改成引用列表：每段标题说清关系类型，
-          // 每条以一段作者原话（带出处链接）为主，国名作为锚点放在最前。整页
-          // 信息密度其实差不多，但「这是攻略里写的」这件事能直接看出来。
-          <section data-meta-rel className="mt-10 border-t border-hairline pt-6">
-            <h3 className="text-sm font-semibold text-bright">相似或容易混的地区</h3>
-            <p className="mt-1 text-xs text-faint">
-              来自攻略正文里作者写下的跨国参照，不是算出来的相似度
-            </p>
-            {(['confusable', 'similar', 'same'] as const).map((k) => {
-              const list = rel.filter((r) => r.kind === k);
-              if (!list.length) return null;
-              return (
-                <div key={k} data-meta-rel-group={k} data-meta-rel-count={list.length} className="mt-5">
-                  <p className="text-[11px] uppercase tracking-wider text-faint" title={KIND_HEAD[k]}>
-                    {KIND_LABEL[k]} <span className="tabular-nums">· {list.length}</span>
-                  </p>
-                  <ul className="mt-2 space-y-4">
-                    {list.map((r) => (
-                      <li key={r.code} data-meta-rel-item={r.code} className="flex gap-3">
-                        <button
-                          onClick={() => go({ k: 'region', code: r.code })}
-                          className="shrink-0 text-left"
-                        >
-                          <span className="block text-sm font-semibold text-bright transition-colors hover:text-accent">
-                            {r.name}
-                          </span>
-                          {r.dims.length > 0 && (
-                            <span className="mt-0.5 block text-[11px] text-faint">
-                              {r.dims.join(' · ')}
-                            </span>
-                          )}
-                        </button>
-                        <div className="min-w-0 flex-1 border-l border-hairline pl-3">
-                          {r.quotes.length === 0 && (
-                            <p className="text-xs italic text-faint">
-                              这条关系没有原文出处——只有自动从「与 X 相似」式标题抽出
-                            </p>
-                          )}
-                          {r.quotes.map((q, qi) => {
-                            // mine-mentions 抽出来的「原话」分两类：一类是真正写了
-                            // 「在 X 也常见」「与 X 不同」这种句子（带句末标点或
-                            // 较长，没有句号也按句读）；另一类是 A2 段那些「第 1.2
-                            // 部分 - 与斯洛伐克不同」章节标题——短句，包引号就成了
-                            // 「「第 1.2 部分 - 与斯洛伐克不同」」。判定：长度 > 20
-                            // 视为句子（标题都很短），否则视为章节标签。
-                            const isSentence = q.text.length > 20;
-                            const href = q.src ? `/guide/${q.src.slug}/#${q.src.anchor}` : null;
-                            return (
-                              <blockquote
-                                key={qi}
-                                className="text-xs leading-relaxed text-body last:mb-0"
-                              >
-                                {isSentence ? (
-                                  <>
-                                    <span className="text-faint">「</span>
-                                    {q.text}
-                                    <span className="text-faint">」</span>
-                                  </>
-                                ) : (
-                                  <span className="text-muted">{q.text}</span>
-                                )}
-                                {href && (
-                                  <a
-                                    href={href}
-                                    className="ml-1 text-[11px] text-mint transition-colors hover:text-bright"
-                                  >
-                                    原文 · {q.src!.heading ?? q.src!.anchor} →
-                                  </a>
-                                )}
-                              </blockquote>
-                            );
-                          })}
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              );
-            })}
-          </section>
+          <RelatedSection
+            list={rel}
+            regionName={nameOf(code)}
+            onPick={(c) => go({ k: 'region', code: c })}
+            className="mt-10 border-t border-hairline pt-6"
+          />
         )}
 
         {sh.length > 0 && (
-          // 与上一节分开写是要紧的：那边是作者的原话，这边是我按标注算的。
-          // 所以这里报的是「撞上了哪几个取值、共几个、落在几维」——每一条都能
-          // 自己点进去核对，而不是一个「相似度 87%」那样没法验的数字
-          //
-          // 之前是「国名 + n 个取值 · n 维 + truncate 的取值列表」一行按钮——
-          // truncate 把 5 个取值藏到只剩 3 个。现在改成两行：第一行国名 + 命中计数，
-          // 第二行把所有撞上的取值铺出来 wrap 而不是截断，长就换行，不要再藏。
-          <section data-meta-shared className="mt-10 border-t border-hairline pt-6">
-            <h3 className="text-sm font-semibold text-bright">共同点最多的地区</h3>
-            <p className="mt-1 text-xs text-faint">
-              按手工标注的特征取值算的（不含行驶方向那批常识补录，人人都有，算它等于没算）
-              {shAll.length > sh.length && (
-                // 截断要说出来，与上一节同一条规矩
-                <span data-shared-more={shAll.length - sh.length}>
-                  ，另有 {shAll.length - sh.length} 个也撞上两个以上
-                </span>
-              )}
-            </p>
-            <ul className="mt-4 space-y-4">
-              {sh.map((r) => (
-                <li key={r.code} className="flex gap-3">
-                  <button
-                    onClick={() => go({ k: 'region', code: r.code })}
-                    data-shared-code={r.code}
-                    data-shared-n={r.n}
-                    data-shared-label={`${r.n} 个取值 · ${r.nDims} 维`}
-                    className="shrink-0 text-left"
-                  >
-                    <span className="block text-sm font-semibold text-bright transition-colors hover:text-accent">
-                      {r.name}
-                    </span>
-                    <span className="mt-0.5 block text-[11px] tabular-nums text-faint">
-                      {r.n} 个取值 · {r.nDims} 维
-                    </span>
-                  </button>
-                  <p className="min-w-0 flex-1 border-l border-hairline pl-3 text-xs leading-relaxed text-body">
-                    {r.values.join(' · ')}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </section>
+          <SharedSection
+            list={sh}
+            regionName={nameOf(code)}
+            more={shAll.length - sh.length}
+            onPick={(c) => go({ k: 'region', code: c })}
+            className="mt-10 border-t border-hairline pt-6"
+          />
         )}
       </section>
     );

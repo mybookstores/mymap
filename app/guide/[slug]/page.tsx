@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { listDocSlugs, readDoc, extractHeadings, excerpt, imageUrls } from '@/lib/content';
 import { docNav, regionGuide } from '@/lib/regions';
 import { relatedRegions, sharedRegions } from '@/lib/features';
-import { KIND_LABEL } from '@/lib/features-core';
+import { RelatedSection, SharedSection } from '@/components/RelatedLists';
 import { absUrl, SITE_NAME } from '@/lib/site';
 import { resolveImageMeta } from '@/lib/image-map.mjs';
 import ArticleRenderer from '@/components/ArticleRenderer';
@@ -65,14 +65,14 @@ export async function generateMetadata({
   };
 }
 
-/** 关系用词（需区分 / 相似 / 也有）在 lib/features-core.ts，与 /meta 共用一份，
- *  免得同一对国家在两个页面上被说成不同的关系。这里只定颜色：文章页是纸面浅色，
- *  /meta 在暗色地图那套里，色值本来就不一样。 */
-const KIND_STYLE = {
-  confusable: 'bg-[#c2410c]/10 text-[#c2410c]',
-  similar: 'bg-[#1f6bab]/10 text-[#1f6bab]',
-  same: 'bg-ink/5 text-ink/50',
-} as const;
+/** 关系用词（需区分 / 相似 / 也有）与分组的展示都在 components/RelatedLists.tsx 里，
+ *  与 /meta 共用一份——算法同源、UI 也同源，免得同一对国家在两个页面上被说成
+ *  不同的关系。这里只剩一个 hrefOf：有攻略就跳那篇，没攻略的（108 个国家没有）
+ *  退回地图。 */
+const hrefOf = (code: string) => {
+  const g = regionGuide(code);
+  return g ? `/guide/${g.slug}/` : `/?region=${code}`;
+};
 
 const fmtDate = (s: string | null | undefined) =>
   s ? new Date(s).toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' }) : null;
@@ -201,85 +201,26 @@ export default async function GuidePage({
             {/* 「与谁像、跟谁容易混」——这是读完一篇最常想问的下一句。关系来自
                 作者在正文里写下的参照句（「在意大利也有同样的护栏末端」）与他把
                 哪几国写在同一节里，构建期由 features.json 算好，不发请求。
-                有攻略的地区链到那篇，没攻略的（108 个国家没有）退回地图。 */}
+                UI 在 components/RelatedLists.tsx——/meta 与文章页共用一份。 */}
             {related.list.length > 0 && nav.region && (
-              <section className="mb-8">
-                <h2 className="mb-1 text-sm font-semibold text-ink">
-                  与{nav.region.name}相似或容易混的地区
-                </h2>
-                <p className="mb-3 text-xs text-ink/45">
-                  来自攻略正文里作者写下的跨国参照
-                  {related.more > 0 && `，另有 ${related.more} 个未列出`}
-                </p>
-                <ul className="-mx-2.5 grid grid-cols-1 gap-x-6 sm:grid-cols-2">
-                  {related.list.map((r) => {
-                    const guide = regionGuide(r.code);
-                    return (
-                      <li key={r.code}>
-                        <Link
-                          href={guide ? `/guide/${guide.slug}/` : `/?region=${r.code}`}
-                          prefetch={false}
-                          className="flex items-baseline gap-2 rounded-md px-2.5 py-1.5 transition-colors hover:bg-ink/5"
-                        >
-                          <span className="shrink-0 text-sm text-ink/75">{r.name}</span>
-                          <span
-                            className={`shrink-0 rounded px-1.5 py-0.5 text-[11px] ${KIND_STYLE[r.kind]}`}
-                          >
-                            {KIND_LABEL[r.kind]}
-                          </span>
-                          {r.dims.length > 0 && (
-                            <span className="truncate text-xs text-ink/45">
-                              {r.dims.slice(0, 3).join('、')}
-                              {r.dims.length > 3 && ` +${r.dims.length - 3}`}
-                            </span>
-                          )}
-                        </Link>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </section>
+              <RelatedSection
+                list={related.list}
+                regionName={nav.region.name}
+                hrefOf={hrefOf}
+                theme="paper"
+                className="mb-8"
+              />
             )}
 
-            {/* 上一节是作者的原话，这一节是算出来的：把已经手工标了取值的那些维度
-                （数目随标注推进长，别在这儿写死）两两对上，谁跟本国撞得最多。所以要把撞上的取值名字写出来
-                （「木栅栏、黑白条纹」），而不是折算成一个「相似度 87%」——
-                那个数字看着比作者的原话还权威，其实是我算的。
-                只算有原文证据的断言：行驶方向那批常识补录人人都有，进来就把
-                真正的共同点冲淡了（排除在 lib/features-core.ts 的 sharedIndex 里）。 */}
             {shared.list.length > 0 && nav.region && (
-              <section className="mb-8" data-guide-shared>
-                <h2 className="mb-1 text-sm font-semibold text-ink">
-                  与{nav.region.name}共同点最多的地区
-                </h2>
-                <p className="mb-3 text-xs text-ink/45">
-                  按手工标注的特征取值算的，不是作者原话
-                  {shared.more > 0 && `，另有 ${shared.more} 个也撞上两个以上`}
-                </p>
-                <ul className="-mx-2.5 grid grid-cols-1 gap-x-6 sm:grid-cols-2">
-                  {shared.list.map((r) => {
-                    const guide = regionGuide(r.code);
-                    return (
-                      <li key={r.code}>
-                        <Link
-                          href={guide ? `/guide/${guide.slug}/` : `/?region=${r.code}`}
-                          prefetch={false}
-                          className="flex items-baseline gap-2 rounded-md px-2.5 py-1.5 transition-colors hover:bg-ink/5"
-                        >
-                          <span className="shrink-0 text-sm text-ink/75">{r.name}</span>
-                          <span className="shrink-0 rounded bg-ink/[0.06] px-1.5 py-0.5 text-[11px] text-ink/55">
-                            {r.n} 个共同取值
-                          </span>
-                          <span className="truncate text-xs text-ink/45">
-                            {r.values.slice(0, 3).join('、')}
-                            {r.values.length > 3 && ` +${r.values.length - 3}`}
-                          </span>
-                        </Link>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </section>
+              <SharedSection
+                list={shared.list}
+                regionName={nav.region.name}
+                more={shared.more}
+                hrefOf={hrefOf}
+                theme="paper"
+                className="mb-8"
+              />
             )}
 
             {nav.region && (
