@@ -347,6 +347,116 @@
         "anchor": "特殊相机覆盖",
         "heading": "特殊相机覆盖"
       }
+    },
+    {
+      "c": "530000",
+      "v": [
+        "红色嘟嘟车"
+      ],
+      "text": "实际上为红色三轮车，如下图所示",
+      "src": {
+        "slug": "yunnan",
+        "anchor": "昭通市",
+        "heading": "昭通市"
+      }
+    },
+    {
+      "c": "CA",
+      "v": [
+        "摩托车街景"
+      ],
+      "text": "在育空地区海狸溪(Beaver Creek)附近的1号高速公路上，可以看到一群摩托车手在谷歌汽车前",
+      "src": {
+        "slug": "canada",
+        "anchor": "第-3-部分-辨别独特区域",
+        "heading": "第 3 部分 - 辨别独特区域"
+      }
+    },
+    {
+      "c": "GL",
+      "v": [
+        "雪地摩托街景"
+      ],
+      "text": "Sisimiut的街景由一辆后视镜竖直向上的雪地摩托拍摄，拍摄时天气十分阴郁",
+      "src": {
+        "slug": "greenland",
+        "anchor": "西西缪特",
+        "heading": "西西缪特"
+      }
+    },
+    {
+      "c": "NG",
+      "v": [
+        "黄色嘟嘟车"
+      ],
+      "text": "阿达马瓦州的普通黄色嘟嘟车",
+      "src": {
+        "slug": "nigeria_teutonique",
+        "anchor": "阿达马瓦州与塔拉巴州西北",
+        "heading": "阿达马瓦州与塔拉巴州西北"
+      }
+    },
+    {
+      "c": "NG",
+      "v": [
+        "车身写有州缩写"
+      ],
+      "text": "阿达马瓦州的少部分嘟嘟车会在右车灯下方用黑漆写有阿达马瓦州缩写",
+      "src": {
+        "slug": "nigeria_teutonique",
+        "anchor": "阿达马瓦州与塔拉巴州西北",
+        "heading": "阿达马瓦州与塔拉巴州西北"
+      }
+    },
+    {
+      "c": "NG",
+      "v": [
+        "黄色嘟嘟车"
+      ],
+      "text": "纳萨拉瓦州普通黄色嘟嘟车",
+      "src": {
+        "slug": "nigeria_teutonique",
+        "anchor": "纳萨拉瓦州",
+        "heading": "纳萨拉瓦州"
+      }
+    },
+    {
+      "c": "PE",
+      "v": [
+        "三轮嘟嘟车"
+      ],
+      "text": "三轮嘟嘟车、阴云密布的天空和连绵起伏的亚马逊景观在该地区很常见",
+      "src": {
+        "slug": "peru",
+        "anchor": "第-3-步-聚焦",
+        "heading": "第 3 步 - 聚焦"
+      }
+    },
+    {
+      "c": "PE",
+      "v": [
+        "封闭式嘟嘟车",
+        "红色嘟嘟车",
+        "蓝色嘟嘟车"
+      ],
+      "text": "廷戈玛丽亚（Tingo Maria）城被青山环绕，绿意盎然，可以看到很多红蓝的封闭式嘟嘟车",
+      "src": {
+        "slug": "peru_region_guessing_guide",
+        "anchor": "万努科-1",
+        "heading": "万努科 1"
+      }
+    },
+    {
+      "c": "PE",
+      "v": [
+        "敞篷嘟嘟车"
+      ],
+      "text": "尤里马瓜斯（Yurimaguas）城内充满铁皮房和敞篷嘟嘟车",
+      "src": {
+        "slug": "peru_region_guessing_guide",
+        "anchor": "洛雷托",
+        "heading": "洛雷托"
+      }
     }
   ]
 }
