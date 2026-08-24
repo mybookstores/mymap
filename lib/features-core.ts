@@ -30,6 +30,10 @@ export interface FeatureLink {
   /** null = 整节级别的关系（作者拿一整节讲这两国怎么分，不限某个维度） */
   dim: string | null;
   kind: Kind;
+  /** 作者的参照原话，存进 RelatedRegion.quotes；同对地区可能有多条 */
+  text?: string;
+  /** 原话的出处锚点——指向 `/guide/<slug>/#<anchor>`，构建期已断言过跳得中 */
+  src?: { slug: string; anchor: string; heading?: string } | null;
 }
 
 /** relatedIndex 只需要这几个字段，features.json 里其余的（claims、图）与它无关 */
@@ -41,6 +45,14 @@ export interface RelationSource {
   links: FeatureLink[];
 }
 
+export interface RelatedQuote {
+  text: string;
+  /** 出处锚点。null 时仅在极少情况下出现（links.json 里那条记录没带 src） */
+  src: { slug: string; anchor: string; heading?: string } | null;
+  /** 涉及的维度 id，null 表示整节级关系 */
+  dim: string | null;
+}
+
 export interface RelatedRegion {
   code: string;
   name: string;
@@ -50,6 +62,12 @@ export interface RelatedRegion {
   dims: string[];
   /** 关系条数——同一对地区在几个维度上都被作者提到过，说明关系更硬 */
   n: number;
+  /**
+   * 作者写下的原话（含出处）。同一对地区在不同段落里被各提到一次时，
+   * 两段原话都留——页面要的不是去重的几条，而是作者自己说过什么。
+   * 弱化处理（去重 + 按 slug/anchor 拼）交给消费者。
+   */
+  quotes: RelatedQuote[];
 }
 
 /**
@@ -170,23 +188,36 @@ export function relatedIndex(data: RelationSource): Map<string, RelatedRegion[]>
 
   // (code, other) → 累计。用 Map 而不是直接推数组：同一对地区在 pole-material、
   // sign-color 上各有一条关系时，要合成一行「电线杆材质、路牌」，不是两行重复的国名
-  const acc = new Map<string, Map<string, { kind: Kind; dims: Set<string>; n: number }>>();
-  const add = (a: string, b: string, kind: Kind, dim: string | null) => {
+  const acc = new Map<string, Map<string, {
+    kind: Kind;
+    dims: Set<string>;
+    n: number;
+    quotes: RelatedQuote[];
+  }>>();
+  const add = (a: string, b: string, kind: Kind, dim: string | null, link: FeatureLink) => {
     if (a === b) return;
     if (!acc.has(a)) acc.set(a, new Map());
     const m = acc.get(a)!;
-    const cur = m.get(b) ?? { kind, dims: new Set<string>(), n: 0 };
+    const cur = m.get(b) ?? { kind, dims: new Set<string>(), n: 0, quotes: [] };
     // 强度取最强的一条：同一对地区既被说「相似」又被说「要区分」，按要区分算
     if (KIND_RANK[kind] < KIND_RANK[cur.kind]) cur.kind = kind;
     if (dim) cur.dims.add(dim);
     cur.n++;
+    if (link.text) {
+      // 同一 (slug, anchor) 只留一条原话——A 段一条 link 出现多个 to 时，每个 to 各
+      // 收到同一份 quotes，复读一段一样的「在 X 也常见」没意义
+      const dup = cur.quotes.some(
+        (q) => q.src?.slug === link.src?.slug && q.src?.anchor === link.src?.anchor,
+      );
+      if (!dup) cur.quotes.push({ text: link.text, src: link.src ?? null, dim });
+    }
     m.set(b, cur);
   };
 
   for (const l of data.links) {
     for (const t of l.to) {
-      add(l.from, t, l.kind, l.dim);
-      add(t, l.from, l.kind, l.dim);
+      add(l.from, t, l.kind, l.dim, l);
+      add(t, l.from, l.kind, l.dim, l);
     }
     // 一条关系里有多个 to（「意大利、希腊和西班牙也有」）时，那几个地区之间
     // **不**互相连——作者说的是它们各自与本国相同，没说它们彼此像
@@ -207,6 +238,7 @@ export function relatedIndex(data: RelationSource): Map<string, RelatedRegion[]>
           .sort((a, b) => (order.get(a) ?? 99) - (order.get(b) ?? 99))
           .map((d) => dimName.get(d) ?? d),
         n: v.n,
+        quotes: v.quotes,
       });
     }
     list.sort(

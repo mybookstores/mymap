@@ -198,12 +198,16 @@ ok(
 );
 const rel = await p.locator('[data-meta-rel] li').count();
 ok(rel === (nbr.get(PROFILE)?.size ?? 0), `相似/易混列出 ${rel} 个（脚本自己数的是 ${nbr.get(PROFILE)?.size ?? 0}）`);
-const relLabels = await p.locator('[data-meta-rel] li span:nth-child(2)').evaluateAll((els) =>
-  [...new Set(els.map((e) => e.innerText.trim()))],
+// 分组按关系类型分三段，段上的 data-meta-rel-group 等于 KIND_LABEL 的 key。
+// 探针不用再钻到 li 里去看 span——版面改了选择器就跟着挂，关系类型写在了
+// 分组 div 上更直白。
+const relLabels = await p.locator('[data-meta-rel-group]').evaluateAll((els) =>
+  [...new Set(els.map((e) => e.dataset.metaRelGroup))],
 );
 ok(
-  relLabels.every((t) => ['需区分', '相似', '也有'].includes(t)),
-  `关系用词只有三种（实到 ${relLabels.join('/')}）`,
+  relLabels.every((k) => ['confusable', 'similar', 'same'].includes(k)) &&
+    (relLabels.includes('confusable') || relLabels.includes('similar') || relLabels.includes('same')),
+  `关系类型只分 confusable / similar / same 三段（实到 ${relLabels.join('/')}）`,
 );
 // 点其中一个相关地区，跳到它自己的画像
 const relFirst = await p.locator('[data-meta-rel] li button').first().innerText();
@@ -260,7 +264,7 @@ const gotShared = await p.locator('[data-meta-shared] li button').evaluateAll((e
   els.map((e) => ({
     code: e.dataset.sharedCode,
     n: Number(e.dataset.sharedN),
-    label: e.querySelectorAll('span')[1]?.textContent?.trim() ?? '',
+    label: e.dataset.sharedLabel ?? '',
   })),
 );
 console.log(
