@@ -1099,6 +1099,187 @@
         "anchor": "人文",
         "heading": "人文"
       }
+    },
+    {
+      "c": "310000",
+      "v": [
+        "甚少设护栏"
+      ],
+      "text": "除陈海公路、向化公路及堡镇、陈家镇及东滩区域的公路外，其余公路均没有公路隔离栏、防护栏",
+      "src": {
+        "slug": "chongming",
+        "anchor": "2-交通设施及道路-命名-特点",
+        "heading": "2.交通设施及道路命名特点"
+      }
+    },
+    {
+      "c": "450000",
+      "v": [
+        "带地方图案"
+      ],
+      "text": "宁明县有世界文化遗产花山岩画，宁明大桥护栏上有花山岩画的图案",
+      "src": {
+        "slug": "guangxi",
+        "anchor": "崇左市",
+        "heading": "崇左市"
+      }
+    },
+    {
+      "c": "500000",
+      "v": [
+        "蓝白配色"
+      ],
+      "text": "万州有标准的重庆蓝白护栏",
+      "src": {
+        "slug": "a_deconstructed_chongqing",
+        "anchor": "万州区",
+        "heading": "万州区"
+      }
+    },
+    {
+      "c": "CL",
+      "v": [
+        "白色护栏",
+        "橙色护栏"
+      ],
+      "text": "4代覆盖部分有沙土和小岩石，遥远的山脊，偶尔还有白色和橙色的护栏",
+      "src": {
+        "slug": "a_learnable_chile",
+        "anchor": "洛斯弗拉门戈斯国家保护区-reserva-nacional-los-flamenco",
+        "heading": "洛斯弗拉门戈斯国家保护区"
+      }
+    },
+    {
+      "c": "CL",
+      "v": [
+        "木质护栏"
+      ],
+      "text": "铺装的部分使用三层木制护栏",
+      "src": {
+        "slug": "a_learnable_chile",
+        "anchor": "v-69-科查莫-cochamó-段",
+        "heading": "V-69 科查莫段"
+      }
+    },
+    {
+      "c": "CN",
+      "v": [
+        "蓝白配色"
+      ],
+      "text": "重庆地标建筑来福士，蓝白色护栏也是重庆最重要、最基础的meta之一",
+      "src": {
+        "slug": "china_beginners_guide",
+        "anchor": "第五章-综合运用",
+        "heading": "第五章 综合运用"
+      }
+    },
+    {
+      "c": "CN",
+      "v": [
+        "蓝白配色"
+      ],
+      "text": "重庆广泛分布着易于识别的蓝、白相间道路护栏",
+      "src": {
+        "slug": "china_match_beginner",
+        "anchor": "西南地区",
+        "heading": "西南地区"
+      }
+    },
+    {
+      "c": "NP",
+      "v": [
+        "混凝土护栏"
+      ],
+      "text": "带深色混凝土护栏",
+      "src": {
+        "slug": "nepal",
+        "anchor": "建筑",
+        "heading": "建筑"
+      }
+    },
+    {
+      "c": "PE",
+      "v": [
+        "黄黑条纹"
+      ],
+      "text": "道路状况良好，沿线分布着防护栏，护栏上有黄黑相间的标识",
+      "src": {
+        "slug": "peru_region_guessing_guide",
+        "anchor": "普诺-1",
+        "heading": "普诺 1"
+      }
+    },
+    {
+      "c": "PE",
+      "v": [
+        "黄黑条纹"
+      ],
+      "text": "它是一条质量良好的铺装道路，沿线有大量防撞桩，护栏上带有黄黑相间的标识",
+      "src": {
+        "slug": "peru_region_guessing_guide",
+        "anchor": "库斯科-1",
+        "heading": "库斯科 1"
+      }
+    },
+    {
+      "c": "PH",
+      "v": [
+        "黄色护栏"
+      ],
+      "text": "带有黄色柱子的护栏在班乃岛、内格罗斯岛和宿雾岛最为常见",
+      "src": {
+        "slug": "the_philippines_guide_2025",
+        "anchor": "基础设施",
+        "heading": "基础设施"
+      }
+    },
+    {
+      "c": "PH",
+      "v": [
+        "黄黑条纹"
+      ],
+      "text": "黄黑条纹的护栏和路障块常见于科迪勒拉行政区和宿雾岛",
+      "src": {
+        "slug": "the_philippines_guide_2025",
+        "anchor": "基础设施",
+        "heading": "基础设施"
+      }
+    },
+    {
+      "c": "PT",
+      "v": [
+        "黄黑条纹"
+      ],
+      "text": "高原以东的道路可以通过其独特的山形和路边黑黄相间的护栏辨认出来",
+      "src": {
+        "slug": "madeira",
+        "anchor": "第二部分-地区特点",
+        "heading": "第二部分 地区特点"
+      }
+    },
+    {
+      "c": "RU",
+      "v": [
+        "黑白条纹"
+      ],
+      "text": "这种黑白相间的护栏较为常见",
+      "src": {
+        "slug": "a_learnable_russia_supplementary_guide",
+        "anchor": "判断技巧-36",
+        "heading": "判断技巧 36"
+      }
+    },
+    {
+      "c": "TR",
+      "v": [
+        "绿色护栏"
+      ],
+      "text": "布尔萨的几种其他基础设施，如围栏和护栏，也可能是绿色的",
+      "src": {
+        "slug": "turkey",
+        "anchor": "第三步-聚焦",
+        "heading": "第三步 聚焦"
+      }
     }
   ]
 }
