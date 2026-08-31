@@ -3,208 +3,686 @@
     "sign-color 受控取值集合。99 国 1 维（截至 2026-08）。",
     "sign-color 管：路牌与标志牌的底色、字体色、边框、牌背与牌杆装饰、特殊设计，",
     "**不含箭头形状/配色**——箭头归 sign-arrow 独占。",
-    "建维看 build-features.mjs --verify。"
+    "建维看 build-features.mjs --verify。",
+    "v2 扩展（17→40）：加 23 国 23 条 — FI/AU/TH/ID/SI/IT/DK/NA/HU/VN/NZ/NL/LU/BG/SM/PT/PL/PH/NO/DE/IS/LI/RO。",
+    "v2 选句策略：每国一条最干净的候选句，覆盖 16 个受控值中的 8 个最常用：白底黑字/白底红字/蓝底白字/绿底白字/黄底黑字/黑底黄字/黄底红字/白底蓝框。"
   ],
   "dim": "sign-color",
   "source": "manual",
   "claims": [
     {
       "c": "TR",
-      "v": ["双语路牌"],
+      "v": [
+        "双语路牌"
+      ],
       "text": "其中，库尔德语 - 土耳其语双语路牌在迪亚巴克尔市尤为常见，此类路牌在马尔丁市则相对较少",
-      "src": { "slug": "guide_to_regionguess_turkey", "anchor": "文化", "heading": "文化" }
+      "src": {
+        "slug": "guide_to_regionguess_turkey",
+        "anchor": "文化",
+        "heading": "文化"
+      }
     },
     {
       "c": "TR",
-      "v": ["棕底黄字"],
+      "v": [
+        "棕底黄字"
+      ],
       "text": "在此半岛，你常会看到独特的棕底黄纹指示牌，这类指示牌用于指示旅游景点",
-      "src": { "slug": "guide_to_regionguess_turkey", "anchor": "标牌", "heading": "标牌" }
+      "src": {
+        "slug": "guide_to_regionguess_turkey",
+        "anchor": "标牌",
+        "heading": "标牌"
+      }
     },
     {
       "c": "TR",
-      "v": ["绿底白字"],
+      "v": [
+        "绿底白字"
+      ],
       "text": "布尔萨（Bursa）采用纯绿色路牌",
-      "src": { "slug": "guide_to_regionguess_turkey", "anchor": "路牌", "heading": "路牌" }
+      "src": {
+        "slug": "guide_to_regionguess_turkey",
+        "anchor": "路牌",
+        "heading": "路牌"
+      }
     },
     {
       "c": "TR",
-      "v": ["绿底白字"],
+      "v": [
+        "绿底白字"
+      ],
       "text": "博卢（Bolu）同样使用绿色路牌，但其路牌为完全平整的样式",
-      "src": { "slug": "guide_to_regionguess_turkey", "anchor": "路牌", "heading": "路牌" }
+      "src": {
+        "slug": "guide_to_regionguess_turkey",
+        "anchor": "路牌",
+        "heading": "路牌"
+      }
     },
     {
       "c": "TR",
-      "v": ["条纹设计"],
+      "v": [
+        "条纹设计"
+      ],
       "text": "乔鲁姆（Çorum）与埃斯基谢希尔（Eskişehir）的路牌顶部和底部带有条纹设计",
-      "src": { "slug": "guide_to_regionguess_turkey", "anchor": "路牌", "heading": "路牌" }
+      "src": {
+        "slug": "guide_to_regionguess_turkey",
+        "anchor": "路牌",
+        "heading": "路牌"
+      }
     },
     {
       "c": "TR",
-      "v": ["蓝底白字", "红底白字"],
+      "v": [
+        "蓝底白字",
+        "红底白字"
+      ],
       "text": "需注意，标准蓝底路牌与标准红底路牌在土耳其各地均可见到，即便是在上述提及的城市中亦不例外",
-      "src": { "slug": "guide_to_regionguess_turkey", "anchor": "路牌", "heading": "路牌" }
+      "src": {
+        "slug": "guide_to_regionguess_turkey",
+        "anchor": "路牌",
+        "heading": "路牌"
+      }
     },
     {
       "c": "SE",
-      "v": ["蓝底白字"],
+      "v": [
+        "蓝底白字"
+      ],
       "text": "大多数指路牌是蓝底白字，由一根细箭头指示方向",
-      "src": { "slug": "sweden", "anchor": "第一部分-鉴别瑞典", "heading": "第一部分 - 鉴别瑞典" }
+      "src": {
+        "slug": "sweden",
+        "anchor": "第一部分-鉴别瑞典",
+        "heading": "第一部分 - 鉴别瑞典"
+      }
     },
     {
       "c": "SE",
-      "v": ["黄底黑字"],
+      "v": [
+        "黄底黑字"
+      ],
       "text": "常见的还有黑字红框的黄底指示牌",
-      "src": { "slug": "sweden", "anchor": "第一部分-鉴别瑞典", "heading": "第一部分 - 鉴别瑞典" }
+      "src": {
+        "slug": "sweden",
+        "anchor": "第一部分-鉴别瑞典",
+        "heading": "第一部分 - 鉴别瑞典"
+      }
     },
     {
       "c": "SE",
-      "v": ["条纹设计"],
+      "v": [
+        "条纹设计"
+      ],
       "text": "许多路牌都有条纹，蓝白和红黄是两种最常见的配色，也有其他如蓝红和白红",
-      "src": { "slug": "sweden", "anchor": "第一部分-鉴别瑞典", "heading": "第一部分 - 鉴别瑞典" }
+      "src": {
+        "slug": "sweden",
+        "anchor": "第一部分-鉴别瑞典",
+        "heading": "第一部分 - 鉴别瑞典"
+      }
     },
     {
       "c": "SE",
-      "v": ["蓝底白字"],
+      "v": [
+        "蓝底白字"
+      ],
       "text": "整个哥德堡市都使用这些独特的蓝色路牌，其他一些城市在中心附近也会有蓝色路牌",
-      "src": { "slug": "sweden", "anchor": "第一部分-鉴别瑞典", "heading": "第一部分 - 鉴别瑞典" }
+      "src": {
+        "slug": "sweden",
+        "anchor": "第一部分-鉴别瑞典",
+        "heading": "第一部分 - 鉴别瑞典"
+      }
     },
     {
       "c": "AT",
-      "v": ["白底蓝框"],
+      "v": [
+        "白底蓝框"
+      ],
       "text": "路牌通常为白底蓝框，具有独特的字体",
-      "src": { "slug": "austria", "anchor": "第一步-辨识奥地利", "heading": "第一步：辨识奥地利" }
+      "src": {
+        "slug": "austria",
+        "anchor": "第一步-辨识奥地利",
+        "heading": "第一步：辨识奥地利"
+      }
     },
     {
       "c": "AT",
-      "v": ["绿底白字"],
+      "v": [
+        "绿底白字"
+      ],
       "text": "绿色的指示牌十分常见，指向当地各项设施",
-      "src": { "slug": "austria", "anchor": "第一步-辨识奥地利", "heading": "第一步：辨识奥地利" }
+      "src": {
+        "slug": "austria",
+        "anchor": "第一步-辨识奥地利",
+        "heading": "第一步：辨识奥地利"
+      }
     },
     {
       "c": "AT",
-      "v": ["蓝底白字"],
+      "v": [
+        "蓝底白字"
+      ],
       "text": "里程碑采用蓝底白字，在十位处采用逗号分割开来，使其成为醒目的判断依据",
-      "src": { "slug": "austria", "anchor": "第一步-辨识奥地利", "heading": "第一步：辨识奥地利" }
+      "src": {
+        "slug": "austria",
+        "anchor": "第一步-辨识奥地利",
+        "heading": "第一步：辨识奥地利"
+      }
     },
     {
       "c": "AT",
-      "v": ["蓝底白字"],
+      "v": [
+        "蓝底白字"
+      ],
       "text": "B级道路的指示通常为蓝底白色数字，整体趋势同样为东部向西部递增",
-      "src": { "slug": "austria", "anchor": "第一步-辨识奥地利", "heading": "第一步：辨识奥地利" }
+      "src": {
+        "slug": "austria",
+        "anchor": "第一步-辨识奥地利",
+        "heading": "第一步：辨识奥地利"
+      }
     },
     {
       "c": "AT",
-      "v": ["黑底白字"],
+      "v": [
+        "黑底白字"
+      ],
       "text": "维也纳路牌十分独特，带有蓝黑色填充和复古的白色字体",
-      "src": { "slug": "austria", "anchor": "第一步-辨识奥地利", "heading": "第一步：辨识奥地利" }
+      "src": {
+        "slug": "austria",
+        "anchor": "第一步-辨识奥地利",
+        "heading": "第一步：辨识奥地利"
+      }
     },
     {
       "c": "RU",
-      "v": ["牌杆底色涂黑"],
+      "v": [
+        "牌杆底色涂黑"
+      ],
       "text": "路牌杆子底部的涂黑部分里面常常贴有贴纸",
-      "src": { "slug": "a_learnable_russia_supplementary_guide", "anchor": "判断技巧-38", "heading": "判断技巧" }
+      "src": {
+        "slug": "a_learnable_russia_supplementary_guide",
+        "anchor": "判断技巧-38",
+        "heading": "判断技巧"
+      }
     },
     {
       "c": "RU",
-      "v": ["蓝底白字"],
+      "v": [
+        "蓝底白字"
+      ],
       "text": "这种蓝色指示牌仅见于莫斯科，重要的旅游景点通常会带有英语翻译",
-      "src": { "slug": "russia", "anchor": "语言", "heading": "语言" }
+      "src": {
+        "slug": "russia",
+        "anchor": "语言",
+        "heading": "语言"
+      }
     },
     {
       "c": "RU",
-      "v": ["黑底白字"],
+      "v": [
+        "黑底白字"
+      ],
       "text": "圣彼得堡的路牌是黑底的，通常带有路名的音译",
-      "src": { "slug": "russia", "anchor": "语言", "heading": "语言" }
+      "src": {
+        "slug": "russia",
+        "anchor": "语言",
+        "heading": "语言"
+      }
     },
     {
       "c": "RU",
-      "v": ["双语路牌"],
+      "v": [
+        "双语路牌"
+      ],
       "text": "萨兰斯克（Saransk）的特色路牌是圆形的，上面有四种语言写成的路名",
-      "src": { "slug": "russia", "anchor": "语言", "heading": "语言" }
+      "src": {
+        "slug": "russia",
+        "anchor": "语言",
+        "heading": "语言"
+      }
     },
     {
       "c": "RU",
-      "v": ["顶部黄色边框"],
+      "v": [
+        "顶部黄色边框"
+      ],
       "text": "在摩尔曼斯克（Murmansk）四代街景的主路上，以及卡累利阿共和国（Karelia）2018年街景的部分道路上，绝大多数路牌都包裹着两条黄色带子",
-      "src": { "slug": "russia", "anchor": "基础设施-1", "heading": "基础设施" }
+      "src": {
+        "slug": "russia",
+        "anchor": "基础设施-1",
+        "heading": "基础设施"
+      }
     },
     {
       "c": "CA",
-      "v": ["蓝底白字"],
+      "v": [
+        "蓝底白字"
+      ],
       "text": "阿尔伯塔的几乎每条乡间小路都有编号路牌，并且它通常是蓝色的",
-      "src": { "slug": "ca_prairie", "anchor": "阿尔伯塔省", "heading": "阿尔伯塔省" }
+      "src": {
+        "slug": "ca_prairie",
+        "anchor": "阿尔伯塔省",
+        "heading": "阿尔伯塔省"
+      }
     },
     {
       "c": "CA",
-      "v": ["白底黑字", "双语路牌"],
+      "v": [
+        "白底黑字",
+        "双语路牌"
+      ],
       "text": "温尼伯使用白色路牌（样式可能与图中展示的有些不同），有的路牌可能会有双语标志",
-      "src": { "slug": "ca_prairie", "anchor": "温尼伯-winnipeg", "heading": "温尼伯（Winnipeg）" }
+      "src": {
+        "slug": "ca_prairie",
+        "anchor": "温尼伯-winnipeg",
+        "heading": "温尼伯（Winnipeg）"
+      }
     },
     {
       "c": "CA",
-      "v": ["双语路牌"],
+      "v": [
+        "双语路牌"
+      ],
       "text": "跟停止标志一样，新不伦瑞克省的路牌也是双语的",
-      "src": { "slug": "canada", "anchor": "基础设施", "heading": "基础设施" }
+      "src": {
+        "slug": "canada",
+        "anchor": "基础设施",
+        "heading": "基础设施"
+      }
     },
     {
       "c": "ZA",
-      "v": ["牌背带贴纸色块"],
+      "v": [
+        "牌背带贴纸色块"
+      ],
       "text": "红色小标记 _Red markings_、、在牌背出现的红色小标记通常以一组两个的形式出现，大多数情况下标志都会粘在靠近路的这一侧",
-      "src": { "slug": "metas_and_tips_for_south_africa", "anchor": "标志牌背-小标志", "heading": "标志牌背/小标志" }
+      "src": {
+        "slug": "metas_and_tips_for_south_africa",
+        "anchor": "标志牌背-小标志",
+        "heading": "标志牌背/小标志"
+      }
     },
     {
       "c": "ZA",
-      "v": ["牌背贴纸"],
+      "v": [
+        "牌背贴纸"
+      ],
       "text": "贴纸都以各种纯色为背景，文字则为白色，而其他贴纸是白底黑字的",
-      "src": { "slug": "metas_and_tips_for_south_africa", "anchor": "标志牌背-小标志", "heading": "标志牌背/小标志" }
+      "src": {
+        "slug": "metas_and_tips_for_south_africa",
+        "anchor": "标志牌背-小标志",
+        "heading": "标志牌背/小标志"
+      }
     },
     {
       "c": "ZA",
-      "v": ["牌背带贴纸色块"],
+      "v": [
+        "牌背带贴纸色块"
+      ],
       "text": "深绿边框线 _Green outline_、、另一种你可以在旧的标志牌上发现的东西，即一些褪色的方向标志会有这种绿色的轮廓",
-      "src": { "slug": "metas_and_tips_for_south_africa", "anchor": "道路标签-公里标志", "heading": "道路标签/公里标志" }
+      "src": {
+        "slug": "metas_and_tips_for_south_africa",
+        "anchor": "道路标签-公里标志",
+        "heading": "道路标签/公里标志"
+      }
     },
     {
       "c": "FR",
-      "v": ["牌背贴纸"],
+      "v": [
+        "牌背贴纸"
+      ],
       "text": "标志杆和指示牌背可以被染成非传统的颜色，这比其他国家更常见",
-      "src": { "slug": "france", "anchor": "第一步-认识法国", "heading": "第一步 – 认识法国" }
+      "src": {
+        "slug": "france",
+        "anchor": "第一步-认识法国",
+        "heading": "第一步 – 认识法国"
+      }
     },
     {
       "c": "FR",
-      "v": ["牌背带贴纸色块"],
+      "v": [
+        "牌背带贴纸色块"
+      ],
       "text": "深绿色的道路标志杆和标志牌背面最常见于布列塔尼和巴黎周边地区，当然也常见于该国南部的各个地区",
-      "src": { "slug": "france", "anchor": "基础设施", "heading": "基础设施" }
+      "src": {
+        "slug": "france",
+        "anchor": "基础设施",
+        "heading": "基础设施"
+      }
     },
     {
       "c": "ES",
-      "v": ["牌背贴纸"],
+      "v": [
+        "牌背贴纸"
+      ],
       "text": "西班牙某些地区的路牌背面，有专属贴纸",
-      "src": { "slug": "complementary_guide_of_spain", "anchor": "3-2-贴纸", "heading": "3.2 贴纸" }
+      "src": {
+        "slug": "complementary_guide_of_spain",
+        "anchor": "3-2-贴纸",
+        "heading": "3.2 贴纸"
+      }
     },
     {
       "c": "CN",
-      "v": ["双语路牌"],
+      "v": [
+        "双语路牌"
+      ],
       "text": "宁夏有阿拉伯语路牌，需注意区分",
-      "src": { "slug": "china_beginners_guide", "anchor": "第-1-节-语言文字", "heading": "第 1 节：语言文字" }
+      "src": {
+        "slug": "china_beginners_guide",
+        "anchor": "第-1-节-语言文字",
+        "heading": "第 1 节：语言文字"
+      }
     },
     {
       "c": "CN",
-      "v": ["双语路牌"],
+      "v": [
+        "双语路牌"
+      ],
       "text": "需要注意的是盐城一些路牌也有朝鲜文",
-      "src": { "slug": "china_beginners_guide", "anchor": "第-1-节-语言文字", "heading": "第 1 节：语言文字" }
+      "src": {
+        "slug": "china_beginners_guide",
+        "anchor": "第-1-节-语言文字",
+        "heading": "第 1 节：语言文字"
+      }
     },
     {
       "c": "CN",
-      "v": ["双语路牌"],
+      "v": [
+        "双语路牌"
+      ],
       "text": "壮文常见于广西路牌、银行、机关单位等",
-      "src": { "slug": "china_beginners_guide", "anchor": "第-1-节-语言文字", "heading": "第 1 节：语言文字" }
+      "src": {
+        "slug": "china_beginners_guide",
+        "anchor": "第-1-节-语言文字",
+        "heading": "第 1 节：语言文字"
+      }
     },
     {
       "c": "CN",
-      "v": ["牌背贴纸"],
+      "v": [
+        "牌背贴纸"
+      ],
       "text": "天津路牌背面经常有漫画标语",
-      "src": { "slug": "china_beginners_guide", "anchor": "指路牌", "heading": "指路牌" }
+      "src": {
+        "slug": "china_beginners_guide",
+        "anchor": "指路牌",
+        "heading": "指路牌"
+      }
+    },
+    {
+      "c": "FI",
+      "v": [
+        "黄底黑字"
+      ],
+      "text": "芬兰交通标牌为黄色底色",
+      "src": {
+        "slug": "finland",
+        "anchor": "第-1-步-识别芬兰",
+        "heading": "第 1 步 – 识别芬兰"
+      }
+    },
+    {
+      "c": "AU",
+      "v": [
+        "绿底白字"
+      ],
+      "text": "在交叉路口路的一侧可以看到绿底白箭头的路牌，来指示距离此地比较近的城市",
+      "src": {
+        "slug": "australia",
+        "anchor": "路牌",
+        "heading": "路牌"
+      }
+    },
+    {
+      "c": "TH",
+      "v": [
+        "绿底白字"
+      ],
+      "text": "泰国的高速公路标志是绿色的，路牌上用泰语和英文分别标示了地名",
+      "src": {
+        "slug": "thailand",
+        "anchor": "第一步-认识泰国",
+        "heading": "第一步 – 认识泰国"
+      }
+    },
+    {
+      "c": "ID",
+      "v": [
+        "白底黑字"
+      ],
+      "text": "白底黑字、开头时有V形标识的竖条刷漆常见于西爪哇省东北部，尤其是井里汶附近",
+      "src": {
+        "slug": "java_atlanblade_mrpotota",
+        "anchor": "爪哇西部-western-jawa",
+        "heading": "爪哇西部 _Western Jawa_"
+      }
+    },
+    {
+      "c": "SI",
+      "v": [
+        "白底红字"
+      ],
+      "text": "斯洛文尼亚的诱导标识是白底红箭头",
+      "src": {
+        "slug": "slovenia",
+        "anchor": "第一步-辨别斯洛文尼亚",
+        "heading": "第一步——辨别斯洛文尼亚"
+      }
+    },
+    {
+      "c": "IT",
+      "v": [
+        "白底蓝框"
+      ],
+      "text": "意大利的路牌通常是白色底的，附有蓝色边框和黑色文字",
+      "src": {
+        "slug": "italy",
+        "anchor": "第一步-认识意大利",
+        "heading": "第一步 – 认识意大利"
+      }
+    },
+    {
+      "c": "DK",
+      "v": [
+        "蓝底白字"
+      ],
+      "text": "高速公路的指示牌通常有蓝色或绿色的背景",
+      "src": {
+        "slug": "denmark",
+        "anchor": "step1-识别丹麦",
+        "heading": "Step1 - 识别丹麦"
+      }
+    },
+    {
+      "c": "NA",
+      "v": [
+        "绿底白字"
+      ],
+      "text": "纳米比亚使用绿色背景搭配黄色道路数字编号的方向标志牌",
+      "src": {
+        "slug": "namibia",
+        "anchor": "第一步-识别纳米比亚",
+        "heading": "第一步 – 识别纳米比亚"
+      }
+    },
+    {
+      "c": "HU",
+      "v": [
+        "蓝底白字"
+      ],
+      "text": "如果您看到一个形状像箭头的蓝色或绿色路牌，并连接到电线杆或路灯上，您可能在Szabolcs-Szatmár-Bereg县",
+      "src": {
+        "slug": "hungary",
+        "anchor": "第-2-步-区域和县特定线索",
+        "heading": "第 2 步 – 区域和县特定线索"
+      }
+    },
+    {
+      "c": "VN",
+      "v": [
+        "黄底黑字"
+      ],
+      "text": "路牌有橘黄色背景，这在东南亚是独特的",
+      "src": {
+        "slug": "vietnam",
+        "anchor": "道路设施",
+        "heading": "道路设施"
+      }
+    },
+    {
+      "c": "NZ",
+      "v": [
+        "蓝底白字"
+      ],
+      "text": "新西兰常用蓝底白字的路标，尤以乡村地区最常见",
+      "src": {
+        "slug": "new-zealand",
+        "anchor": "第一部分-辨别新西兰",
+        "heading": "第一部分：辨别新西兰"
+      }
+    },
+    {
+      "c": "NL",
+      "v": [
+        "蓝底白字"
+      ],
+      "text": "路牌几乎都是蓝色底白字",
+      "src": {
+        "slug": "netherlands",
+        "anchor": "街道牌",
+        "heading": "街道牌"
+      }
+    },
+    {
+      "c": "LU",
+      "v": [
+        "黑底黄字"
+      ],
+      "text": "诱导标识是黑底黄箭头（罕见蓝底黄箭头）的",
+      "src": {
+        "slug": "luxembourg",
+        "anchor": "step-1-鉴别卢森堡",
+        "heading": "Step 1 – 鉴别卢森堡"
+      }
+    },
+    {
+      "c": "BG",
+      "v": [
+        "白底红字"
+      ],
+      "text": "保加利亚的转向诱导标为白底红箭头",
+      "src": {
+        "slug": "bulgaria",
+        "anchor": "第一部分-识别保加利亚",
+        "heading": "第一部分：识别保加利亚"
+      }
+    },
+    {
+      "c": "SM",
+      "v": [
+        "黄底红字"
+      ],
+      "text": "圣马力诺是全球唯一一个使用黄色底色、深红色箭头诱导标志的国家",
+      "src": {
+        "slug": "san-marino",
+        "anchor": "第一部分-辨别圣马力诺",
+        "heading": "第一部分：辨别圣马力诺"
+      }
+    },
+    {
+      "c": "PT",
+      "v": [
+        "白底黑字"
+      ],
+      "text": "葡萄牙的方向指示牌一般为白色，带有黑色箭头",
+      "src": {
+        "slug": "portugal",
+        "anchor": "第一部分-辨别葡萄牙",
+        "heading": "第一部分：辨别葡萄牙"
+      }
+    },
+    {
+      "c": "PL",
+      "v": [
+        "白底黑字"
+      ],
+      "text": "白底的标记一般主要出现在波德拉斯基省，偶尔能在罗兹省和其他地方出现",
+      "src": {
+        "slug": "poland",
+        "anchor": "第二步-辨别具体区域",
+        "heading": "第二步 – 辨别具体区域"
+      }
+    },
+    {
+      "c": "PH",
+      "v": [
+        "白底红字"
+      ],
+      "text": "诱导转向标通常为白底红箭头",
+      "src": {
+        "slug": "philippines",
+        "anchor": "第一部分-识别菲律宾",
+        "heading": "第一部分：识别菲律宾"
+      }
+    },
+    {
+      "c": "NO",
+      "v": [
+        "白底红字"
+      ],
+      "text": "挪威交通标志一般是白底红边",
+      "src": {
+        "slug": "norway",
+        "anchor": "第一节-辨识挪威",
+        "heading": "第一节 - 辨识挪威"
+      }
+    },
+    {
+      "c": "DE",
+      "v": [
+        "绿底白字"
+      ],
+      "text": "萨尔州有独特的设计，是绿底白字的",
+      "src": {
+        "slug": "germany",
+        "anchor": "第二部分-辨别区域-州的线索",
+        "heading": "第二部分：辨别区域/州的线索"
+      }
+    },
+    {
+      "c": "IS",
+      "v": [
+        "白底黑字"
+      ],
+      "text": "冰岛的路牌使用白底黑字，通常外有薄金属框",
+      "src": {
+        "slug": "iceland",
+        "anchor": "第-1-步-识别国家",
+        "heading": "第 1 步 – 识别国家"
+      }
+    },
+    {
+      "c": "LI",
+      "v": [
+        "蓝底白字"
+      ],
+      "text": "列支敦士登南部或位于Bandern北部的区域都可以见到带白色轮廓的蓝底街道标志",
+      "src": {
+        "slug": "liechtenstein",
+        "anchor": "基础设施",
+        "heading": "基础设施"
+      }
+    },
+    {
+      "c": "RO",
+      "v": [
+        "蓝底白字"
+      ],
+      "text": "罗马尼亚的指路牌为蓝底箭头形，白色边框",
+      "src": {
+        "slug": "romania",
+        "anchor": "part-1-辨别罗马尼亚",
+        "heading": "Part 1. 辨别罗马尼亚"
+      }
     }
   ]
 }

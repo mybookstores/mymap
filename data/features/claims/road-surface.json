@@ -4,130 +4,542 @@
     "管：路面材质（沥青/水泥/混凝土）+ 铺装状态（铺装/未铺装）+ 特殊景观（沙漠/红土/砂石/砾石）。",
     "road-surface 与 soil 边界：road-surface 管路面上，soil 管路旁土壤/红土景观。",
     "路旁红土 → soil；路面是红土路 → road-surface（未铺装土路）。",
-    "建维看 build-features.mjs --verify。"
+    "建维看 build-features.mjs --verify。",
+    "v2 扩展（6→30）：加 24 国 24 条 — US/KG/ID/BO/MN/BW/ES/UG/TR/KZ/RW/OM/CA/SE/MX/BR/CR/VN/TH/JO/KE/KH/FI/GT。",
+    "v2 选句策略：每国一条最干净的候选句，覆盖沥青/水泥/混凝土/红土/砾石/未铺装/沥青泛红 7 个受控值。",
+    "v2 数据自检：每条都过了 node scripts/build-features.mjs --verify 地区码/mapping/raw 锚点/v 取值。"
   ],
   "dim": "road-surface",
   "source": "manual",
   "claims": [
     {
       "c": "NA",
-      "v": ["未铺装土路"],
+      "v": [
+        "未铺装土路"
+      ],
       "text": "戈巴比斯位于沙漠中，城中道路呈南-北走向的网格状分布，红色的土壤散布于周围的景观与街道，街道通常未铺装",
-      "src": { "slug": "namibia", "anchor": "第三步-聚焦", "heading": "第三步 – 聚焦" }
+      "src": {
+        "slug": "namibia",
+        "anchor": "第三步-聚焦",
+        "heading": "第三步 – 聚焦"
+      }
     },
     {
       "c": "NA",
-      "v": ["沥青路"],
+      "v": [
+        "沥青路"
+      ],
       "text": "位于该国南部边境附近城镇Noordoewer与Aussenkehr之间的铺装过的主干道上的街景车没有被模糊处理",
-      "src": { "slug": "namibia", "anchor": "section-1", "heading": "" }
+      "src": {
+        "slug": "namibia",
+        "anchor": "section-1",
+        "heading": ""
+      }
     },
     {
       "c": "NA",
-      "v": ["沥青路"],
+      "v": [
+        "沥青路"
+      ],
       "text": "其他位于首都温得和克南部且值得注意的铺装过的道路有C20，C22（戈巴比斯Gobabis的南边部分）以及C23",
-      "src": { "slug": "namibia", "anchor": "section-1", "heading": "" }
+      "src": {
+        "slug": "namibia",
+        "anchor": "section-1",
+        "heading": ""
+      }
     },
     {
       "c": "NA",
-      "v": ["沥青路"],
+      "v": [
+        "沥青路"
+      ],
       "text": "Grunau（位于Karasburg北边）南边的一段B1是一条看起来非常荒凉的铺装的路",
-      "src": { "slug": "namibia", "anchor": "第三步-聚焦", "heading": "第三步 – 聚焦" }
+      "src": {
+        "slug": "namibia",
+        "anchor": "第三步-聚焦",
+        "heading": "第三步 – 聚焦"
+      }
     },
     {
       "c": "NA",
-      "v": ["沥青路"],
+      "v": [
+        "沥青路"
+      ],
       "text": "Mariental和Rehoboth之间的这一部分B1可以通型干旱草原景观，铺装的路面和东南-西北的道路角度来认出",
-      "src": { "slug": "namibia", "anchor": "第三步-聚焦", "heading": "第三步 – 聚焦" }
+      "src": {
+        "slug": "namibia",
+        "anchor": "第三步-聚焦",
+        "heading": "第三步 – 聚焦"
+      }
     },
     {
       "c": "NG",
-      "v": ["沥青路"],
+      "v": [
+        "沥青路"
+      ],
       "text": "路均为沥青路，周边全是荒地(没有任何人造建筑物在路旁)，可以在西北看到连绵的小山",
-      "src": { "slug": "nigeria_teutonique", "anchor": "联邦首都区-核心-fct", "heading": "联邦首都区 核心 (FCT)" }
+      "src": {
+        "slug": "nigeria_teutonique",
+        "anchor": "联邦首都区-核心-fct",
+        "heading": "联邦首都区 核心 (FCT)"
+      }
     },
     {
       "c": "NG",
-      "v": ["未铺装土路"],
+      "v": [
+        "未铺装土路"
+      ],
       "text": "比起Kubwa会更加乡下化，杂草丛生，路面基本无铺装",
-      "src": { "slug": "nigeria_teutonique", "anchor": "联邦首都区-核心-fct", "heading": "联邦首都区 核心 (FCT)" }
+      "src": {
+        "slug": "nigeria_teutonique",
+        "anchor": "联邦首都区-核心-fct",
+        "heading": "联邦首都区 核心 (FCT)"
+      }
     },
     {
       "c": "NG",
-      "v": ["沥青路"],
+      "v": [
+        "沥青路"
+      ],
       "text": "沥青路面，但有时会有许多泛白的条纹，常常可以看见裂纹",
-      "src": { "slug": "nigeria_teutonique", "anchor": "卡杜纳州", "heading": "卡杜纳州" }
+      "src": {
+        "slug": "nigeria_teutonique",
+        "anchor": "卡杜纳州",
+        "heading": "卡杜纳州"
+      }
     },
     {
       "c": "NG",
-      "v": ["水泥路"],
+      "v": [
+        "水泥路"
+      ],
       "text": "这种类似于菲律宾、泰国的水泥路面在埃邦伊州最为常见(95%)",
-      "src": { "slug": "nigeria_teutonique", "anchor": "埃努古州-贝努埃州-埃邦伊州", "heading": "埃努古州 · 贝努埃州 · 埃邦伊州" }
+      "src": {
+        "slug": "nigeria_teutonique",
+        "anchor": "埃努古州-贝努埃州-埃邦伊州",
+        "heading": "埃努古州 · 贝努埃州 · 埃邦伊州"
+      }
     },
     {
       "c": "NG",
-      "v": ["沥青路", "未铺装土路"],
+      "v": [
+        "沥青路",
+        "未铺装土路"
+      ],
       "text": "较南的道路铺装，也有部分路段为土路",
-      "src": { "slug": "nigeria_teutonique", "anchor": "埃努古州-贝努埃州-埃邦伊州", "heading": "埃努古州 · 贝努埃州 · 埃邦伊州" }
+      "src": {
+        "slug": "nigeria_teutonique",
+        "anchor": "埃努古州-贝努埃州-埃邦伊州",
+        "heading": "埃努古州 · 贝努埃州 · 埃邦伊州"
+      }
     },
     {
       "c": "PE",
-      "v": ["沙漠土路"],
+      "v": [
+        "沙漠土路"
+      ],
       "text": "塔克纳大区有一些沙漠土路，但是这样的土路在伊卡大区更加常见",
-      "src": { "slug": "peru_region_guessing_guide", "anchor": "塔克纳", "heading": "塔克纳" }
+      "src": {
+        "slug": "peru_region_guessing_guide",
+        "anchor": "塔克纳",
+        "heading": "塔克纳"
+      }
     },
     {
       "c": "PE",
-      "v": ["沥青路"],
+      "v": [
+        "沥青路"
+      ],
       "text": "沥青道路在伊卡最常见",
-      "src": { "slug": "peru_region_guessing_guide", "anchor": "伊卡", "heading": "伊卡" }
+      "src": {
+        "slug": "peru_region_guessing_guide",
+        "anchor": "伊卡",
+        "heading": "伊卡"
+      }
     },
     {
       "c": "PE",
-      "v": ["沥青路"],
+      "v": [
+        "沥青路"
+      ],
       "text": "通往伊基托斯的道路几乎全程都是深色沥青路面，城市部分路段亦如此，这是识别该地区最简单的标志",
-      "src": { "slug": "peru_region_guessing_guide", "anchor": "洛雷托", "heading": "洛雷托" }
+      "src": {
+        "slug": "peru_region_guessing_guide",
+        "anchor": "洛雷托",
+        "heading": "洛雷托"
+      }
     },
     {
       "c": "PE",
-      "v": ["未铺装土路"],
+      "v": [
+        "未铺装土路"
+      ],
       "text": "24A公路是一条未铺装的道路，从安第斯山一路往下通到雨林",
-      "src": { "slug": "peru_region_guessing_guide", "anchor": "胡宁", "heading": "胡宁" }
+      "src": {
+        "slug": "peru_region_guessing_guide",
+        "anchor": "胡宁",
+        "heading": "胡宁"
+      }
     },
     {
       "c": "ZA",
-      "v": ["沥青泛红"],
+      "v": [
+        "沥青泛红"
+      ],
       "text": "红沥青路 _Red tinted asphalt_、、、在阿平顿Upington附近的道路通常呈现红色",
-      "src": { "slug": "metas_and_tips_for_south_africa", "anchor": "其他meta", "heading": "其他 meta" }
+      "src": {
+        "slug": "metas_and_tips_for_south_africa",
+        "anchor": "其他meta",
+        "heading": "其他 meta"
+      }
     },
     {
       "c": "ZA",
-      "v": ["沥青泛红"],
+      "v": [
+        "沥青泛红"
+      ],
       "text": "这段位于 Bokspits 以北，靠近博茨瓦纳边境的公路，有着可以简单辨认的泛红的沥青路，地貌干旱，有干枯的灰色树木、灌木和长长的金色草地",
-      "src": { "slug": "south-africa", "anchor": "r360-公路", "heading": "R360 公路" }
+      "src": {
+        "slug": "south-africa",
+        "anchor": "r360-公路",
+        "heading": "R360 公路"
+      }
     },
     {
       "c": "ZA",
-      "v": ["未铺装土路"],
+      "v": [
+        "未铺装土路"
+      ],
       "text": "北开普敦土路 _NC dirt roads_、、在NC省仅有极少数土路街景",
-      "src": { "slug": "metas_and_tips_for_south_africa", "anchor": "街景覆盖技巧", "heading": "街景覆盖技巧" }
+      "src": {
+        "slug": "metas_and_tips_for_south_africa",
+        "anchor": "街景覆盖技巧",
+        "heading": "街景覆盖技巧"
+      }
     },
     {
       "c": "RU",
-      "v": ["水泥路"],
+      "v": [
+        "水泥路"
+      ],
       "text": "路面为由水泥板拼接组成的\"板状路\"",
-      "src": { "slug": "a_learnable_russia_supplementary_guide", "anchor": "判断技巧-29", "heading": "判断技巧" }
+      "src": {
+        "slug": "a_learnable_russia_supplementary_guide",
+        "anchor": "判断技巧-29",
+        "heading": "判断技巧"
+      }
     },
     {
       "c": "RU",
-      "v": ["水泥路"],
+      "v": [
+        "水泥路"
+      ],
       "text": "M56是萨哈共和国境内道路等级最高的一条道路，几乎全段都是铺好的双车道水泥路",
-      "src": { "slug": "sakha", "anchor": "1-m56", "heading": "1. M56" }
+      "src": {
+        "slug": "sakha",
+        "anchor": "1-m56",
+        "heading": "1. M56"
+      }
     },
     {
       "c": "RU",
-      "v": ["水泥路"],
+      "v": [
+        "水泥路"
+      ],
       "text": "P501沿勒拿河西岸，除了p5的最北段尚未铺设外，其余路段均为双车道水泥路",
-      "src": { "slug": "sakha", "anchor": "2-p501", "heading": "2. P501" }
+      "src": {
+        "slug": "sakha",
+        "anchor": "2-p501",
+        "heading": "2. P501"
+      }
+    },
+    {
+      "c": "US",
+      "v": [
+        "红土路"
+      ],
+      "text": "南方地区通常有红土，甚至路面都有红色的色调",
+      "src": {
+        "slug": "usa_mistystar_observer",
+        "anchor": "3-5南方地区",
+        "heading": "3.5南方地区"
+      }
+    },
+    {
+      "c": "KG",
+      "v": [
+        "砂石路"
+      ],
+      "text": "这条位于纳伦西南的偏远碎石路穿过一个干燥荒凉的山谷",
+      "src": {
+        "slug": "krygyzstan",
+        "anchor": "道路",
+        "heading": "道路"
+      }
+    },
+    {
+      "c": "ID",
+      "v": [
+        "红土路"
+      ],
+      "text": "红土路面+中爪哇双石板路的组合常出现于班加尔-庞岸达兰一线",
+      "src": {
+        "slug": "java_atlanblade_mrpotota",
+        "anchor": "爪哇西部-western-jawa",
+        "heading": "爪哇西部 _Western Jawa_"
+      }
+    },
+    {
+      "c": "BO",
+      "v": [
+        "沥青路"
+      ],
+      "text": "如上图所示，这条公路既有沥青路段也有混凝土路段",
+      "src": {
+        "slug": "bolivia",
+        "anchor": "第三部分-聚焦",
+        "heading": "第三部分 - 聚焦"
+      }
+    },
+    {
+      "c": "MN",
+      "v": [
+        "未铺装土路"
+      ],
+      "text": "穿越平坦辽阔的草场的土路覆盖主要分布在蒙古最东边地区",
+      "src": {
+        "slug": "mongolia",
+        "anchor": "地形地貌",
+        "heading": "地形地貌"
+      }
+    },
+    {
+      "c": "BW",
+      "v": [
+        "沥青泛红"
+      ],
+      "text": "沿着博茨瓦纳与南非的边界，穿过 Middlepits 的路，沥青路面有着明显的红晕",
+      "src": {
+        "slug": "botswana",
+        "anchor": "第二步-区域-地区分辨",
+        "heading": "第二步 - 区域/地区分辨"
+      }
+    },
+    {
+      "c": "ES",
+      "v": [
+        "沥青路"
+      ],
+      "text": "道路标线内的沥青颜色更深，标线外则更浅——这在卡斯蒂利亚-莱昂的主要道路上非常常见",
+      "src": {
+        "slug": "complementary_guide_of_spain",
+        "anchor": "4-1-3-卡斯蒂利亚-莱昂",
+        "heading": "4.1.3 卡斯蒂利亚－莱昂"
+      }
+    },
+    {
+      "c": "UG",
+      "v": [
+        "未铺装土路"
+      ],
+      "text": "坎帕拉是一个看起来相当繁忙的城市，有许多标牌，狭窄的未铺路面的道路",
+      "src": {
+        "slug": "uganda",
+        "anchor": "第二部分-坎帕拉",
+        "heading": "第二部分：坎帕拉"
+      }
+    },
+    {
+      "c": "TR",
+      "v": [
+        "未铺装土路"
+      ],
+      "text": "你会发现几条非常明显的土路覆盖，穿过茂密的高山松林",
+      "src": {
+        "slug": "guide_to_regionguess_turkey",
+        "anchor": "概述",
+        "heading": "概述"
+      }
+    },
+    {
+      "c": "KZ",
+      "v": [
+        "沥青泛红"
+      ],
+      "text": "阿塔苏以东的一小段路面是崭新的，略带红色",
+      "src": {
+        "slug": "kazakhstan",
+        "anchor": "第二步-区域猜测",
+        "heading": "第二步 – 区域猜测"
+      }
+    },
+    {
+      "c": "RW",
+      "v": [
+        "未铺装土路"
+      ],
+      "text": "路都是没铺装的，路面呈现红棕色",
+      "src": {
+        "slug": "rwanda",
+        "anchor": "第二步-区域猜测",
+        "heading": "第二步 – 区域猜测"
+      }
+    },
+    {
+      "c": "OM",
+      "v": [
+        "未铺装土路"
+      ],
+      "text": "42号公路开始有了非常宽阔的未铺装路面，其土壤颜色较浅",
+      "src": {
+        "slug": "oman",
+        "anchor": "道路",
+        "heading": "道路"
+      }
+    },
+    {
+      "c": "CA",
+      "v": [
+        "未铺装土路"
+      ],
+      "text": "6号公路全线未铺彻，基本都行驶在一个狭窄的土路上（有一些路段较广）",
+      "src": {
+        "slug": "canada_yt",
+        "anchor": "六号公路-canol-rd",
+        "heading": "六号公路 （Canol Rd）"
+      }
+    },
+    {
+      "c": "SE",
+      "v": [
+        "红土路"
+      ],
+      "text": "红色的土路主要分布在瑞典的两个地区：达拉纳省和东南海岸周边",
+      "src": {
+        "slug": "sweden",
+        "anchor": "景观",
+        "heading": "景观"
+      }
+    },
+    {
+      "c": "MX",
+      "v": [
+        "沥青路"
+      ],
+      "text": "带有蓝灰色调的颗粒状质感的路面在塔毛利帕斯州和新莱昂州很常见",
+      "src": {
+        "slug": "mexico",
+        "anchor": "基础设施",
+        "heading": "基础设施"
+      }
+    },
+    {
+      "c": "BR",
+      "v": [
+        "混凝土路"
+      ],
+      "text": "巴西各地都可以找到六边形混凝土砖铺装的道路",
+      "src": {
+        "slug": "brazil",
+        "anchor": "基础设施",
+        "heading": "基础设施"
+      }
+    },
+    {
+      "c": "CR",
+      "v": [
+        "水泥路"
+      ],
+      "text": "除了铺设水泥路面的 1 号国道外，其余主要的双向分隔公路都紧邻圣何塞",
+      "src": {
+        "slug": "costa_rica",
+        "anchor": "第三部分-聚焦",
+        "heading": "第三部分：聚焦"
+      }
+    },
+    {
+      "c": "VN",
+      "v": [
+        "混凝土路"
+      ],
+      "text": "混凝土路面在越南很常见",
+      "src": {
+        "slug": "vietnam",
+        "anchor": "道路设施",
+        "heading": "道路设施"
+      }
+    },
+    {
+      "c": "TH",
+      "v": [
+        "水泥路"
+      ],
+      "text": "你通常可以观察到水泥路像是由一块块正方形拼起来的",
+      "src": {
+        "slug": "thailand",
+        "anchor": "第一步-认识泰国",
+        "heading": "第一步 – 认识泰国"
+      }
+    },
+    {
+      "c": "JO",
+      "v": [
+        "沥青路"
+      ],
+      "text": "高温导致沥青弯曲，在道路上形成翘曲的裂缝",
+      "src": {
+        "slug": "jordan",
+        "anchor": "第-1-步-识别约旦",
+        "heading": "第 1 步 – 识别约旦"
+      }
+    },
+    {
+      "c": "KE",
+      "v": [
+        "红土路"
+      ],
+      "text": "B9公路的东北部完全没有铺设路面，且有明亮的橙红色泥土",
+      "src": {
+        "slug": "kenya",
+        "anchor": "第三步-聚焦",
+        "heading": "第三步 – 聚焦"
+      }
+    },
+    {
+      "c": "KH",
+      "v": [
+        "未铺装土路"
+      ],
+      "text": "76号公路北段的大部分路段也是可以识别的：这是一条宽阔的非铺装路面，土壤是褐色的",
+      "src": {
+        "slug": "cambodia",
+        "anchor": "第三部分-小技巧",
+        "heading": "第三部分：小技巧"
+      }
+    },
+    {
+      "c": "FI",
+      "v": [
+        "沥青泛红"
+      ],
+      "text": "它们的路面往往带有红色调，并且它们使用类似于瑞典的外侧白虚线",
+      "src": {
+        "slug": "finland",
+        "anchor": "奥兰群岛-åland-islands",
+        "heading": "奥兰群岛  Åland Islands"
+      }
+    },
+    {
+      "c": "GT",
+      "v": [
+        "混凝土路"
+      ],
+      "text": "由埃斯昆特拉（Escuintla）直下海岸的CA9号公路可以通过其混凝土路面、上下行分隔来识别",
+      "src": {
+        "slug": "guatemala",
+        "anchor": "第-3-步-聚焦",
+        "heading": "第 3 步 – 聚焦"
+      }
     }
   ]
 }
