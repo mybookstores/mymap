@@ -8,7 +8,7 @@ import { BASE } from './_harness.mjs';
 //
 // 顺序跑，不并行。这些脚本大半在量动效时序（起转等待 1s、辉光呼吸 60ms、
 // 主题重绘 ~1s），几个 Chrome 一起抢 CPU 时这些数会飘，假失败比省下的时间贵。
-// 全套 343 条断言，14 个脚本，本地 8～10 分钟（线上慢一倍，图和字体都走网）。
+// 全套 353 条断言，15 个脚本，本地 8～10 分钟（线上慢一倍，图和字体都走网）。
 const HERE = dirname(fileURLToPath(import.meta.url));
 const CHECKS = [
   ['devcheck', '页面打得开、无 console/page 错误'],
@@ -18,6 +18,7 @@ const CHECKS = [
   ['nav', '文章页内部导航 + ?region= 深链 + 404'],
   ['quiz', '看图猜国家：题图、选项对不对、证据链接、记分'],
   ['meta', '特征反查：证据锚点、?d=/?c=/?v=、取值收窄、地图筛选态'],
+  ['topics', '/topics 专题页：6 个 bucket、计数、链接、/guides 不受影响'],
   ['anim', '自转的起转等待与误触恢复'],
   ['rot', '自转三段状态机（无 __map，纯看画面）'],
   ['hint', '巡览辉光挑谁、什么时候退场'],
