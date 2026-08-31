@@ -190,12 +190,13 @@ ok(
   `撞得最多的俄罗斯已在上一节出现，这节不再重复（上节 ${uaRel.size} 个）`,
 );
 
-// 「撞不满两个取值就整节不出现」要有个真薄的地区来验。冰岛是现在最薄的那一批
-// （41 个有攻略的地区都还撞不满 2 个取值）。这个角色原来是乌克兰担的，电线杆
-// 四维标完它就厚了——标注推进到冰岛身上时，这里同样要换一个地区，不是探针坏了。
-await p.goto(B + '/guide/iceland/', { waitUntil: 'domcontentloaded' });
+// 「撞不满两个取值就整节不出现」要有个真薄的地区来验。马达加斯加现在最薄：
+// 只标了 drive-side 一个值（与 90+ 国家共享），其他维度都空，撞不出 ≥2。
+// 之前是冰岛担这个角色，加 sign-color/bollard/sign-arrow 后冰岛撞 TR/PT 共 3-4 个取值，
+// 这条断言的探针要换，不是 nav.mjs 坏了。
+await p.goto(B + '/guide/madagascar/', { waitUntil: 'domcontentloaded' });
 const sIS = await shared();
-ok(!sIS.has, `冰岛撞不满两个取值，整节不出现（实到 ${sIS.items.length} 条）`);
+ok(!sIS.has, `马达加斯加撞不满两个取值，整节不出现（实到 ${sIS.items.length} 条）`);
 
 await p.goto(B + '/guide/south-africa/', { waitUntil: 'domcontentloaded' });
 const sZA = await shared();

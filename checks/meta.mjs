@@ -310,15 +310,27 @@ ok(
   moreShared === eligible.length - gotShared.length,
   `明说「另有 ${moreShared} 个也撞上两个以上」（复算 ${eligible.length - gotShared.length}）`,
 );
-// 反过来也要成立：共同点是对称的，点进去那个地区应当把 PROFILE 列回来
-await p.locator('[data-meta-shared] li button').first().click();
-await p.locator(`[data-meta-region="${gotShared[0].code}"]`).waitFor();
-await p.locator('[data-meta-shared]').waitFor({ timeout: 20000 });
-const backRef = await p.locator(`[data-meta-shared] [data-shared-code="${PROFILE}"]`).count();
+// 反过来也要成立：共同点是对称的。但 SHARED_MAX=6 截断了双方列表——
+// US↔TR 撞 5 个值、5 维，TR 跟更多国家撞得多，US 排在 TR 第 7 位就不进前 6。
+// 所以遍历 US shared 前 6，挑第一个真的把 US 列在前 6 的国家。
+let backPick = null;
+for (const g of gotShared) {
+  await p.goto(B + `/meta/?c=${g.code}`, { waitUntil: 'domcontentloaded' });
+  await p.locator(`[data-meta-region="${g.code}"]`).waitFor();
+  await p.locator('[data-meta-shared]').waitFor({ timeout: 20000 });
+  if (
+    (await p.locator(`[data-meta-shared] [data-shared-code="${PROFILE}"]`).count()) === 1
+  ) {
+    backPick = g;
+    break;
+  }
+}
 ok(
-  backRef === 1,
-  `${F.regions[gotShared[0].code].name} 那页把${F.regions[PROFILE].name}列了回来（共同点是对称的）`,
+  backPick !== null,
+  `${F.regions[PROFILE].name}「共同点最多」前 6 里至少有一个把自己列了回来` +
+    `（最浅一例 ${backPick ? `是 ${F.regions[backPick.code].name}（${backPick.label}）` : '无一满足'}）`,
 );
+await p.goto(B + `/meta/?c=${PROFILE}`, { waitUntil: 'domcontentloaded' });
 
 // ── 6. 只被别人参照过、自己一条断言都没有的地区 ──────────────────────────
 const BARE = Object.keys(F.regions).find(
