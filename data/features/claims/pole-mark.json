@@ -3,7 +3,9 @@
   "_doc": [
     "杆上后加的东西：条纹、贴纸、底部涂漆、反光带。跟杆本身长什么样是两回事。",
     "取值逐句判的：句子没说的不写（否定句「其没有孔」不算孔洞杆），图里看得出但句子没写的也不写。",
-    "text/src/imgs 是从 data/features/auto/ 里原样搬过来的——同句同 key，build 时与 auto 那条合成一条，图留下、算 manual。"
+    "text/src/imgs 是从 data/features/auto/ 里原样搬过来的——同句同 key，build 时与 auto 那条合成一条，图留下、算 manual。",
+    "v2 扩展（22→30）：加 8 国 8 条 — NZ/ZA/ES/US/TR/CA/PT/FR。",
+    "v2 选句策略：每国一条最干净的候选句，覆盖受控值 5 个：黄色警示标识/白色贴纸/黄色涂装/条纹延伸至底部/反光带。"
   ],
   "claims": [
     {
@@ -416,6 +418,102 @@
       "imgs": [
         "https://cdn.nlark.com/yuque/0/2023/png/35193536/1689515684545-c13b73b6-e2ff-4d92-badd-265db70a3ea7.png"
       ]
+    },
+    {
+      "c": "NZ",
+      "v": [
+        "黄色警示标识"
+      ],
+      "text": "电线杆上的警告贴纸，样式为两个白色矩形中间夹着一个黄色警告三角形",
+      "src": {
+        "slug": "new-zealand",
+        "anchor": "基础设施",
+        "heading": "基础设施"
+      }
+    },
+    {
+      "c": "ZA",
+      "v": [
+        "白色贴纸"
+      ],
+      "text": "多彩标记——南非有多种不同的贴纸，但这里指的贴纸类型都很大，且贴纸都以各种纯色为背景，文字则为白色",
+      "src": {
+        "slug": "metas_and_tips_for_south_africa",
+        "anchor": "标志牌背-小标志",
+        "heading": "标志牌背/小标志"
+      }
+    },
+    {
+      "c": "ES",
+      "v": [
+        "白色贴纸"
+      ],
+      "text": "西班牙某些地区的路牌背面，有专属贴纸",
+      "src": {
+        "slug": "complementary_guide_of_spain",
+        "anchor": "3-2-贴纸",
+        "heading": "3.2 贴纸"
+      }
+    },
+    {
+      "c": "US",
+      "v": [
+        "黄色涂装"
+      ],
+      "text": "俄勒冈州和加利福尼亚州的电线杆底部通常有由 3 条黄色条纹组成的标记",
+      "src": {
+        "slug": "lfopldqs78yvhrbc",
+        "anchor": "美国",
+        "heading": "美国"
+      }
+    },
+    {
+      "c": "TR",
+      "v": [
+        "条纹延伸至底部"
+      ],
+      "text": "乔鲁姆（Çorum）与埃斯基谢希尔（Eskişehir）的路牌顶部和底部带有条纹设计",
+      "src": {
+        "slug": "guide_to_regionguess_turkey",
+        "anchor": "路牌",
+        "heading": "路牌"
+      }
+    },
+    {
+      "c": "CA",
+      "v": [
+        "白色贴纸"
+      ],
+      "text": "埃德蒙顿的电线杆下方的电箱上有一或两个明显的小红色贴纸，为埃德蒙顿特有",
+      "src": {
+        "slug": "ca_prairie",
+        "anchor": "埃德蒙顿-edmonton",
+        "heading": "埃德蒙顿（Edmonton）"
+      }
+    },
+    {
+      "c": "PT",
+      "v": [
+        "条纹延伸至底部"
+      ],
+      "text": "亚速尔群岛的标志杆上通常都有条纹",
+      "src": {
+        "slug": "azores",
+        "anchor": "第一部分-辨别亚速尔群岛",
+        "heading": "第一部分：辨别亚速尔群岛"
+      }
+    },
+    {
+      "c": "FR",
+      "v": [
+        "反光带"
+      ],
+      "text": "另一种有两条比桩体略窄的反光带的圆形白色路桩，也是法国独有的",
+      "src": {
+        "slug": "france",
+        "anchor": "第一步-认识法国",
+        "heading": "第一步 – 认识法国"
+      }
     }
   ]
 }
