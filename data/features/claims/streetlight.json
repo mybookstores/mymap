@@ -4,7 +4,8 @@
     "这份不会被脚本覆盖。取值必须在 data/features/taxonomy.json 里声明过。",
     "候选句由 node scripts/mine-candidates.mjs --dim=<id> 摊出来，判断是人做的：",
     "关键词命中里混着否定句（「不是木杆」）和讲别国的句子（跨国参照走 links.json），",
-    "直接当断言等于把反例写成正例，而页面照常打开，没人会发现。"
+    "直接当断言等于把反例写成正例，而页面照常打开，没人会发现。",
+    "v2 第七批（60→65 条 / 31→33 国）：加 DO「黄色灯杆」、PE「杆上编号贴纸」、VE「红色灯杆」、KZ「黄红白灯杆」（黄色灯杆+红色灯杆+白色灯杆）、MX「黑色灯杆」（库埃纳瓦卡）。"
   ],
   "dim": "streetlight",
   "source": "manual",
@@ -762,6 +763,68 @@
         "slug": "south-africa",
         "anchor": "durban-的灯",
         "heading": "Durban 的灯"
+      }
+    },
+    {
+      "c": "DO",
+      "v": [
+        "黄色灯杆"
+      ],
+      "text": "黄色交通灯杆通常位于圣地亚哥德洛斯卡瓦列罗斯市",
+      "src": {
+        "slug": "dominican",
+        "anchor": "第-2-步-辨别区域和省",
+        "heading": "第 2 步 – 辨别区域和省"
+      }
+    },
+    {
+      "c": "PE",
+      "v": [
+        "杆上编号贴纸"
+      ],
+      "text": "秘鲁北部也常见这种路灯电线杆标记，但那里的电线杆常常有带有数字的竖向黄色贴纸",
+      "src": {
+        "slug": "peru_region_guessing_guide",
+        "anchor": "伊卡",
+        "heading": "伊卡"
+      }
+    },
+    {
+      "c": "VE",
+      "v": [
+        "红色灯杆"
+      ],
+      "text": "哥伦比亚库库塔（Cúcuta）和委内瑞拉Ureña之间的普恩特国际弗朗西斯科·德·保拉·桑坦德大桥可以通过黄红两色护栏以及带有红色底座的路灯来识别",
+      "src": {
+        "slug": "spillover-countries",
+        "anchor": "委内瑞拉",
+        "heading": "委内瑞拉"
+      }
+    },
+    {
+      "c": "KZ",
+      "v": [
+        "黄色灯杆",
+        "红色灯杆",
+        "白色灯杆"
+      ],
+      "text": "克孜勒奥尔达（Kyzylorda）灯杆有一条窄黄漆和红漆，然后是白漆",
+      "src": {
+        "slug": "kazakhstan",
+        "anchor": "第二步-区域猜测",
+        "heading": "第二步 – 区域猜测"
+      }
+    },
+    {
+      "c": "MX",
+      "v": [
+        "黑色灯杆"
+      ],
+      "text": "在库埃纳瓦卡（Cuernavaca）能看到这种黑色长方形脑袋的路灯",
+      "src": {
+        "slug": "mexico",
+        "anchor": "第三部分-聚焦",
+        "heading": "第三部分 - 聚焦"
       }
     }
   ]
