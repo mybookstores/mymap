@@ -7,7 +7,11 @@
     "建维看 build-features.mjs --verify。",
     "v2 扩展（6→30）：加 24 国 24 条 — US/KG/ID/BO/MN/BW/ES/UG/TR/KZ/RW/OM/CA/SE/MX/BR/CR/VN/TH/JO/KE/KH/FI/GT。",
     "v2 选句策略：每国一条最干净的候选句，覆盖沥青/水泥/混凝土/红土/砾石/未铺装/沥青泛红 7 个受控值。",
-    "v2 数据自检：每条都过了 node scripts/build-features.mjs --verify 地区码/mapping/raw 锚点/v 取值。"
+    "v2 数据自检：每条都过了 node scripts/build-features.mjs --verify 地区码/mapping/raw 锚点/v 取值。",
+    "v2 road-surface 第一刀（30→35）：加 5 国 5 条 — AR/DO/PA/PH/PT。",
+    "AR 用「沥青泛红」（圣路易斯省 116 行）、DO 用「沥青路」（第 1 步 38 行，深色沥青）、",
+    "PA 用「混凝土路」（## 特殊道路 150 行，9 号公路有分隔带混凝土）、PH 用「水泥路」（菲律宾 15 行常见）、",
+    "PT 用「沥青路」（马德拉 ER211 135 行，颜色较深）。"
   ],
   "dim": "road-surface",
   "source": "manual",
@@ -539,6 +543,66 @@
         "slug": "guatemala",
         "anchor": "第-3-步-聚焦",
         "heading": "第 3 步 – 聚焦"
+      }
+    },
+    {
+      "c": "AR",
+      "v": [
+        "沥青泛红"
+      ],
+      "text": "道路沥青泛红，地上长满长长的细茎针茅（一种草，又名「墨西哥羽毛草」），是圣路易斯省常见景观",
+      "src": {
+        "slug": "argentina",
+        "anchor": "第-2-步-辨别区域和省",
+        "heading": "第 2 步 – 辨别区域和省"
+      }
+    },
+    {
+      "c": "DO",
+      "v": [
+        "沥青路"
+      ],
+      "text": "多米尼加共和国的道路通常是由这种光滑的沥青铺成，其颜色明显比其他国家的要深",
+      "src": {
+        "slug": "dominican",
+        "anchor": "第-1-步-辨别多米尼加",
+        "heading": "第 1 步 – 辨别多米尼加"
+      }
+    },
+    {
+      "c": "PA",
+      "v": [
+        "混凝土路"
+      ],
+      "text": "从巴拿马城向北到科隆的9号公路是一条有分隔带的混凝土公路，路面呈明显的颗粒状，有很多柏油线",
+      "src": {
+        "slug": "panama",
+        "anchor": "特殊道路",
+        "heading": "特殊道路"
+      }
+    },
+    {
+      "c": "PH",
+      "v": [
+        "水泥路"
+      ],
+      "text": "水泥路在菲律宾十分常见",
+      "src": {
+        "slug": "philippines",
+        "anchor": "第一部分-识别菲律宾",
+        "heading": "第一部分：识别菲律宾"
+      }
+    },
+    {
+      "c": "PT",
+      "v": [
+        "沥青路"
+      ],
+      "text": "ER211 号公路的路面颜色较深，土壤呈褐色",
+      "src": {
+        "slug": "madeira",
+        "anchor": "第三部分-聚焦",
+        "heading": "第三部分：聚焦"
       }
     }
   ]
