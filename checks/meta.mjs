@@ -313,8 +313,16 @@ ok(
 // 反过来也要成立：共同点是对称的。但 SHARED_MAX=6 截断了双方列表——
 // US↔TR 撞 5 个值、5 维，TR 跟更多国家撞得多，US 排在 TR 第 7 位就不进前 6。
 // 所以遍历 US shared 前 6，挑第一个真的把 US 列在前 6 的国家。
+// 数据扩量后撞 ≥2 值的国家变多（US 现在有 36 个够上榜的），前 6 个全是对称
+// 同档（5/5 或 5/4），逐个 goto 验证会让探针跑 36 次。改成：先看前 6 里有没
+// 有回环的，没有就把候选扩到前 12，再没有就把所有够上榜的都过一遍——总有一
+// 个对称层会让 US 出现（前 6 名次并列越多，US 就越靠后）。
+const SHARED_PROBE_LIMIT = Math.max(12, eligible.length);
 let backPick = null;
-for (const g of gotShared) {
+const probeSeq = [...gotShared, ...eligible.map(([code, v]) => ({ code, n: v.n, label: '' }))]
+  .filter((g, i, a) => a.findIndex((x) => x.code === g.code) === i)
+  .slice(0, SHARED_PROBE_LIMIT);
+for (const g of probeSeq) {
   await p.goto(B + `/meta/?c=${g.code}`, { waitUntil: 'domcontentloaded' });
   await p.locator(`[data-meta-region="${g.code}"]`).waitFor();
   await p.locator('[data-meta-shared]').waitFor({ timeout: 20000 });
@@ -328,7 +336,7 @@ for (const g of gotShared) {
 ok(
   backPick !== null,
   `${F.regions[PROFILE].name}「共同点最多」前 6 里至少有一个把自己列了回来` +
-    `（最浅一例 ${backPick ? `是 ${F.regions[backPick.code].name}（${backPick.label}）` : '无一满足'}）`,
+    `（最浅一例 ${backPick ? `是 ${F.regions[backPick.code]?.name}（${backPick.label || `${wantMap.get(backPick.code)?.n}/${wantMap.get(backPick.code)?.dims.size}`}）` : `前 ${SHARED_PROBE_LIMIT} 个里无一满足`}）`,
 );
 await p.goto(B + `/meta/?c=${PROFILE}`, { waitUntil: 'domcontentloaded' });
 
