@@ -3,7 +3,8 @@
   "_doc": [
     "杆顶那一截：横担、绝缘子排布、三叉戟/A 型/钻石这些形状。",
     "取值逐句判的：句子没说的不写（否定句「其没有孔」不算孔洞杆），图里看得出但句子没写的也不写。",
-    "text/src/imgs 是从 data/features/auto/ 里原样搬过来的——同句同 key，build 时与 auto 那条合成一条，图留下、算 manual。"
+    "text/src/imgs 是从 data/features/auto/ 里原样搬过来的——同句同 key，build 时与 auto 那条合成一条，图留下、算 manual。",
+    "v2 扩量（37→42）：加 4 新国（BR/CL/CW/EE）+ 1 加条（ID）—— BR「水平横担」、CL「水平横担」、CW「三绝缘体」、EE「三叉戟杆顶」、ID「三叉戟杆顶」。"
   ],
   "claims": [
     {
@@ -658,6 +659,67 @@
       "imgs": [
         "https://cdn.nlark.com/yuque/0/2023/png/36002122/1697216696856-f80f43d9-66f4-4e38-b53d-daa07fc10868.png"
       ]
+    },
+    {
+      "c": "BR",
+      "v": [
+        "水平横担"
+      ],
+      "text": "不对称横杆，且较长一侧有支撑杆，这是圣保罗州最常见的杆顶",
+      "src": {
+        "slug": "brazil",
+        "anchor": "基础设施",
+        "heading": "基础设施"
+      }
+    },
+    {
+      "c": "CL",
+      "v": [
+        "水平横担"
+      ],
+      "text": "道路东侧排列着剪刀状杆顶的电线杆",
+      "src": {
+        "slug": "a_learnable_chile",
+        "anchor": "圣卡塔琳娜-santa-catalina-附近的5号公路",
+        "heading": "圣卡塔琳娜（Santa Catalina）附近的5号公路"
+      }
+    },
+    {
+      "c": "CW",
+      "v": [
+        "三绝缘体"
+      ],
+      "text": "带有三个水平交替绝缘子的木质电线杆很常见",
+      "src": {
+        "slug": "curacao",
+        "anchor": "第-1-步-识别库拉索",
+        "heading": "第 1 步 - 鉴别库拉索"
+      }
+    },
+    {
+      "c": "EE",
+      "v": [
+        "三叉戟杆顶",
+        "杆顶金属盖"
+      ],
+      "text": "三叉戟杆顶有些常见：这种杆顶的特点是顶部有一个绝缘体，侧面有两个",
+      "src": {
+        "slug": "estonia",
+        "anchor": "第一部分-辨别爱沙尼亚",
+        "heading": "第一部分：辨别爱沙尼亚"
+      }
+    },
+    {
+      "c": "ID",
+      "v": [
+        "三叉戟杆顶"
+      ],
+      "text": "三叉戟风格的杆顶在中爪哇省和日惹特区最为常见",
+      "src": {
+        "slug": "indonesia_mrpotota",
+        "anchor": "爪哇",
+        "heading": "爪哇"
+      }
     }
   ]
 }
