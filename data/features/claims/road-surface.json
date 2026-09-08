@@ -23,7 +23,8 @@
     "v2 road-surface 第四刀（45→50）：加 5 国 5 条 — AD/IN/MQ/RE/SZ。",
     "AD 用「未铺装土路」（第一部分 24 行，非铺装小路保留）、IN 用「沥青路」（第三步 548 行，Shillong 新铺深色路面）、",
     "MQ 用「红土路」（第 2 步 26 行，红土棕榈乡村土路）、RE 用「未铺装土路」（Step 3 75 行，Route Forestière 蜿蜒土路）、",
-    "SZ 用「未铺装土路」（第三部分 101 行，Mlawula 狭窄土路）。"
+    "SZ 用「未铺装土路」（第三部分 101 行，Mlawula 狭窄土路）。",
+    "v2 扩量（64→68）：加 4 新国（CX/GM/MG/PN）—— CX「未铺装土路」（白色沙土）、GM「未铺装土路」（乡村土路）、MG「砂石路」（沙质土路）、PN「未铺装土路」。"
   ],
   "dim": "road-surface",
   "source": "manual",
@@ -795,6 +796,54 @@
         "slug": "eswatini",
         "anchor": "第三部分-小技巧",
         "heading": "第三部分：小技巧"
+      }
+    },
+    {
+      "c": "CX",
+      "v": [
+        "未铺装土路"
+      ],
+      "text": "部分道路未铺装，路面为白色沙土",
+      "src": {
+        "slug": "christmas-island",
+        "anchor": "第一部分-辨别圣诞岛",
+        "heading": "第一部分：辨别圣诞岛"
+      }
+    },
+    {
+      "c": "GM",
+      "v": [
+        "未铺装土路"
+      ],
+      "text": "一条乡村土路，沿路有栅栏，街景车拥有巨大的打码",
+      "src": {
+        "slug": "spillover-countries",
+        "anchor": "冈比亚",
+        "heading": "冈比亚"
+      }
+    },
+    {
+      "c": "MG",
+      "v": [
+        "砂石路"
+      ],
+      "text": "Ambiky 有着大量的棕榈树与棕色的沙质土路",
+      "src": {
+        "slug": "madagascar",
+        "anchor": "安巴尼亚区",
+        "heading": "安巴尼亚区"
+      }
+    },
+    {
+      "c": "PN",
+      "v": [
+        "未铺装土路"
+      ],
+      "text": "皮特凯恩岛是一个树木茂密的半热带岛屿，大部分覆盖都是在穿过森林的小土路上拍摄的",
+      "src": {
+        "slug": "pitcairn-islands",
+        "anchor": "第一节-鉴别皮特凯恩群岛",
+        "heading": "第一节 鉴别皮特凯恩群岛"
       }
     }
   ]
