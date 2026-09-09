@@ -1471,6 +1471,42 @@
         "anchor": "琅勃拉邦-luang-prabang",
         "heading": "琅勃拉邦  Luang Prabang"
       }
+    },
+    {
+      "c": "PA",
+      "v": [
+        "红底白字"
+      ],
+      "text": "巴拿马的停止标牌，上面写着西班牙语ALTO",
+      "src": {
+        "slug": "panama",
+        "anchor": "第一部分-识别巴拿马",
+        "heading": "第一部分：识别巴拿马"
+      }
+    },
+    {
+      "c": "GT",
+      "v": [
+        "红底白字"
+      ],
+      "text": "和墨西哥一样，危地马拉使用ALTO停车标",
+      "src": {
+        "slug": "guatemala",
+        "anchor": "第-1-步-识别危地马拉",
+        "heading": "第 1 步 – 识别危地马拉"
+      }
+    },
+    {
+      "c": "DO",
+      "v": [
+        "红底白字"
+      ],
+      "text": "多米尼加尽管位于中美洲，但其停车标志是南美州的PARE",
+      "src": {
+        "slug": "dominican",
+        "anchor": "第-1-步-辨别多米尼加",
+        "heading": "第 1 步 – 辨别多米尼加"
+      }
     }
   ]
 }
