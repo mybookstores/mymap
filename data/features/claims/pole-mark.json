@@ -1041,6 +1041,66 @@
         "anchor": "电线杆",
         "heading": "电线杆"
       }
+    },
+    {
+      "c": "GH",
+      "v": [
+        "黑白条纹"
+      ],
+      "text": "黑白相间的路杆在城市中非常常见",
+      "src": {
+        "slug": "ghana",
+        "anchor": "道路标记",
+        "heading": "道路标记"
+      }
+    },
+    {
+      "c": "LU",
+      "v": [
+        "白色底漆"
+      ],
+      "text": "卢森堡的几乎所有路标都是白色杆子",
+      "src": {
+        "slug": "luxembourg",
+        "anchor": "step-1-鉴别卢森堡",
+        "heading": "Step 1 – 鉴别卢森堡"
+      }
+    },
+    {
+      "c": "GU",
+      "v": [
+        "黄色涂装"
+      ],
+      "text": "Apra View附近的部分标志杆会被涂成黄色",
+      "src": {
+        "slug": "guam",
+        "anchor": "第3节-特定地域",
+        "heading": "第3节 - 特定地域"
+      }
+    },
+    {
+      "c": "CH",
+      "v": [
+        "粉色或绿色涂装"
+      ],
+      "text": "巴塞尔乡村州的基础设施一般被漆为橄榄绿色，特别是标志的杆体、边框和背面",
+      "src": {
+        "slug": "switzerland",
+        "anchor": "step-2-regional-and-canton-specific-clues-区域特定线索",
+        "heading": "Step 2 - Regional and canton-specific clues 区域特定线索"
+      }
+    },
+    {
+      "c": "BO",
+      "v": [
+        "白色底漆"
+      ],
+      "text": "玻利维亚通常使用较粗的白色方形路标杆",
+      "src": {
+        "slug": "bolivia",
+        "anchor": "第一步-辨认玻利维亚",
+        "heading": "第一步 - 辨认玻利维亚"
+      }
     }
   ]
 }
