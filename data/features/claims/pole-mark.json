@@ -885,6 +885,18 @@
       }
     },
     {
+      "c": "PH",
+      "v": [
+        "底部涂漆"
+      ],
+      "text": "电线杆底部五颜六色的涂漆在吕宋岛人口密集且平坦的地区最常见，红，橙，粉，蓝，绿色和其他颜色基本上是吕宋岛独有的",
+      "src": {
+        "slug": "guide_to_regionguess_philippines",
+        "anchor": "基础设施-infrastructure",
+        "heading": "基础设施 Infrastructure"
+      }
+    },
+    {
       "c": "MY",
       "v": [
         "黑色贴纸"
