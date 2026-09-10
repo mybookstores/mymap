@@ -917,6 +917,18 @@
         "anchor": "道路",
         "heading": "道路"
       }
+    },
+    {
+      "c": "CL",
+      "v": [
+        "蓝黄路灯"
+      ],
+      "text": "智利康塞普西翁市可见独特的蓝黄路灯",
+      "src": {
+        "slug": "a_learnable_chile",
+        "anchor": "康塞普西翁市",
+        "heading": "康塞普西翁市"
+      }
     }
   ]
 }
