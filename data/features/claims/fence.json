@@ -768,6 +768,30 @@
         "anchor": "第一步-辨别南非",
         "heading": "第一步-辨别南非"
       }
+    },
+    {
+      "c": "CH",
+      "v": [
+        "石砖围墙"
+      ],
+      "text": "石墙主要分布在汝拉山脉，不过在阿尔卑斯山脉也能找到，尤其是使用意大利语的地区",
+      "src": {
+        "slug": "switzerland",
+        "anchor": "step-2-regional-and-canton-specific-clues-区域特定线索",
+        "heading": "Step 2 – Regional and Canton-specific clues (区域特定线索)"
+      }
+    },
+    {
+      "c": "MT",
+      "v": [
+        "石砖围墙"
+      ],
+      "text": "石灰岩石墙在马耳他极为常见。仅此一项通常就足以判断马耳他",
+      "src": {
+        "slug": "malta",
+        "anchor": "第-1-步-识别马耳他",
+        "heading": "第 1 步 – 识别马耳他"
+      }
     }
   ]
 }
