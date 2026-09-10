@@ -656,6 +656,18 @@
         "anchor": "5-a180-antonovka-nizhnie-luzhki",
         "heading": "（5）A180（Antonovka-Nizhnie Luzhki）"
       }
+    },
+    {
+      "c": "EE",
+      "v": [
+        "虚线边线"
+      ],
+      "text": "外部道路线有时由短虚线组成",
+      "src": {
+        "slug": "estonia",
+        "anchor": "第一部分-辨别爱沙尼亚",
+        "heading": "第一部分：辨别爱沙尼亚"
+      }
     }
   ]
 }
