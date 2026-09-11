@@ -1772,6 +1772,30 @@
         "anchor": "第一步-辨认阿曼",
         "heading": "第一步 - 辨认阿曼"
       }
+    },
+    {
+      "c": "BR",
+      "v": [
+        "蓝底白字"
+      ],
+      "text": "巴西的道路两侧可以看到带有道路编号和公里数的蓝色路标",
+      "src": {
+        "slug": "brazil",
+        "anchor": "第一步-识别巴西",
+        "heading": "第一步 – 识别巴西"
+      }
+    },
+    {
+      "c": "BE",
+      "v": [
+        "橙色路标"
+      ],
+      "text": "比利时的路标通常是橙色的，标志的背面有时也是橙色的，这是比利时独有的",
+      "src": {
+        "slug": "belgium",
+        "anchor": "step-1-identifying-belgium-鉴别比利时",
+        "heading": "Step 1 – Identifying Belgium 鉴别比利时"
+      }
     }
   ]
 }
