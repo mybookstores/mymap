@@ -1810,6 +1810,16 @@
       }
     },
     {
+      "c": "BE",
+      "v": ["白底黑字"],
+      "text": "比利时的城镇入口标志是白色的，带有黑色边框，并以粗体黑色文本提及城市或自治市的名称",
+      "src": {
+        "slug": "belgium",
+        "anchor": "step-1-identifying-belgium-鉴别比利时",
+        "heading": "Step 1 – Identifying Belgium 鉴别比利时"
+      }
+    },
+    {
       "c": "CO",
       "v": [
         "背面十字架"
