@@ -1796,6 +1796,18 @@
         "anchor": "step-1-identifying-belgium-鉴别比利时",
         "heading": "Step 1 – Identifying Belgium 鉴别比利时"
       }
+    },
+    {
+      "c": "BE",
+      "v": [
+        "蓝色小标志"
+      ],
+      "text": "路牌通常有一个额外的蓝色小标志，在其他欧洲国家则通常会是白色的",
+      "src": {
+        "slug": "belgium",
+        "anchor": "step-1-identifying-belgium-鉴别比利时",
+        "heading": "Step 1 – Identifying Belgium 鉴别比利时"
+      }
     }
   ]
 }
