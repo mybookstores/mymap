@@ -1628,6 +1628,30 @@
         "anchor": "第-1-步-识别芬兰",
         "heading": "第 1 步 – 识别芬兰"
       }
+    },
+    {
+      "c": "TR",
+      "v": [
+        "红色椭圆形路牌"
+      ],
+      "text": "特拉布宗（Trabzon）采用这种独特的红色椭圆形路牌",
+      "src": {
+        "slug": "guide_to_regionguess_turkey",
+        "anchor": "路牌",
+        "heading": "路牌"
+      }
+    },
+    {
+      "c": "TR",
+      "v": [
+        "蓝色椭圆形路牌"
+      ],
+      "text": "加济安泰普（Gaziantep）采用这种独特的蓝色椭圆形路牌",
+      "src": {
+        "slug": "guide_to_regionguess_turkey",
+        "anchor": "路牌",
+        "heading": "路牌"
+      }
     }
   ]
 }
