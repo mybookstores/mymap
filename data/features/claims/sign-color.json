@@ -1808,6 +1808,18 @@
         "anchor": "step-1-identifying-belgium-鉴别比利时",
         "heading": "Step 1 – Identifying Belgium 鉴别比利时"
       }
+    },
+    {
+      "c": "CO",
+      "v": [
+        "背面十字架"
+      ],
+      "text": "哥伦比亚的路标在路标牌背面形成一个明显的十字架结构",
+      "src": {
+        "slug": "colombia",
+        "anchor": "第-1-步-辨别哥伦比亚",
+        "heading": "第 1 步 – 辨别哥伦比亚"
+      }
     }
   ]
 }
