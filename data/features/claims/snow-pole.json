@@ -148,6 +148,26 @@
         "anchor": "第一部分-辨别斯洛伐克",
         "heading": "第一部分：辨别斯洛伐克"
       }
+    },
+    {
+      "c": "CL",
+      "v": ["黄白雪杆"],
+      "text": "您可以看到黄白的雪杆，尤其是在未铺设的路段",
+      "src": {
+        "slug": "a_learnable_chile",
+        "anchor": "内华达特雷斯克鲁斯西边-west-of-nevado-tres-cruces",
+        "heading": "内华达特雷斯克鲁斯西边（West of Nevado Tres Cruces）"
+      }
+    },
+    {
+      "c": "CL",
+      "v": ["红黄雪柱"],
+      "text": "红色和黄色的雪柱，上面有一个长方形的黄色标签",
+      "src": {
+        "slug": "a_learnable_chile",
+        "anchor": "内华达特雷斯克鲁斯国家公园-parque-nacional-nevado-tres-cruces",
+        "heading": "内华达特雷斯克鲁斯国家公园（Parque Nacional Nevado Tres Cruces）"
+      }
     }
   ]
 }
