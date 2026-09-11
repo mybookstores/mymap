@@ -1112,6 +1112,30 @@
         "anchor": "第一部分-辨别马德拉群岛",
         "heading": "第一部分：辨别马德拉群岛"
       }
+    },
+    {
+      "c": "CH",
+      "v": [
+        "石墙"
+      ],
+      "text": "石墙主要分布在汝拉山脉，不过在阿尔卑斯山脉也能找到，尤其是使用意大利语的地区",
+      "src": {
+        "slug": "switzerland",
+        "anchor": "step-1-identifying-switzerland-鉴别瑞士",
+        "heading": "Step 1 - Identifying Switzerland 鉴别瑞士"
+      }
+    },
+    {
+      "c": "ME",
+      "v": [
+        "砾石墙"
+      ],
+      "text": "普列夫利亚煤矿区可以通过宽阔的人工砾石墙来辨别",
+      "src": {
+        "slug": "montenegro",
+        "anchor": "第三步-特定位置技巧",
+        "heading": "第三步 – 特定位置技巧"
+      }
     }
   ]
 }
