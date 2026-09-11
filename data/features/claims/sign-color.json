@@ -1168,6 +1168,16 @@
       }
     },
     {
+      "c": "CH",
+      "v": ["蓝底白字"],
+      "text": "瑞士指向牌颜色能表明道路类型，主路标志为蓝色，辅路为白色",
+      "src": {
+        "slug": "switzerland",
+        "anchor": "step-1-identifying-switzerland-鉴别瑞士",
+        "heading": "Step 1 - Identifying Switzerland 鉴别瑞士"
+      }
+    },
+    {
       "c": "JO",
       "v": [
         "白底红字"
