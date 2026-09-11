@@ -1652,6 +1652,18 @@
         "anchor": "路牌",
         "heading": "路牌"
       }
+    },
+    {
+      "c": "TR",
+      "v": [
+        "蓝色矩形路牌"
+      ],
+      "text": "伊兹密尔（İzmir）采用这种独特的蓝色矩形路牌",
+      "src": {
+        "slug": "guide_to_regionguess_turkey",
+        "anchor": "路牌",
+        "heading": "路牌"
+      }
     }
   ]
 }
