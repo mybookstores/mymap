@@ -574,7 +574,10 @@
       "出口标志",
       "单向黑底白字",
       "ONE WAY字样",
-      "NO PASSING ZONE黄三角"
+      "NO PASSING ZONE黄三角",
+      "红徽章白矩形桥梁牌",
+      "绿色方向标",
+      "红色徽章国道编号"
     ],
     "streetlight": [
       "装于电线杆上",
