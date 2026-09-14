@@ -3443,6 +3443,114 @@
         "anchor": "第-2-步-特定于区域的线索",
         "heading": "第 2 步 – 特定于区域的线索"
       }
+    },
+    {
+      "c": "CN",
+      "v": [
+        "昆明指南针路牌"
+      ],
+      "text": "昆明路牌上的指南针十分独特",
+      "src": {
+        "slug": "china_beginners_guide",
+        "anchor": "指路牌",
+        "heading": "指路牌"
+      }
+    },
+    {
+      "c": "CN",
+      "v": [
+        "浙江涂黑路牌杆"
+      ],
+      "text": "浙江路牌杆通常涂黑",
+      "src": {
+        "slug": "china_beginners_guide",
+        "anchor": "指路牌",
+        "heading": "指路牌"
+      }
+    },
+    {
+      "c": "CN",
+      "v": [
+        "郑州白底车道导向"
+      ],
+      "text": "郑州路牌下方有白底的车道导向标识",
+      "src": {
+        "slug": "china_beginners_guide",
+        "anchor": "指路牌",
+        "heading": "指路牌"
+      }
+    },
+    {
+      "c": "CN",
+      "v": [
+        "广东路名牌"
+      ],
+      "text": "广东大部分城市使用如下样式的路名牌",
+      "src": {
+        "slug": "china_beginners_guide",
+        "anchor": "路名牌",
+        "heading": "路名牌"
+      }
+    },
+    {
+      "c": "CN",
+      "v": [
+        "东北一杆双牌"
+      ],
+      "text": "东北地区经常使用一杆双牌的路名牌",
+      "src": {
+        "slug": "china_beginners_guide",
+        "anchor": "路名牌",
+        "heading": "路名牌"
+      }
+    },
+    {
+      "c": "CN",
+      "v": [
+        "福建立体白色边框"
+      ],
+      "text": "福州、莆田等福建城市使用如下样式的路名牌，特色是立体的白色边框",
+      "src": {
+        "slug": "china_beginners_guide",
+        "anchor": "路名牌",
+        "heading": "路名牌"
+      }
+    },
+    {
+      "c": "CN",
+      "v": [
+        "西安外框装饰路名牌"
+      ],
+      "text": "西安市区能看到这种有外框装饰的路名牌",
+      "src": {
+        "slug": "china_beginners_guide",
+        "anchor": "路名牌",
+        "heading": "路名牌"
+      }
+    },
+    {
+      "c": "CN",
+      "v": [
+        "乌鲁木齐蓝色报警编号牌"
+      ],
+      "text": "报警编号牌在乌鲁木齐街景比较常见。样式全城统一，蓝色圆形牌子",
+      "src": {
+        "slug": "china_beginners_guide",
+        "anchor": "报警编号牌",
+        "heading": "报警编号牌"
+      }
+    },
+    {
+      "c": "CN",
+      "v": [
+        "重庆蓝上部分路名牌"
+      ],
+      "text": "重庆一种常见的路名牌与广东路名牌有相似之处，但上方蓝色部分更多",
+      "src": {
+        "slug": "china_beginners_guide",
+        "anchor": "路名牌",
+        "heading": "路名牌"
+      }
     }
   ]
 }
