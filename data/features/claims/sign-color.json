@@ -5804,6 +5804,145 @@
       "v": [
         "马耳他语路牌"
       ]
+    },
+    {
+      "c": "AE",
+      "src": {
+        "slug": "united-arab-emirates",
+        "anchor": "第一部分-辨别阿联酋"
+      },
+      "text": "阿联酋的许多路标都有黑白条纹。整个中东地区，仅阿联酋采用条纹状路标。",
+      "v": [
+        "黑白条纹",
+        "中东唯一"
+      ]
+    },
+    {
+      "c": "IL",
+      "src": {
+        "slug": "israel-west-bank",
+        "anchor": "第一部分-辨别巴以地区"
+      },
+      "text": "大部分道路标线为黄色边线+白色中线。",
+      "v": [
+        "黄色边线",
+        "白色中线"
+      ]
+    },
+    {
+      "c": "IL",
+      "src": {
+        "slug": "israel-west-bank",
+        "anchor": "第一部分-辨别巴以地区"
+      },
+      "text": "转弯标志也为黑白条纹样式。",
+      "v": [
+        "黑白条纹转弯标"
+      ]
+    },
+    {
+      "c": "IL",
+      "src": {
+        "slug": "israel-west-bank",
+        "anchor": "第一部分-辨别巴以地区"
+      },
+      "text": "停止标志上并不是文字「STOP」，而是画上了手。",
+      "v": [
+        "手形停车标"
+      ]
+    },
+    {
+      "c": "IL",
+      "src": {
+        "slug": "israel-west-bank",
+        "anchor": "第一部分-辨别巴以地区"
+      },
+      "text": "莫斯情城(Kiryat Motzkin)独有的黄色围栏和路标。",
+      "v": [
+        "黄色围栏路标"
+      ]
+    },
+    {
+      "c": "AD",
+      "src": {
+        "slug": "andorra",
+        "anchor": "第一部分-辨别安道尔"
+      },
+      "text": "黄色和绿松石色的交通路标遍布全国。",
+      "v": [
+        "黄底黑字",
+        "绿松石底"
+      ]
+    },
+    {
+      "c": "AD",
+      "src": {
+        "slug": "andorra",
+        "anchor": "第一部分-辨别安道尔"
+      },
+      "text": "斑马线标志有八道条纹。",
+      "v": [
+        "八道条纹斑马线"
+      ]
+    },
+    {
+      "c": "CH",
+      "src": {
+        "slug": "switzerland",
+        "anchor": "step-1-identifying-switzerland-鉴别瑞士"
+      },
+      "text": "指向牌颜色能表明道路类型，主路标志为蓝色，辅路为白色。蓝色标志上一般是大城市名，白色标志上倾向于小地名。",
+      "v": [
+        "蓝底白字",
+        "白底黑字"
+      ]
+    },
+    {
+      "c": "CH",
+      "src": {
+        "slug": "switzerland",
+        "anchor": "step-1-identifying-switzerland-鉴别瑞士"
+      },
+      "text": "瑞士的行人标志有七道条纹，呈高蓝色长方形，在欧洲几乎独一无二。",
+      "v": [
+        "七道条纹",
+        "高蓝色长方形"
+      ]
+    },
+    {
+      "c": "CH",
+      "src": {
+        "slug": "switzerland",
+        "anchor": "step-1-identifying-switzerland-鉴别瑞士"
+      },
+      "text": "瑞士的路标周围通常有一个灰色的金属圆框。",
+      "v": [
+        "灰色金属圆框"
+      ]
+    },
+    {
+      "c": "CH",
+      "src": {
+        "slug": "switzerland",
+        "anchor": "step-1-identifying-switzerland-鉴别瑞士"
+      },
+      "text": "诱导标示一般为黑底白箭头，也有罕见的白底黑箭头。",
+      "v": [
+        "黑底白箭头",
+        "白底黑箭头"
+      ]
+    },
+    {
+      "c": "FO",
+      "src": {
+        "slug": "faroe-islands",
+        "anchor": "第一步-认识法罗群岛"
+      },
+      "text": "法罗群岛的指路标志是黄色的，有较细的白色边界。这与冰岛的标志相同。",
+      "v": [
+        "黄底黑字",
+        "白色细边界"
+      ]
     }
   ]
 }
