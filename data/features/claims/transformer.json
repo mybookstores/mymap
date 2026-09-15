@@ -82,6 +82,28 @@
         "anchor": "基础设施",
         "heading": "基础设施"
       }
+    },
+    {
+      "c": "TR",
+      "src": {
+        "slug": "guide_to_regionguess_turkey",
+        "anchor": "省份线索"
+      },
+      "text": "土耳其的配电箱有时也会出现在其他随机场景中,而非仅依附于安防摄像头",
+      "v": [
+        "配电箱广泛出现"
+      ]
+    },
+    {
+      "c": "TR",
+      "src": {
+        "slug": "guide_to_regionguess_turkey",
+        "anchor": "省份线索"
+      },
+      "text": "土耳其配电箱的序列中必然包含两位数省份编号和三个字母城市缩写",
+      "v": [
+        "省份编号+城市缩写"
+      ]
     }
   ]
 }
