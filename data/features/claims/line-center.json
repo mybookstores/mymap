@@ -2003,6 +2003,17 @@
       "v": [
         "中双黄线"
       ]
+    },
+    {
+      "c": "CH",
+      "src": {
+        "slug": "switzerland",
+        "anchor": "step-1-identifying-switzerland-鉴别瑞士"
+      },
+      "text": "瑞士的黄色长虚线是指向瑞士的好线索。",
+      "v": [
+        "黄色长虚线"
+      ]
     }
   ]
 }
