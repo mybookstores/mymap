@@ -2071,6 +2071,17 @@
       "v": [
         "黄色道路线"
       ]
+    },
+    {
+      "c": "RU",
+      "src": {
+        "slug": "a_learnable_russia_supplementary_guide",
+        "anchor": "m-11公路"
+      },
+      "text": "M-11公路为分隔式高速，双层护栏且外侧使用黄线。",
+      "v": [
+        "外侧黄线"
+      ]
     }
   ]
 }
