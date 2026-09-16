@@ -4544,6 +4544,17 @@
       "v": [
         "黄底红框"
       ]
+    },
+    {
+      "c": "IT",
+      "src": {
+        "slug": "guide_to_regionguess_italy",
+        "anchor": "拉定语-ladin"
+      },
+      "text": "拉定语主要位于德语为官方语言的地区，因此三语路牌是一个不错的线索。这只在南蒂罗尔South-Tyrol、特伦蒂诺Trentino及威尼托大区的贝卢诺省Belluno-province之间的几个山谷有。",
+      "v": [
+        "三语"
+      ]
     }
   ]
 }
