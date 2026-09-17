@@ -2724,6 +2724,17 @@
       "v": [
         "石墙"
       ]
+    },
+    {
+      "c": "CH",
+      "src": {
+        "slug": "switzerland",
+        "anchor": "step-2-regional-and-canton-specific-clues-区域特定线索"
+      },
+      "text": "石墙主要分布在汝拉山脉，不过在阿尔卑斯山脉也能找到，尤其是使用意大利语的地区。",
+      "v": [
+        "石墙"
+      ]
     }
   ]
 }
